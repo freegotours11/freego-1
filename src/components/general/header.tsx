@@ -63,14 +63,19 @@ export default function MenuItem({
 export const Menu = ({
   setActive,
   children,
+  className,
 }: {
   setActive: (item: string | null) => void
   children: React.ReactNode
+  className?: string
 }) => {
   return (
     <nav
       onMouseLeave={() => setActive(null)} // resets the state
-      className="relative rounded-full border border-transparent dark:bg-black dark:border-white/[0.2] bg-white shadow-input flex justify-center space-x-4 px-8 py-6 "
+      className={
+        className ||
+        "relative rounded-full border border-transparent dark:bg-black dark:border-white/[0.2] bg-white shadow-input flex justify-center space-x-4 px-8 py-6"
+      }
     >
       {children}
     </nav>
@@ -82,14 +87,23 @@ export const ProductItem = ({
   description,
   href,
   src,
+  preventNavigation = false,
 }: {
   title: string
   description: string
   href: string
   src: string
+  preventNavigation?: boolean
 }) => {
-  return (
-    <Link href={href} className="flex space-x-2">
+  const handleClick = (e: React.MouseEvent) => {
+    if (preventNavigation) {
+      e.preventDefault()
+      e.stopPropagation()
+    }
+  }
+
+  const content = (
+    <div className="flex space-x-2 cursor-pointer">
       <Image
         src={src}
         width={140}
@@ -105,8 +119,18 @@ export const ProductItem = ({
           {description}
         </p>
       </div>
-    </Link>
+    </div>
   )
+
+  if (preventNavigation) {
+    return (
+      <div onClick={handleClick} className="block">
+        {content}
+      </div>
+    )
+  }
+
+  return <Link href={href}>{content}</Link>
 }
 
 export const HoveredLink = ({
