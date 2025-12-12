@@ -48,16 +48,22 @@ export default function Hero() {
             className="w-full h-full bg-cover bg-center bg-no-repeat"
             style={{ backgroundImage: `url(${slide.img})` }}
           >
-            <div className="absolute inset-0 bg-black/30 flex items-center justify-center">
-              <div className="text-center space-y-4">
+            <div className="absolute inset-0 bg-black/30 flex items-end justify-start pb-16 md:pb-24 pl-8 md:pl-16">
+              <div className="space-y-4 md:space-y-6">
                 {slide.text.map((t, j) => (
                   <span
                     key={j}
-                    className="block text-white text-6xl md:text-8xl font-bold tracking-wider uppercase drop-shadow-2xl"
+                    className="block text-white text-4xl md:text-6xl lg:text-8xl font-bold tracking-wider uppercase drop-shadow-2xl"
                   >
                     {t}
                   </span>
                 ))}
+                <button
+                  className="mt-6 px-6 py-3 md:px-8 md:py-4 bg-white text-black rounded-full font-semibold text-sm md:text-lg hover:scale-110 transition-transform cursor-pointer backdrop-blur-sm shadow-lg"
+                  aria-label="Discover more"
+                >
+                  Discover
+                </button>
               </div>
             </div>
           </div>
