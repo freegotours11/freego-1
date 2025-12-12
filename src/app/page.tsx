@@ -10,6 +10,8 @@ import Footer from "@/components/landing/footer"
 import WhatToDo from "@/components/landing/what-to-do"
 import CallToAction from "@/components/landing/call-to-action"
 
+export const dynamic = 'force-dynamic'
+
 export default function Home() {
   return (
     <div className="h-screen">
