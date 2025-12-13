@@ -1,7 +1,93 @@
+import ExpandOnHover from "@/components/ui/expand-cards"
+
+const activitiesData = [
+  {
+    id: "nile-cruise",
+    title: "Nile River Cruise",
+    description:
+      "Experience the timeless beauty of the Nile on a luxurious cruise. Sail between Aswan and Luxor, passing ancient temples and traditional villages while enjoying world-class amenities and breathtaking sunsets.",
+    image: "/insider1.png",
+    whatsappLink: "https://wa.me/201066109968",
+  },
+  {
+    id: "desert-safari",
+    title: "Desert Safari Adventure",
+    description:
+      "Embark on an exhilarating desert safari through the golden dunes. Enjoy camel rides, traditional Bedouin experiences, and witness the stunning beauty of the Egyptian desert under the stars.",
+    image: "/deserts-and-oaises.png",
+    whatsappLink: "https://wa.me/201066109968",
+  },
+  {
+    id: "red-sea-diving",
+    title: "Red Sea Diving",
+    description:
+      "Dive into the crystal-clear waters of the Red Sea and discover vibrant coral reefs teeming with marine life. Perfect for both beginners and experienced divers seeking underwater adventures.",
+    image: "/redsea.png",
+    whatsappLink: "https://wa.me/201066109968",
+  },
+  {
+    id: "temple-tours",
+    title: "Ancient Temple Tours",
+    description:
+      "Explore the magnificent temples of Aswan and Luxor with expert guides. From Philae to Karnak, discover the secrets of ancient Egyptian civilization and marvel at architectural wonders.",
+    image: "/insider2.png",
+    whatsappLink: "https://wa.me/201066109968",
+  },
+  {
+    id: "felucca-sailing",
+    title: "Traditional Felucca Sailing",
+    description:
+      "Sail the Nile on a traditional felucca boat, experiencing Egypt as travelers have for centuries. Enjoy peaceful moments on the water with stunning views of the riverbanks and ancient monuments.",
+    image: "/insider3.png",
+    whatsappLink: "https://wa.me/201066109968",
+  },
+  {
+    id: "aswan-exploration",
+    title: "Aswan City Exploration",
+    description:
+      "Discover the charm of Aswan with its Nubian culture, vibrant markets, and stunning natural beauty. Visit the High Dam, explore Nubian villages, and experience authentic local life.",
+    image: "/aswan.png",
+    whatsappLink: "https://wa.me/201066109968",
+  },
+  {
+    id: "valley-exploration",
+    title: "Valley of the Kings",
+    description:
+      "Journey into the legendary Valley of the Kings, where pharaohs were laid to rest. Explore beautifully decorated tombs and learn about ancient Egyptian burial practices and beliefs.",
+    image: "/insider4.png",
+    whatsappLink: "https://wa.me/201066109968",
+  },
+  {
+    id: "mediterranean-coast",
+    title: "Mediterranean Coast",
+    description:
+      "Relax on pristine Mediterranean beaches and enjoy the coastal beauty of Egypt. Perfect for those seeking sun, sea, and relaxation after exploring ancient wonders.",
+    image: "/med.png",
+    whatsappLink: "https://wa.me/201066109968",
+  },
+]
+
 export default function WhatToDo() {
   return (
-    <div>
-      <h1>What to Do</h1>
-    </div>
+    <section className="py-32 bg-neutral-200">
+      <div className="max-w-7xl mx-auto">
+        <div className="mb-8 flex items-end justify-between md:mb-14 lg:mb-16 px-4">
+          <div className="flex flex-col gap-4">
+            <span className="text-sm font-medium uppercase tracking-wider text-muted-foreground">
+              Activities
+            </span>
+            <h2 className="text-3xl font-medium md:text-4xl lg:text-5xl">
+              WHAT TO DO
+            </h2>
+            <p className="max-w-lg text-muted-foreground">
+              Discover unforgettable experiences in Aswan and Luxor. From
+              ancient temples to modern adventures, explore a wide range of
+              activities that will make your journey truly memorable.
+            </p>
+          </div>
+        </div>
+      </div>
+      <ExpandOnHover items={activitiesData} />
+    </section>
   )
 }
