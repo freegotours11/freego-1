@@ -24,7 +24,7 @@ const locations = [
 
 export default function WhereToGo() {
   return (
-    <section className="py-20 px-4 md:px-8">
+    <section className="py-20 px-4 md:px-8 bg-[var(--brand-cream)]">
       <div className="max-w-7xl mx-auto">
         {/* Section Header */}
         <div className="flex flex-col gap-4 mb-16">
@@ -56,7 +56,7 @@ export default function WhereToGo() {
               />
 
               {/* Gradient Overlay */}
-              <div className="absolute inset-0 bg-linear-to-t from-black/40 via-black/0 to-transparent" />
+              <div className="absolute inset-0 bg-linear-to-t from-black/40 via-black/20 to-transparent" />
 
               {/* Title */}
               <div className="absolute bottom-0 left-0 right-0 p-6 z-10">

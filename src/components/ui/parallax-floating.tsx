@@ -111,7 +111,10 @@ export const FloatingElement = ({
   depth = 1,
 }: FloatingElementProps) => {
   const elementRef = useRef<HTMLDivElement>(null)
-  const idRef = useRef(Math.random().toString(36).substring(7))
+  const idRef = useRef(
+    // eslint-disable-next-line react-hooks/purity
+    crypto.randomUUID?.() ?? Math.random().toString(36).substring(7)
+  )
   const context = useContext(FloatingContext)
 
   useEffect(() => {
@@ -132,4 +135,3 @@ export const FloatingElement = ({
     </div>
   )
 }
-

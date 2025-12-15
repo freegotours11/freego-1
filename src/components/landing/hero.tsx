@@ -1,6 +1,6 @@
 "use client"
 
-import React, { useState } from "react"
+import { useState } from "react"
 import { ChevronLeft, ChevronRight } from "lucide-react"
 import { cn } from "@/lib/utils"
 
@@ -59,7 +59,7 @@ export default function Hero() {
                   </span>
                 ))}
                 <button
-                  className="mt-6 px-6 py-3 md:px-8 md:py-4 bg-white text-black rounded-full font-semibold text-sm md:text-lg hover:scale-110 transition-transform cursor-pointer backdrop-blur-sm shadow-lg"
+                  className="mt-6 px-6 py-3 md:px-8 md:py-4 bg-[var(--brand-red)] text-white rounded-2xl font-semibold text-sm md:text-lg hover:scale-110 hover:bg-[var(--brand-orange)] transition-all cursor-pointer backdrop-blur-sm shadow-lg"
                   aria-label="Discover more"
                 >
                   Discover
@@ -72,14 +72,14 @@ export default function Hero() {
 
       {/* Navigation Controls */}
       <button
-        className="absolute left-4 top-1/2 -translate-y-1/2 z-20 bg-white/20 hover:bg-white/30 backdrop-blur-sm rounded-full p-3 transition-all duration-200 text-white hover:scale-110 focus:outline-none focus:ring-2 focus:ring-white/50"
+        className="absolute left-4 top-1/2 -translate-y-1/2 z-20 bg-[var(--brand-peach)]/30 hover:bg-[var(--brand-orange)]/50 backdrop-blur-sm rounded-2xl p-3 transition-all duration-200 text-white hover:scale-110 focus:outline-none focus:ring-2 focus:ring-[var(--brand-peach)]/50"
         onClick={prevSlide}
         aria-label="Previous slide"
       >
         <ChevronLeft className="w-6 h-6" />
       </button>
       <button
-        className="absolute right-4 top-1/2 -translate-y-1/2 z-20 bg-white/20 hover:bg-white/30 backdrop-blur-sm rounded-full p-3 transition-all duration-200 text-white hover:scale-110 focus:outline-none focus:ring-2 focus:ring-white/50"
+        className="absolute right-4 top-1/2 -translate-y-1/2 z-20 bg-[var(--brand-peach)]/30 hover:bg-[var(--brand-orange)]/50 backdrop-blur-sm rounded-2xl p-3 transition-all duration-200 text-white hover:scale-110 focus:outline-none focus:ring-2 focus:ring-[var(--brand-peach)]/50"
         onClick={nextSlide}
         aria-label="Next slide"
       >
@@ -87,7 +87,7 @@ export default function Hero() {
       </button>
 
       {/* Counter */}
-      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 bg-black/40 backdrop-blur-sm px-6 py-3 rounded-full text-white text-sm font-mono tracking-wider">
+      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 bg-(--brand-red) backdrop-blur-sm px-6 py-3 rounded-2xl text-white text-sm font-mono tracking-wider">
         0{current + 1} / 0{slides.length}
       </div>
     </div>

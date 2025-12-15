@@ -57,9 +57,9 @@ export default function CallToAction() {
   }, [animate])
 
   return (
-    <section className="relative px-4 md:px-8 min-h-[600px] h-full flex items-center justify-center overflow-hidden bg-linear-to-b from-neutral-900 via-black to-neutral-900">
+    <section className="relative min-h-[600px] h-full flex items-center justify-center overflow-hidden bg-(--brand-red)">
       <div
-        className="relative w-full max-w-7xl mx-auto h-full min-h-[600px] flex justify-center items-center"
+        className="relative w-full mx-auto h-full min-h-[600px] flex justify-center items-center"
         ref={scope}
       >
         {/* Parallax Floating Images - Behind CTA */}
@@ -71,7 +71,7 @@ export default function CallToAction() {
                 alt={tourismImages[0].title}
                 width={144}
                 height={144}
-                className="w-full h-full object-cover rounded-lg hover:scale-105 duration-200 cursor-pointer transition-transform shadow-lg"
+                className="w-full h-full object-cover rounded-2xl hover:scale-105 duration-200 cursor-pointer transition-transform shadow-lg"
               />
             </div>
           </FloatingElement>
@@ -82,7 +82,7 @@ export default function CallToAction() {
                 alt={tourismImages[1].title}
                 width={160}
                 height={160}
-                className="w-full h-full object-cover rounded-lg hover:scale-105 duration-200 cursor-pointer transition-transform shadow-lg"
+                className="w-full h-full object-cover rounded-2xl hover:scale-105 duration-200 cursor-pointer transition-transform shadow-lg"
               />
             </div>
           </FloatingElement>
@@ -93,7 +93,7 @@ export default function CallToAction() {
                 alt={tourismImages[2].title}
                 width={208}
                 height={288}
-                className="w-full h-full object-cover rounded-lg hover:scale-105 duration-200 cursor-pointer transition-transform shadow-lg"
+                className="w-full h-full object-cover rounded-2xl hover:scale-105 duration-200 cursor-pointer transition-transform shadow-lg"
               />
             </div>
           </FloatingElement>
@@ -104,7 +104,7 @@ export default function CallToAction() {
                 alt={tourismImages[3].title}
                 width={176}
                 height={176}
-                className="w-full h-full object-cover rounded-lg hover:scale-105 duration-200 cursor-pointer transition-transform shadow-lg"
+                className="w-full h-full object-cover rounded-2xl hover:scale-105 duration-200 cursor-pointer transition-transform shadow-lg"
               />
             </div>
           </FloatingElement>
@@ -116,7 +116,7 @@ export default function CallToAction() {
                 alt={tourismImages[4].title}
                 width={192}
                 height={192}
-                className="w-full h-full object-cover rounded-lg hover:scale-105 duration-200 cursor-pointer transition-transform shadow-lg"
+                className="w-full h-full object-cover rounded-2xl hover:scale-105 duration-200 cursor-pointer transition-transform shadow-lg"
               />
             </div>
           </FloatingElement>
@@ -127,7 +127,7 @@ export default function CallToAction() {
                 alt={tourismImages[5].title}
                 width={192}
                 height={256}
-                className="w-full h-full object-cover rounded-lg hover:scale-105 duration-200 cursor-pointer transition-transform shadow-lg"
+                className="w-full h-full object-cover rounded-2xl hover:scale-105 duration-200 cursor-pointer transition-transform shadow-lg"
               />
             </div>
           </FloatingElement>
@@ -139,7 +139,7 @@ export default function CallToAction() {
                 alt={tourismImages[6].title}
                 width={288}
                 height={384}
-                className="w-full h-full object-cover rounded-lg hover:scale-105 duration-200 cursor-pointer transition-transform shadow-lg"
+                className="w-full h-full object-cover rounded-2xl hover:scale-105 duration-200 cursor-pointer transition-transform shadow-lg"
               />
             </div>
           </FloatingElement>
@@ -150,7 +150,7 @@ export default function CallToAction() {
                 alt={tourismImages[7].title}
                 width={176}
                 height={176}
-                className="w-full h-full object-cover rounded-lg hover:scale-105 duration-200 cursor-pointer transition-transform shadow-lg"
+                className="w-full h-full object-cover rounded-2xl hover:scale-105 duration-200 cursor-pointer transition-transform shadow-lg"
               />
             </div>
           </FloatingElement>
@@ -166,7 +166,7 @@ export default function CallToAction() {
           <h2 className="text-4xl md:text-6xl lg:text-7xl font-bold text-white mb-4">
             Start Your Journey
           </h2>
-          <p className="text-lg md:text-xl text-neutral-300 max-w-2xl">
+          <p className="text-lg md:text-xl text-white/90 max-w-2xl">
             Discover the wonders of Egypt. From ancient temples to pristine
             beaches, your adventure awaits.
           </p>
@@ -174,7 +174,7 @@ export default function CallToAction() {
             href="https://wa.me/201066109968"
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-8 px-8 py-4 bg-white text-black rounded-full font-semibold text-lg hover:scale-110 transition-transform cursor-pointer inline-block"
+            className="mt-8 px-8 py-4 bg-white text-[var(--brand-red)] rounded-2xl font-semibold text-lg hover:bg-[var(--brand-peach)] transition-all cursor-pointer inline-block shadow-lg"
             whileHover={{ scale: 1.1 }}
             whileTap={{ scale: 0.95 }}
           >

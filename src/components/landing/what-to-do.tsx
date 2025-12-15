@@ -69,7 +69,7 @@ const activitiesData = [
 
 export default function WhatToDo() {
   return (
-    <section className="py-32 bg-neutral-200">
+    <section className="py-32 bg-[var(--brand-peach)]/40">
       <div className="max-w-7xl mx-auto">
         <div className="mb-8 flex items-end justify-between md:mb-14 lg:mb-16 px-4">
           <div className="flex flex-col gap-4">

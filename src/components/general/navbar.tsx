@@ -36,7 +36,7 @@ function MenuItem({
     <div onMouseEnter={() => setActive(item)} className="relative ">
       <motion.p
         transition={{ duration: 0.3 }}
-        className="cursor-pointer text-black hover:opacity-[0.9] dark:text-white"
+        className="cursor-pointer text-black hover:text-[var(--brand-red)] dark:text-white transition-colors"
       >
         {item}
       </motion.p>
@@ -51,7 +51,7 @@ function MenuItem({
               <motion.div
                 transition={transition as Transition}
                 layoutId="active" // layoutId ensures smooth animation
-                className="bg-white dark:bg-black backdrop-blur-sm rounded-2xl overflow-hidden border border-black/[0.2] dark:border-white/[0.2] shadow-xl"
+                className="bg-white dark:bg-black backdrop-blur-sm rounded-2xl overflow-hidden border border-[var(--brand-peach)] dark:border-white/[0.2] shadow-xl"
               >
                 <motion.div
                   layout // layout ensures smooth animation
@@ -111,16 +111,16 @@ const ProductItem = ({
   }
 
   const content = (
-    <div className="flex space-x-2 cursor-pointer">
+    <div className="flex space-x-2 cursor-pointer group">
       <Image
         src={src}
         width={140}
         height={70}
         alt={title}
-        className="shrink-0 rounded-md shadow-2xl"
+        className="shrink-0 rounded-xl shadow-2xl group-hover:shadow-[var(--brand-red)]/20 transition-shadow"
       />
       <div>
-        <h4 className="text-xl font-bold mb-1 text-black dark:text-white">
+        <h4 className="text-xl font-bold mb-1 text-black dark:text-white group-hover:text-[var(--brand-red)] transition-colors">
           {title}
         </h4>
         <p className="text-neutral-700 text-sm max-w-40 dark:text-neutral-300">
@@ -182,8 +182,18 @@ export default function FloatingNav({ className }: { className?: string }) {
       >
         <Menu
           setActive={setActive}
-          className="flex max-w-fit mx-auto border border-transparent dark:border-white/20 rounded-full dark:bg-black bg-white shadow-[0px_2px_3px_-1px_rgba(0,0,0,0.1),0px_1px_0px_0px_rgba(25,28,33,0.02),0px_0px_0px_1px_rgba(25,28,33,0.08)] pr-2 pl-8 py-2 items-center justify-center space-x-4"
+          className="flex max-w-fit mx-auto border border-(--brand-peach)/50 dark:border-white/20 rounded-2xl dark:bg-black bg-white shadow-[0px_2px_3px_-1px_rgba(240,9,8,0.1),0px_1px_0px_0px_rgba(216,55,5,0.02),0px_0px_0px_1px_rgba(255,225,216,0.3)] pr-2 pl-4 py-2 items-center justify-center space-x-4"
         >
+          {/* Logo */}
+          <Link href="/" className="shrink-0 mr-4">
+            <Image
+              src="/logo.png"
+              alt="Freego"
+              width={100}
+              height={32}
+              className="h-10 w-auto"
+            />
+          </Link>
           <div className="flex items-center justify-center space-x-4">
             {tourismNavItems.map((navItem, idx) => (
               <MenuItem
@@ -207,9 +217,9 @@ export default function FloatingNav({ className }: { className?: string }) {
               </MenuItem>
             ))}
           </div>
-          <button className="border text-sm font-medium relative border-neutral-200 dark:border-white/20 text-black dark:text-white px-4 py-2 rounded-full ml-4">
+          <button className="border text-sm font-medium relative border-[var(--brand-peach)] dark:border-white/20 text-black dark:text-white px-4 py-2 rounded-xl ml-4 hover:bg-[var(--brand-red)] hover:text-white hover:border-[var(--brand-red)] transition-all">
             <span>Login</span>
-            <span className="absolute inset-x-0 w-1/2 mx-auto -bottom-px bg-linear-to-r from-transparent via-blue-500 to-transparent  h-px" />
+            <span className="absolute inset-x-0 w-1/2 mx-auto -bottom-px bg-gradient-to-r from-transparent via-[var(--brand-red)] to-transparent h-px" />
           </button>
         </Menu>
       </motion.div>
