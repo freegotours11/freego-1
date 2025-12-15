@@ -106,7 +106,7 @@ export default function Hero() {
       </div>
 
       {/* Social Media Icons */}
-      <div className="absolute top-4 md:top-28 right-4 md:right-8 z-20 flex gap-3">
+      <div className="absolute top-4 md:top-8 right-4 md:right-8 z-20 flex gap-3">
         {socialLinks.map((social) => (
           <a
             key={social.label}
