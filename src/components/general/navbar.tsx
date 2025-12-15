@@ -50,7 +50,7 @@ function MenuItem({
     <div onMouseEnter={() => setActive(item)} className="relative ">
       <motion.p
         transition={{ duration: 0.3 }}
-        className="cursor-pointer text-black hover:text-[var(--brand-red)] dark:text-white transition-colors"
+        className="cursor-pointer text-white hover:text-[var(--brand-peach)] transition-colors"
       >
         {item}
       </motion.p>
@@ -237,7 +237,7 @@ export default function FloatingNav({ className }: { className?: string }) {
         {/* Desktop Navigation */}
         <Menu
           setActive={setActive}
-          className="hidden lg:flex max-w-fit mx-auto border border-(--brand-peach)/50 dark:border-white/20 rounded-2xl dark:bg-black bg-white shadow-[0px_2px_3px_-1px_rgba(240,9,8,0.1),0px_1px_0px_0px_rgba(216,55,5,0.02),0px_0px_0px_1px_rgba(255,225,216,0.3)] pr-2 pl-4 py-2 items-center justify-center space-x-4"
+          className="hidden lg:flex max-w-fit mx-auto border border-white/20 rounded-2xl bg-black/20 backdrop-blur-xl shadow-lg pr-2 pl-4 py-2 items-center justify-center space-x-4"
         >
           {/* Logo */}
           <Link href="/" className="shrink-0 mr-4">
@@ -272,14 +272,14 @@ export default function FloatingNav({ className }: { className?: string }) {
               </MenuItem>
             ))}
           </div>
-          <button className="border text-sm font-medium relative border-[var(--brand-peach)] dark:border-white/20 text-black dark:text-white px-4 py-2 rounded-xl ml-4 hover:bg-[var(--brand-red)] hover:text-white hover:border-[var(--brand-red)] transition-all">
+          <button className="border text-sm font-medium relative border-white/30 text-white px-4 py-2 rounded-xl ml-4 hover:bg-[var(--brand-red)] hover:border-[var(--brand-red)] transition-all">
             <span>Login</span>
-            <span className="absolute inset-x-0 w-1/2 mx-auto -bottom-px bg-gradient-to-r from-transparent via-[var(--brand-red)] to-transparent h-px" />
+            <span className="absolute inset-x-0 w-1/2 mx-auto -bottom-px bg-gradient-to-r from-transparent via-[var(--brand-peach)] to-transparent h-px" />
           </button>
         </Menu>
 
         {/* Mobile Navigation */}
-        <div className="lg:hidden flex items-center justify-between mx-4 px-4 py-2 bg-white/10 backdrop-blur-md rounded-2xl border border-white/20 shadow-lg">
+        <div className="lg:hidden flex items-center justify-between mx-4 px-4 py-2 bg-black/50 backdrop-blur-xl rounded-2xl border border-white/20 shadow-lg">
           {/* Logo */}
           <Link href="/" className="shrink-0">
             <Image
