@@ -13,9 +13,9 @@ const geistMono = Geist_Mono({
 })
 
 export const metadata: Metadata = {
-  title: "Freego | Tours and Trips in Aswan and Luxor, Egypt",
+  title: "FREEGO TOURS | Tours and Trips in Aswan and Luxor, Egypt",
   description:
-    "Discover ancient wonders with Freego. We offer unforgettable tours, trips, and travel experiences in Aswan and Luxor, Egypt. Explore temples, Nile cruises, and hidden gems.",
+    "Discover ancient wonders with FREEGO TOURS. We offer unforgettable tours, trips, and travel experiences in Aswan and Luxor, Egypt. Explore temples, Nile cruises, and hidden gems.",
 }
 
 export default function RootLayout({
