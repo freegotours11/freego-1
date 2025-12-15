@@ -11,6 +11,20 @@ import { cn } from "@/lib/utils"
 import { tourismNavItems } from "@/data"
 import Image from "next/image"
 import Link from "next/link"
+import { Menu as MenuIcon } from "lucide-react"
+import {
+  Sheet,
+  SheetTrigger,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+} from "@/components/ui/sheet"
+import {
+  Accordion,
+  AccordionItem,
+  AccordionTrigger,
+  AccordionContent,
+} from "@/components/ui/accordion"
 
 const transition = {
   type: "spring",
@@ -141,11 +155,47 @@ const ProductItem = ({
   return <Link href={href}>{content}</Link>
 }
 
+// Mobile menu item component
+const MobileProductItem = ({
+  title,
+  description,
+  href,
+  src,
+  onClose,
+}: {
+  title: string
+  description: string
+  href: string
+  src: string
+  onClose: () => void
+}) => {
+  return (
+    <Link
+      href={href}
+      onClick={onClose}
+      className="flex items-center gap-3 p-3 rounded-xl hover:bg-white/10 transition-colors"
+    >
+      <Image
+        src={src}
+        width={60}
+        height={40}
+        alt={title}
+        className="shrink-0 rounded-lg object-cover w-[60px] h-[40px]"
+      />
+      <div className="flex-1 min-w-0">
+        <h4 className="text-sm font-semibold text-white truncate">{title}</h4>
+        <p className="text-xs text-white/60 line-clamp-1">{description}</p>
+      </div>
+    </Link>
+  )
+}
+
 export default function FloatingNav({ className }: { className?: string }) {
   const { scrollYProgress } = useScroll()
 
   const [visible, setVisible] = useState(false)
   const [active, setActive] = useState<string | null>(null)
+  const [mobileOpen, setMobileOpen] = useState(false)
 
   useMotionValueEvent(scrollYProgress, "change", (current) => {
     // Check if current is not undefined and is a number
@@ -178,11 +228,16 @@ export default function FloatingNav({ className }: { className?: string }) {
         transition={{
           duration: 0.2,
         }}
-        className={cn("fixed top-10 inset-x-0 mx-auto z-5000", className)}
+        className={cn(
+          "fixed top-10 inset-x-0 mx-auto",
+          mobileOpen ? "z-50" : "z-[5000]",
+          className
+        )}
       >
+        {/* Desktop Navigation */}
         <Menu
           setActive={setActive}
-          className="flex max-w-fit mx-auto border border-(--brand-peach)/50 dark:border-white/20 rounded-2xl dark:bg-black bg-white shadow-[0px_2px_3px_-1px_rgba(240,9,8,0.1),0px_1px_0px_0px_rgba(216,55,5,0.02),0px_0px_0px_1px_rgba(255,225,216,0.3)] pr-2 pl-4 py-2 items-center justify-center space-x-4"
+          className="hidden lg:flex max-w-fit mx-auto border border-(--brand-peach)/50 dark:border-white/20 rounded-2xl dark:bg-black bg-white shadow-[0px_2px_3px_-1px_rgba(240,9,8,0.1),0px_1px_0px_0px_rgba(216,55,5,0.02),0px_0px_0px_1px_rgba(255,225,216,0.3)] pr-2 pl-4 py-2 items-center justify-center space-x-4"
         >
           {/* Logo */}
           <Link href="/" className="shrink-0 mr-4">
@@ -222,6 +277,91 @@ export default function FloatingNav({ className }: { className?: string }) {
             <span className="absolute inset-x-0 w-1/2 mx-auto -bottom-px bg-gradient-to-r from-transparent via-[var(--brand-red)] to-transparent h-px" />
           </button>
         </Menu>
+
+        {/* Mobile Navigation */}
+        <div className="lg:hidden flex items-center justify-between mx-4 px-4 py-2 bg-white/10 backdrop-blur-md rounded-2xl border border-white/20 shadow-lg">
+          {/* Logo */}
+          <Link href="/" className="shrink-0">
+            <Image
+              src="/logo.png"
+              alt="Freego"
+              width={80}
+              height={26}
+              className="h-8 w-auto"
+            />
+          </Link>
+
+          {/* Mobile Menu Trigger */}
+          <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
+            <SheetTrigger asChild>
+              <button
+                className="p-2 rounded-xl hover:bg-[var(--brand-peach)]/20 transition-colors"
+                aria-label="Open menu"
+              >
+                <MenuIcon className="w-6 h-6 text-black dark:text-white" />
+              </button>
+            </SheetTrigger>
+            <SheetContent
+              side="right"
+              className="w-[85vw] sm:w-[350px] bg-black/80 backdrop-blur-xl border-l border-white/20 p-0"
+            >
+              <SheetHeader className="p-4 border-b border-white/10">
+                <div className="flex items-center justify-between">
+                  <Link href="/" onClick={() => setMobileOpen(false)}>
+                    <Image
+                      src="/logo.png"
+                      alt="Freego"
+                      width={80}
+                      height={26}
+                      className="h-8 w-auto brightness-0 invert"
+                    />
+                  </Link>
+                  <SheetTitle className="sr-only">Navigation Menu</SheetTitle>
+                </div>
+              </SheetHeader>
+
+              {/* Mobile Menu Content */}
+              <div className="flex flex-col h-[calc(100%-80px)]">
+                <div className="flex-1 overflow-y-auto py-4 px-2">
+                  <Accordion type="single" collapsible className="w-full">
+                    {tourismNavItems.map((navItem, idx) => (
+                      <AccordionItem
+                        key={`mobile-nav-${idx}`}
+                        value={navItem.name}
+                        className="border-b border-white/10"
+                      >
+                        <AccordionTrigger className="px-3 py-4 text-base font-medium text-white hover:text-[var(--brand-peach)] hover:no-underline">
+                          {navItem.name}
+                        </AccordionTrigger>
+                        <AccordionContent className="pb-2">
+                          <div className="flex flex-col gap-1">
+                            {navItem.items.map((item, itemIdx) => (
+                              <MobileProductItem
+                                key={`mobile-item-${idx}-${itemIdx}`}
+                                title={item.title}
+                                description={item.description}
+                                href={item.href}
+                                src={item.src}
+                                onClose={() => setMobileOpen(false)}
+                              />
+                            ))}
+                          </div>
+                        </AccordionContent>
+                      </AccordionItem>
+                    ))}
+                  </Accordion>
+                </div>
+
+                {/* Mobile Login Button */}
+                <div className="p-4 border-t border-white/10">
+                  <button className="w-full border text-sm font-medium border-white/30 text-white px-4 py-3 rounded-xl hover:bg-[var(--brand-red)] hover:border-[var(--brand-red)] transition-all">
+                    Login
+                  </button>
+                </div>
+              </div>
+            </SheetContent>
+          </Sheet>
+        </div>
       </motion.div>
     </AnimatePresence>
   )

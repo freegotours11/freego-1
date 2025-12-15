@@ -69,17 +69,17 @@ const activitiesData = [
 
 export default function WhatToDo() {
   return (
-    <section className="py-32 bg-[var(--brand-peach)]/40">
+    <section className="py-16 md:py-24 lg:py-32 bg-[var(--brand-peach)]/40">
       <div className="max-w-7xl mx-auto">
-        <div className="mb-8 flex items-end justify-between md:mb-14 lg:mb-16 px-4">
-          <div className="flex flex-col gap-4">
-            <span className="text-sm font-medium uppercase tracking-wider text-muted-foreground">
+        <div className="mb-6 md:mb-10 lg:mb-16 px-4 md:px-6">
+          <div className="flex flex-col gap-3 md:gap-4">
+            <span className="text-xs md:text-sm font-medium uppercase tracking-wider text-muted-foreground">
               Activities
             </span>
-            <h2 className="text-3xl font-medium md:text-4xl lg:text-5xl">
+            <h2 className="text-2xl font-medium md:text-4xl lg:text-5xl">
               WHAT TO DO
             </h2>
-            <p className="max-w-lg text-muted-foreground">
+            <p className="max-w-lg text-sm md:text-base text-muted-foreground">
               Discover unforgettable experiences in Aswan and Luxor. From
               ancient temples to modern adventures, explore a wide range of
               activities that will make your journey truly memorable.

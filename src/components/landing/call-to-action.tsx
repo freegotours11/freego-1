@@ -57,25 +57,34 @@ export default function CallToAction() {
   }, [animate])
 
   return (
-    <section className="relative min-h-[600px] h-full flex items-center justify-center overflow-hidden bg-(--brand-red)">
+    <section className="relative min-h-[550px] md:min-h-[600px] h-full flex items-center justify-center overflow-hidden bg-(--brand-red)">
       <div
-        className="relative w-full mx-auto h-full min-h-[600px] flex justify-center items-center"
+        className="relative w-full mx-auto h-full min-h-[550px] md:min-h-[600px] flex justify-center items-center"
         ref={scope}
       >
         {/* Parallax Floating Images - Behind CTA */}
         <Floating sensitivity={-1} className="overflow-hidden z-10">
-          <FloatingElement depth={0.5} className="top-[8%] left-[11%]">
-            <div className="floating-image relative w-24 h-24 md:w-36 md:h-36 opacity-0">
+          {/* Image 1 - Top Left (visible on all screens, larger on mobile) */}
+          <FloatingElement
+            depth={0.5}
+            className="top-[2%] left-[2%] md:top-[8%] md:left-[11%]"
+          >
+            <div className="floating-image relative w-24 h-24 sm:w-28 sm:h-28 md:w-36 md:h-36 opacity-0">
               <Image
                 src={tourismImages[0].url}
                 alt={tourismImages[0].title}
                 width={144}
                 height={144}
-                className="w-full h-full object-cover rounded-2xl hover:scale-105 duration-200 cursor-pointer transition-transform shadow-lg"
+                className="w-full h-full object-cover rounded-xl md:rounded-2xl hover:scale-105 duration-200 cursor-pointer transition-transform shadow-lg"
               />
             </div>
           </FloatingElement>
-          <FloatingElement depth={1} className="top-[10%] left-[32%]">
+
+          {/* Image 2 - Top Center (visible on tablet+) */}
+          <FloatingElement
+            depth={1}
+            className="hidden md:block top-[10%] left-[32%]"
+          >
             <div className="floating-image relative w-28 h-28 md:w-40 md:h-40 opacity-0">
               <Image
                 src={tourismImages[1].url}
@@ -86,18 +95,28 @@ export default function CallToAction() {
               />
             </div>
           </FloatingElement>
-          <FloatingElement depth={2} className="top-[2%] left-[53%]">
-            <div className="floating-image relative w-36 h-52 md:w-52 md:h-72 opacity-0">
+
+          {/* Image 3 - Top Right (visible on all screens, larger on mobile) */}
+          <FloatingElement
+            depth={2}
+            className="top-[1%] right-[2%] left-auto md:top-[2%] md:right-auto md:left-[53%]"
+          >
+            <div className="floating-image relative w-28 h-36 sm:w-32 sm:h-44 md:w-52 md:h-72 opacity-0">
               <Image
                 src={tourismImages[2].url}
                 alt={tourismImages[2].title}
                 width={208}
                 height={288}
-                className="w-full h-full object-cover rounded-2xl hover:scale-105 duration-200 cursor-pointer transition-transform shadow-lg"
+                className="w-full h-full object-cover rounded-xl md:rounded-2xl hover:scale-105 duration-200 cursor-pointer transition-transform shadow-lg"
               />
             </div>
           </FloatingElement>
-          <FloatingElement depth={1} className="top-[0%] left-[83%]">
+
+          {/* Image 4 - Far Right (visible on tablet+) */}
+          <FloatingElement
+            depth={1}
+            className="hidden md:block top-[0%] left-[83%]"
+          >
             <div className="floating-image relative w-32 h-32 md:w-44 md:h-44 opacity-0">
               <Image
                 src={tourismImages[3].url}
@@ -109,30 +128,43 @@ export default function CallToAction() {
             </div>
           </FloatingElement>
 
-          <FloatingElement depth={1} className="top-[40%] left-[2%]">
-            <div className="floating-image relative w-36 h-36 md:w-48 md:h-48 opacity-0">
+          {/* Image 5 - Bottom Left (visible on all screens, larger on mobile) */}
+          <FloatingElement
+            depth={1}
+            className="bottom-[8%] top-auto left-[2%] md:top-[40%] md:bottom-auto md:left-[2%]"
+          >
+            <div className="floating-image relative w-24 h-24 sm:w-28 sm:h-28 md:w-48 md:h-48 opacity-0">
               <Image
                 src={tourismImages[4].url}
                 alt={tourismImages[4].title}
                 width={192}
                 height={192}
-                className="w-full h-full object-cover rounded-2xl hover:scale-105 duration-200 cursor-pointer transition-transform shadow-lg"
+                className="w-full h-full object-cover rounded-xl md:rounded-2xl hover:scale-105 duration-200 cursor-pointer transition-transform shadow-lg"
               />
             </div>
           </FloatingElement>
-          <FloatingElement depth={2} className="top-[70%] left-[77%]">
-            <div className="floating-image relative w-36 h-48 md:w-48 md:h-64 opacity-0">
+
+          {/* Image 6 - Bottom Right (visible on all screens, larger on mobile) */}
+          <FloatingElement
+            depth={2}
+            className="bottom-[5%] top-auto right-[2%] left-auto md:top-[70%] md:bottom-auto md:right-auto md:left-[77%]"
+          >
+            <div className="floating-image relative w-24 h-32 sm:w-28 sm:h-40 md:w-48 md:h-64 opacity-0">
               <Image
                 src={tourismImages[5].url}
                 alt={tourismImages[5].title}
                 width={192}
                 height={256}
-                className="w-full h-full object-cover rounded-2xl hover:scale-105 duration-200 cursor-pointer transition-transform shadow-lg"
+                className="w-full h-full object-cover rounded-xl md:rounded-2xl hover:scale-105 duration-200 cursor-pointer transition-transform shadow-lg"
               />
             </div>
           </FloatingElement>
 
-          <FloatingElement depth={4} className="top-[73%] left-[15%]">
+          {/* Image 7 - Bottom Left Large (visible on tablet+) */}
+          <FloatingElement
+            depth={4}
+            className="hidden md:block top-[73%] left-[15%]"
+          >
             <div className="floating-image relative w-52 md:w-72 h-80 md:h-96 opacity-0">
               <Image
                 src={tourismImages[6].url}
@@ -143,7 +175,12 @@ export default function CallToAction() {
               />
             </div>
           </FloatingElement>
-          <FloatingElement depth={1} className="top-[80%] left-[50%]">
+
+          {/* Image 8 - Bottom Center (visible on tablet+) */}
+          <FloatingElement
+            depth={1}
+            className="hidden md:block top-[80%] left-[50%]"
+          >
             <div className="floating-image relative w-32 h-32 md:w-44 md:h-44 opacity-0">
               <Image
                 src={tourismImages[7].url}
@@ -158,15 +195,15 @@ export default function CallToAction() {
 
         {/* Main CTA Content - Above Images */}
         <motion.div
-          className="relative z-50 text-center space-y-6 items-center flex flex-col"
+          className="relative z-50 text-center space-y-4 md:space-y-6 items-center flex flex-col px-8 md:px-8 max-w-[85%] sm:max-w-none"
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.88, delay: 1.5 }}
         >
-          <h2 className="text-4xl md:text-6xl lg:text-7xl font-bold text-white mb-4">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-bold text-white mb-2 md:mb-4">
             Start Your Journey
           </h2>
-          <p className="text-lg md:text-xl text-white/90 max-w-2xl">
+          <p className="text-sm sm:text-base md:text-lg lg:text-xl text-white/90 max-w-xs sm:max-w-sm md:max-w-lg lg:max-w-2xl">
             Discover the wonders of Egypt. From ancient temples to pristine
             beaches, your adventure awaits.
           </p>
@@ -174,7 +211,7 @@ export default function CallToAction() {
             href="https://wa.me/201066109968"
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-8 px-8 py-4 bg-white text-[var(--brand-red)] rounded-2xl font-semibold text-lg hover:bg-[var(--brand-peach)] transition-all cursor-pointer inline-block shadow-lg"
+            className="mt-4 md:mt-8 px-6 md:px-8 py-3 md:py-4 bg-white text-[var(--brand-red)] rounded-xl md:rounded-2xl font-semibold text-base md:text-lg hover:bg-[var(--brand-peach)] transition-all cursor-pointer inline-block shadow-lg"
             whileHover={{ scale: 1.1 }}
             whileTap={{ scale: 0.95 }}
           >
