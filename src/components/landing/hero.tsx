@@ -1,22 +1,8 @@
-"use client"
+"use client";
 
-import { useState } from "react"
-import {
-  ChevronLeft,
-  ChevronRight,
-  Facebook,
-  Instagram,
-  Linkedin,
-  Twitter,
-} from "lucide-react"
-import { cn } from "@/lib/utils"
-
-const socialLinks = [
-  { icon: Facebook, label: "Facebook", href: "#" },
-  { icon: Twitter, label: "Twitter", href: "#" },
-  { icon: Instagram, label: "Instagram", href: "#" },
-  { icon: Linkedin, label: "LinkedIn", href: "#" },
-]
+import { useState } from "react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
+import { cn } from "@/lib/utils";
 
 const slides = [
   {
@@ -39,14 +25,14 @@ const slides = [
     img: "https://images.unsplash.com/photo-1519681393784-d120267933ba?w=1920&q=80",
     text: ["SURRENDER TO", "THE VOID"],
   },
-]
+];
 
 export default function Hero() {
-  const [current, setCurrent] = useState(0)
+  const [current, setCurrent] = useState(0);
 
-  const nextSlide = () => setCurrent((prev) => (prev + 1) % slides.length)
+  const nextSlide = () => setCurrent((prev) => (prev + 1) % slides.length);
   const prevSlide = () =>
-    setCurrent((prev) => (prev - 1 + slides.length) % slides.length)
+    setCurrent((prev) => (prev - 1 + slides.length) % slides.length);
 
   return (
     <div className="relative w-full h-screen overflow-hidden">
@@ -104,20 +90,6 @@ export default function Hero() {
       <div className="absolute bottom-4 md:bottom-8 left-1/2 -translate-x-1/2 z-20 bg-(--brand-red) backdrop-blur-sm md:px-6 md:py-3 px-4 py-2 rounded-2xl text-white text-sm font-mono tracking-wider">
         0{current + 1} / 0{slides.length}
       </div>
-
-      {/* Social Media Icons */}
-      <div className="absolute top-4 md:top-8 right-4 md:right-8 z-20 flex gap-3">
-        {socialLinks.map((social) => (
-          <a
-            key={social.label}
-            href={social.href}
-            className="w-10 h-10 flex items-center justify-center rounded-2xl bg-white/10 backdrop-blur-sm border border-white/20 text-white hover:bg-[var(--brand-red)] hover:border-[var(--brand-red)] transition-all duration-300 hover:scale-110"
-            aria-label={social.label}
-          >
-            <social.icon className="w-4 h-4" />
-          </a>
-        ))}
-      </div>
     </div>
-  )
+  );
 }
