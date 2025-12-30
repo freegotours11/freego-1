@@ -219,16 +219,16 @@ export default function FloatingNav({ className }: { className?: string }) {
     <div
       className={cn(
         "fixed top-0 left-0 right-0 w-full transition-colors duration-300",
-        scrolled ? "bg-[rgba(0,0,0,0.6)]" : "bg-transparent",
+        scrolled ? "md:bg-black/60" : "bg-transparent",
         mobileOpen ? "z-50" : "z-[5000]",
         className
       )}
     >
       {/* Desktop Navigation */}
-      <div className="hidden lg:flex w-full max-w-7xl mx-auto px-4 py-4 items-center justify-between">
+      <div className="hidden md:flex w-full max-w-7xl mx-auto px-4 py-4 items-center justify-between">
         <Menu
           setActive={setActive}
-          className="flex border border-white/20 rounded-2xl backdrop-blur-xl shadow-lg pr-2 pl-4 py-2 items-center justify-center space-x-4"
+          className="flex py-2"
         >
           {/* Logo */}
           <Link href="/" className="shrink-0 mr-4">
@@ -282,8 +282,8 @@ export default function FloatingNav({ className }: { className?: string }) {
       {/* Mobile Navigation */}
       <div
         className={cn(
-          "lg:hidden flex items-center justify-between mx-4 px-4 py-2 backdrop-blur-xl rounded-2xl border border-white/20 shadow-lg transition-colors duration-300",
-          scrolled ? "bg-[rgba(0,0,0,0.6)]" : "bg-transparent"
+          "md:hidden flex items-center justify-between mx-4 px-4 py-2 backdrop-blur-xl rounded-lg border border-white/20 shadow-lg my-1.5",
+          scrolled ? "bg-black/60" : "bg-transparent",
         )}
       >
         {/* Logo */}
@@ -304,7 +304,7 @@ export default function FloatingNav({ className }: { className?: string }) {
               className="p-2 rounded-xl hover:bg-[var(--brand-peach)]/20 transition-colors"
               aria-label="Open menu"
             >
-              <MenuIcon className="w-6 h-6 text-black dark:text-white" />
+              <MenuIcon className="w-6 h-6 text-white/50" />
             </button>
           </SheetTrigger>
           <SheetContent
