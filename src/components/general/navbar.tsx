@@ -218,18 +218,14 @@ export default function FloatingNav({ className }: { className?: string }) {
   return (
     <div
       className={cn(
-        "fixed top-0 left-0 right-0 w-full transition-colors duration-300",
+        "fixed top-0 left-0 right-0 w-full transition-colors duration-300 md:py-5 py-2",
         scrolled ? "md:bg-black/60" : "bg-transparent",
         mobileOpen ? "z-50" : "z-[5000]",
         className
       )}
     >
       {/* Desktop Navigation */}
-      <div className="hidden md:flex w-full max-w-7xl mx-auto px-4 py-4 items-center justify-between">
-        <Menu
-          setActive={setActive}
-          className="flex py-2"
-        >
+      <div className="hidden md:flex w-full max-w-5xl mx-auto items-center justify-between">
           {/* Logo */}
           <Link href="/" className="shrink-0 mr-4">
             <Image
@@ -237,10 +233,14 @@ export default function FloatingNav({ className }: { className?: string }) {
               alt="Freego"
               width={100}
               height={32}
-              className="h-10 w-auto"
+              className="h-12 w-auto"
             />
           </Link>
-          <div className="flex items-center justify-center space-x-4">
+        <Menu
+          setActive={setActive}
+          className="flex py-2"
+        >
+          <div className="flex items-center justify-center space-x-4 text-lg">
             {tourismNavItems.map((navItem, idx) => (
               <MenuItem
                 key={`nav-${idx}`}
@@ -282,7 +282,7 @@ export default function FloatingNav({ className }: { className?: string }) {
       {/* Mobile Navigation */}
       <div
         className={cn(
-          "md:hidden flex items-center justify-between mx-4 px-4 py-2 backdrop-blur-xl rounded-lg border border-white/20 shadow-lg my-1.5",
+          "md:hidden flex items-center justify-between mx-4 px-4 py-2 backdrop-blur-xl rounded-lg border border-white/20 shadow-lg",
           scrolled ? "bg-black/60" : "bg-transparent",
         )}
       >
