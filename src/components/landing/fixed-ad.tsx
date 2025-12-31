@@ -24,7 +24,7 @@ export default function FixedAd() {
   const handleClose = () => {
     setIsVisible(false)
     // Store dismissal in localStorage
-    localStorage.setItem("aswan-ad-dismissed", "true")
+    // localStorage.setItem("aswan-ad-dismissed", "true")
   }
 
   return (
