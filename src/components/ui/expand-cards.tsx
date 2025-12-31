@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react"
 import { Button } from "@/components/ui/button"
-import { MessageCircle } from "lucide-react"
+import { LinkIcon } from "lucide-react"
 import Image from "next/image"
 
 export interface ExpandCardItem {
@@ -76,8 +76,8 @@ const ExpandOnHover = ({ items }: ExpandCardsProps) => {
                   </p>
                   <Button
                     asChild
-                    size="sm"
-                    className="bg-[var(--brand-red)] text-white hover:bg-[var(--brand-orange)] rounded-xl"
+                    variant="ghost"
+                    className="!py-6 !px-6 !rounded-xs text-white font-semibold text-sm md:text-lg border border-white"
                   >
                     <a
                       href={item.whatsappLink}
@@ -85,8 +85,8 @@ const ExpandOnHover = ({ items }: ExpandCardsProps) => {
                       rel="noopener noreferrer"
                       className="flex items-center gap-2"
                     >
-                      <MessageCircle className="w-4 h-4" />
                       Book Now
+                      <LinkIcon className="w-4 h-4" />
                     </a>
                   </Button>
                 </div>
@@ -149,8 +149,8 @@ const ExpandOnHover = ({ items }: ExpandCardsProps) => {
                       </p>
                       <Button
                         asChild
-                        size="sm"
-                        className="bg-[var(--brand-red)] text-white hover:bg-[var(--brand-orange)] rounded-xl"
+                        variant="ghost"
+                        className="!py-6 !px-6 !rounded-xs text-white font-semibold text-sm md:text-lg border border-white"
                       >
                         <a
                           href={item.whatsappLink}
@@ -159,8 +159,8 @@ const ExpandOnHover = ({ items }: ExpandCardsProps) => {
                           className="flex items-center gap-2"
                           onClick={(e) => e.stopPropagation()}
                         >
-                          <MessageCircle className="w-4 h-4" />
                           Book Now
+                          <LinkIcon className="w-4 h-4" />
                         </a>
                       </Button>
                     </div>

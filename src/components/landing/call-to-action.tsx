@@ -4,6 +4,8 @@ import { useEffect } from "react"
 import { motion, stagger, useAnimate } from "motion/react"
 import Image from "next/image"
 import Floating, { FloatingElement } from "@/components/ui/parallax-floating"
+import { Button } from "@/components/ui/button"
+import { LinkIcon } from "lucide-react"
 
 const tourismImages = [
   {
@@ -207,16 +209,26 @@ export default function CallToAction() {
             Discover the wonders of Egypt. From ancient temples to pristine
             beaches, your adventure awaits.
           </p>
-          <motion.a
-            href="https://wa.me/201066109968"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-4 md:mt-8 px-6 md:px-8 py-3 md:py-4 bg-white text-[var(--brand-red)] rounded-xl md:rounded-2xl font-semibold text-base md:text-lg hover:bg-[var(--brand-peach)] transition-all cursor-pointer inline-block shadow-lg"
+          <motion.div
             whileHover={{ scale: 1.1 }}
             whileTap={{ scale: 0.95 }}
+            className="mt-4 md:mt-8"
           >
-            Book Your Trip
-          </motion.a>
+            <Button
+              variant="ghost"
+              asChild
+              className="!py-6 !px-6 !rounded-xs text-white font-semibold text-sm md:text-lg border border-white"
+            >
+              <a
+                href="https://wa.me/201066109968"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Book Your Trip
+                <LinkIcon className="w-4 h-4" />
+              </a>
+            </Button>
+          </motion.div>
         </motion.div>
       </div>
     </section>

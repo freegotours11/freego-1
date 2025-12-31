@@ -1,8 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { ChevronLeft, ChevronRight, MapPin, Plane, Car, Building2, Map } from "lucide-react";
+import { ChevronLeft, ChevronRight, MapPin, Plane, Car, Building2, Map, ArrowRight, Link, Link2, LinkIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { Button } from "../ui/button";
 
 const slides = [
   {
@@ -87,12 +88,14 @@ export default function Hero() {
                     {t}
                   </span>
                 ))}
-                <button
-                  className="mt-6 px-6 py-3 md:px-8 md:py-4 bg-[var(--brand-red)] text-white rounded-2xl font-semibold text-sm md:text-lg hover:scale-110 hover:bg-[var(--brand-orange)] transition-all cursor-pointer backdrop-blur-sm shadow-lg"
+                <Button
+                  variant="ghost"
+                  className="mt-6 !py-6 !px-6 !rounded-xs text-white font-semibold text-sm md:text-lg border border-white"
                   aria-label="Discover more"
                 >
                   Discover
-                </button>
+                  <LinkIcon className="w-4 h-4" />
+                </Button>
               </div>
             </div>
           </div>
