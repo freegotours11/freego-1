@@ -10,6 +10,7 @@ import Footer from "@/components/landing/footer"
 import WhatToDo from "@/components/landing/what-to-do"
 import CallToAction from "@/components/landing/call-to-action"
 import FixedAd from "@/components/landing/fixed-ad"
+import { Partners } from "@/components/landing/partners"
 
 export const dynamic = 'force-dynamic'
 
@@ -19,12 +20,13 @@ export default function Home() {
       <Navbar />
       <FixedAd />
       <Hero />
+      <Partners />
       <WhereToGo />
-      <CallToAction />
+      {/* <CallToAction /> */}
       <Discover />
       <WhatToDo />
       <InsiderPicks />
-      <Banner />
+      {/* <Banner /> */}
       <Footer />
     </div>
   )
