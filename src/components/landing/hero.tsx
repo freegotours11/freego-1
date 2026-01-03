@@ -105,14 +105,14 @@ export default function Hero() {
       {/* Navigation Controls */}
       <div className="absolute right-24 bottom-14 z-20 flex items-center gap-3">
         <button
-          className="z-20 bg-[var(--brand-peach)]/30 hover:bg-[var(--brand-orange)]/50 backdrop-blur-sm rounded-2xl p-3 transition-all duration-200 text-white hover:scale-110 focus:outline-none focus:ring-2 focus:ring-[var(--brand-peach)]/50"
+          className="z-20 bg-[var(--brand-peach)]/30 hover:bg-[var(--brand-blue)]/50 backdrop-blur-sm rounded-2xl p-3 transition-all duration-200 text-white hover:scale-110 focus:outline-none focus:ring-2 focus:ring-[var(--brand-peach)]/50"
           onClick={prevSlide}
           aria-label="Previous slide"
         >
           <ChevronLeft className="w-6 h-6" />
         </button>
         <button
-          className="z-20 bg-[var(--brand-peach)]/30 hover:bg-[var(--brand-orange)]/50 backdrop-blur-sm rounded-2xl p-3 transition-all duration-200 text-white hover:scale-110 focus:outline-none focus:ring-2 focus:ring-[var(--brand-peach)]/50"
+          className="z-20 bg-[var(--brand-peach)]/30 hover:bg-[var(--brand-blue)]/50 backdrop-blur-sm rounded-2xl p-3 transition-all duration-200 text-white hover:scale-110 focus:outline-none focus:ring-2 focus:ring-[var(--brand-peach)]/50"
           onClick={nextSlide}
           aria-label="Next slide"
         >
@@ -140,7 +140,7 @@ export default function Hero() {
                   className={cn(
                     "relative w-9 h-9 sm:w-10 sm:h-10 md:w-12 md:h-12 rounded-full flex items-center justify-center transition-all duration-500 ease-in-out",
                     isActive
-                      ? "bg-[var(--brand-red)]"
+                      ? "bg-[var(--brand-green)]"
                       : "bg-transparent border-2 border-white"
                   )}
                   style={{
@@ -168,7 +168,7 @@ export default function Hero() {
       </div>
 
       {/* Counter */}
-      {/* <div className="absolute bottom-20 md:bottom-24 left-1/2 -translate-x-1/2 z-20 bg-(--brand-red) backdrop-blur-sm md:px-6 md:py-3 px-4 py-2 rounded-2xl text-white text-sm font-mono tracking-wider">
+      {/* <div className="absolute bottom-20 md:bottom-24 left-1/2 -translate-x-1/2 z-20 bg-(--brand-green) backdrop-blur-sm md:px-6 md:py-3 px-4 py-2 rounded-2xl text-white text-sm font-mono tracking-wider">
         0{current + 1} / 0{slides.length}
       </div> */}
     </div>

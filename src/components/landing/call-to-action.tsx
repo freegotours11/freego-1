@@ -59,7 +59,7 @@ export default function CallToAction() {
   }, [animate])
 
   return (
-    <section className="relative min-h-[550px] md:min-h-[600px] h-full flex items-center justify-center overflow-hidden bg-(--brand-red)">
+    <section className="relative min-h-[550px] md:min-h-[600px] h-full flex items-center justify-center overflow-hidden bg-(--brand-green)">
       <div
         className="relative w-full mx-auto h-full min-h-[550px] md:min-h-[600px] flex justify-center items-center"
         ref={scope}

@@ -16,34 +16,34 @@ export default function Footer() {
               className="h-24 w-auto"
             />
           </div>
-          <nav className="mb-8 flex flex-wrap justify-center gap-6 text-(--brand-red)">
+          <nav className="mb-8 flex flex-wrap justify-center gap-6 text-(--brand-green)">
             <a
               href="#"
-              className="transition-colors hover:text-[var(--brand-red)]"
+              className="transition-colors hover:text-[var(--brand-green)]"
             >
               Home
             </a>
             <a
               href="#"
-              className="transition-colors hover:text-[var(--brand-red)]"
+              className="transition-colors hover:text-[var(--brand-green)]"
             >
               About
             </a>
             <a
               href="#"
-              className="transition-colors hover:text-[var(--brand-red)]"
+              className="transition-colors hover:text-[var(--brand-green)]"
             >
               Services
             </a>
             <a
               href="#"
-              className="transition-colors hover:text-[var(--brand-red)]"
+              className="transition-colors hover:text-[var(--brand-green)]"
             >
               Products
             </a>
             <a
               href="#"
-              className="transition-colors hover:text-[var(--brand-red)]"
+              className="transition-colors hover:text-[var(--brand-green)]"
             >
               Contact
             </a>
@@ -52,7 +52,7 @@ export default function Footer() {
             <Button
               variant="outline"
               size="icon"
-              className="rounded-2xl text-(--brand-red) hover:bg-(--brand-red) hover:text-[var(--brand-orange)] transition-all"
+              className="rounded-2xl text-(--brand-green) hover:bg-(--brand-green) hover:text-[var(--brand-blue)] transition-all"
             >
               <Facebook className="h-4 w-4" />
               <span className="sr-only">Facebook</span>
@@ -60,7 +60,7 @@ export default function Footer() {
             <Button
               variant="outline"
               size="icon"
-              className="rounded-2xl text-(--brand-red) hover:bg-(--brand-red) hover:text-[var(--brand-orange)] transition-all"
+              className="rounded-2xl text-(--brand-green) hover:bg-(--brand-green) hover:text-[var(--brand-blue)] transition-all"
             >
               <Twitter className="h-4 w-4" />
               <span className="sr-only">Twitter</span>
@@ -68,7 +68,7 @@ export default function Footer() {
             <Button
               variant="outline"
               size="icon"
-              className="rounded-2xl text-(--brand-red) hover:bg-(--brand-red) hover:text-[var(--brand-orange)] transition-all"
+              className="rounded-2xl text-(--brand-green) hover:bg-(--brand-green) hover:text-[var(--brand-blue)] transition-all"
             >
               <Instagram className="h-4 w-4" />
               <span className="sr-only">Instagram</span>
@@ -76,14 +76,14 @@ export default function Footer() {
             <Button
               variant="outline"
               size="icon"
-              className="rounded-2xl text-(--brand-red) hover:bg-(--brand-red) hover:text-[var(--brand-orange)] transition-all"
+              className="rounded-2xl text-(--brand-green) hover:bg-(--brand-green) hover:text-[var(--brand-blue)] transition-all"
             >
               <Linkedin className="h-4 w-4" />
               <span className="sr-only">LinkedIn</span>
             </Button>
           </div>
           <div className="text-center">
-            <p className="text-sm text-(--brand-red)/80">
+            <p className="text-sm text-(--brand-green)/80">
               © {new Date().getFullYear()} Freego. All rights reserved.
             </p>
           </div>

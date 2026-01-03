@@ -65,28 +65,28 @@ const items = [
     description:
       "Discover the ancient tombs of pharaohs in Luxor's most famous necropolis.",
     header: <ImageHeader src="/insider1.png" alt="Valley of the Kings" />,
-    icon: <IconClipboardCopy className="h-4 w-4 text-[var(--brand-orange)]" />,
+    icon: <IconClipboardCopy className="h-4 w-4 text-[var(--brand-blue)]" />,
   },
   {
     title: "Karnak Temple Complex",
     description:
       "Explore the magnificent temple complex dedicated to the god Amun in Luxor.",
     header: <ImageHeader src="/insider2.png" alt="Karnak Temple Complex" />,
-    icon: <IconFileBroken className="h-4 w-4 text-[var(--brand-orange)]" />,
+    icon: <IconFileBroken className="h-4 w-4 text-[var(--brand-blue)]" />,
   },
   {
     title: "Philae Temple",
     description:
       "Visit the beautiful island temple dedicated to the goddess Isis in Aswan.",
     header: <ImageHeader src="/insider3.png" alt="Philae Temple" />,
-    icon: <IconSignature className="h-4 w-4 text-[var(--brand-orange)]" />,
+    icon: <IconSignature className="h-4 w-4 text-[var(--brand-blue)]" />,
   },
   {
     title: "Abu Simbel Temples",
     description:
       "Marvel at Ramesses II's colossal rock-cut temples, one of Egypt's most impressive monuments near Aswan.",
     header: <ImageHeader src="/insider4.png" alt="Abu Simbel Temples" />,
-    icon: <IconTableColumn className="h-4 w-4 text-[var(--brand-orange)]" />,
+    icon: <IconTableColumn className="h-4 w-4 text-[var(--brand-blue)]" />,
   },
   {
     title: "Luxor Temple",
@@ -94,7 +94,7 @@ const items = [
       "Experience the grandeur of this ancient temple complex along the Nile in Luxor.",
     header: <ImageHeader src="/insider5.png" alt="Luxor Temple" />,
     icon: (
-      <IconArrowWaveRightUp className="h-4 w-4 text-[var(--brand-orange)]" />
+      <IconArrowWaveRightUp className="h-4 w-4 text-[var(--brand-blue)]" />
     ),
   },
   {
@@ -103,7 +103,7 @@ const items = [
       "Immerse yourself in the vibrant culture and colorful architecture of Aswan's Nubian communities.",
     header: <ImageHeader src="/insider6.png" alt="Nubian Villages" />,
     icon: (
-      <IconBoxAlignTopLeft className="h-4 w-4 text-[var(--brand-orange)]" />
+      <IconBoxAlignTopLeft className="h-4 w-4 text-[var(--brand-blue)]" />
     ),
   },
   {
@@ -112,7 +112,7 @@ const items = [
       "Admire the unique mortuary temple of Egypt's female pharaoh, set against the cliffs of Deir el-Bahari in Luxor.",
     header: <ImageHeader src="/insider7.png" alt="Temple of Hatshepsut" />,
     icon: (
-      <IconBoxAlignRightFilled className="h-4 w-4 text-[var(--brand-orange)]" />
+      <IconBoxAlignRightFilled className="h-4 w-4 text-[var(--brand-blue)]" />
     ),
   },
 ]

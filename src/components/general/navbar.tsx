@@ -174,10 +174,10 @@ const ProductItem = ({
         width={140}
         height={70}
         alt={title}
-        className="shrink-0 rounded-xl shadow-2xl group-hover:shadow-[var(--brand-red)]/20 transition-shadow"
+        className="shrink-0 rounded-xl shadow-2xl group-hover:shadow-[var(--brand-green)]/20 transition-shadow"
       />
       <div>
-        <h4 className="text-xl font-bold mb-1 text-black dark:text-white group-hover:text-[var(--brand-red)] transition-colors">
+        <h4 className="text-xl font-bold mb-1 text-black dark:text-white group-hover:text-[var(--brand-green)] transition-colors">
           {title}
         </h4>
         <p className="text-neutral-700 text-sm max-w-40 dark:text-neutral-300">
@@ -303,7 +303,7 @@ export default function FloatingNav({ className }: { className?: string }) {
             <a
               key={social.label}
               href={social.href}
-              className="w-10 h-10 flex items-center justify-center rounded-2xl bg-white/10 backdrop-blur-sm border border-white/20 text-white hover:bg-[var(--brand-red)] hover:border-[var(--brand-red)] transition-all duration-300 hover:scale-110"
+              className="w-10 h-10 flex items-center justify-center rounded-2xl bg-white/10 backdrop-blur-sm border border-white/20 text-white hover:bg-[var(--brand-green)] hover:border-[var(--brand-green)] transition-all duration-300 hover:scale-110"
               aria-label={social.label}
             >
               <social.icon className="w-4 h-4" />
@@ -398,7 +398,7 @@ export default function FloatingNav({ className }: { className?: string }) {
                     <a
                       key={social.label}
                       href={social.href}
-                      className="w-10 h-10 flex items-center justify-center rounded-2xl bg-white/10 backdrop-blur-sm border border-white/20 text-white hover:bg-[var(--brand-red)] hover:border-[var(--brand-red)] transition-all duration-300 hover:scale-110"
+                      className="w-10 h-10 flex items-center justify-center rounded-2xl bg-white/10 backdrop-blur-sm border border-white/20 text-white hover:bg-[var(--brand-green)] hover:border-[var(--brand-green)] transition-all duration-300 hover:scale-110"
                       aria-label={social.label}
                     >
                       <social.icon className="w-4 h-4" />

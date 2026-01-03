@@ -101,7 +101,7 @@ const ExpandOnHover = ({ items }: ExpandCardsProps) => {
               key={`dot-${item.id}`}
               className={`w-2 h-2 rounded-full transition-colors ${
                 idx === 0
-                  ? "bg-[var(--brand-red)]"
+                  ? "bg-[var(--brand-green)]"
                   : "bg-[var(--brand-peach)]/50"
               }`}
             />

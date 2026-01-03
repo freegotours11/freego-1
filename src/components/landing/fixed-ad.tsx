@@ -70,7 +70,7 @@ export default function FixedAd() {
             <div className="pt-2">
               <Button
                 variant="default"
-                className="w-full bg-[var(--brand-red)] hover:bg-[var(--brand-red)]/90 text-white"
+                className="w-full bg-[var(--brand-green)] hover:bg-[var(--brand-green)]/90 text-white"
                 onClick={() => {
                   // Navigate to Aswan section or page
                   const aswanSection = document.querySelector(

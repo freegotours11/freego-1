@@ -97,7 +97,7 @@ const Gallery4 = ({
                 className={`disabled:pointer-events-auto rounded-xl ${
                   headerTextClassName
                     ? "text-white hover:bg-white/20"
-                    : "hover:bg-[var(--brand-peach)] hover:text-[var(--brand-red)]"
+                    : "hover:bg-[var(--brand-peach)] hover:text-[var(--brand-green)]"
                 }`}
               >
                 <ArrowLeft className="size-5" />
@@ -112,7 +112,7 @@ const Gallery4 = ({
                 className={`disabled:pointer-events-auto rounded-xl ${
                   headerTextClassName
                     ? "text-white hover:bg-white/20"
-                    : "hover:bg-[var(--brand-peach)] hover:text-[var(--brand-red)]"
+                    : "hover:bg-[var(--brand-peach)] hover:text-[var(--brand-green)]"
                 }`}
               >
                 <ArrowRight className="size-5" />

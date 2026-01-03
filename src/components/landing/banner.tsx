@@ -24,7 +24,7 @@ export default function Banner() {
             {IMAGES.map((imageUrl, index) => (
               <BentoCell
                 key={index}
-                className="relative overflow-hidden rounded-2xl shadow-xl shadow-[var(--brand-red)]/10"
+                className="relative overflow-hidden rounded-2xl shadow-xl shadow-[var(--brand-green)]/10"
               >
                 <Image
                   className="size-full object-cover object-center"
