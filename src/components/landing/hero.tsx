@@ -103,21 +103,22 @@ export default function Hero() {
       ))}
 
       {/* Navigation Controls */}
-      <button
-        className="absolute left-4 top-1/2 -translate-y-1/2 z-20 bg-[var(--brand-peach)]/30 hover:bg-[var(--brand-orange)]/50 backdrop-blur-sm rounded-2xl p-3 transition-all duration-200 text-white hover:scale-110 focus:outline-none focus:ring-2 focus:ring-[var(--brand-peach)]/50"
-        onClick={prevSlide}
-        aria-label="Previous slide"
-      >
-        <ChevronLeft className="w-6 h-6" />
-      </button>
-      <button
-        className="absolute right-4 top-1/2 -translate-y-1/2 z-20 bg-[var(--brand-peach)]/30 hover:bg-[var(--brand-orange)]/50 backdrop-blur-sm rounded-2xl p-3 transition-all duration-200 text-white hover:scale-110 focus:outline-none focus:ring-2 focus:ring-[var(--brand-peach)]/50"
-        onClick={nextSlide}
-        aria-label="Next slide"
-      >
-        <ChevronRight className="w-6 h-6" />
-      </button>
-
+      <div className="absolute right-24 bottom-14 z-20 flex items-center gap-3">
+        <button
+          className="z-20 bg-[var(--brand-peach)]/30 hover:bg-[var(--brand-orange)]/50 backdrop-blur-sm rounded-2xl p-3 transition-all duration-200 text-white hover:scale-110 focus:outline-none focus:ring-2 focus:ring-[var(--brand-peach)]/50"
+          onClick={prevSlide}
+          aria-label="Previous slide"
+        >
+          <ChevronLeft className="w-6 h-6" />
+        </button>
+        <button
+          className="z-20 bg-[var(--brand-peach)]/30 hover:bg-[var(--brand-orange)]/50 backdrop-blur-sm rounded-2xl p-3 transition-all duration-200 text-white hover:scale-110 focus:outline-none focus:ring-2 focus:ring-[var(--brand-peach)]/50"
+          onClick={nextSlide}
+          aria-label="Next slide"
+        >
+          <ChevronRight className="w-6 h-6" />
+        </button>
+      </div>
       {/* Services Bar */}
       <div className="absolute bottom-0 left-0 right-0 z-[15] px-2 sm:px-4 md:px-8 py-3 md:py-4 lg:py-6">
         <div className="flex items-center justify-center gap-4 md:gap-6 lg:gap-8 flex-wrap">

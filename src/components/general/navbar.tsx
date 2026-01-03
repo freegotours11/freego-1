@@ -16,6 +16,7 @@ import {
   Twitter,
   Instagram,
   Linkedin,
+  Thermometer,
 } from "lucide-react";
 import {
   Sheet,
@@ -46,6 +47,36 @@ const socialLinks = [
   { icon: Instagram, label: "Instagram", href: "#" },
   { icon: Linkedin, label: "LinkedIn", href: "#" },
 ];
+
+// Temperature data for cities
+const cityTemperatures = [
+  { name: "Aswan", temp: 32 },
+  { name: "Cairo", temp: 28 },
+  { name: "Luxor", temp: 35 },
+];
+
+// Temperature Widget Component
+const TemperatureWidget = () => {
+  return (
+    <div className="flex items-center gap-2 px-3 py-2 rounded-xl bg-white/10 backdrop-blur-sm border border-white/20">
+      <Thermometer className="w-4 h-4 text-white shrink-0" />
+      <div className="flex items-center gap-3">
+        {cityTemperatures.map((city, idx) => (
+          <div
+            key={city.name}
+            className="flex items-center gap-1 text-white text-sm"
+          >
+            <span className="font-medium">{city.temp}°</span>
+            <span className="text-white/70 text-xs">{city.name}</span>
+            {idx < cityTemperatures.length - 1 && (
+              <span className="text-white/30 mx-1">•</span>
+            )}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+};
 
 function MenuItem({
   setActive,
@@ -264,6 +295,8 @@ export default function FloatingNav({ className }: { className?: string }) {
             ))}
           </div>
         </Menu>
+        {/* Temperature Widget */}
+        <TemperatureWidget />
         {/* Social Media Icons */}
         <div className="flex gap-3">
           {socialLinks.map((social) => (

@@ -11,7 +11,7 @@ import WhatToDo from "@/components/landing/what-to-do"
 import CallToAction from "@/components/landing/call-to-action"
 import FixedAd from "@/components/landing/fixed-ad"
 import { Partners } from "@/components/landing/partners"
-
+import { CustomerReviews } from "@/components/landing/customer-reviews"
 export const dynamic = 'force-dynamic'
 
 export default function Home() {
@@ -27,6 +27,7 @@ export default function Home() {
       <WhatToDo />
       <InsiderPicks />
       {/* <Banner /> */}
+      <CustomerReviews />
       <Footer />
     </div>
   )

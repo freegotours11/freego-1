@@ -31,13 +31,13 @@ const Logos3 = ({
   logos = [
     {
       id: "1",
-      image: "/partners/jata.png",
+      image: "/partners/jata.jpg",
       description: "JATA",
       className: "h-12 md:h-32 w-auto",
     },
     {
       id: "2",
-      image: "/partners/nta.png",
+      image: "/partners/nta.jpg",
       description: "NTA",
       className: "h-12 md:h-32 w-auto",
     },
@@ -45,8 +45,7 @@ const Logos3 = ({
       id: "3",
       image: "/partners/ahk.png",
       description: "AHK",
-            className: "h-12 md:h-32 w-auto",
-
+      className: "h-12 md:h-32 w-auto",
     },
     {
       id: "4",
@@ -55,27 +54,27 @@ const Logos3 = ({
       className: "h-12 md:h-32 w-auto",
     },
     {
-      id: "5",  
-      image: "/partners/ahk.png",
-      description: "AHK",
+      id: "5",
+      image: "/partners/ustora.jpg",
+      description: "Ustora",
       className: "h-12 md:h-32 w-auto",
     },
     {
       id: "6",
-      image: "/partners/amcham.png",
-      description: "AMCHAM",
+      image: "/partners/italianchamber.png",
+      description: "Italian Chamber",
       className: "h-12 md:h-32 w-auto",
     },
     {
       id: "7",
-      image: "/partners/ahk.png",
-      description: "AHK",
+      image: "/partners/iata.png",
+      description: "IATA",
       className: "h-12 md:h-32 w-auto",
     },
     {
       id: "8",
-      image: "/partners/amcham.png",
-      description: "AMCHAM",
+      image: "/partners/drv.png",
+      description: "DRV",
       className: "h-12 md:h-32 w-auto",
     },
     ],
