@@ -1,15 +1,134 @@
 import type { Metadata } from "next"
-import { Geist, Geist_Mono } from "next/font/google"
+import localFont from "next/font/local"
 import "./globals.css"
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
+const argentCF = localFont({
+  src: [
+    {
+      path: "../../public/fonts/argent-cf/Fontspring-DEMO-argentcf-thin.otf",
+      weight: "100",
+      style: "normal",
+    },
+    {
+      path: "../../public/fonts/argent-cf/Fontspring-DEMO-argentcf-thinitalic.otf",
+      weight: "100",
+      style: "italic",
+    },
+    {
+      path: "../../public/fonts/argent-cf/Fontspring-DEMO-argentcf-light.otf",
+      weight: "300",
+      style: "normal",
+    },
+    {
+      path: "../../public/fonts/argent-cf/Fontspring-DEMO-argentcf-lightitalic.otf",
+      weight: "300",
+      style: "italic",
+    },
+    {
+      path: "../../public/fonts/argent-cf/Fontspring-DEMO-argentcf-regular.otf",
+      weight: "400",
+      style: "normal",
+    },
+    {
+      path: "../../public/fonts/argent-cf/Fontspring-DEMO-argentcf-regularitalic.otf",
+      weight: "400",
+      style: "italic",
+    },
+    {
+      path: "../../public/fonts/argent-cf/Fontspring-DEMO-argentcf-demibold.otf",
+      weight: "600",
+      style: "normal",
+    },
+    {
+      path: "../../public/fonts/argent-cf/Fontspring-DEMO-argentcf-demibolditalic.otf",
+      weight: "600",
+      style: "italic",
+    },
+    {
+      path: "../../public/fonts/argent-cf/Fontspring-DEMO-argentcf-bold.otf",
+      weight: "700",
+      style: "normal",
+    },
+    {
+      path: "../../public/fonts/argent-cf/Fontspring-DEMO-argentcf-bolditalic.otf",
+      weight: "700",
+      style: "italic",
+    },
+    {
+      path: "../../public/fonts/argent-cf/Fontspring-DEMO-argentcf-extrabold.otf",
+      weight: "800",
+      style: "normal",
+    },
+    {
+      path: "../../public/fonts/argent-cf/Fontspring-DEMO-argentcf-extrabolditalic.otf",
+      weight: "800",
+      style: "italic",
+    },
+    {
+      path: "../../public/fonts/argent-cf/Fontspring-DEMO-argentcf-super.otf",
+      weight: "900",
+      style: "normal",
+    },
+  ],
+  variable: "--font-argent-cf",
+  display: "swap",
 })
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+const mcqueen = localFont({
+  src: [
+    {
+      path: "../../public/fonts/mcqueen/McQueenDisplayTrial-Light.otf",
+      weight: "300",
+      style: "normal",
+    },
+    {
+      path: "../../public/fonts/mcqueen/McQueenDisplayTrial-LightItalic.otf",
+      weight: "300",
+      style: "italic",
+    },
+    {
+      path: "../../public/fonts/mcqueen/McQueenDisplayTrial-Regular.otf",
+      weight: "400",
+      style: "normal",
+    },
+    {
+      path: "../../public/fonts/mcqueen/McQueenDisplayTrial-Italic.otf",
+      weight: "400",
+      style: "italic",
+    },
+    {
+      path: "../../public/fonts/mcqueen/McQueenDisplayTrial-Medium.otf",
+      weight: "500",
+      style: "normal",
+    },
+    {
+      path: "../../public/fonts/mcqueen/McQueenDisplayTrial-MediumItalic.otf",
+      weight: "500",
+      style: "italic",
+    },
+    {
+      path: "../../public/fonts/mcqueen/McQueenDisplayTrial-Bold.otf",
+      weight: "700",
+      style: "normal",
+    },
+    {
+      path: "../../public/fonts/mcqueen/McQueenDisplayTrial-BoldItalic.otf",
+      weight: "700",
+      style: "italic",
+    },
+    {
+      path: "../../public/fonts/mcqueen/McQueenDisplayTrial-Black.otf",
+      weight: "900",
+      style: "normal",
+    },
+    {
+      path: "../../public/fonts/mcqueen/McQueenDisplayTrial-BlackItalic.otf",
+      weight: "900",
+      style: "italic",
+    },
+  ],
+  variable: "--font-mcqueen",
+  display: "swap",
 })
 
 export const metadata: Metadata = {
@@ -25,9 +144,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
+      <body className={`${argentCF.variable} ${mcqueen.variable} antialiased`}>
         {children}
       </body>
     </html>

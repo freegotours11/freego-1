@@ -1,9 +1,21 @@
-"use client";
+"use client"
 
-import { useState } from "react";
-import { ChevronLeft, ChevronRight, MapPin, Plane, Car, Building2, Map, ArrowRight, Link, Link2, LinkIcon } from "lucide-react";
-import { cn } from "@/lib/utils";
-import { Button } from "../ui/button";
+import { useState } from "react"
+import {
+  ChevronLeft,
+  ChevronRight,
+  MapPin,
+  Plane,
+  Car,
+  Building2,
+  Map,
+  ArrowRight,
+  Link,
+  Link2,
+  LinkIcon,
+} from "lucide-react"
+import { cn } from "@/lib/utils"
+import { Button } from "../ui/button"
 
 const slides = [
   {
@@ -26,7 +38,7 @@ const slides = [
     img: "https://images.unsplash.com/photo-1519681393784-d120267933ba?w=1920&q=80",
     text: ["SURRENDER TO", "THE VOID"],
   },
-];
+]
 const services = [
   {
     name: "Packages",
@@ -48,21 +60,20 @@ const services = [
     name: "Nile Cruises",
     icon: Map,
   },
-];
+]
 
 export default function Hero() {
-  const [current, setCurrent] = useState(0);
-  const [hoveredService, setHoveredService] = useState<number | null>(null);
-  const [clickedService, setClickedService] = useState<number | null>(null);
+  const [current, setCurrent] = useState(0)
+  const [clickedService, setClickedService] = useState<number | null>(null)
 
-  const nextSlide = () => setCurrent((prev) => (prev + 1) % slides.length);
+  const nextSlide = () => setCurrent((prev) => (prev + 1) % slides.length)
   const prevSlide = () =>
-    setCurrent((prev) => (prev - 1 + slides.length) % slides.length);
+    setCurrent((prev) => (prev - 1 + slides.length) % slides.length)
 
   const handleServiceClick = (index: number) => {
-    setClickedService(index);
-    setTimeout(() => setClickedService(null), 1000);
-  };
+    setClickedService(index)
+    setTimeout(() => setClickedService(null), 1000)
+  }
 
   return (
     <div className="relative w-full h-screen overflow-hidden">
@@ -90,11 +101,10 @@ export default function Hero() {
                 ))}
                 <Button
                   variant="ghost"
-                  className="mt-6 !py-6 !px-6 !rounded-xs text-white font-semibold text-sm md:text-lg border border-white"
+                  className="mt-6 p-6 rounded-none text-white font-semibold text-sm md:text-lg border border-gray-300 hover:bg-transparent hover:text-white"
                   aria-label="Discover more"
                 >
                   Discover
-                  <LinkIcon className="w-4 h-4" />
                 </Button>
               </div>
             </div>
@@ -105,14 +115,14 @@ export default function Hero() {
       {/* Navigation Controls */}
       <div className="absolute right-24 bottom-14 z-20 flex items-center gap-3">
         <button
-          className="z-20 bg-[var(--brand-peach)]/30 hover:bg-[var(--brand-blue)]/50 backdrop-blur-sm rounded-2xl p-3 transition-all duration-200 text-white hover:scale-110 focus:outline-none focus:ring-2 focus:ring-[var(--brand-peach)]/50"
+          className="z-20 bg-[var(--brand-peach)]/30 backdrop-blur-sm rounded-2xl p-3 transition-all duration-200 text-white focus:outline-none focus:ring-2 focus:ring-[var(--brand-peach)]/50"
           onClick={prevSlide}
           aria-label="Previous slide"
         >
           <ChevronLeft className="w-6 h-6" />
         </button>
         <button
-          className="z-20 bg-[var(--brand-peach)]/30 hover:bg-[var(--brand-blue)]/50 backdrop-blur-sm rounded-2xl p-3 transition-all duration-200 text-white hover:scale-110 focus:outline-none focus:ring-2 focus:ring-[var(--brand-peach)]/50"
+          className="z-20 bg-[var(--brand-peach)]/30 backdrop-blur-sm rounded-2xl p-3 transition-all duration-200 text-white focus:outline-none focus:ring-2 focus:ring-[var(--brand-peach)]/50"
           onClick={nextSlide}
           aria-label="Next slide"
         >
@@ -123,17 +133,14 @@ export default function Hero() {
       <div className="absolute bottom-0 left-0 right-0 z-[15] px-2 sm:px-4 md:px-8 py-3 md:py-4 lg:py-6">
         <div className="flex items-center justify-center gap-4 md:gap-6 lg:gap-8 flex-wrap">
           {services.map((service, index) => {
-            const Icon = service.icon;
-            const isHovered = hoveredService === index;
-            const isClicked = clickedService === index;
-            const isActive = isHovered || isClicked;
+            const Icon = service.icon
+            const isClicked = clickedService === index
+            const isActive = isClicked
 
             return (
               <div
                 key={index}
-                className="flex items-center gap-1.5 sm:gap-2 md:gap-3 cursor-pointer group"
-                onMouseEnter={() => setHoveredService(index)}
-                onMouseLeave={() => setHoveredService(null)}
+                className="flex items-center gap-1.5 sm:gap-2 md:gap-3 cursor-pointer"
                 onClick={() => handleServiceClick(index)}
               >
                 <div
@@ -162,7 +169,7 @@ export default function Hero() {
                   {service.name}
                 </span>
               </div>
-            );
+            )
           })}
         </div>
       </div>
@@ -172,5 +179,5 @@ export default function Hero() {
         0{current + 1} / 0{slides.length}
       </div> */}
     </div>
-  );
+  )
 }

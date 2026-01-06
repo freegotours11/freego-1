@@ -90,10 +90,10 @@ function MenuItem({
   children?: React.ReactNode;
 }) {
   return (
-    <div onMouseEnter={() => setActive(item)} className="relative ">
+    <div className="relative ">
       <motion.p
         transition={{ duration: 0.3 }}
-        className="cursor-pointer text-white hover:text-[var(--brand-peach)] transition-colors"
+        className="cursor-pointer text-white transition-colors"
       >
         {item}
       </motion.p>
@@ -136,7 +136,6 @@ function Menu({
 }) {
   return (
     <nav
-      onMouseLeave={() => setActive(null)} // resets the state
       className={
         className ||
         "relative rounded-full border border-transparent dark:bg-black dark:border-white/[0.2] bg-white shadow-input flex justify-center space-x-4 px-8 py-6"
@@ -168,16 +167,16 @@ const ProductItem = ({
   };
 
   const content = (
-    <div className="flex space-x-2 cursor-pointer group">
+    <div className="flex space-x-2 cursor-pointer">
       <Image
         src={src}
         width={140}
         height={70}
         alt={title}
-        className="shrink-0 rounded-xl shadow-2xl group-hover:shadow-[var(--brand-green)]/20 transition-shadow"
+        className="shrink-0 rounded-xl shadow-2xl transition-shadow"
       />
       <div>
-        <h4 className="text-xl font-bold mb-1 text-black dark:text-white group-hover:text-[var(--brand-green)] transition-colors">
+        <h4 className="text-xl font-bold mb-1 text-black dark:text-white transition-colors">
           {title}
         </h4>
         <p className="text-neutral-700 text-sm max-w-40 dark:text-neutral-300">
@@ -216,7 +215,7 @@ const MobileProductItem = ({
     <Link
       href={href}
       onClick={onClose}
-      className="flex items-center gap-3 p-3 rounded-xl hover:bg-white/10 transition-colors"
+      className="flex items-center gap-3 p-3 rounded-xl transition-colors"
     >
       <Image
         src={src}
@@ -303,7 +302,7 @@ export default function FloatingNav({ className }: { className?: string }) {
             <a
               key={social.label}
               href={social.href}
-              className="w-10 h-10 flex items-center justify-center rounded-2xl bg-white/10 backdrop-blur-sm border border-white/20 text-white hover:bg-[var(--brand-green)] hover:border-[var(--brand-green)] transition-all duration-300 hover:scale-110"
+              className="w-10 h-10 flex items-center justify-center rounded-2xl bg-white/10 backdrop-blur-sm border border-white/20 text-white transition-all duration-300"
               aria-label={social.label}
             >
               <social.icon className="w-4 h-4" />
@@ -334,7 +333,7 @@ export default function FloatingNav({ className }: { className?: string }) {
         <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
           <SheetTrigger asChild>
             <button
-              className="p-2 rounded-xl hover:bg-[var(--brand-peach)]/20 transition-colors"
+              className="p-2 rounded-xl transition-colors"
               aria-label="Open menu"
             >
               <MenuIcon className="w-6 h-6 text-white/50" />
@@ -369,7 +368,7 @@ export default function FloatingNav({ className }: { className?: string }) {
                       value={navItem.name}
                       className="border-b border-white/10"
                     >
-                      <AccordionTrigger className="px-3 py-4 text-base font-medium text-white hover:text-[var(--brand-peach)] hover:no-underline">
+                      <AccordionTrigger className="px-3 py-4 text-base font-medium text-white hover:no-underline">
                         {navItem.name}
                       </AccordionTrigger>
                       <AccordionContent className="pb-2">
@@ -398,7 +397,7 @@ export default function FloatingNav({ className }: { className?: string }) {
                     <a
                       key={social.label}
                       href={social.href}
-                      className="w-10 h-10 flex items-center justify-center rounded-2xl bg-white/10 backdrop-blur-sm border border-white/20 text-white hover:bg-[var(--brand-green)] hover:border-[var(--brand-green)] transition-all duration-300 hover:scale-110"
+                      className="w-10 h-10 flex items-center justify-center rounded-2xl bg-white/10 backdrop-blur-sm border border-white/20 text-white transition-all duration-300"
                       aria-label={social.label}
                     >
                       <social.icon className="w-4 h-4" />

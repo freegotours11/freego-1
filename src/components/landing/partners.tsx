@@ -55,13 +55,11 @@ const demoData = {
 
 
 export function Partners() {
-
-
   return (
-    <section className="py-20 px-4 md:px-8 bg-[var(--brand-cream)]">
-      <div className="max-w-7xl mx-auto">
-        {/* Section Header */}
-        <div className="flex flex-col gap-4 mb-16">
+    <section className="py-20 bg-[var(--brand-cream)]">
+      {/* Section Header */}
+      <div className="px-4 md:px-8 mb-16">
+        <div className="flex flex-col gap-4">
           <span className="text-sm font-medium uppercase tracking-wider text-muted-foreground">
             PARTNERS
           </span>
@@ -72,10 +70,10 @@ export function Partners() {
             Pick your destination and start your Egypt experience now
           </p>
         </div>
-
-        {/* Partner Logos Carousel */}
-        <Logos3 {...demoData} />
       </div>
+
+      {/* Partner Logos Carousel */}
+      <Logos3 {...demoData} />
     </section>
   )
 }
