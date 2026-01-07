@@ -9,10 +9,6 @@ import {
   Car,
   Building2,
   Map,
-  ArrowRight,
-  Link,
-  Link2,
-  LinkIcon,
 } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { Button } from "../ui/button"

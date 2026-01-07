@@ -51,7 +51,7 @@ const ExpandOnHover = ({ items }: ExpandCardsProps) => {
           {items.map((item) => (
             <div
               key={item.id}
-              className="relative flex-shrink-0 snap-center overflow-hidden rounded-2xl"
+              className="relative flex-shrink-0 snap-center overflow-hidden"
               style={{
                 width: isMobile ? "85vw" : "45vw",
                 height: isMobile ? "24rem" : "30rem",
@@ -121,7 +121,7 @@ const ExpandOnHover = ({ items }: ExpandCardsProps) => {
               {items.map((item, idx) => (
                 <div
                   key={item.id}
-                  className="relative cursor-pointer overflow-hidden rounded-2xl transition-all duration-500 ease-in-out group"
+                  className="relative cursor-pointer overflow-hidden transition-all duration-500 ease-in-out group"
                   style={{
                     width: getDesktopWidth(idx),
                     height: "40rem",

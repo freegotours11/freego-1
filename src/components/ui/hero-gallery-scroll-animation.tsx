@@ -103,7 +103,7 @@ const BentoCell = React.forwardRef<HTMLDivElement, HTMLMotionProps<"div">>(
     return (
       <motion.div
         ref={ref}
-        className={cn("overflow-hidden", className)}
+        className={cn("overflow-hidden rounded-none", className)}
         style={{ translate, scale, ...style }}
         {...props}
       ></motion.div>

@@ -32,11 +32,11 @@ const benefits = [
 
 export function AboutUs() {
   return (
-    <section className="py-20 bg-brand-cream">
+    <section className="max-w-7xl mx-auto">
       {/* Two-Column Layout */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-0 items-stretch">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-0">
         {/* Left Column - Text Content */}
-        <div className="flex flex-col justify-between px-4 md:px-8 lg:px-12 xl:px-16 py-12 lg:py-16">
+        <div className="flex flex-col justify-between px-4">
           <div>
             <h2 className="text-3xl md:text-4xl lg:text-5xl font-serif mb-8 md:mb-12 leading-tight">
               Why Choose FreeGo?
@@ -68,13 +68,13 @@ export function AboutUs() {
         </div>
 
         {/* Right Column - Image Slider */}
-        <div className="relative h-[500px] md:h-[600px] lg:h-full min-h-[500px]">
+        <div className="relative min-h-[500px] lg:min-h-0">
           <Carousel
             opts={{
               loop: true,
               align: "start",
             }}
-            className="h-full w-full relative"
+            className="absolute inset-0 h-full w-full"
           >
             <CarouselContent className="h-full ml-0">
               {insiderImages.map((image, index) => (
@@ -93,8 +93,8 @@ export function AboutUs() {
                 </CarouselItem>
               ))}
             </CarouselContent>
-            <CarouselPrevious className="left-4! -translate-y-1/2! h-12 w-12 rounded-full bg-white border-0 text-black hover:bg-white/90 shadow-lg z-10" />
-            <CarouselNext className="right-4! -translate-y-1/2! h-12 w-12 rounded-full bg-white border-0 text-black hover:bg-white/90 shadow-lg z-10" />
+            <CarouselPrevious className="left-4! -translate-y-1/2! h-12 w-12 bg-white border-0 text-black hover:bg-white/90 shadow-lg z-10" />
+            <CarouselNext className="right-4! -translate-y-1/2! h-12 w-12 bg-white border-0 text-black hover:bg-white/90 shadow-lg z-10" />
           </Carousel>
         </div>
       </div>

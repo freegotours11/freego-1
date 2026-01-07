@@ -50,13 +50,12 @@ const demoData = {
       description: "DRV",
       className: "h-16 md:h-20 w-auto",
     },
-    ],
-};
-
+  ],
+}
 
 export function Partners() {
   return (
-    <section className="py-20 bg-[var(--brand-cream)]">
+    <section className="py-20 max-w-7xl mx-auto">
       {/* Section Header */}
       <div className="px-4 md:px-8 mb-16">
         <div className="flex flex-col gap-4">

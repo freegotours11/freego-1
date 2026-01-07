@@ -35,7 +35,7 @@ export const BentoGridItem = ({
   return (
     <div
       className={cn(
-        "row-span-1 rounded-2xl group/bento hover:shadow-xl hover:shadow-black/10 transition duration-200 shadow-input dark:shadow-none p-4 dark:bg-black dark:border-white/20 bg-white border border-(--brand-peach)/50 justify-between flex flex-col space-y-4",
+        "row-span-1 group/bento hover:shadow-xl hover:shadow-black/10 transition duration-200 shadow-input dark:shadow-none p-4 dark:bg-black dark:border-white/20 bg-white border border-[var(--brand-peach)]/50 justify-between flex flex-col space-y-4",
         className
       )}
     >
@@ -51,7 +51,7 @@ export const BentoGridItem = ({
       </div>
       {/* Subtle glow effect on hover */}
       <div className="absolute inset-0 opacity-0 group-hover/bento:opacity-100 transition-opacity duration-300 pointer-events-none">
-        <div className="absolute inset-0 bg-linear-to-br from-[var(--brand-peach)]/10 via-transparent to-transparent rounded-2xl" />
+        <div className="absolute inset-0 bg-linear-to-br from-[var(--brand-peach)]/10 via-transparent to-transparent" />
       </div>
     </div>
   )

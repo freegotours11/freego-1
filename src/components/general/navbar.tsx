@@ -1,15 +1,15 @@
-"use client";
-import React, { useState } from "react";
+"use client"
+import React, { useState } from "react"
 import {
   motion,
   useScroll,
   useMotionValueEvent,
   Transition,
-} from "motion/react";
-import { cn } from "@/lib/utils";
-import { tourismNavItems } from "@/data";
-import Image from "next/image";
-import Link from "next/link";
+} from "motion/react"
+import { cn } from "@/lib/utils"
+import { tourismNavItems } from "@/data"
+import Image from "next/image"
+import Link from "next/link"
 import {
   Menu as MenuIcon,
   Facebook,
@@ -17,20 +17,20 @@ import {
   Instagram,
   Linkedin,
   Thermometer,
-} from "lucide-react";
+} from "lucide-react"
 import {
   Sheet,
   SheetTrigger,
   SheetContent,
   SheetHeader,
   SheetTitle,
-} from "@/components/ui/sheet";
+} from "@/components/ui/sheet"
 import {
   Accordion,
   AccordionItem,
   AccordionTrigger,
   AccordionContent,
-} from "@/components/ui/accordion";
+} from "@/components/ui/accordion"
 
 const transition = {
   type: "spring",
@@ -39,44 +39,44 @@ const transition = {
   stiffness: 100,
   restDelta: 0.001,
   restSpeed: 0.001,
-};
+}
 
 const socialLinks = [
   { icon: Facebook, label: "Facebook", href: "#" },
   { icon: Twitter, label: "Twitter", href: "#" },
   { icon: Instagram, label: "Instagram", href: "#" },
   { icon: Linkedin, label: "LinkedIn", href: "#" },
-];
+]
 
 // Temperature data for cities
 const cityTemperatures = [
   { name: "Aswan", temp: 32 },
   { name: "Cairo", temp: 28 },
   { name: "Luxor", temp: 35 },
-];
+]
 
 // Temperature Widget Component
 const TemperatureWidget = () => {
   return (
-    <div className="flex items-center gap-2 px-3 py-2 rounded-xl bg-white/10 backdrop-blur-sm border border-white/20">
-      <Thermometer className="w-4 h-4 text-white shrink-0" />
-      <div className="flex items-center gap-3">
+    <div className="flex items-center gap-1.5 px-2 py-1">
+      <Thermometer className="w-3 h-3 text-white/70 shrink-0" />
+      <div className="flex items-center gap-2">
         {cityTemperatures.map((city, idx) => (
           <div
             key={city.name}
-            className="flex items-center gap-1 text-white text-sm"
+            className="flex items-center gap-0.5 text-white text-xs"
           >
             <span className="font-medium">{city.temp}°</span>
-            <span className="text-white/70 text-xs">{city.name}</span>
+            <span className="text-white/60 text-[10px]">{city.name}</span>
             {idx < cityTemperatures.length - 1 && (
-              <span className="text-white/30 mx-1">•</span>
+              <span className="text-white/30 mx-0.5">•</span>
             )}
           </div>
         ))}
       </div>
     </div>
-  );
-};
+  )
+}
 
 function MenuItem({
   setActive,
@@ -84,10 +84,10 @@ function MenuItem({
   item,
   children,
 }: {
-  setActive: (item: string) => void;
-  active: string | null;
-  item: string;
-  children?: React.ReactNode;
+  setActive: (item: string) => void
+  active: string | null
+  item: string
+  children?: React.ReactNode
 }) {
   return (
     <div className="relative ">
@@ -122,7 +122,7 @@ function MenuItem({
         </motion.div>
       )}
     </div>
-  );
+  )
 }
 
 function Menu({
@@ -130,9 +130,9 @@ function Menu({
   children,
   className,
 }: {
-  setActive: (item: string | null) => void;
-  children: React.ReactNode;
-  className?: string;
+  setActive: (item: string | null) => void
+  children: React.ReactNode
+  className?: string
 }) {
   return (
     <nav
@@ -143,7 +143,7 @@ function Menu({
     >
       {children}
     </nav>
-  );
+  )
 }
 
 const ProductItem = ({
@@ -153,18 +153,18 @@ const ProductItem = ({
   src,
   preventNavigation = false,
 }: {
-  title: string;
-  description: string;
-  href: string;
-  src: string;
-  preventNavigation?: boolean;
+  title: string
+  description: string
+  href: string
+  src: string
+  preventNavigation?: boolean
 }) => {
   const handleClick = (e: React.MouseEvent) => {
     if (preventNavigation) {
-      e.preventDefault();
-      e.stopPropagation();
+      e.preventDefault()
+      e.stopPropagation()
     }
-  };
+  }
 
   const content = (
     <div className="flex space-x-2 cursor-pointer">
@@ -184,18 +184,18 @@ const ProductItem = ({
         </p>
       </div>
     </div>
-  );
+  )
 
   if (preventNavigation) {
     return (
       <div onClick={handleClick} className="block">
         {content}
       </div>
-    );
+    )
   }
 
-  return <Link href={href}>{content}</Link>;
-};
+  return <Link href={href}>{content}</Link>
+}
 
 // Mobile menu item component
 const MobileProductItem = ({
@@ -205,11 +205,11 @@ const MobileProductItem = ({
   src,
   onClose,
 }: {
-  title: string;
-  description: string;
-  href: string;
-  src: string;
-  onClose: () => void;
+  title: string
+  description: string
+  href: string
+  src: string
+  onClose: () => void
 }) => {
   return (
     <Link
@@ -229,21 +229,21 @@ const MobileProductItem = ({
         <p className="text-xs text-white/60 line-clamp-1">{description}</p>
       </div>
     </Link>
-  );
-};
+  )
+}
 
 export default function FloatingNav({ className }: { className?: string }) {
-  const { scrollY } = useScroll();
+  const { scrollY } = useScroll()
 
-  const [scrolled, setScrolled] = useState(false);
-  const [active, setActive] = useState<string | null>(null);
-  const [mobileOpen, setMobileOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false)
+  const [active, setActive] = useState<string | null>(null)
+  const [mobileOpen, setMobileOpen] = useState(false)
 
   useMotionValueEvent(scrollY, "change", (latest) => {
     if (typeof latest === "number") {
-      setScrolled(latest > 0);
+      setScrolled(latest > 0)
     }
-  });
+  })
 
   return (
     <div
@@ -255,21 +255,18 @@ export default function FloatingNav({ className }: { className?: string }) {
       )}
     >
       {/* Desktop Navigation */}
-      <div className="hidden md:flex w-full max-w-5xl mx-auto items-center justify-between">
-          {/* Logo */}
-          <Link href="/" className="shrink-0 mr-4">
-            <Image
-              src="/logo.png"
-              alt="Freego"
-              width={100}
-              height={32}
-              className="h-12 w-auto"
-            />
-          </Link>
-        <Menu
-          setActive={setActive}
-          className="flex py-2"
-        >
+      <div className="hidden md:flex w-full max-w-7xl mx-auto items-center justify-between">
+        {/* Logo */}
+        <Link href="/" className="shrink-0 mr-4">
+          <Image
+            src="/logo.png"
+            alt="Freego"
+            width={100}
+            height={32}
+            className="h-12 w-auto"
+          />
+        </Link>
+        <Menu setActive={setActive} className="flex py-2">
           <div className="flex items-center justify-center space-x-4 text-lg">
             {tourismNavItems.map((navItem, idx) => (
               <MenuItem
@@ -297,12 +294,12 @@ export default function FloatingNav({ className }: { className?: string }) {
         {/* Temperature Widget */}
         <TemperatureWidget />
         {/* Social Media Icons */}
-        <div className="flex gap-3">
+        <div className="flex gap-2">
           {socialLinks.map((social) => (
             <a
               key={social.label}
               href={social.href}
-              className="w-10 h-10 flex items-center justify-center rounded-2xl bg-white/10 backdrop-blur-sm border border-white/20 text-white transition-all duration-300"
+              className="w-8 h-8 flex items-center justify-center text-white/70 hover:text-white transition-colors duration-300"
               aria-label={social.label}
             >
               <social.icon className="w-4 h-4" />
@@ -315,7 +312,7 @@ export default function FloatingNav({ className }: { className?: string }) {
       <div
         className={cn(
           "md:hidden flex items-center justify-between mx-4 px-4 py-2 backdrop-blur-xl rounded-lg border border-white/20 shadow-lg",
-          scrolled ? "bg-black/60" : "bg-transparent",
+          scrolled ? "bg-black/60" : "bg-transparent"
         )}
       >
         {/* Logo */}
@@ -392,12 +389,12 @@ export default function FloatingNav({ className }: { className?: string }) {
 
               {/* Mobile Social Media Icons */}
               <div className="p-4 border-t border-white/10">
-                <div className="flex justify-center gap-3">
+                <div className="flex justify-center gap-4">
                   {socialLinks.map((social) => (
                     <a
                       key={social.label}
                       href={social.href}
-                      className="w-10 h-10 flex items-center justify-center rounded-2xl bg-white/10 backdrop-blur-sm border border-white/20 text-white transition-all duration-300"
+                      className="w-8 h-8 flex items-center justify-center text-white/70 hover:text-white transition-colors duration-300"
                       aria-label={social.label}
                     >
                       <social.icon className="w-4 h-4" />
@@ -410,5 +407,5 @@ export default function FloatingNav({ className }: { className?: string }) {
         </Sheet>
       </div>
     </div>
-  );
+  )
 }

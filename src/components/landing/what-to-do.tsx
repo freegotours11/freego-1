@@ -69,25 +69,31 @@ const activitiesData = [
 
 export default function WhatToDo() {
   return (
-    <section className="py-16 md:py-24 lg:py-32 bg-[var(--brand-peach)]/40">
-      <div className="max-w-7xl mx-auto">
-        <div className="mb-6 md:mb-10 lg:mb-16 px-4 md:px-6">
-          <div className="flex flex-col gap-3 md:gap-4">
-            <span className="text-xs md:text-sm font-medium uppercase tracking-wider text-muted-foreground">
-              Activities
-            </span>
-            <h2 className="text-2xl font-medium md:text-4xl lg:text-5xl">
-              WHAT TO DO
-            </h2>
-            <p className="max-w-lg text-sm md:text-base text-muted-foreground">
-              Discover unforgettable experiences in Aswan and Luxor. From
-              ancient temples to modern adventures, explore a wide range of
-              activities that will make your journey truly memorable.
-            </p>
+    <section className="py-16 md:py-24 lg:py-32 relative overflow-hidden">
+      {/* Heritage Pattern Background */}
+      <div className="absolute inset-0 bg-[var(--brand-peach)]/30" />
+      <div className="absolute inset-0 heritage-pattern opacity-[0.04]" />
+
+      <div className="relative z-10">
+        <div className="max-w-7xl mx-auto">
+          <div className="mb-6 md:mb-10 lg:mb-16 px-4 md:px-6">
+            <div className="flex flex-col gap-3 md:gap-4">
+              <span className="text-xs md:text-sm font-medium uppercase tracking-wider text-muted-foreground">
+                Activities
+              </span>
+              <h2 className="text-2xl font-medium md:text-4xl lg:text-5xl">
+                WHAT TO DO
+              </h2>
+              <p className="max-w-lg text-sm md:text-base text-muted-foreground">
+                Discover unforgettable experiences in Aswan and Luxor. From
+                ancient temples to modern adventures, explore a wide range of
+                activities that will make your journey truly memorable.
+              </p>
+            </div>
           </div>
         </div>
+        <ExpandOnHover items={activitiesData} />
       </div>
-      <ExpandOnHover items={activitiesData} />
     </section>
   )
 }

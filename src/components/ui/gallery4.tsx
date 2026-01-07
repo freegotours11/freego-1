@@ -94,7 +94,7 @@ const Gallery4 = ({
                   carouselApi?.scrollPrev()
                 }}
                 disabled={!canScrollPrev}
-                className={`disabled:pointer-events-auto rounded-xl ${
+                className={`disabled:pointer-events-auto ${
                   headerTextClassName
                     ? "text-white hover:bg-white/20"
                     : "hover:bg-[var(--brand-peach)] hover:text-[var(--brand-green)]"
@@ -109,7 +109,7 @@ const Gallery4 = ({
                   carouselApi?.scrollNext()
                 }}
                 disabled={!canScrollNext}
-                className={`disabled:pointer-events-auto rounded-xl ${
+                className={`disabled:pointer-events-auto ${
                   headerTextClassName
                     ? "text-white hover:bg-white/20"
                     : "hover:bg-[var(--brand-peach)] hover:text-[var(--brand-green)]"
@@ -138,8 +138,8 @@ const Gallery4 = ({
                 key={item.id}
                 className="max-w-[320px] pl-[20px] lg:max-w-[360px]"
               >
-                <a href={item.href} className="group rounded-2xl">
-                  <div className="group relative h-full min-h-108 max-w-full overflow-hidden rounded-2xl md:aspect-5/4 lg:aspect-16/9">
+                <a href={item.href} className="group">
+                  <div className="group relative h-full min-h-108 max-w-full overflow-hidden md:aspect-5/4 lg:aspect-16/9">
                     <Image
                       width={0}
                       height={0}

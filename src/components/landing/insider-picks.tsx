@@ -1,16 +1,6 @@
 "use client"
 
-import { BentoGrid, BentoGridItem } from "../ui/bento-grid"
 import Image from "next/image"
-import {
-  IconArrowWaveRightUp,
-  IconBoxAlignRightFilled,
-  IconBoxAlignTopLeft,
-  IconClipboardCopy,
-  IconFileBroken,
-  IconSignature,
-  IconTableColumn,
-} from "@tabler/icons-react"
 
 export default function InsiderPicks() {
   return (
@@ -30,89 +20,85 @@ export default function InsiderPicks() {
         </div>
 
         {/* Bento Grid */}
-        <BentoGrid>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           {items.map((item, i) => (
-            <BentoGridItem
+            <div
               key={i}
-              title={item.title}
-              description={item.description}
-              header={item.header}
-              icon={item.icon}
-              className={i === 3 || i === 6 ? "md:col-span-2" : ""}
-            />
+              className={`relative group overflow-hidden cursor-pointer ${
+                i === 3 || i === 6 ? "md:col-span-2" : ""
+              }`}
+            >
+              {/* Full Image Background */}
+              <div className="relative h-72 md:h-80 w-full">
+                <Image
+                  src={item.image}
+                  alt={item.title}
+                  fill
+                  className="object-cover transition-transform duration-500 group-hover:scale-105"
+                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                />
+                {/* Dark Gradient Overlay */}
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
+
+                {/* Text Content Overlay */}
+                <div className="absolute inset-0 flex flex-col justify-end p-6">
+                  <h3 className="text-xl md:text-2xl font-bold text-white mb-2">
+                    {item.title}
+                  </h3>
+                  <p className="text-sm text-white/80 line-clamp-2">
+                    {item.description}
+                  </p>
+                </div>
+              </div>
+            </div>
           ))}
-        </BentoGrid>
+        </div>
       </div>
     </section>
   )
 }
-
-const ImageHeader = ({ src, alt }: { src: string; alt: string }) => (
-  <div className="relative flex flex-1 w-full h-full min-h-52 rounded-2xl overflow-hidden group-hover/bento:scale-102 transition-transform duration-300">
-    <Image
-      src={src}
-      alt={alt}
-      fill
-      className="object-cover"
-      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-    />
-  </div>
-)
 
 const items = [
   {
     title: "Valley of the Kings",
     description:
       "Discover the ancient tombs of pharaohs in Luxor's most famous necropolis.",
-    header: <ImageHeader src="/insider1.png" alt="Valley of the Kings" />,
-    icon: <IconClipboardCopy className="h-4 w-4 text-[var(--brand-blue)]" />,
+    image: "/insider1.png",
   },
   {
     title: "Karnak Temple Complex",
     description:
       "Explore the magnificent temple complex dedicated to the god Amun in Luxor.",
-    header: <ImageHeader src="/insider2.png" alt="Karnak Temple Complex" />,
-    icon: <IconFileBroken className="h-4 w-4 text-[var(--brand-blue)]" />,
+    image: "/insider2.png",
   },
   {
     title: "Philae Temple",
     description:
       "Visit the beautiful island temple dedicated to the goddess Isis in Aswan.",
-    header: <ImageHeader src="/insider3.png" alt="Philae Temple" />,
-    icon: <IconSignature className="h-4 w-4 text-[var(--brand-blue)]" />,
+    image: "/insider3.png",
   },
   {
     title: "Abu Simbel Temples",
     description:
       "Marvel at Ramesses II's colossal rock-cut temples, one of Egypt's most impressive monuments near Aswan.",
-    header: <ImageHeader src="/insider4.png" alt="Abu Simbel Temples" />,
-    icon: <IconTableColumn className="h-4 w-4 text-[var(--brand-blue)]" />,
+    image: "/insider4.png",
   },
   {
     title: "Luxor Temple",
     description:
       "Experience the grandeur of this ancient temple complex along the Nile in Luxor.",
-    header: <ImageHeader src="/insider5.png" alt="Luxor Temple" />,
-    icon: (
-      <IconArrowWaveRightUp className="h-4 w-4 text-[var(--brand-blue)]" />
-    ),
+    image: "/insider5.png",
   },
   {
     title: "Nubian Villages",
     description:
       "Immerse yourself in the vibrant culture and colorful architecture of Aswan's Nubian communities.",
-    header: <ImageHeader src="/insider6.png" alt="Nubian Villages" />,
-    icon: (
-      <IconBoxAlignTopLeft className="h-4 w-4 text-[var(--brand-blue)]" />
-    ),
+    image: "/insider6.png",
   },
   {
     title: "Temple of Hatshepsut",
     description:
       "Admire the unique mortuary temple of Egypt's female pharaoh, set against the cliffs of Deir el-Bahari in Luxor.",
-    header: <ImageHeader src="/insider7.png" alt="Temple of Hatshepsut" />,
-    icon: (
-      <IconBoxAlignRightFilled className="h-4 w-4 text-[var(--brand-blue)]" />
-    ),
+    image: "/insider7.png",
   },
 ]

@@ -1,135 +1,101 @@
-"use client";
+"use client"
 
-import AutoScroll from "embla-carousel-auto-scroll";
-import { Star } from "lucide-react";
-import {
-  Carousel,
-  CarouselContent,
-  CarouselItem,
-} from "@/components/ui/carousel";
-import {
-  Card,
-  CardContent,
-  CardHeader,
-} from "@/components/ui/card";
+import { Star } from "lucide-react"
+import { Button } from "@/components/ui/button"
 
 const testimonials = [
   {
-    name: "Sarah Johnson",
-    role: "Product Manager",
+    name: "EXCEPTIONAL SERVICE",
     content:
-      "This component library has transformed our development workflow. Highly recommended!",
-    avatar: "https://raw.githubusercontent.com/dalim-in/dalim/refs/heads/main/apps/www/public/ali.jpg",
-    rating: 3,
+      "For six decades we have been refining the art of travel. Today we are the world's leading luxury travel company, crafting ever-more experiential journeys and taking guests to the earth's wildest frontiers on all seven continents.",
+    rating: 5,
   },
   {
-    name: "Mike Chen",
-    role: "Frontend Developer",
+    name: "ALWAYS SUPPORTED",
     content:
-      "Clean, modern, and incredibly easy to use. Perfect for our React projects.",
-    avatar: "https://raw.githubusercontent.com/dalim-in/dalim/refs/heads/main/apps/www/public/ali.jpg",
-    rating: 2,
+      'Behind every FreeGo journey is an international support system of more than 3,000 staff, in over 65 offices and 40 countries. Our on-the-ground "guardian angels" provide 24/7 support, and are there to hold your hand whenever you need it, so you can travel with confidence.',
+    rating: 5,
   },
   {
-    name: "Emily Davis",
-    role: "UI Designer",
+    name: "AMAZING GUIDES",
     content:
-      "The design system is consistent and beautiful. Love the attention to detail.",
-    avatar: "https://raw.githubusercontent.com/dalim-in/dalim/refs/heads/main/apps/www/public/ali.jpg",
-    rating: 4,
+      "For all the world's infinite wonders, it is our people that guests remember most. Our experts, from polar explorers to well-connected local guides, will open doors to reveal hidden treasures and bring their spark, knowledge, and care to make every FreeGo journey remarkable.",
+    rating: 5,
   },
   {
-    name: "Alex Rodriguez",
-    role: "Tech Lead",
+    name: "MAKING AN IMPACT",
     content:
-      "Excellent documentation and great community support. A must-have toolkit.",
-    avatar: "https://raw.githubusercontent.com/dalim-in/dalim/refs/heads/main/apps/www/public/ali.jpg",
-    rating: 3,
+      "We are committed to making travel a force for good. Every trip you book with us supports FreeGo Philanthropy initiatives, positively impacting communities and conservation efforts in the places where we travel.",
+    rating: 5,
   },
-];
+]
 
 export function CustomerReviews() {
   return (
-    <section className="py-20 px-4 md:px-8 bg-background">
-      <div className="max-w-7xl mx-auto">
-        {/* Section Header */}
-        <div className="flex flex-col gap-4 mb-16">
-          <span className="text-sm font-medium uppercase tracking-wider text-muted-foreground">
-            TESTIMONIALS
-          </span>
-          <h2 className="text-3xl font-medium md:text-4xl lg:text-5xl">
-            What Our Customers Say
-          </h2>
-          <p className="max-w-lg text-muted-foreground">
-            Discover what our satisfied customers have to say about their experience with us.
-          </p>
-        </div>
+    <section className="relative">
+      {/* Background Image */}
+      <div
+        className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+        style={{
+          backgroundImage: "url('/insider4.png')",
+        }}
+      >
+        {/* Dark Overlay */}
+        <div className="absolute inset-0 bg-black/60" />
+      </div>
 
-        {/* Testimonials Carousel */}
-        <div className="relative">
-          <Carousel
-            opts={{
-              loop: true,
-              align: "start",
-            }}
-            plugins={[
-              AutoScroll({
-                playOnInit: true,
-                speed: 1,
-                stopOnInteraction: false,
-                stopOnMouseEnter: true,
-              }),
-            ]}
-            className="w-full"
-          >
-            <CarouselContent className="-ml-2 md:-ml-4">
-              {testimonials.map((testimonial, index) => (
-                <CarouselItem
-                  key={index}
-                  className="pl-2 md:pl-4 basis-full sm:basis-1/2 lg:basis-1/3"
-                >
-                  <Card className="h-full transition-all duration-300 hover:shadow-lg hover:scale-[1.02]">
-                    <CardHeader className="pb-4">
-                      <div className="flex items-center gap-4 mb-4">
-                        <img
-                          src={testimonial.avatar}
-                          alt={testimonial.name}
-                          className="h-12 w-12 rounded-full object-cover border-2 border-primary/20"
-                        />
-                        <div className="flex-1">
-                          <h3 className="font-semibold text-lg">
-                            {testimonial.name}
-                          </h3>
-                          <p className="text-sm text-muted-foreground">
-                            {testimonial.role}
-                          </p>
-                        </div>
-                      </div>
-                      <div className="flex gap-1">
-                        {Array.from({ length: 5 }).map((_, i) => (
-                          <Star
-                            key={i}
-                            className={`h-4 w-4 ${
-                              i < testimonial.rating
-                                ? "fill-yellow-400 text-yellow-400"
-                                : "fill-muted text-muted-foreground border-none"
-                            }`}
-                          />
-                        ))}
-                      </div>
-                    </CardHeader>
-                    <CardContent>
-                      <p className="text-muted-foreground leading-relaxed">
-                        "{testimonial.content}"
-                      </p>
-                    </CardContent>
-                  </Card>
-                </CarouselItem>
-              ))}
-            </CarouselContent>
-          </Carousel>
+      {/* Content */}
+      <div className="relative z-10 px-4 md:px-8 py-16 md:py-24">
+        <div className="max-w-7xl mx-auto">
+          {/* Section Header */}
+          <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-6 mb-16 md:mb-20">
+            <div className="flex flex-col gap-4">
+              <span className="text-sm font-medium uppercase tracking-wider text-white/70">
+                LIFE, WELL-TRAVELLED SINCE 2010
+              </span>
+              <h2 className="text-3xl font-serif md:text-4xl lg:text-5xl text-white">
+                What Our Travelers Say
+              </h2>
+            </div>
+            <div className="md:pt-8">
+              <Button
+                variant="outline"
+                className="border-white text-white bg-transparent hover:bg-white hover:text-black transition-colors uppercase tracking-wider font-semibold px-8 py-6"
+              >
+                Read Our Story
+                <span className="ml-2">↗</span>
+              </Button>
+            </div>
+          </div>
+
+          {/* Testimonials Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-6">
+            {testimonials.map((testimonial, index) => (
+              <div key={index} className="flex flex-col gap-4">
+                <h3 className="text-sm font-semibold uppercase tracking-wider text-white">
+                  {testimonial.name}
+                </h3>
+                <p className="text-sm md:text-base text-white/80 leading-relaxed">
+                  {testimonial.content}
+                </p>
+                {/* Star Rating */}
+                <div className="flex gap-1 mt-2">
+                  {Array.from({ length: 5 }).map((_, i) => (
+                    <Star
+                      key={i}
+                      className={`h-4 w-4 ${
+                        i < testimonial.rating
+                          ? "fill-brand-peach text-brand-peach"
+                          : "fill-transparent text-white/30"
+                      }`}
+                    />
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>
-  );
+  )
 }

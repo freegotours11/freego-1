@@ -53,8 +53,8 @@
 }
 
 :root {
-  /* Updated radius for softer, modern look */
-  --radius: 1rem;
+  /* Heritage style - straight edges */
+  --radius: 0rem;
 
   /* Brand Colors - Freego Palette */
   --brand-green: #7fbb6b;
@@ -204,4 +204,64 @@
       var(--brand-peach) 100%
     );
   }
+}
+
+/* Heritage pattern backgrounds */
+.heritage-pattern {
+  background-image: 
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 40px,
+      currentColor 40px,
+      currentColor 41px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 40px,
+      currentColor 40px,
+      currentColor 41px
+    );
+}
+
+.heritage-pattern-dots {
+  background-image: radial-gradient(
+    circle at 1px 1px,
+    currentColor 1px,
+    transparent 0
+  );
+  background-size: 24px 24px;
+}
+
+.heritage-pattern-diagonal {
+  background-image: repeating-linear-gradient(
+    45deg,
+    transparent,
+    transparent 20px,
+    currentColor 20px,
+    currentColor 21px
+  );
+}
+
+.heritage-pattern-triangles {
+  background-image: 
+    linear-gradient(30deg, currentColor 12%, transparent 12.5%, transparent 87%, currentColor 87.5%, currentColor),
+    linear-gradient(150deg, currentColor 12%, transparent 12.5%, transparent 87%, currentColor 87.5%, currentColor),
+    linear-gradient(30deg, currentColor 12%, transparent 12.5%, transparent 87%, currentColor 87.5%, currentColor),
+    linear-gradient(150deg, currentColor 12%, transparent 12.5%, transparent 87%, currentColor 87.5%, currentColor),
+    linear-gradient(60deg, rgba(0,0,0,0.1) 25%, transparent 25.5%, transparent 75%, rgba(0,0,0,0.1) 75%, rgba(0,0,0,0.1)),
+    linear-gradient(60deg, rgba(0,0,0,0.1) 25%, transparent 25.5%, transparent 75%, rgba(0,0,0,0.1) 75%, rgba(0,0,0,0.1));
+  background-size: 80px 140px;
+  background-position: 0 0, 0 0, 40px 70px, 40px 70px, 0 0, 40px 70px;
+}
+
+.heritage-pattern-crosses {
+  background-image: 
+    linear-gradient(currentColor 2px, transparent 2px),
+    linear-gradient(90deg, currentColor 2px, transparent 2px),
+    linear-gradient(currentColor 1px, transparent 1px),
+    linear-gradient(90deg, currentColor 1px, transparent 1px);
+  background-size: 50px 50px, 50px 50px, 10px 10px, 10px 10px;
+  background-position: -2px -2px, -2px -2px, -1px -1px, -1px -1px;
 }

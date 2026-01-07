@@ -77,7 +77,7 @@ export default function CallToAction() {
                 alt={tourismImages[0].title}
                 width={144}
                 height={144}
-                className="w-full h-full object-cover rounded-xl md:rounded-2xl hover:scale-105 duration-200 cursor-pointer transition-transform shadow-lg"
+                className="w-full h-full object-cover hover:scale-105 duration-200 cursor-pointer transition-transform shadow-lg"
               />
             </div>
           </FloatingElement>
@@ -93,7 +93,7 @@ export default function CallToAction() {
                 alt={tourismImages[1].title}
                 width={160}
                 height={160}
-                className="w-full h-full object-cover rounded-2xl hover:scale-105 duration-200 cursor-pointer transition-transform shadow-lg"
+                className="w-full h-full object-cover hover:scale-105 duration-200 cursor-pointer transition-transform shadow-lg"
               />
             </div>
           </FloatingElement>
@@ -109,7 +109,7 @@ export default function CallToAction() {
                 alt={tourismImages[2].title}
                 width={208}
                 height={288}
-                className="w-full h-full object-cover rounded-xl md:rounded-2xl hover:scale-105 duration-200 cursor-pointer transition-transform shadow-lg"
+                className="w-full h-full object-cover hover:scale-105 duration-200 cursor-pointer transition-transform shadow-lg"
               />
             </div>
           </FloatingElement>
@@ -125,7 +125,7 @@ export default function CallToAction() {
                 alt={tourismImages[3].title}
                 width={176}
                 height={176}
-                className="w-full h-full object-cover rounded-2xl hover:scale-105 duration-200 cursor-pointer transition-transform shadow-lg"
+                className="w-full h-full object-cover hover:scale-105 duration-200 cursor-pointer transition-transform shadow-lg"
               />
             </div>
           </FloatingElement>
@@ -141,7 +141,7 @@ export default function CallToAction() {
                 alt={tourismImages[4].title}
                 width={192}
                 height={192}
-                className="w-full h-full object-cover rounded-xl md:rounded-2xl hover:scale-105 duration-200 cursor-pointer transition-transform shadow-lg"
+                className="w-full h-full object-cover hover:scale-105 duration-200 cursor-pointer transition-transform shadow-lg"
               />
             </div>
           </FloatingElement>
@@ -157,7 +157,7 @@ export default function CallToAction() {
                 alt={tourismImages[5].title}
                 width={192}
                 height={256}
-                className="w-full h-full object-cover rounded-xl md:rounded-2xl hover:scale-105 duration-200 cursor-pointer transition-transform shadow-lg"
+                className="w-full h-full object-cover hover:scale-105 duration-200 cursor-pointer transition-transform shadow-lg"
               />
             </div>
           </FloatingElement>
@@ -173,7 +173,7 @@ export default function CallToAction() {
                 alt={tourismImages[6].title}
                 width={288}
                 height={384}
-                className="w-full h-full object-cover rounded-2xl hover:scale-105 duration-200 cursor-pointer transition-transform shadow-lg"
+                className="w-full h-full object-cover hover:scale-105 duration-200 cursor-pointer transition-transform shadow-lg"
               />
             </div>
           </FloatingElement>
@@ -189,7 +189,7 @@ export default function CallToAction() {
                 alt={tourismImages[7].title}
                 width={176}
                 height={176}
-                className="w-full h-full object-cover rounded-2xl hover:scale-105 duration-200 cursor-pointer transition-transform shadow-lg"
+                className="w-full h-full object-cover hover:scale-105 duration-200 cursor-pointer transition-transform shadow-lg"
               />
             </div>
           </FloatingElement>

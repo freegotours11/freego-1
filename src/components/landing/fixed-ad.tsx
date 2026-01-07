@@ -35,12 +35,12 @@ export default function FixedAd() {
           animate={{ opacity: 1, x: 0 }}
           exit={{ opacity: 0, x: -20 }}
           transition={{ duration: 0.3 }}
-          className="fixed left-2 md:left-4 top-1/2 -translate-y-1/2 z-50 w-[280px] sm:w-[320px] md:w-[380px] bg-white rounded-lg shadow-2xl overflow-hidden"
+          className="fixed left-2 md:left-4 top-1/2 -translate-y-1/2 z-50 w-[280px] sm:w-[320px] md:w-[380px] bg-white shadow-2xl overflow-hidden"
         >
           {/* Close Button */}
           <button
             onClick={handleClose}
-            className="absolute top-2 right-2 z-10 bg-white/90 hover:bg-white rounded-full p-1.5 transition-colors shadow-sm"
+            className="absolute top-2 right-2 z-10 bg-white/90 hover:bg-white p-1.5 transition-colors shadow-sm"
             aria-label="Close ad"
           >
             <X className="w-4 h-4 text-gray-700" />
@@ -90,4 +90,3 @@ export default function FixedAd() {
     </AnimatePresence>
   )
 }
-
