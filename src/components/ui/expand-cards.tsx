@@ -6,7 +6,7 @@ import { LinkIcon } from "lucide-react"
 import Image from "next/image"
 
 export interface ExpandCardItem {
-  id: string
+  _id: string
   title: string
   description: string
   image: string
@@ -48,7 +48,7 @@ const ExpandOnHover = ({ items }: ExpandCardsProps) => {
         <div className="flex flex-col gap-2 items-center justify-center">
           {items.map((item, idx) => (
             <div
-              key={item.id}
+              key={item._id}
               className="relative cursor-pointer overflow-hidden transition-all duration-500 ease-in-out rounded-2xl w-full"
               style={{
                 height: getMobileHeight(idx),
@@ -111,7 +111,7 @@ const ExpandOnHover = ({ items }: ExpandCardsProps) => {
             <div className="flex w-full items-center justify-center gap-1">
               {items.map((item, idx) => (
                 <div
-                  key={item.id}
+                  key={item._id}
                   className="relative cursor-pointer overflow-hidden transition-all duration-500 ease-in-out group"
                   style={{
                     width: getDesktopWidth(idx),

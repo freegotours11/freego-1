@@ -3,7 +3,6 @@ import { urlFor } from "@/lib/sanity/image"
 
 interface DiscoverItem {
   _id: string
-  id: string
   title: string
   description: string
   image: any
@@ -17,7 +16,6 @@ interface DiscoverProps {
 // Fallback data if Sanity is not configured
 const fallbackTourismData = [
   {
-    id: "philae-temple",
     title: "Philae Temple: The Jewel of Aswan",
     description:
       "Explore the stunning Philae Temple, dedicated to the goddess Isis, which was painstakingly relocated to Agilkia Island to save it from the rising waters of the Nile. This architectural marvel showcases exquisite ancient Egyptian artistry and engineering.",
@@ -25,7 +23,6 @@ const fallbackTourismData = [
     image: "/insider1.png",
   },
   {
-    id: "valley-of-kings",
     title: "Valley of the Kings: Royal Tombs of Luxor",
     description:
       "Journey into the legendary Valley of the Kings, the final resting place of pharaohs including Tutankhamun. Discover beautifully decorated tombs carved deep into the mountains, showcasing the grandeur of ancient Egyptian burial practices.",
@@ -33,7 +30,6 @@ const fallbackTourismData = [
     image: "/insider2.png",
   },
   {
-    id: "karnak-temple",
     title: "Karnak Temple Complex: A Monumental Wonder",
     description:
       "Walk through the largest ancient religious site in the world. The Karnak Temple Complex in Luxor features massive columns, obelisks, and intricate hieroglyphics that tell the story of over 30 pharaohs who contributed to its construction.",
@@ -41,7 +37,6 @@ const fallbackTourismData = [
     image: "/insider3.png",
   },
   {
-    id: "abu-simbel",
     title: "Abu Simbel: Ramesses II's Masterpiece",
     description:
       "Marvel at the colossal Abu Simbel temples, built by Ramesses II as a testament to his power. These magnificent structures were also relocated stone by stone to preserve them, representing one of the greatest archaeological rescue missions in history.",
@@ -49,7 +44,6 @@ const fallbackTourismData = [
     image: "/insider4.png",
   },
   {
-    id: "luxor-temple",
     title: "Luxor Temple: The Ancient City's Heart",
     description:
       "Experience the breathtaking Luxor Temple, standing majestically on the east bank of the Nile. This temple complex, connected to Karnak by the Avenue of Sphinxes, offers stunning evening illumination that brings ancient history to life.",
@@ -57,7 +51,6 @@ const fallbackTourismData = [
     image: "/insider5.png",
   },
   {
-    id: "aswan-dam",
     title: "Aswan High Dam: Modern Engineering Marvel",
     description:
       "Discover the Aswan High Dam, a modern engineering achievement that controls the Nile's flooding and generates hydroelectric power. Visit the dam and learn about its impact on Egyptian agriculture and the preservation of ancient monuments.",
@@ -70,7 +63,7 @@ export default function Discover({ discoverItems }: DiscoverProps) {
   // Use Sanity data if available, otherwise fallback to static data
   const tourismData = discoverItems && discoverItems.length > 0
     ? discoverItems.map((item) => ({
-        id: item.id || item._id,
+        _id: item._id,
         title: item.title,
         description: item.description,
         href: item.href || "#",

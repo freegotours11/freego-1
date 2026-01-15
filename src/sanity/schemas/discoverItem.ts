@@ -6,13 +6,6 @@ export default defineType({
   type: "document",
   fields: [
     defineField({
-      name: "id",
-      title: "ID",
-      type: "string",
-      description: "Unique identifier (e.g., 'philae-temple')",
-      validation: (Rule) => Rule.required(),
-    }),
-    defineField({
       name: "title",
       title: "Title",
       type: "string",

@@ -12,7 +12,6 @@ export const destinationsQuery = groq`*[_type == "destination"] | order(order as
 // Activity queries
 export const activitiesQuery = groq`*[_type == "activity"] | order(order asc) {
   _id,
-  id,
   title,
   description,
   image,
@@ -41,7 +40,6 @@ export const insiderPicksQuery = groq`*[_type == "insiderPick"] | order(order as
 // Discover Item queries
 export const discoverItemsQuery = groq`*[_type == "discoverItem"] | order(order asc) {
   _id,
-  id,
   title,
   description,
   image,

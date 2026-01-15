@@ -19,7 +19,6 @@ export interface Destination {
 
 export interface Activity {
   _id: string;
-  id: string;
   title: string;
   description: string;
   image: any;
@@ -45,7 +44,6 @@ export interface InsiderPick {
 
 export interface DiscoverItem {
   _id: string;
-  id: string;
   title: string;
   description: string;
   image: any;

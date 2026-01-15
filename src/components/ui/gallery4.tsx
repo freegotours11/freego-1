@@ -13,7 +13,7 @@ import {
 import Image from "next/image"
 
 export interface Gallery4Item {
-  id: string
+  _id: string
   title: string
   description: string
   href: string
@@ -135,7 +135,7 @@ const Gallery4 = ({
           <CarouselContent className="ml-0 2xl:ml-[max(8rem,calc(50vw-700px))] 2xl:mr-[max(0rem,calc(50vw-700px))]">
             {items.map((item) => (
               <CarouselItem
-                key={item.id}
+                key={item._id}
                 className="max-w-[320px] pl-[20px] lg:max-w-[360px]"
               >
                 <a href={item.href} className="group">
