@@ -10,8 +10,20 @@ import {
   CarouselNext,
 } from "@/components/ui/carousel"
 import { Phone } from "lucide-react"
+import { urlFor } from "@/lib/sanity/image"
 
-const insiderImages = [
+interface AboutUsData {
+  benefits?: string[]
+  insiderImages?: any[]
+  contactPhone?: string
+}
+
+interface AboutUsProps {
+  data?: AboutUsData | null
+}
+
+// Fallback data if Sanity is not configured
+const fallbackInsiderImages = [
   "/insider1.png",
   "/insider2.png",
   "/insider3.png",
@@ -22,7 +34,7 @@ const insiderImages = [
   "/insider8.png",
 ]
 
-const benefits = [
+const fallbackBenefits = [
   "Let FreeGo take you on an extraordinary journey.",
   "We have been crafting unique travel experiences for more than a decade, serving diplomats, NGOs, and discerning travelers.",
   "Our unparalleled network of local experts can open every door and arrange the impossible across Egypt and beyond.",
@@ -30,7 +42,17 @@ const benefits = [
   "Our dedicated support team provides 24/7 assistance so you can travel with confidence and peace of mind.",
 ]
 
-export function AboutUs() {
+export function AboutUs({ data }: AboutUsProps) {
+  // Use Sanity data if available, otherwise fallback to static data
+  const benefits = data?.benefits && data.benefits.length > 0
+    ? data.benefits
+    : fallbackBenefits
+
+  const insiderImages = data?.insiderImages && data.insiderImages.length > 0
+    ? data.insiderImages.map((img) => urlFor(img).url())
+    : fallbackInsiderImages
+
+  const contactPhone = data?.contactPhone || "+201066109968"
   return (
     <section className="max-w-7xl mx-auto">
       {/* Two-Column Layout */}
@@ -59,7 +81,7 @@ export function AboutUs() {
               className="w-full md:w-auto border border-gray-800 rounded-none uppercase tracking-wider font-semibold bg-transparent px-8 py-6 text-sm md:text-base hover:bg-transparent hover:text-foreground transition-colors"
               asChild
             >
-              <a href="tel:+201066109968" className="inline-flex items-center">
+              <a href={`tel:${contactPhone}`} className="inline-flex items-center">
                 <Phone className="h-5 w-5 mr-2" />
                 Talk to an Expert Today
               </a>
@@ -83,10 +105,9 @@ export function AboutUs() {
                     <Image
                       src={image}
                       alt={`FreeGo travel experience ${index + 1}`}
-                      width={0}
-                      height={0}
+                      fill
                       sizes="100vw"
-                      className="w-full h-full object-cover"
+                      className="object-cover"
                       priority={index === 0}
                     />
                   </div>

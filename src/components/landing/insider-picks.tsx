@@ -9,8 +9,74 @@ import {
   CarouselContent,
   CarouselItem,
 } from "@/components/ui/carousel"
+import { urlFor } from "@/lib/sanity/image"
 
-export default function InsiderPicks() {
+interface InsiderPick {
+  _id: string
+  title: string
+  description: string
+  image: any
+}
+
+interface InsiderPicksProps {
+  insiderPicks?: InsiderPick[]
+}
+
+// Fallback data if Sanity is not configured
+const fallbackItems = [
+  {
+    title: "Valley of the Kings",
+    description:
+      "Discover the ancient tombs of pharaohs in Luxor's most famous necropolis.",
+    image: "/insider1.png",
+  },
+  {
+    title: "Karnak Temple Complex",
+    description:
+      "Explore the magnificent temple complex dedicated to the god Amun in Luxor.",
+    image: "/insider2.png",
+  },
+  {
+    title: "Philae Temple",
+    description:
+      "Visit the beautiful island temple dedicated to the goddess Isis in Aswan.",
+    image: "/insider3.png",
+  },
+  {
+    title: "Abu Simbel Temples",
+    description:
+      "Marvel at Ramesses II's colossal rock-cut temples, one of Egypt's most impressive monuments near Aswan.",
+    image: "/insider4.png",
+  },
+  {
+    title: "Luxor Temple",
+    description:
+      "Experience the grandeur of this ancient temple complex along the Nile in Luxor.",
+    image: "/insider5.png",
+  },
+  {
+    title: "Nubian Villages",
+    description:
+      "Immerse yourself in the vibrant culture and colorful architecture of Aswan's Nubian communities.",
+    image: "/insider6.png",
+  },
+  {
+    title: "Temple of Hatshepsut",
+    description:
+      "Admire the unique mortuary temple of Egypt's female pharaoh, set against the cliffs of Deir el-Bahari in Luxor.",
+    image: "/insider7.png",
+  },
+]
+
+export default function InsiderPicks({ insiderPicks }: InsiderPicksProps) {
+  // Use Sanity data if available, otherwise fallback to static data
+  const items = insiderPicks && insiderPicks.length > 0
+    ? insiderPicks.map((pick) => ({
+        title: pick.title,
+        description: pick.description,
+        image: pick.image ? urlFor(pick.image).url() : "/insider1.png",
+      }))
+    : fallbackItems
   const [carouselApi, setCarouselApi] = useState<CarouselApi>()
   const [canScrollPrev, setCanScrollPrev] = useState(false)
   const [canScrollNext, setCanScrollNext] = useState(false)
@@ -104,7 +170,7 @@ export default function InsiderPicks() {
 function InsiderCard({
   item,
 }: {
-  item: { title: string; description: string; image: string }
+  item: { title: string; description: string; image: string | any }
 }) {
   return (
     <div className="relative group overflow-hidden cursor-pointer w-full">
@@ -134,47 +200,3 @@ function InsiderCard({
   )
 }
 
-const items = [
-  {
-    title: "Valley of the Kings",
-    description:
-      "Discover the ancient tombs of pharaohs in Luxor's most famous necropolis.",
-    image: "/insider1.png",
-  },
-  {
-    title: "Karnak Temple Complex",
-    description:
-      "Explore the magnificent temple complex dedicated to the god Amun in Luxor.",
-    image: "/insider2.png",
-  },
-  {
-    title: "Philae Temple",
-    description:
-      "Visit the beautiful island temple dedicated to the goddess Isis in Aswan.",
-    image: "/insider3.png",
-  },
-  {
-    title: "Abu Simbel Temples",
-    description:
-      "Marvel at Ramesses II's colossal rock-cut temples, one of Egypt's most impressive monuments near Aswan.",
-    image: "/insider4.png",
-  },
-  {
-    title: "Luxor Temple",
-    description:
-      "Experience the grandeur of this ancient temple complex along the Nile in Luxor.",
-    image: "/insider5.png",
-  },
-  {
-    title: "Nubian Villages",
-    description:
-      "Immerse yourself in the vibrant culture and colorful architecture of Aswan's Nubian communities.",
-    image: "/insider6.png",
-  },
-  {
-    title: "Temple of Hatshepsut",
-    description:
-      "Admire the unique mortuary temple of Egypt's female pharaoh, set against the cliffs of Deir el-Bahari in Luxor.",
-    image: "/insider7.png",
-  },
-]

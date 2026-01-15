@@ -1,0 +1,16 @@
+import imageUrlBuilder from "@sanity/image-url";
+import { client } from "./client";
+import { projectId, dataset } from "./env";
+
+// Create builder with project configuration
+const builder = client
+  ? imageUrlBuilder(client)
+  : imageUrlBuilder({
+      projectId: projectId || "",
+      dataset: dataset || "production",
+    });
+
+export function urlFor(source: any) {
+  if (!source) return { url: () => "" };
+  return builder.image(source);
+}

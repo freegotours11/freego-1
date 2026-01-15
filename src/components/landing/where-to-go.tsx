@@ -9,8 +9,21 @@ import {
   CarouselContent,
   CarouselItem,
 } from "@/components/ui/carousel"
+import { urlFor } from "@/lib/sanity/image"
 
-const locations = [
+interface Destination {
+  _id: string
+  title: string
+  description: string
+  image: any
+}
+
+interface WhereToGoProps {
+  destinations?: Destination[]
+}
+
+// Fallback data if Sanity is not configured
+const fallbackLocations = [
   {
     title: "Private Travel",
     description:
@@ -43,7 +56,15 @@ const locations = [
   },
 ]
 
-export default function WhereToGo() {
+export default function WhereToGo({ destinations }: WhereToGoProps) {
+  // Use Sanity data if available, otherwise fallback to static data
+  const locations = destinations && destinations.length > 0
+    ? destinations.map((dest) => ({
+        title: dest.title,
+        description: dest.description,
+        image: dest.image ? urlFor(dest.image).url() : "/insider1.png",
+      }))
+    : fallbackLocations
   const [carouselApi, setCarouselApi] = useState<CarouselApi>()
   const [canScrollPrev, setCanScrollPrev] = useState(false)
   const [canScrollNext, setCanScrollNext] = useState(false)
@@ -153,7 +174,7 @@ function LocationCard({
   location,
   isLarge = false,
 }: {
-  location: { title: string; description: string; image: string }
+  location: { title: string; description: string; image: string | any }
   isLarge?: boolean
 }) {
   return (

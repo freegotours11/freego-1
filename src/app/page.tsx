@@ -1,5 +1,3 @@
-"use client"
-
 import Hero from "@/components/landing/hero"
 import Navbar from "@/components/general/navbar"
 import InsiderPicks from "@/components/landing/insider-picks"
@@ -11,23 +9,54 @@ import FixedAd from "@/components/landing/fixed-ad"
 import { Partners } from "@/components/landing/partners"
 import { AboutUs } from "@/components/landing/about-us"
 import { CustomerReviews } from "@/components/landing/customer-reviews"
+import {
+  getDestinations,
+  getActivities,
+  getTestimonials,
+  getInsiderPicks,
+  getDiscoverItems,
+  getAboutUs,
+  type Destination,
+  type Activity,
+  type Testimonial,
+  type InsiderPick,
+  type DiscoverItem,
+  type AboutUsData,
+} from "@/lib/sanity/fetch"
+
 export const dynamic = "force-dynamic"
 
-export default function Home() {
+export default async function Home() {
+  const [
+    destinations,
+    activities,
+    testimonials,
+    insiderPicks,
+    discoverItems,
+    aboutUs,
+  ] = await Promise.all([
+    getDestinations().catch((): Destination[] => []),
+    getActivities().catch((): Activity[] => []),
+    getTestimonials().catch((): Testimonial[] => []),
+    getInsiderPicks().catch((): InsiderPick[] => []),
+    getDiscoverItems().catch((): DiscoverItem[] => []),
+    getAboutUs().catch((): AboutUsData | null => null),
+  ])
+
   return (
     <div className="h-screen w-full">
       <Navbar />
       <FixedAd />
       <Hero />
       <Partners />
-      <AboutUs />
-      <WhereToGo />
+      <AboutUs data={aboutUs} />
+      <WhereToGo destinations={destinations} />
       {/* <CallToAction /> */}
-      <Discover />
-      <WhatToDo />
-      <InsiderPicks />
+      <Discover discoverItems={discoverItems} />
+      <WhatToDo activities={activities} />
+      <InsiderPicks insiderPicks={insiderPicks} />
       {/* <Banner /> */}
-      <CustomerReviews />
+      <CustomerReviews testimonials={testimonials} />
       <Footer />
     </div>
   )

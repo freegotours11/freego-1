@@ -1,6 +1,21 @@
 import ExpandOnHover from "@/components/ui/expand-cards"
+import { urlFor } from "@/lib/sanity/image"
 
-const activitiesData = [
+interface Activity {
+  _id: string
+  id: string
+  title: string
+  description: string
+  image: any
+  whatsappLink: string
+}
+
+interface WhatToDoProps {
+  activities?: Activity[]
+}
+
+// Fallback data if Sanity is not configured
+const fallbackActivities = [
   {
     id: "nile-cruise",
     title: "Nile River Cruise",
@@ -67,7 +82,17 @@ const activitiesData = [
   },
 ]
 
-export default function WhatToDo() {
+export default function WhatToDo({ activities }: WhatToDoProps) {
+  // Use Sanity data if available, otherwise fallback to static data
+  const activitiesData = activities && activities.length > 0
+    ? activities.map((activity) => ({
+        id: activity.id || activity._id,
+        title: activity.title,
+        description: activity.description,
+        image: activity.image ? urlFor(activity.image).url() : "/insider1.png",
+        whatsappLink: activity.whatsappLink,
+      }))
+    : fallbackActivities
   return (
     <section className="py-16 md:py-24 lg:py-32 relative overflow-hidden">
       {/* Heritage Pattern Background */}

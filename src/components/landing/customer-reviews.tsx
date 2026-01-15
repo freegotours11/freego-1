@@ -3,7 +3,19 @@
 import { Star } from "lucide-react"
 import { Button } from "@/components/ui/button"
 
-const testimonials = [
+interface Testimonial {
+  _id: string
+  name: string
+  content: string
+  rating: number
+}
+
+interface CustomerReviewsProps {
+  testimonials?: Testimonial[]
+}
+
+// Fallback data if Sanity is not configured
+const fallbackTestimonials = [
   {
     name: "EXCEPTIONAL SERVICE",
     content:
@@ -30,7 +42,15 @@ const testimonials = [
   },
 ]
 
-export function CustomerReviews() {
+export function CustomerReviews({ testimonials }: CustomerReviewsProps) {
+  // Use Sanity data if available, otherwise fallback to static data
+  const testimonialsData = testimonials && testimonials.length > 0
+    ? testimonials.map((testimonial) => ({
+        name: testimonial.name,
+        content: testimonial.content,
+        rating: testimonial.rating || 5,
+      }))
+    : fallbackTestimonials
   return (
     <section className="relative">
       {/* Background Image */}
@@ -70,7 +90,7 @@ export function CustomerReviews() {
 
           {/* Testimonials Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-6">
-            {testimonials.map((testimonial, index) => (
+            {testimonialsData.map((testimonial, index) => (
               <div key={index} className="flex flex-col gap-4">
                 <h3 className="text-sm font-semibold uppercase tracking-wider text-white">
                   {testimonial.name}

@@ -1,6 +1,21 @@
 import { Gallery4 } from "@/components/ui/gallery4"
+import { urlFor } from "@/lib/sanity/image"
 
-const tourismData = [
+interface DiscoverItem {
+  _id: string
+  id: string
+  title: string
+  description: string
+  image: any
+  href?: string
+}
+
+interface DiscoverProps {
+  discoverItems?: DiscoverItem[]
+}
+
+// Fallback data if Sanity is not configured
+const fallbackTourismData = [
   {
     id: "philae-temple",
     title: "Philae Temple: The Jewel of Aswan",
@@ -51,7 +66,17 @@ const tourismData = [
   },
 ]
 
-export default function Discover() {
+export default function Discover({ discoverItems }: DiscoverProps) {
+  // Use Sanity data if available, otherwise fallback to static data
+  const tourismData = discoverItems && discoverItems.length > 0
+    ? discoverItems.map((item) => ({
+        id: item.id || item._id,
+        title: item.title,
+        description: item.description,
+        href: item.href || "#",
+        image: item.image ? urlFor(item.image).url() : "/insider1.png",
+      }))
+    : fallbackTourismData
   return (
     <div>
       <Gallery4
