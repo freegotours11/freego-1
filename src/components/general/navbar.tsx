@@ -17,6 +17,8 @@ import {
   Instagram,
   Linkedin,
   Thermometer,
+  Sun,
+  Cloud,
 } from "lucide-react"
 import {
   Sheet,
@@ -31,6 +33,11 @@ import {
   AccordionTrigger,
   AccordionContent,
 } from "@/components/ui/accordion"
+import {
+  Popover,
+  PopoverTrigger,
+  PopoverContent,
+} from "@/components/ui/popover"
 
 const transition = {
   type: "spring",
@@ -50,31 +57,85 @@ const socialLinks = [
 
 // Temperature data for cities
 const cityTemperatures = [
-  { name: "Aswan", temp: 32 },
-  { name: "Cairo", temp: 28 },
-  { name: "Luxor", temp: 35 },
+  { name: "Aswan", temp: 32, condition: "sunny" },
+  { name: "Cairo", temp: 28, condition: "cloudy" },
+  { name: "Luxor", temp: 35, condition: "sunny" },
 ]
 
+// Get weather icon based on condition
+const getWeatherIcon = (condition: string, scrolled: boolean) => {
+  const iconClass = cn(
+    "w-3.5 h-3.5 shrink-0 transition-colors",
+    scrolled ? "text-amber-500" : "text-amber-300"
+  )
+  
+  switch (condition) {
+    case "sunny":
+      return <Sun className={iconClass} fill="currentColor" />
+    case "cloudy":
+      return <Cloud className={iconClass} />
+    default:
+      return <Thermometer className={iconClass} />
+  }
+}
+
 // Temperature Widget Component
-const TemperatureWidget = () => {
+const TemperatureWidget = ({ scrolled }: { scrolled: boolean }) => {
   return (
-    <div className="flex items-center gap-1.5 px-2 py-1">
-      <Thermometer className="w-3 h-3 text-white/70 shrink-0" />
-      <div className="flex items-center gap-2">
-        {cityTemperatures.map((city, idx) => (
-          <div
-            key={city.name}
-            className="flex items-center gap-0.5 text-white text-xs"
-          >
-            <span className="font-medium">{city.temp}°</span>
-            <span className="text-white/60 text-[10px]">{city.name}</span>
-            {idx < cityTemperatures.length - 1 && (
-              <span className="text-white/30 mx-0.5">•</span>
-            )}
+    <Popover>
+      <PopoverTrigger asChild>
+        <button
+          className={cn(
+            "flex items-center justify-center w-10 h-10 rounded-lg transition-all duration-300 hover:scale-110",
+            scrolled
+              ? "bg-gray-50/80 backdrop-blur-sm border border-gray-200/50 shadow-sm hover:bg-gray-100/80 text-gray-700 hover:text-gray-900"
+              : "bg-white/10 backdrop-blur-sm border border-white/20 hover:bg-white/15 text-white/80 hover:text-white"
+          )}
+          aria-label="View weather"
+        >
+          <Thermometer className="w-5 h-5" />
+        </button>
+      </PopoverTrigger>
+      <PopoverContent
+        className="w-80 p-0 bg-white/95 backdrop-blur-xl border border-gray-200/50 shadow-xl"
+        align="end"
+        sideOffset={8}
+      >
+        <div className="p-4">
+          <div className="flex items-center gap-2 mb-4 pb-3 border-b border-gray-200">
+            <Thermometer className="w-5 h-5 text-amber-500" />
+            <h3 className="font-semibold text-lg text-gray-900">Weather Forecast</h3>
           </div>
-        ))}
-      </div>
-    </div>
+          <div className="space-y-3">
+            {cityTemperatures.map((city) => (
+              <div
+                key={city.name}
+                className="flex items-center justify-between p-3 rounded-lg bg-gray-50/50 hover:bg-gray-100/50 transition-colors"
+              >
+                <div className="flex items-center gap-3">
+                  <div className="flex items-center justify-center w-10 h-10 rounded-lg bg-white shadow-sm">
+                    {getWeatherIcon(city.condition, true)}
+                  </div>
+                  <div className="flex flex-col">
+                    <span className="font-semibold text-gray-900">{city.name}</span>
+                    <span className="text-xs text-gray-500 capitalize">{city.condition}</span>
+                  </div>
+                </div>
+                <div className="flex items-baseline gap-1">
+                  <span className="text-2xl font-bold text-gray-900">{city.temp}</span>
+                  <span className="text-sm text-gray-500">°C</span>
+                </div>
+              </div>
+            ))}
+          </div>
+          <div className="mt-4 pt-3 border-t border-gray-200">
+            <p className="text-xs text-gray-500 text-center">
+              Last updated: {new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+            </p>
+          </div>
+        </div>
+      </PopoverContent>
+    </Popover>
   )
 }
 
@@ -83,17 +144,22 @@ function MenuItem({
   active,
   item,
   children,
+  scrolled,
 }: {
   setActive: (item: string) => void
   active: string | null
   item: string
   children?: React.ReactNode
+  scrolled?: boolean
 }) {
   return (
     <div className="relative ">
       <motion.p
         transition={{ duration: 0.3 }}
-        className="cursor-pointer text-white transition-colors"
+        className={cn(
+          "cursor-pointer transition-colors",
+          scrolled ? "text-black" : "text-white"
+        )}
       >
         {item}
       </motion.p>
@@ -108,7 +174,7 @@ function MenuItem({
               <motion.div
                 transition={transition as Transition}
                 layoutId="active" // layoutId ensures smooth animation
-                className="bg-white dark:bg-black backdrop-blur-sm rounded-2xl overflow-hidden border border-[var(--brand-peach)] dark:border-white/[0.2] shadow-xl"
+                className="bg-white backdrop-blur-sm rounded-2xl overflow-hidden border border-[var(--brand-peach)] shadow-xl"
               >
                 <motion.div
                   layout // layout ensures smooth animation
@@ -138,7 +204,7 @@ function Menu({
     <nav
       className={
         className ||
-        "relative rounded-full border border-transparent dark:bg-black dark:border-white/[0.2] bg-white shadow-input flex justify-center space-x-4 px-8 py-6"
+        "relative rounded-full border border-transparent bg-white shadow-input flex justify-center space-x-4 px-8 py-6"
       }
     >
       {children}
@@ -176,12 +242,10 @@ const ProductItem = ({
         className="shrink-0 rounded-xl shadow-2xl transition-shadow"
       />
       <div>
-        <h4 className="text-xl font-bold mb-1 text-black dark:text-white transition-colors">
+        <h4 className="text-xl font-bold mb-1 text-black transition-colors">
           {title}
         </h4>
-        <p className="text-neutral-700 text-sm max-w-40 dark:text-neutral-300">
-          {description}
-        </p>
+        <p className="text-neutral-700 text-sm max-w-40">{description}</p>
       </div>
     </div>
   )
@@ -248,32 +312,33 @@ export default function FloatingNav({ className }: { className?: string }) {
   return (
     <div
       className={cn(
-        "fixed top-0 left-0 right-0 w-full transition-colors duration-300 md:py-5 py-2",
-        scrolled ? "md:bg-black/60" : "bg-transparent",
+        "fixed top-0 left-0 right-0 w-full transition-colors duration-300 md:py-5 py-2 overflow-x-hidden",
+        scrolled ? "md:bg-white/60 backdrop-blur-xl" : "bg-transparent",
         mobileOpen ? "z-50" : "z-[5000]",
         className
       )}
     >
       {/* Desktop Navigation */}
-      <div className="hidden md:flex w-full max-w-7xl mx-auto items-center justify-between">
+      <div className="hidden md:flex w-full max-w-7xl mx-auto items-center justify-between px-4 lg:px-6">
         {/* Logo */}
-        <Link href="/" className="shrink-0 mr-4">
+        <Link href="/" className="shrink-0 mr-2 lg:mr-4">
           <Image
             src="/logo.png"
             alt="Freego"
             width={100}
             height={32}
-            className="h-12 w-auto"
+            className="h-8 lg:h-12 w-auto"
           />
         </Link>
-        <Menu setActive={setActive} className="flex py-2">
-          <div className="flex items-center justify-center space-x-4 text-lg">
+        <Menu setActive={setActive} className="flex py-2 flex-1 min-w-0">
+          <div className="flex items-center justify-center space-x-2 lg:space-x-4 text-sm lg:text-lg flex-wrap gap-2">
             {tourismNavItems.map((navItem, idx) => (
               <MenuItem
                 key={`nav-${idx}`}
                 setActive={setActive}
                 active={active}
                 item={navItem.name}
+                scrolled={scrolled}
               >
                 <div className="grid grid-cols-2 gap-4 p-4">
                   {navItem.items.map((item, itemIdx) => (
@@ -292,14 +357,21 @@ export default function FloatingNav({ className }: { className?: string }) {
           </div>
         </Menu>
         {/* Temperature Widget */}
-        <TemperatureWidget />
+        <div className="shrink-0 hidden lg:block">
+          <TemperatureWidget scrolled={scrolled} />
+        </div>
         {/* Social Media Icons */}
-        <div className="flex gap-2">
+        <div className="flex gap-2 shrink-0">
           {socialLinks.map((social) => (
             <a
               key={social.label}
               href={social.href}
-              className="w-8 h-8 flex items-center justify-center text-white/70 hover:text-white transition-colors duration-300"
+              className={cn(
+                "w-8 h-8 flex items-center justify-center transition-colors duration-300",
+                scrolled 
+                  ? "text-black/70 hover:text-black" 
+                  : "text-white/70 hover:text-white"
+              )}
               aria-label={social.label}
             >
               <social.icon className="w-4 h-4" />
@@ -311,8 +383,10 @@ export default function FloatingNav({ className }: { className?: string }) {
       {/* Mobile Navigation */}
       <div
         className={cn(
-          "md:hidden flex items-center justify-between mx-4 px-4 py-2 backdrop-blur-xl rounded-lg border border-white/20 shadow-lg",
-          scrolled ? "bg-black/60" : "bg-transparent"
+          "md:hidden flex items-center justify-between mx-2 sm:mx-4 px-2 sm:px-4 py-2 backdrop-blur-xl rounded-lg shadow-lg max-w-full transition-colors",
+          scrolled 
+            ? "bg-white/60 border border-black/10" 
+            : "bg-transparent border border-white/20"
         )}
       >
         {/* Logo */}
@@ -333,7 +407,10 @@ export default function FloatingNav({ className }: { className?: string }) {
               className="p-2 rounded-xl transition-colors"
               aria-label="Open menu"
             >
-              <MenuIcon className="w-6 h-6 text-white/50" />
+              <MenuIcon className={cn(
+                "w-6 h-6 transition-colors",
+                scrolled ? "text-black/70" : "text-white/50"
+              )} />
             </button>
           </SheetTrigger>
           <SheetContent
@@ -348,7 +425,7 @@ export default function FloatingNav({ className }: { className?: string }) {
                     alt="Freego"
                     width={80}
                     height={26}
-                    className="h-8 w-auto brightness-0 invert"
+                    className="h-8 w-auto"
                   />
                 </Link>
                 <SheetTitle className="sr-only">Navigation Menu</SheetTitle>

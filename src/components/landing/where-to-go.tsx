@@ -1,6 +1,14 @@
 "use client"
 
+import { useState, useEffect } from "react"
 import Image from "next/image"
+import { WobbleCard } from "@/components/ui/wobble-card"
+import {
+  Carousel,
+  CarouselApi,
+  CarouselContent,
+  CarouselItem,
+} from "@/components/ui/carousel"
 
 const locations = [
   {
@@ -36,6 +44,27 @@ const locations = [
 ]
 
 export default function WhereToGo() {
+  const [carouselApi, setCarouselApi] = useState<CarouselApi>()
+  const [canScrollPrev, setCanScrollPrev] = useState(false)
+  const [canScrollNext, setCanScrollNext] = useState(false)
+  const [currentSlide, setCurrentSlide] = useState(0)
+
+  useEffect(() => {
+    if (!carouselApi) {
+      return
+    }
+    const updateSelection = () => {
+      setCanScrollPrev(carouselApi.canScrollPrev())
+      setCanScrollNext(carouselApi.canScrollNext())
+      setCurrentSlide(carouselApi.selectedScrollSnap())
+    }
+    updateSelection()
+    carouselApi.on("select", updateSelection)
+    return () => {
+      carouselApi.off("select", updateSelection)
+    }
+  }, [carouselApi])
+
   return (
     <section className="py-20 px-4 md:px-8 bg-[var(--brand-cream)]">
       <div className="max-w-7xl mx-auto">
@@ -52,19 +81,66 @@ export default function WhereToGo() {
           </p>
         </div>
 
-        {/* 3+2 Grid Layout */}
-        <div className="flex flex-col gap-4">
+        {/* Mobile Carousel */}
+        <div className="block md:hidden">
+          <Carousel
+            setApi={setCarouselApi}
+            opts={{
+              dragFree: true,
+            }}
+          >
+            <CarouselContent className="ml-0">
+              {locations.map((location, index) => (
+                <CarouselItem key={index} className="pl-4">
+                  <WobbleCard
+                    containerClassName="h-80 rounded-lg"
+                    className="h-full"
+                  >
+                    <LocationCard location={location} />
+                  </WobbleCard>
+                </CarouselItem>
+              ))}
+            </CarouselContent>
+          </Carousel>
+          <div className="mt-4 flex justify-center gap-2">
+            {locations.map((_, index) => (
+              <button
+                key={index}
+                className={`h-2 w-2 rounded-full transition-colors ${
+                  currentSlide === index ? "bg-primary" : "bg-primary/20"
+                }`}
+                onClick={() => carouselApi?.scrollTo(index)}
+                aria-label={`Go to slide ${index + 1}`}
+              />
+            ))}
+          </div>
+        </div>
+
+        {/* Desktop Grid Layout */}
+        <div className="hidden md:flex flex-col gap-4">
           {/* Top Row - 3 Cards */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {locations.slice(0, 3).map((location, index) => (
-              <LocationCard key={index} location={location} />
+              <WobbleCard
+                key={index}
+                containerClassName="rounded-lg"
+                className="h-full"
+              >
+                <LocationCard location={location} />
+              </WobbleCard>
             ))}
           </div>
 
           {/* Bottom Row - 2 Cards */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {locations.slice(3, 5).map((location, index) => (
-              <LocationCard key={index + 3} location={location} isLarge />
+              <WobbleCard
+                key={index + 3}
+                containerClassName="rounded-lg"
+                className="h-full"
+              >
+                <LocationCard location={location} isLarge />
+              </WobbleCard>
             ))}
           </div>
         </div>
@@ -82,7 +158,7 @@ function LocationCard({
 }) {
   return (
     <div
-      className={`relative group cursor-pointer overflow-hidden ${
+      className={`relative group cursor-pointer overflow-hidden w-full ${
         isLarge ? "h-80 md:h-96" : "h-72 md:h-80"
       }`}
     >

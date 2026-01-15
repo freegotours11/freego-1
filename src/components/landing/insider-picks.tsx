@@ -1,8 +1,37 @@
 "use client"
 
+import { useState, useEffect } from "react"
 import Image from "next/image"
+import { WobbleCard } from "@/components/ui/wobble-card"
+import {
+  Carousel,
+  CarouselApi,
+  CarouselContent,
+  CarouselItem,
+} from "@/components/ui/carousel"
 
 export default function InsiderPicks() {
+  const [carouselApi, setCarouselApi] = useState<CarouselApi>()
+  const [canScrollPrev, setCanScrollPrev] = useState(false)
+  const [canScrollNext, setCanScrollNext] = useState(false)
+  const [currentSlide, setCurrentSlide] = useState(0)
+
+  useEffect(() => {
+    if (!carouselApi) {
+      return
+    }
+    const updateSelection = () => {
+      setCanScrollPrev(carouselApi.canScrollPrev())
+      setCanScrollNext(carouselApi.canScrollNext())
+      setCurrentSlide(carouselApi.selectedScrollSnap())
+    }
+    updateSelection()
+    carouselApi.on("select", updateSelection)
+    return () => {
+      carouselApi.off("select", updateSelection)
+    }
+  }, [carouselApi])
+
   return (
     <section className="py-20 px-4 md:px-8 bg-[var(--brand-cream)]">
       <div className="max-w-7xl mx-auto">
@@ -19,42 +48,89 @@ export default function InsiderPicks() {
           </p>
         </div>
 
-        {/* Bento Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        {/* Mobile Carousel */}
+        <div className="block md:hidden">
+          <Carousel
+            setApi={setCarouselApi}
+            opts={{
+              dragFree: true,
+            }}
+          >
+            <CarouselContent className="ml-0">
+              {items.map((item, i) => (
+                <CarouselItem key={i} className="pl-4">
+                  <WobbleCard
+                    containerClassName="h-72 rounded-lg"
+                    className="h-full"
+                  >
+                    <InsiderCard item={item} />
+                  </WobbleCard>
+                </CarouselItem>
+              ))}
+            </CarouselContent>
+          </Carousel>
+          <div className="mt-4 flex justify-center gap-2">
+            {items.map((_, index) => (
+              <button
+                key={index}
+                className={`h-2 w-2 rounded-full transition-colors ${
+                  currentSlide === index ? "bg-primary" : "bg-primary/20"
+                }`}
+                onClick={() => carouselApi?.scrollTo(index)}
+                aria-label={`Go to slide ${index + 1}`}
+              />
+            ))}
+          </div>
+        </div>
+
+        {/* Desktop Bento Grid */}
+        <div className="hidden md:grid grid-cols-1 md:grid-cols-3 gap-4">
           {items.map((item, i) => (
             <div
               key={i}
-              className={`relative group overflow-hidden cursor-pointer ${
-                i === 3 || i === 6 ? "md:col-span-2" : ""
-              }`}
+              className={i === 3 || i === 6 ? "md:col-span-2" : ""}
             >
-              {/* Full Image Background */}
-              <div className="relative h-72 md:h-80 w-full">
-                <Image
-                  src={item.image}
-                  alt={item.title}
-                  fill
-                  className="object-cover transition-transform duration-500 group-hover:scale-105"
-                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                />
-                {/* Dark Gradient Overlay */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
-
-                {/* Text Content Overlay */}
-                <div className="absolute inset-0 flex flex-col justify-end p-6">
-                  <h3 className="text-xl md:text-2xl font-bold text-white mb-2">
-                    {item.title}
-                  </h3>
-                  <p className="text-sm text-white/80 line-clamp-2">
-                    {item.description}
-                  </p>
-                </div>
-              </div>
+              <WobbleCard containerClassName="rounded-lg" className="h-full">
+                <InsiderCard item={item} />
+              </WobbleCard>
             </div>
           ))}
         </div>
       </div>
     </section>
+  )
+}
+
+function InsiderCard({
+  item,
+}: {
+  item: { title: string; description: string; image: string }
+}) {
+  return (
+    <div className="relative group overflow-hidden cursor-pointer w-full">
+      {/* Full Image Background */}
+      <div className="relative h-72 md:h-80 w-full">
+        <Image
+          src={item.image}
+          alt={item.title}
+          fill
+          className="object-cover transition-transform duration-500 group-hover:scale-105"
+          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+        />
+        {/* Dark Gradient Overlay */}
+        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
+
+        {/* Text Content Overlay */}
+        <div className="absolute inset-0 flex flex-col justify-end p-6">
+          <h3 className="text-xl md:text-2xl font-bold text-white mb-2">
+            {item.title}
+          </h3>
+          <p className="text-sm text-white/80 line-clamp-2">
+            {item.description}
+          </p>
+        </div>
+      </div>
+    </div>
   )
 }
 

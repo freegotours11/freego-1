@@ -38,11 +38,11 @@
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
-  /* Brand colors */
-  --color-brand-red: var(--brand-green);
-  --color-brand-orange: var(--brand-blue);
-  --color-brand-peach: var(--brand-peach);
-  --color-brand-cream: var(--brand-cream);
+  /* Brand colors - Logo palette */
+  --color-brand-red: var(--brand-green); /* Logo light blue */
+  --color-brand-orange: var(--brand-blue); /* Logo purple-blue */
+  --color-brand-peach: var(--brand-peach); /* Logo pale lavender */
+  --color-brand-cream: var(--brand-cream); /* Logo light background */
   /* Border radius system */
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
@@ -56,104 +56,105 @@
   /* Heritage style - straight edges */
   --radius: 0rem;
 
-  /* Brand Colors - Freego Palette */
-  --brand-green: #7fbb6b;
-  --brand-blue: #50bcff;
-  --brand-peach: #f7dea9;
-  --brand-cream: #f6edee;
+  /* Brand Colors - Freego Palette (Logo Gradient) */
+  --brand-green: #73cef1; /* Logo light blue - kept name for backward compatibility */
+  --brand-blue: #8c6efa; /* Logo purple-blue - kept name for backward compatibility */
+  --brand-peach: #e0e8fa; /* Logo pale lavender - kept name for backward compatibility */
+  --brand-cream: #f8f8f8; /* Logo light background - kept name for backward compatibility */
 
-  /* Core colors updated with brand palette */
-  --background: oklch(0.95 0.005 320);
-  --foreground: oklch(0.2 0.02 30);
+  /* Core colors updated with logo palette */
+  --background: oklch(0.97 0.002 0); /* #F8F8F8 - Logo light background */
+  --foreground: oklch(0.4 0.08 280); /* #5A4D8C - Logo dark purple for text */
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.2 0.02 30);
+  --card-foreground: oklch(0.4 0.08 280);
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.2 0.02 30);
+  --popover-foreground: oklch(0.4 0.08 280);
 
-  /* Primary: Brand Green #7FBB6B */
-  --primary: oklch(0.75 0.12 145);
+  /* Primary: Logo Light Blue #73CEF1 */
+  --primary: oklch(0.85 0.1 220);
   --primary-foreground: oklch(0.99 0 0);
 
-  /* Secondary: Brand Blue #50BCFF */
-  --secondary: oklch(0.72 0.15 240);
+  /* Secondary: Logo Purple-Blue #8C6EFA */
+  --secondary: oklch(0.65 0.15 280);
   --secondary-foreground: oklch(0.99 0 0);
 
-  /* Muted: Light gray tones */
-  --muted: oklch(0.95 0.005 320);
-  --muted-foreground: oklch(0.45 0.02 30);
+  /* Muted: Light background tones */
+  --muted: oklch(0.95 0.005 0);
+  --muted-foreground: oklch(0.5 0.05 280);
 
-  /* Accent: Brand Cream #F7DEA9 */
-  --accent: oklch(0.9 0.08 85);
-  --accent-foreground: oklch(0.25 0.05 30);
+  /* Accent: Logo Pale Lavender #E0E8FA */
+  --accent: oklch(0.92 0.03 250);
+  --accent-foreground: oklch(0.4 0.08 280);
 
-  --destructive: oklch(0.75 0.12 145);
-  --border: oklch(0.9 0.02 60);
-  --input: oklch(0.9 0.02 60);
-  --ring: oklch(0.75 0.12 145);
+  --destructive: oklch(0.65 0.15 280);
+  --border: oklch(0.9 0.01 0);
+  --input: oklch(0.9 0.01 0);
+  --ring: oklch(0.85 0.1 220);
 
-  /* Chart colors with brand influence */
-  --chart-1: oklch(0.75 0.12 145);
-  --chart-2: oklch(0.72 0.15 240);
-  --chart-3: oklch(0.9 0.08 85);
-  --chart-4: oklch(0.95 0.005 320);
+  /* Chart colors with logo palette */
+  --chart-1: oklch(0.85 0.1 220); /* Logo light blue */
+  --chart-2: oklch(0.65 0.15 280); /* Logo purple-blue */
+  --chart-3: oklch(0.92 0.03 250); /* Logo pale lavender */
+  --chart-4: oklch(0.95 0.005 0);
   --chart-5: oklch(0.96 0 0);
 
-  /* Sidebar with new palette */
-  --sidebar: oklch(0.95 0.005 320);
-  --sidebar-foreground: oklch(0.2 0.02 30);
-  --sidebar-primary: oklch(0.75 0.12 145);
+  /* Sidebar with logo palette */
+  --sidebar: oklch(0.97 0.002 0);
+  --sidebar-foreground: oklch(0.4 0.08 280);
+  --sidebar-primary: oklch(0.85 0.1 220);
   --sidebar-primary-foreground: oklch(0.99 0 0);
-  --sidebar-accent: oklch(0.9 0.08 85);
-  --sidebar-accent-foreground: oklch(0.25 0.05 30);
-  --sidebar-border: oklch(0.9 0.02 60);
-  --sidebar-ring: oklch(0.75 0.12 145);
+  --sidebar-accent: oklch(0.92 0.03 250);
+  --sidebar-accent-foreground: oklch(0.4 0.08 280);
+  --sidebar-border: oklch(0.9 0.01 0);
+  --sidebar-ring: oklch(0.85 0.1 220);
 }
 
 .dark {
-  /* Brand Colors remain the same */
-  --brand-green: #7fbb6b;
-  --brand-blue: #50bcff;
-  --brand-peach: #f7dea9;
-  --brand-cream: #f6edee;
+  /* Brand Colors - Logo Gradient (same as light mode) */
+  --brand-green: #73cef1; /* Logo light blue */
+  --brand-blue: #8c6efa; /* Logo purple-blue */
+  --brand-peach: #e0e8fa; /* Logo pale lavender */
+  --brand-cream: #f8f8f8; /* Logo light background */
 
-  --background: oklch(0.15 0.01 30);
-  --foreground: oklch(0.98 0.005 85);
-  --card: oklch(0.2 0.01 30);
-  --card-foreground: oklch(0.98 0.005 85);
-  --popover: oklch(0.2 0.01 30);
-  --popover-foreground: oklch(0.98 0.005 85);
+  --background: oklch(0.15 0.01 280);
+  --foreground: oklch(0.95 0.005 0);
+  --card: oklch(0.2 0.01 280);
+  --card-foreground: oklch(0.95 0.005 0);
+  --popover: oklch(0.2 0.01 280);
+  --popover-foreground: oklch(0.95 0.005 0);
 
-  /* Primary stays vibrant in dark mode */
-  --primary: oklch(0.78 0.12 145);
-  --primary-foreground: oklch(0.99 0 0);
+  /* Primary: Brighter logo light blue for dark mode */
+  --primary: oklch(0.88 0.12 220);
+  --primary-foreground: oklch(0.15 0.01 280);
 
-  /* Secondary: Brand Blue */
-  --secondary: oklch(0.75 0.15 240);
-  --secondary-foreground: oklch(0.99 0 0);
+  /* Secondary: Brighter logo purple-blue for dark mode */
+  --secondary: oklch(0.7 0.16 280);
+  --secondary-foreground: oklch(0.15 0.01 280);
 
-  --muted: oklch(0.25 0.01 30);
-  --muted-foreground: oklch(0.7 0.02 50);
-  --accent: oklch(0.5 0.08 85);
-  --accent-foreground: oklch(0.9 0.08 85);
-  --destructive: oklch(0.78 0.12 145);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.78 0.12 145);
+  --muted: oklch(0.25 0.01 280);
+  --muted-foreground: oklch(0.7 0.03 280);
+  --accent: oklch(0.3 0.05 280);
+  --accent-foreground: oklch(0.92 0.03 250);
+  --destructive: oklch(0.7 0.16 280);
+  --border: oklch(1 0 0 / 15%);
+  --input: oklch(1 0 0 / 20%);
+  --ring: oklch(0.88 0.12 220);
 
-  --chart-1: oklch(0.78 0.12 145);
-  --chart-2: oklch(0.75 0.15 240);
-  --chart-3: oklch(0.9 0.08 85);
-  --chart-4: oklch(0.95 0.005 320);
+  /* Chart colors with brighter logo palette for dark mode */
+  --chart-1: oklch(0.88 0.12 220); /* Brighter logo light blue */
+  --chart-2: oklch(0.7 0.16 280); /* Brighter logo purple-blue */
+  --chart-3: oklch(0.92 0.03 250); /* Logo pale lavender */
+  --chart-4: oklch(0.95 0.005 0);
   --chart-5: oklch(0.96 0 0);
 
-  --sidebar: oklch(0.18 0.01 30);
-  --sidebar-foreground: oklch(0.98 0.005 85);
-  --sidebar-primary: oklch(0.78 0.12 145);
-  --sidebar-primary-foreground: oklch(0.99 0 0);
-  --sidebar-accent: oklch(0.5 0.08 85);
-  --sidebar-accent-foreground: oklch(0.9 0.08 85);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.78 0.12 145);
+  --sidebar: oklch(0.18 0.01 280);
+  --sidebar-foreground: oklch(0.95 0.005 0);
+  --sidebar-primary: oklch(0.88 0.12 220);
+  --sidebar-primary-foreground: oklch(0.15 0.01 280);
+  --sidebar-accent: oklch(0.3 0.05 280);
+  --sidebar-accent-foreground: oklch(0.92 0.03 250);
+  --sidebar-border: oklch(1 0 0 / 15%);
+  --sidebar-ring: oklch(0.88 0.12 220);
 }
 
 @layer base {
@@ -208,8 +209,7 @@
 
 /* Heritage pattern backgrounds */
 .heritage-pattern {
-  background-image: 
-    repeating-linear-gradient(
+  background-image: repeating-linear-gradient(
       0deg,
       transparent,
       transparent 40px,
@@ -245,20 +245,60 @@
 }
 
 .heritage-pattern-triangles {
-  background-image: 
-    linear-gradient(30deg, currentColor 12%, transparent 12.5%, transparent 87%, currentColor 87.5%, currentColor),
-    linear-gradient(150deg, currentColor 12%, transparent 12.5%, transparent 87%, currentColor 87.5%, currentColor),
-    linear-gradient(30deg, currentColor 12%, transparent 12.5%, transparent 87%, currentColor 87.5%, currentColor),
-    linear-gradient(150deg, currentColor 12%, transparent 12.5%, transparent 87%, currentColor 87.5%, currentColor),
-    linear-gradient(60deg, rgba(0,0,0,0.1) 25%, transparent 25.5%, transparent 75%, rgba(0,0,0,0.1) 75%, rgba(0,0,0,0.1)),
-    linear-gradient(60deg, rgba(0,0,0,0.1) 25%, transparent 25.5%, transparent 75%, rgba(0,0,0,0.1) 75%, rgba(0,0,0,0.1));
+  background-image: linear-gradient(
+      30deg,
+      currentColor 12%,
+      transparent 12.5%,
+      transparent 87%,
+      currentColor 87.5%,
+      currentColor
+    ),
+    linear-gradient(
+      150deg,
+      currentColor 12%,
+      transparent 12.5%,
+      transparent 87%,
+      currentColor 87.5%,
+      currentColor
+    ),
+    linear-gradient(
+      30deg,
+      currentColor 12%,
+      transparent 12.5%,
+      transparent 87%,
+      currentColor 87.5%,
+      currentColor
+    ),
+    linear-gradient(
+      150deg,
+      currentColor 12%,
+      transparent 12.5%,
+      transparent 87%,
+      currentColor 87.5%,
+      currentColor
+    ),
+    linear-gradient(
+      60deg,
+      rgba(0, 0, 0, 0.1) 25%,
+      transparent 25.5%,
+      transparent 75%,
+      rgba(0, 0, 0, 0.1) 75%,
+      rgba(0, 0, 0, 0.1)
+    ),
+    linear-gradient(
+      60deg,
+      rgba(0, 0, 0, 0.1) 25%,
+      transparent 25.5%,
+      transparent 75%,
+      rgba(0, 0, 0, 0.1) 75%,
+      rgba(0, 0, 0, 0.1)
+    );
   background-size: 80px 140px;
   background-position: 0 0, 0 0, 40px 70px, 40px 70px, 0 0, 40px 70px;
 }
 
 .heritage-pattern-crosses {
-  background-image: 
-    linear-gradient(currentColor 2px, transparent 2px),
+  background-image: linear-gradient(currentColor 2px, transparent 2px),
     linear-gradient(90deg, currentColor 2px, transparent 2px),
     linear-gradient(currentColor 1px, transparent 1px),
     linear-gradient(90deg, currentColor 1px, transparent 1px);

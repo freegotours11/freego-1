@@ -34,7 +34,7 @@ export default function Footer() {
   const [isTravelAdvisor, setIsTravelAdvisor] = useState(false)
 
   return (
-    <footer className="bg-black text-white py-16 md:py-20">
+    <footer className="bg-black text-white pt-16 md:pt-20">
       <div className="container mx-auto px-4 md:px-6">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24">
           {/* Left Side - Logo and Newsletter */}
@@ -42,11 +42,11 @@ export default function Footer() {
             {/* Logo */}
             <div className="flex items-start gap-6">
               <Image
-                src="/logo-vertical.png"
+                src="/logo.png"
                 alt="Freego Logo"
                 width={80}
                 height={80}
-                className="h-20 w-auto invert"
+                className="h-20 w-auto"
               />
               <div className="flex flex-col gap-2">
                 <h3 className="text-2xl md:text-3xl font-serif">
@@ -229,7 +229,7 @@ export default function Footer() {
         </div>
 
         {/* Copyright */}
-        <div className="mt-16 pt-8 border-t border-white/10">
+        <div className="pt-8 border-t border-white/10">
           <p className="text-sm text-white/50 text-center">
             © {new Date().getFullYear()} FreeGo. All rights reserved.
           </p>

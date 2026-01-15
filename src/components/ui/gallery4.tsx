@@ -57,7 +57,7 @@ const Gallery4 = ({
   }, [carouselApi])
 
   return (
-    <section className="py-32">
+    <section className="lg:py-32 py-16">
       <div className={`${headerClassName} px-4 md:px-8`}>
         <div className="max-w-7xl mx-auto">
           <div className="mb-8 flex items-end justify-between md:mb-14 lg:mb-16">

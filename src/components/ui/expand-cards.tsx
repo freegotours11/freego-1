@@ -37,25 +37,24 @@ const ExpandOnHover = ({ items }: ExpandCardsProps) => {
   const getDesktopWidth = (index: number) =>
     index === expandedImage ? "40rem" : "8rem"
 
-  // Mobile/Tablet: Horizontal scroll carousel
+  // Mobile/Tablet: Vertical expand heights
+  const getMobileHeight = (index: number) =>
+    index === expandedImage ? "30rem" : "8rem"
+
+  // Mobile/Tablet: Vertical stack with expand on click/hover
   if (isMobile || isTablet) {
     return (
       <div className="w-full px-4">
-        <div
-          className="flex gap-4 overflow-x-auto pb-4 snap-x snap-mandatory scrollbar-hide"
-          style={{
-            scrollbarWidth: "none",
-            msOverflowStyle: "none",
-          }}
-        >
-          {items.map((item) => (
+        <div className="flex flex-col gap-2 items-center justify-center">
+          {items.map((item, idx) => (
             <div
               key={item.id}
-              className="relative flex-shrink-0 snap-center overflow-hidden"
+              className="relative cursor-pointer overflow-hidden transition-all duration-500 ease-in-out rounded-2xl w-full"
               style={{
-                width: isMobile ? "85vw" : "45vw",
-                height: isMobile ? "24rem" : "30rem",
+                height: getMobileHeight(idx),
               }}
+              onClick={() => setExpandedImage(idx === expandedImage ? -1 : idx)}
+              onMouseEnter={() => setExpandedImage(idx)}
             >
               <Image
                 width={0}
@@ -65,9 +64,13 @@ const ExpandOnHover = ({ items }: ExpandCardsProps) => {
                 src={item.image}
                 alt={item.title}
               />
-              {/* Overlay always visible on mobile/tablet */}
-              <div className="absolute inset-0 bg-linear-to-t from-black/90 via-black/30 to-transparent">
-                <div className="absolute inset-x-0 bottom-0 p-5 text-white">
+              {/* Overlay with content - only visible when expanded */}
+              <div
+                className={`absolute inset-0 bg-linear-to-t from-black/90 via-black/20 to-transparent transition-opacity duration-500 ${
+                  idx === expandedImage ? "opacity-100" : "opacity-0"
+                }`}
+              >
+                <div className="absolute inset-x-0 bottom-0 p-5 md:p-6 text-white">
                   <h3 className="text-xl md:text-2xl font-bold mb-2">
                     {item.title}
                   </h3>
@@ -84,6 +87,7 @@ const ExpandOnHover = ({ items }: ExpandCardsProps) => {
                       target="_blank"
                       rel="noopener noreferrer"
                       className="flex items-center gap-2"
+                      onClick={(e) => e.stopPropagation()}
                     >
                       Book Now
                       <LinkIcon className="w-4 h-4" />
@@ -92,19 +96,6 @@ const ExpandOnHover = ({ items }: ExpandCardsProps) => {
                 </div>
               </div>
             </div>
-          ))}
-        </div>
-        {/* Scroll indicator dots */}
-        <div className="flex justify-center gap-2 mt-4">
-          {items.map((item, idx) => (
-            <div
-              key={`dot-${item.id}`}
-              className={`w-2 h-2 rounded-full transition-colors ${
-                idx === 0
-                  ? "bg-[var(--brand-green)]"
-                  : "bg-[var(--brand-peach)]/50"
-              }`}
-            />
           ))}
         </div>
       </div>

@@ -37,7 +37,7 @@ export function CustomerReviews() {
       <div
         className="absolute inset-0 bg-cover bg-center bg-no-repeat"
         style={{
-          backgroundImage: "url('/insider4.png')",
+          backgroundImage: "url('/aswan.png')",
         }}
       >
         {/* Dark Overlay */}

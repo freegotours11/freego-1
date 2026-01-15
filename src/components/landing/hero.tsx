@@ -85,7 +85,7 @@ export default function Hero() {
             className="w-full h-full bg-cover bg-center bg-no-repeat"
             style={{ backgroundImage: `url(${slide.img})` }}
           >
-            <div className="absolute inset-0 bg-black/30 flex items-end justify-start pb-16 md:pb-24 pl-8 md:pl-16">
+            <div className="absolute inset-0 bg-black/30 flex items-end justify-start pb-24 ps-4 md:ps-8 lg:ps-16">
               <div className="space-y-4 md:space-y-6">
                 {slide.text.map((t, j) => (
                   <span
@@ -109,20 +109,20 @@ export default function Hero() {
       ))}
 
       {/* Navigation Controls */}
-      <div className="absolute right-24 bottom-14 z-20 flex items-center gap-3">
+      <div className="absolute right-4 md:right-24 bottom-24 md:bottom-14 z-20 flex items-center gap-3">
         <button
-          className="z-20 bg-[var(--brand-peach)]/30 backdrop-blur-sm rounded-2xl p-3 transition-all duration-200 text-white focus:outline-none focus:ring-2 focus:ring-[var(--brand-peach)]/50"
+          className="z-20 bg-[var(--brand-peach)]/30 backdrop-blur-sm rounded-2xl p-2 md:p-3 transition-all duration-200 text-white focus:outline-none focus:ring-2 focus:ring-[var(--brand-peach)]/50"
           onClick={prevSlide}
           aria-label="Previous slide"
         >
-          <ChevronLeft className="w-6 h-6" />
+          <ChevronLeft className="w-5 h-5 md:w-6 md:h-6" />
         </button>
         <button
-          className="z-20 bg-[var(--brand-peach)]/30 backdrop-blur-sm rounded-2xl p-3 transition-all duration-200 text-white focus:outline-none focus:ring-2 focus:ring-[var(--brand-peach)]/50"
+          className="z-20 bg-[var(--brand-peach)]/30 backdrop-blur-sm rounded-2xl p-2 md:p-3 transition-all duration-200 text-white focus:outline-none focus:ring-2 focus:ring-[var(--brand-peach)]/50"
           onClick={nextSlide}
           aria-label="Next slide"
         >
-          <ChevronRight className="w-6 h-6" />
+          <ChevronRight className="w-5 h-5 md:w-6 md:h-6" />
         </button>
       </div>
       {/* Services Bar */}
