@@ -16,6 +16,7 @@ interface WhatToDoProps {
 // Fallback data if Sanity is not configured
 const fallbackActivities = [
   {
+    _id: "fallback-activity-1",
     title: "Nile River Cruise",
     description:
       "Experience the timeless beauty of the Nile on a luxurious cruise. Sail between Aswan and Luxor, passing ancient temples and traditional villages while enjoying world-class amenities and breathtaking sunsets.",
@@ -23,6 +24,7 @@ const fallbackActivities = [
     whatsappLink: "https://wa.me/201066109968",
   },
   {
+    _id: "fallback-activity-2",
     title: "Desert Safari Adventure",
     description:
       "Embark on an exhilarating desert safari through the golden dunes. Enjoy camel rides, traditional Bedouin experiences, and witness the stunning beauty of the Egyptian desert under the stars.",
@@ -30,6 +32,7 @@ const fallbackActivities = [
     whatsappLink: "https://wa.me/201066109968",
   },
   {
+    _id: "fallback-activity-3",
     title: "Red Sea Diving",
     description:
       "Dive into the crystal-clear waters of the Red Sea and discover vibrant coral reefs teeming with marine life. Perfect for both beginners and experienced divers seeking underwater adventures.",
@@ -37,6 +40,7 @@ const fallbackActivities = [
     whatsappLink: "https://wa.me/201066109968",
   },
   {
+    _id: "fallback-activity-4",
     title: "Ancient Temple Tours",
     description:
       "Explore the magnificent temples of Aswan and Luxor with expert guides. From Philae to Karnak, discover the secrets of ancient Egyptian civilization and marvel at architectural wonders.",
@@ -44,6 +48,7 @@ const fallbackActivities = [
     whatsappLink: "https://wa.me/201066109968",
   },
   {
+    _id: "fallback-activity-5",
     title: "Traditional Felucca Sailing",
     description:
       "Sail the Nile on a traditional felucca boat, experiencing Egypt as travelers have for centuries. Enjoy peaceful moments on the water with stunning views of the riverbanks and ancient monuments.",
@@ -51,6 +56,7 @@ const fallbackActivities = [
     whatsappLink: "https://wa.me/201066109968",
   },
   {
+    _id: "fallback-activity-6",
     title: "Aswan City Exploration",
     description:
       "Discover the charm of Aswan with its Nubian culture, vibrant markets, and stunning natural beauty. Visit the High Dam, explore Nubian villages, and experience authentic local life.",
@@ -58,6 +64,7 @@ const fallbackActivities = [
     whatsappLink: "https://wa.me/201066109968",
   },
   {
+    _id: "fallback-activity-7",
     title: "Valley of the Kings",
     description:
       "Journey into the legendary Valley of the Kings, where pharaohs were laid to rest. Explore beautifully decorated tombs and learn about ancient Egyptian burial practices and beliefs.",
@@ -65,6 +72,7 @@ const fallbackActivities = [
     whatsappLink: "https://wa.me/201066109968",
   },
   {
+    _id: "fallback-activity-8",
     title: "Mediterranean Coast",
     description:
       "Relax on pristine Mediterranean beaches and enjoy the coastal beauty of Egypt. Perfect for those seeking sun, sea, and relaxation after exploring ancient wonders.",
