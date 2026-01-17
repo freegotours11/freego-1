@@ -54,3 +54,11 @@ export const aboutUsQuery = groq`*[_type == "aboutUs"][0] {
   insiderImages,
   contactPhone
 }`;
+
+// Partner queries
+export const partnersQuery = groq`*[_type == "partner"] | order(order asc) {
+  _id,
+  description,
+  image,
+  order
+}`;

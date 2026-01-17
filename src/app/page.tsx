@@ -16,12 +16,14 @@ import {
   getInsiderPicks,
   getDiscoverItems,
   getAboutUs,
+  getPartners,
   type Destination,
   type Activity,
   type Testimonial,
   type InsiderPick,
   type DiscoverItem,
   type AboutUsData,
+  type Partner,
 } from "@/lib/sanity/fetch"
 
 export const dynamic = "force-dynamic"
@@ -34,6 +36,7 @@ export default async function Home() {
     insiderPicks,
     discoverItems,
     aboutUs,
+    partners,
   ] = await Promise.all([
     getDestinations().catch((): Destination[] => []),
     getActivities().catch((): Activity[] => []),
@@ -41,6 +44,7 @@ export default async function Home() {
     getInsiderPicks().catch((): InsiderPick[] => []),
     getDiscoverItems().catch((): DiscoverItem[] => []),
     getAboutUs().catch((): AboutUsData | null => null),
+    getPartners().catch((): Partner[] => []),
   ])
 
   return (
@@ -48,7 +52,7 @@ export default async function Home() {
       <Navbar />
       <FixedAd />
       <Hero />
-      <Partners />
+      <Partners partners={partners} />
       <AboutUs data={aboutUs} />
       <WhereToGo destinations={destinations} />
       {/* <CallToAction /> */}
