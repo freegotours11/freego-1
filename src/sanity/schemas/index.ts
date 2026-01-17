@@ -4,6 +4,7 @@ import testimonial from "./testimonial";
 import insiderPick from "./insiderPick";
 import discoverItem from "./discoverItem";
 import aboutUs from "./aboutUs";
+import partner from "./partner";
 
 export const schemaTypes = [
   destination,
@@ -12,4 +13,5 @@ export const schemaTypes = [
   insiderPick,
   discoverItem,
   aboutUs,
+  partner,
 ];

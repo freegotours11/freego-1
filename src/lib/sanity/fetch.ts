@@ -6,6 +6,7 @@ import {
   insiderPicksQuery,
   discoverItemsQuery,
   aboutUsQuery,
+  partnersQuery,
 } from "./queries";
 
 // Type definitions
@@ -56,6 +57,13 @@ export interface AboutUsData {
   benefits?: string[];
   insiderImages?: any[];
   contactPhone?: string;
+}
+
+export interface Partner {
+  _id: string;
+  description: string;
+  image: any;
+  order?: number;
 }
 
 // Helper function to safely fetch data
@@ -117,5 +125,14 @@ export async function getAboutUs(): Promise<AboutUsData | null> {
   } catch (error) {
     console.warn("Failed to fetch about us from Sanity:", error);
     return null;
+  }
+}
+
+export async function getPartners(): Promise<Partner[]> {
+  try {
+    return await safeFetch<Partner[]>(partnersQuery);
+  } catch (error) {
+    console.warn("Failed to fetch partners from Sanity:", error);
+    return [];
   }
 }

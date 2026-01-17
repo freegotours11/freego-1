@@ -2,8 +2,21 @@
 
 import { GlowingEffect } from "@/components/ui/glowing-effect"
 import Image from "next/image"
+import { urlFor } from "@/lib/sanity/image"
 
-const partners = [
+interface Partner {
+  _id: string
+  description: string
+  image: any
+  order?: number
+}
+
+interface PartnersProps {
+  partners?: Partner[]
+}
+
+// Fallback data if Sanity is not configured
+const fallbackPartners = [
   {
     id: "1",
     image: "/partners/jata.jpg",
@@ -46,7 +59,15 @@ const partners = [
   },
 ]
 
-export function Partners() {
+export function Partners({ partners }: PartnersProps) {
+  // Use Sanity data if available, otherwise fallback to static data
+  const partnersData = partners && partners.length > 0
+    ? partners.map((partner) => ({
+        id: partner._id,
+        image: partner.image ? urlFor(partner.image).url() : "/partners/jata.jpg",
+        description: partner.description,
+      }))
+    : fallbackPartners
   return (
     <section className="py-20 max-w-7xl mx-auto px-4">
       {/* Section Header */}
@@ -68,7 +89,7 @@ export function Partners() {
           className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2 rounded-lg bg-transparent"
           style={{ overflow: "visible" }}
         >
-          {partners.map((partner) => {
+          {partnersData.map((partner) => {
             // Build border classes dynamically (without hover scale on outer to avoid border clipping)
             const borderClasses = [
               "bg-white rounded-xl md:rounded-3xl border",
