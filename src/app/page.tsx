@@ -9,6 +9,7 @@ import FixedAd from "@/components/landing/fixed-ad"
 import { Partners } from "@/components/landing/partners"
 import { AboutUs } from "@/components/landing/about-us"
 import { CustomerReviews } from "@/components/landing/customer-reviews"
+import Pattern from "@/components/general/pattern"
 import {
   getDestinations,
   getActivities,
@@ -52,8 +53,11 @@ export default async function Home() {
       <Navbar />
       <FixedAd />
       <Hero />
-      <Partners partners={partners} />
-      <AboutUs data={aboutUs} />
+      <div className="bg-[#f0ede8]">
+        <Partners partners={partners} />
+        <AboutUs data={aboutUs} />
+      </div>
+      <Pattern />
       <WhereToGo destinations={destinations} />
       {/* <CallToAction /> */}
       <Discover discoverItems={discoverItems} />

@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 "use client"
 
 import { useState, useEffect } from "react"
@@ -58,13 +59,14 @@ const fallbackLocations = [
 
 export default function WhereToGo({ destinations }: WhereToGoProps) {
   // Use Sanity data if available, otherwise fallback to static data
-  const locations = destinations && destinations.length > 0
-    ? destinations.map((dest) => ({
-        title: dest.title,
-        description: dest.description,
-        image: dest.image ? urlFor(dest.image).url() : "/insider1.png",
-      }))
-    : fallbackLocations
+  const locations =
+    destinations && destinations.length > 0
+      ? destinations.map((dest) => ({
+          title: dest.title,
+          description: dest.description,
+          image: dest.image ? urlFor(dest.image).url() : "/insider1.png",
+        }))
+      : fallbackLocations
   const [carouselApi, setCarouselApi] = useState<CarouselApi>()
   const [canScrollPrev, setCanScrollPrev] = useState(false)
   const [canScrollNext, setCanScrollNext] = useState(false)
@@ -87,7 +89,7 @@ export default function WhereToGo({ destinations }: WhereToGoProps) {
   }, [carouselApi])
 
   return (
-    <section className="py-20 px-4 md:px-8 bg-[var(--brand-cream)]">
+    <section className="py-20 px-4 md:px-8 bg-background">
       <div className="max-w-7xl mx-auto">
         {/* Section Header */}
         <div className="flex flex-col gap-4 mb-16">

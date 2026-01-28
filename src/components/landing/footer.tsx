@@ -1,6 +1,5 @@
 "use client"
 
-import { useState } from "react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Facebook, Instagram, Linkedin, Youtube } from "lucide-react"
@@ -31,8 +30,6 @@ const policiesLinks = [
 ]
 
 export default function Footer() {
-  const [isTravelAdvisor, setIsTravelAdvisor] = useState(false)
-
   return (
     <footer className="bg-black text-white pt-16 md:pt-20">
       <div className="container mx-auto px-4 md:px-6">
@@ -61,55 +58,12 @@ export default function Footer() {
 
             {/* Newsletter Form */}
             <form className="flex flex-col gap-4 max-w-md">
-              {/* Name Fields */}
-              <div className="grid grid-cols-2 gap-4">
-                <Input
-                  type="text"
-                  placeholder="First Name*"
-                  className="bg-transparent border-white/30 text-white placeholder:text-white/50 focus:border-white"
-                />
-                <Input
-                  type="text"
-                  placeholder="Last Name*"
-                  className="bg-transparent border-white/30 text-white placeholder:text-white/50 focus:border-white"
-                />
-              </div>
-
               {/* Email Field */}
               <Input
                 type="email"
-                placeholder="E-mail Address*"
-                className="bg-transparent border-white/30 text-white placeholder:text-white/50 focus:border-white"
+                placeholder="E-mail Address"
+                className="bg-transparent border-white/30 text-white placeholder:text-white/50 focus:ring-0"
               />
-
-              {/* Travel Advisor Toggle */}
-              <div className="flex items-center gap-6 py-2">
-                <span className="text-sm text-white/70 uppercase tracking-wider">
-                  Are you a travel advisor?
-                </span>
-                <div className="flex items-center gap-4">
-                  <label className="flex items-center gap-2 cursor-pointer">
-                    <input
-                      type="radio"
-                      name="travelAdvisor"
-                      checked={isTravelAdvisor}
-                      onChange={() => setIsTravelAdvisor(true)}
-                      className="w-4 h-4 accent-white"
-                    />
-                    <span className="text-sm">YES</span>
-                  </label>
-                  <label className="flex items-center gap-2 cursor-pointer">
-                    <input
-                      type="radio"
-                      name="travelAdvisor"
-                      checked={!isTravelAdvisor}
-                      onChange={() => setIsTravelAdvisor(false)}
-                      className="w-4 h-4 accent-white"
-                    />
-                    <span className="text-sm">NO</span>
-                  </label>
-                </div>
-              </div>
 
               {/* Terms Text */}
               <p className="text-xs text-white/50">

@@ -66,9 +66,9 @@ const cityTemperatures = [
 const getWeatherIcon = (condition: string, scrolled: boolean) => {
   const iconClass = cn(
     "w-3.5 h-3.5 shrink-0 transition-colors",
-    scrolled ? "text-amber-500" : "text-amber-300"
+    scrolled ? "text-amber-500" : "text-amber-300",
   )
-  
+
   switch (condition) {
     case "sunny":
       return <Sun className={iconClass} fill="currentColor" />
@@ -86,10 +86,10 @@ const TemperatureWidget = ({ scrolled }: { scrolled: boolean }) => {
       <PopoverTrigger asChild>
         <button
           className={cn(
-            "flex items-center justify-center w-10 h-10 rounded-lg transition-all duration-300 hover:scale-110",
+            "flex items-center justify-center w-9 h-9 rounded-lg",
             scrolled
               ? "bg-gray-50/80 backdrop-blur-sm border border-gray-200/50 shadow-sm hover:bg-gray-100/80 text-gray-700 hover:text-gray-900"
-              : "bg-white/10 backdrop-blur-sm border border-white/20 hover:bg-white/15 text-white/80 hover:text-white"
+              : "bg-white/10 backdrop-blur-sm border border-white/20 hover:bg-white/15 text-white/80 hover:text-white",
           )}
           aria-label="View weather"
         >
@@ -97,14 +97,16 @@ const TemperatureWidget = ({ scrolled }: { scrolled: boolean }) => {
         </button>
       </PopoverTrigger>
       <PopoverContent
-        className="w-80 p-0 bg-white/95 backdrop-blur-xl border border-gray-200/50 shadow-xl"
+        className="w-80 p-0 bg-white/95 backdrop-blur-xl border border-gray-200/50 shadow-xl z-9999"
         align="end"
         sideOffset={8}
       >
         <div className="p-4">
           <div className="flex items-center gap-2 mb-4 pb-3 border-b border-gray-200">
             <Thermometer className="w-5 h-5 text-amber-500" />
-            <h3 className="font-semibold text-lg text-gray-900">Weather Forecast</h3>
+            <h3 className="font-semibold text-lg text-gray-900">
+              Weather Forecast
+            </h3>
           </div>
           <div className="space-y-3">
             {cityTemperatures.map((city) => (
@@ -117,12 +119,18 @@ const TemperatureWidget = ({ scrolled }: { scrolled: boolean }) => {
                     {getWeatherIcon(city.condition, true)}
                   </div>
                   <div className="flex flex-col">
-                    <span className="font-semibold text-gray-900">{city.name}</span>
-                    <span className="text-xs text-gray-500 capitalize">{city.condition}</span>
+                    <span className="font-semibold text-gray-900">
+                      {city.name}
+                    </span>
+                    <span className="text-xs text-gray-500 capitalize">
+                      {city.condition}
+                    </span>
                   </div>
                 </div>
                 <div className="flex items-baseline gap-1">
-                  <span className="text-2xl font-bold text-gray-900">{city.temp}</span>
+                  <span className="text-2xl font-bold text-gray-900">
+                    {city.temp}
+                  </span>
                   <span className="text-sm text-gray-500">°C</span>
                 </div>
               </div>
@@ -130,7 +138,11 @@ const TemperatureWidget = ({ scrolled }: { scrolled: boolean }) => {
           </div>
           <div className="mt-4 pt-3 border-t border-gray-200">
             <p className="text-xs text-gray-500 text-center">
-              Last updated: {new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+              Last updated:{" "}
+              {new Date().toLocaleTimeString([], {
+                hour: "2-digit",
+                minute: "2-digit",
+              })}
             </p>
           </div>
         </div>
@@ -158,7 +170,7 @@ function MenuItem({
         transition={{ duration: 0.3 }}
         className={cn(
           "cursor-pointer transition-colors",
-          scrolled ? "text-black" : "text-white"
+          scrolled ? "text-black" : "text-white",
         )}
       >
         {item}
@@ -315,7 +327,7 @@ export default function FloatingNav({ className }: { className?: string }) {
         "fixed top-0 left-0 right-0 w-full transition-colors duration-300 md:py-5 py-2 overflow-x-hidden",
         scrolled ? "md:bg-white/60 backdrop-blur-xl" : "bg-transparent",
         mobileOpen ? "z-50" : "z-[5000]",
-        className
+        className,
       )}
     >
       {/* Desktop Navigation */}
@@ -330,7 +342,10 @@ export default function FloatingNav({ className }: { className?: string }) {
             className="h-8 lg:h-12 w-auto"
           />
         </Link>
-        <Menu setActive={setActive} className="flex py-2 flex-1 min-w-0">
+        <Menu
+          setActive={setActive}
+          className="flex py-2 flex-1 items-center justify-center min-w-0"
+        >
           <div className="flex items-center justify-center space-x-2 lg:space-x-4 text-sm lg:text-lg flex-wrap gap-2">
             {tourismNavItems.map((navItem, idx) => (
               <MenuItem
@@ -357,7 +372,7 @@ export default function FloatingNav({ className }: { className?: string }) {
           </div>
         </Menu>
         {/* Temperature Widget */}
-        <div className="shrink-0 hidden lg:block">
+        <div className="shrink-0 hidden lg:block me-2">
           <TemperatureWidget scrolled={scrolled} />
         </div>
         {/* Social Media Icons */}
@@ -368,9 +383,9 @@ export default function FloatingNav({ className }: { className?: string }) {
               href={social.href}
               className={cn(
                 "w-8 h-8 flex items-center justify-center transition-colors duration-300",
-                scrolled 
-                  ? "text-black/70 hover:text-black" 
-                  : "text-white/70 hover:text-white"
+                scrolled
+                  ? "text-black/70 hover:text-black"
+                  : "text-white/70 hover:text-white",
               )}
               aria-label={social.label}
             >
@@ -384,9 +399,9 @@ export default function FloatingNav({ className }: { className?: string }) {
       <div
         className={cn(
           "md:hidden flex items-center justify-between mx-2 sm:mx-4 px-2 sm:px-4 py-2 backdrop-blur-xl rounded-lg shadow-lg max-w-full transition-colors",
-          scrolled 
-            ? "bg-white/60 border border-black/10" 
-            : "bg-transparent border border-white/20"
+          scrolled
+            ? "bg-white/60 border border-black/10"
+            : "bg-transparent border border-white/20",
         )}
       >
         {/* Logo */}
@@ -407,10 +422,12 @@ export default function FloatingNav({ className }: { className?: string }) {
               className="p-2 rounded-xl transition-colors"
               aria-label="Open menu"
             >
-              <MenuIcon className={cn(
-                "w-6 h-6 transition-colors",
-                scrolled ? "text-black/70" : "text-white/50"
-              )} />
+              <MenuIcon
+                className={cn(
+                  "w-6 h-6 transition-colors",
+                  scrolled ? "text-black/70" : "text-white/50",
+                )}
+              />
             </button>
           </SheetTrigger>
           <SheetContent

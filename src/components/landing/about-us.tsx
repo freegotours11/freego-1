@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 "use client"
 
 import Image from "next/image"
@@ -44,17 +45,19 @@ const fallbackBenefits = [
 
 export function AboutUs({ data }: AboutUsProps) {
   // Use Sanity data if available, otherwise fallback to static data
-  const benefits = data?.benefits && data.benefits.length > 0
-    ? data.benefits
-    : fallbackBenefits
+  const benefits =
+    data?.benefits && data.benefits.length > 0
+      ? data.benefits
+      : fallbackBenefits
 
-  const insiderImages = data?.insiderImages && data.insiderImages.length > 0
-    ? data.insiderImages.map((img) => urlFor(img).url())
-    : fallbackInsiderImages
+  const insiderImages =
+    data?.insiderImages && data.insiderImages.length > 0
+      ? data.insiderImages.map((img) => urlFor(img).url())
+      : fallbackInsiderImages
 
   const contactPhone = data?.contactPhone || "+201066109968"
   return (
-    <section className="max-w-7xl mx-auto">
+    <section className="max-w-7xl mx-auto py-20 px-4 md:px-8">
       {/* Two-Column Layout */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-0">
         {/* Left Column - Text Content */}
@@ -81,7 +84,10 @@ export function AboutUs({ data }: AboutUsProps) {
               className="w-full md:w-auto border border-gray-800 rounded-none uppercase tracking-wider font-semibold bg-transparent px-8 py-6 text-sm md:text-base hover:bg-transparent hover:text-foreground transition-colors"
               asChild
             >
-              <a href={`tel:${contactPhone}`} className="inline-flex items-center">
+              <a
+                href={`tel:${contactPhone}`}
+                className="inline-flex items-center"
+              >
                 <Phone className="h-5 w-5 mr-2" />
                 Talk to an Expert Today
               </a>
@@ -90,24 +96,28 @@ export function AboutUs({ data }: AboutUsProps) {
         </div>
 
         {/* Right Column - Image Slider */}
-        <div className="relative min-h-[500px] lg:min-h-0">
+        <div className="relative min-h-[500px] lg:min-h-0 h-full">
           <Carousel
             opts={{
               loop: true,
               align: "start",
             }}
-            className="absolute inset-0 h-full w-full"
+            className="absolute inset-0 h-full w-full flex"
           >
-            <CarouselContent className="h-full ml-0">
+            <CarouselContent className="h-full ml-0 flex-1">
               {insiderImages.map((image, index) => (
-                <CarouselItem key={index} className="h-full pl-0">
-                  <div className="relative h-full w-full">
+                <CarouselItem
+                  key={index}
+                  className="h-full flex items-stretch p-0"
+                >
+                  <div className="relative w-full h-full">
                     <Image
                       src={image}
                       alt={`FreeGo travel experience ${index + 1}`}
-                      fill
+                      width={0}
+                      height={0}
                       sizes="100vw"
-                      className="object-cover"
+                      className="object-cover w-full h-full"
                       priority={index === 0}
                     />
                   </div>

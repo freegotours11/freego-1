@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 "use client"
 
 import { GlowingEffect } from "@/components/ui/glowing-effect"
@@ -61,69 +62,68 @@ const fallbackPartners = [
 
 export function Partners({ partners }: PartnersProps) {
   // Use Sanity data if available, otherwise fallback to static data
-  const partnersData = partners && partners.length > 0
-    ? partners.map((partner) => ({
-        id: partner._id,
-        image: partner.image ? urlFor(partner.image).url() : "/partners/jata.jpg",
-        description: partner.description,
-      }))
-    : fallbackPartners
+  const partnersData =
+    partners && partners.length > 0
+      ? partners.map((partner) => ({
+          id: partner._id,
+          image: partner.image
+            ? urlFor(partner.image).url()
+            : "/partners/jata.jpg",
+          description: partner.description,
+        }))
+      : fallbackPartners
   return (
     <section className="py-20 max-w-7xl mx-auto px-4">
       {/* Section Header */}
-      <div className="px-4 md:px-8 mb-10">
-        <div className="flex flex-col gap-4">
-          <span className="text-sm font-medium uppercase tracking-wider text-muted-foreground">
-            PARTNERS
-          </span>
-          <h2 className="text-3xl font-medium md:text-4xl lg:text-5xl">
-            OUR PARTNERS
-          </h2>
-          <p className="max-w-lg text-muted-foreground">
-            Pick your destination and start your Egypt experience now
-          </p>
-        </div>
+      <div className="flex flex-col gap-4 mb-10">
+        <span className="text-sm font-medium uppercase tracking-wider text-muted-foreground">
+          PARTNERS
+        </span>
+        <h2 className="text-3xl font-medium md:text-4xl lg:text-5xl">
+          OUR PARTNERS
+        </h2>
+        <p className="max-w-lg text-muted-foreground">
+          Pick your destination and start your Egypt experience now
+        </p>
       </div>
-      <div className="rounded-xl p-4 md:p-6">
-        <div
-          className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2 rounded-lg bg-transparent"
-          style={{ overflow: "visible" }}
-        >
-          {partnersData.map((partner) => {
-            // Build border classes dynamically (without hover scale on outer to avoid border clipping)
-            const borderClasses = [
-              "bg-white rounded-xl md:rounded-3xl border",
-              "relative cursor-pointer group rounded-3xl",
-            ]
-              .filter(Boolean)
-              .join(" ")
+      <div
+        className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2 rounded-lg bg-transparent"
+        style={{ overflow: "visible" }}
+      >
+        {partnersData.map((partner) => {
+          // Build border classes dynamically (without hover scale on outer to avoid border clipping)
+          const borderClasses = [
+            "bg-white rounded-xl md:rounded-3xl border",
+            "relative cursor-pointer group rounded-3xl",
+          ]
+            .filter(Boolean)
+            .join(" ")
 
-            return (
+          return (
+            <div
+              key={partner.id}
+              className={borderClasses}
+              style={{ overflow: "visible" }}
+            >
               <div
-                key={partner.id}
-                className={borderClasses}
-                style={{ overflow: "visible" }}
+                className="relative h-full w-full overflow-visible"
+                style={{ isolation: "isolate" }}
               >
-                <div
-                  className="relative h-full w-full overflow-visible"
-                  style={{ isolation: "isolate" }}
-                >
-                  <GridItem
-                    icon={
-                      <Image
-                        src={partner.image}
-                        alt={partner.description}
-                        width={100}
-                        height={100}
-                        className="object-contain"
-                      />
-                    }
-                  />
-                </div>
+                <GridItem
+                  icon={
+                    <Image
+                      src={partner.image}
+                      alt={partner.description}
+                      width={100}
+                      height={100}
+                      className="object-contain"
+                    />
+                  }
+                />
               </div>
-            )
-          })}
-        </div>
+            </div>
+          )
+        })}
       </div>
     </section>
   )
