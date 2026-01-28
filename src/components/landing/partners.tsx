@@ -4,6 +4,7 @@
 import { GlowingEffect } from "@/components/ui/glowing-effect"
 import Image from "next/image"
 import { urlFor } from "@/lib/sanity/image"
+import { ScatteredCirclePatterns } from "@/components/general/scattered-circle-patterns"
 
 interface Partner {
   _id: string
@@ -73,9 +74,10 @@ export function Partners({ partners }: PartnersProps) {
         }))
       : fallbackPartners
   return (
-    <section className="py-20 max-w-7xl mx-auto px-4">
+    <section className="relative py-20 px-4 md:px-8 overflow-visible">
+      <ScatteredCirclePatterns count={2} side="both" opacity={0.5} />
       {/* Section Header */}
-      <div className="flex flex-col gap-4 mb-10">
+      <div className="relative z-20 max-w-7xl mx-auto flex flex-col gap-4 mb-10">
         <span className="text-sm font-medium uppercase tracking-wider text-muted-foreground">
           PARTNERS
         </span>
@@ -87,14 +89,14 @@ export function Partners({ partners }: PartnersProps) {
         </p>
       </div>
       <div
-        className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2 rounded-lg bg-transparent"
+        className="relative z-20 max-w-7xl mx-auto grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2 rounded-lg bg-transparent"
         style={{ overflow: "visible" }}
       >
         {partnersData.map((partner) => {
           // Build border classes dynamically (without hover scale on outer to avoid border clipping)
           const borderClasses = [
-            "bg-white rounded-xl md:rounded-3xl border",
-            "relative cursor-pointer group rounded-3xl",
+            "bg-white border",
+            "relative cursor-pointer group",
           ]
             .filter(Boolean)
             .join(" ")
@@ -103,7 +105,7 @@ export function Partners({ partners }: PartnersProps) {
             <div
               key={partner.id}
               className={borderClasses}
-              style={{ overflow: "visible" }}
+              style={{ overflow: "visible", borderRadius: 0 }}
             >
               <div
                 className="relative h-full w-full overflow-visible"
@@ -136,7 +138,10 @@ interface GridItemProps {
 const GridItem = ({ icon }: GridItemProps) => {
   return (
     <li className="list-none">
-      <div className="relative h-full rounded-2xl p-2 md:rounded-3xl md:p-3">
+      <div
+        className="relative h-full p-2 md:p-3 border-2 border-transparent hover:border-primary transition-all duration-300 ease-in-out"
+        style={{ borderRadius: 0 }}
+      >
         <GlowingEffect
           blur={0}
           borderWidth={3}
@@ -146,7 +151,7 @@ const GridItem = ({ icon }: GridItemProps) => {
           proximity={64}
           inactiveZone={0.01}
         />
-        <div className="relative flex h-full flex-col justify-between gap-6 overflow-hidden rounded-xl p-6 md:p-6">
+        <div className="relative flex h-full flex-col justify-between gap-6 overflow-hidden p-6 md:p-6">
           <div className="relative flex h-full w-full items-center justify-center">
             <div className="transition-all duration-300 ease-in-out group-hover:scale-[1.05]">
               {icon}

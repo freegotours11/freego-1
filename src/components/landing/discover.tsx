@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { Gallery4 } from "@/components/ui/gallery4"
 import { urlFor } from "@/lib/sanity/image"
+import { ScatteredCirclePatterns } from "@/components/general/scattered-circle-patterns"
 
 interface DiscoverItem {
   _id: string
@@ -68,22 +69,26 @@ const fallbackTourismData = [
 
 export default function Discover({ discoverItems }: DiscoverProps) {
   // Use Sanity data if available, otherwise fallback to static data
-  const tourismData = discoverItems && discoverItems.length > 0
-    ? discoverItems.map((item) => ({
-        _id: item._id,
-        title: item.title,
-        description: item.description,
-        href: item.href || "#",
-        image: item.image ? urlFor(item.image).url() : "/insider1.png",
-      }))
-    : fallbackTourismData
+  const tourismData =
+    discoverItems && discoverItems.length > 0
+      ? discoverItems.map((item) => ({
+          _id: item._id,
+          title: item.title,
+          description: item.description,
+          href: item.href || "#",
+          image: item.image ? urlFor(item.image).url() : "/insider1.png",
+        }))
+      : fallbackTourismData
   return (
-    <div>
-      <Gallery4
-        title="HIDDEN GEMS"
-        description="Uncover the most captivating hidden treasures of Aswan and Luxor. From ancient temples to modern marvels, explore the timeless wonders that make these destinations truly extraordinary."
-        items={tourismData}
-      />
+    <div className="relative overflow-visible">
+      <ScatteredCirclePatterns count={3} side="both" opacity={0.5} />
+      <div className="relative z-20">
+        <Gallery4
+          title="HIDDEN GEMS"
+          description="Uncover the most captivating hidden treasures of Aswan and Luxor. From ancient temples to modern marvels, explore the timeless wonders that make these destinations truly extraordinary."
+          items={tourismData}
+        />
+      </div>
     </div>
   )
 }

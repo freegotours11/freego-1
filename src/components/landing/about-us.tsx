@@ -12,6 +12,7 @@ import {
 } from "@/components/ui/carousel"
 import { Phone } from "lucide-react"
 import { urlFor } from "@/lib/sanity/image"
+import { ScatteredCirclePatterns } from "@/components/general/scattered-circle-patterns"
 
 interface AboutUsData {
   benefits?: string[]
@@ -57,9 +58,10 @@ export function AboutUs({ data }: AboutUsProps) {
 
   const contactPhone = data?.contactPhone || "+201066109968"
   return (
-    <section className="max-w-7xl mx-auto py-20 px-4 md:px-8">
+    <section className="relative py-20 px-4 md:px-8 overflow-visible">
+      <ScatteredCirclePatterns count={4} side="both" opacity={0.5} />
       {/* Two-Column Layout */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-0">
+      <div className="relative z-20 max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-4 md:gap-0">
         {/* Left Column - Text Content */}
         <div className="flex flex-col justify-between px-4">
           <div>

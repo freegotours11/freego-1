@@ -1,5 +1,7 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import ExpandOnHover from "@/components/ui/expand-cards"
 import { urlFor } from "@/lib/sanity/image"
+import { ScatteredCirclePatterns } from "@/components/general/scattered-circle-patterns"
 
 interface Activity {
   _id: string
@@ -83,22 +85,26 @@ const fallbackActivities = [
 
 export default function WhatToDo({ activities }: WhatToDoProps) {
   // Use Sanity data if available, otherwise fallback to static data
-  const activitiesData = activities && activities.length > 0
-    ? activities.map((activity) => ({
-        _id: activity._id,
-        title: activity.title,
-        description: activity.description,
-        image: activity.image ? urlFor(activity.image).url() : "/insider1.png",
-        whatsappLink: activity.whatsappLink,
-      }))
-    : fallbackActivities
+  const activitiesData =
+    activities && activities.length > 0
+      ? activities.map((activity) => ({
+          _id: activity._id,
+          title: activity.title,
+          description: activity.description,
+          image: activity.image
+            ? urlFor(activity.image).url()
+            : "/insider1.png",
+          whatsappLink: activity.whatsappLink,
+        }))
+      : fallbackActivities
   return (
-    <section className="py-16 md:py-24 lg:py-32 relative overflow-hidden">
+    <section className="py-12 md:py-24 lg:py-32 relative overflow-visible">
       {/* Heritage Pattern Background */}
-      <div className="absolute inset-0 bg-[var(--brand-peach)]/30" />
-      <div className="absolute inset-0 heritage-pattern opacity-[0.04]" />
+      <div className="absolute inset-0 bg-brand-red/20" />
+      {/* <div className="absolute inset-0 heritage-pattern opacity-[0.04]" /> */}
+      <ScatteredCirclePatterns count={4} side="both" opacity={0.5} />
 
-      <div className="relative z-10">
+      <div className="relative z-20">
         <div className="max-w-7xl mx-auto">
           <div className="mb-6 md:mb-10 lg:mb-16 px-4 md:px-6">
             <div className="flex flex-col gap-3 md:gap-4">

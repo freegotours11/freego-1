@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 "use client"
 
 import { useState, useEffect } from "react"
@@ -10,6 +11,7 @@ import {
   CarouselItem,
 } from "@/components/ui/carousel"
 import { urlFor } from "@/lib/sanity/image"
+import { ScatteredCirclePatterns } from "@/components/general/scattered-circle-patterns"
 
 interface InsiderPick {
   _id: string
@@ -70,13 +72,14 @@ const fallbackItems = [
 
 export default function InsiderPicks({ insiderPicks }: InsiderPicksProps) {
   // Use Sanity data if available, otherwise fallback to static data
-  const items = insiderPicks && insiderPicks.length > 0
-    ? insiderPicks.map((pick) => ({
-        title: pick.title,
-        description: pick.description,
-        image: pick.image ? urlFor(pick.image).url() : "/insider1.png",
-      }))
-    : fallbackItems
+  const items =
+    insiderPicks && insiderPicks.length > 0
+      ? insiderPicks.map((pick) => ({
+          title: pick.title,
+          description: pick.description,
+          image: pick.image ? urlFor(pick.image).url() : "/insider1.png",
+        }))
+      : fallbackItems
   const [carouselApi, setCarouselApi] = useState<CarouselApi>()
   const [canScrollPrev, setCanScrollPrev] = useState(false)
   const [canScrollNext, setCanScrollNext] = useState(false)
@@ -99,8 +102,9 @@ export default function InsiderPicks({ insiderPicks }: InsiderPicksProps) {
   }, [carouselApi])
 
   return (
-    <section className="py-20 px-4 md:px-8 bg-[var(--brand-cream)]">
-      <div className="max-w-7xl mx-auto">
+    <section className="relative py-12 md:py-20 px-4 md:px-8 bg-brand-cream overflow-visible">
+      <ScatteredCirclePatterns count={3} side="both" opacity={0.5} />
+      <div className="relative z-20 max-w-7xl mx-auto">
         {/* Section Header */}
         <div className="flex flex-col gap-4 mb-16">
           <span className="text-sm font-medium uppercase tracking-wider text-muted-foreground">
@@ -152,10 +156,7 @@ export default function InsiderPicks({ insiderPicks }: InsiderPicksProps) {
         {/* Desktop Bento Grid */}
         <div className="hidden md:grid grid-cols-1 md:grid-cols-3 gap-4">
           {items.map((item, i) => (
-            <div
-              key={i}
-              className={i === 3 || i === 6 ? "md:col-span-2" : ""}
-            >
+            <div key={i} className={i === 3 || i === 6 ? "md:col-span-2" : ""}>
               <WobbleCard containerClassName="rounded-lg" className="h-full">
                 <InsiderCard item={item} />
               </WobbleCard>
@@ -199,4 +200,3 @@ function InsiderCard({
     </div>
   )
 }
-

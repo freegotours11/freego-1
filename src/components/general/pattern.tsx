@@ -1,6 +1,13 @@
-export default function Pattern() {
+import { cn } from "@/lib/utils"
+
+export default function Pattern({ rotate = false }: { rotate: boolean }) {
   return (
-    <div className="w-full bg-linear-to-b from-[#f0ede8] to-background overflow-hidden">
+    <div
+      className={cn(
+        "w-full bg-linear-to-b from-brand-red/20 to-background overflow-hidden",
+        rotate ? "rotate-180!" : "rotate-0!",
+      )}
+    >
       <svg
         className="w-full h-auto"
         viewBox="0 0 1824 201"

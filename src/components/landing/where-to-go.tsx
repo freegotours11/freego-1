@@ -11,6 +11,7 @@ import {
   CarouselItem,
 } from "@/components/ui/carousel"
 import { urlFor } from "@/lib/sanity/image"
+import { ScatteredCirclePatterns } from "@/components/general/scattered-circle-patterns"
 
 interface Destination {
   _id: string
@@ -89,8 +90,9 @@ export default function WhereToGo({ destinations }: WhereToGoProps) {
   }, [carouselApi])
 
   return (
-    <section className="py-20 px-4 md:px-8 bg-background">
-      <div className="max-w-7xl mx-auto">
+    <section className="relative py-8 md:py-20 px-4 md:px-8 bg-background overflow-visible">
+      <ScatteredCirclePatterns count={4} side="both" opacity={0.5} />
+      <div className="relative z-20 max-w-7xl mx-auto">
         {/* Section Header */}
         <div className="flex flex-col gap-4 mb-16">
           <span className="text-sm font-medium uppercase tracking-wider text-muted-foreground">

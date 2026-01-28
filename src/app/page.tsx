@@ -53,17 +53,16 @@ export default async function Home() {
       <Navbar />
       <FixedAd />
       <Hero />
-      <div className="bg-[#f0ede8]">
+      <div className="bg-brand-red/20">
         <Partners partners={partners} />
         <AboutUs data={aboutUs} />
       </div>
-      <Pattern />
+      <Pattern rotate={false} />
       <WhereToGo destinations={destinations} />
-      {/* <CallToAction /> */}
       <Discover discoverItems={discoverItems} />
+      <Pattern rotate={true} />
       <WhatToDo activities={activities} />
       <InsiderPicks insiderPicks={insiderPicks} />
-      {/* <Banner /> */}
       <CustomerReviews testimonials={testimonials} />
       <Footer />
     </div>

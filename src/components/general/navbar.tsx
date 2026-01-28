@@ -89,7 +89,7 @@ const TemperatureWidget = ({ scrolled }: { scrolled: boolean }) => {
             "flex items-center justify-center w-9 h-9 rounded-lg",
             scrolled
               ? "bg-gray-50/80 backdrop-blur-sm border border-gray-200/50 shadow-sm hover:bg-gray-100/80 text-gray-700 hover:text-gray-900"
-              : "bg-white/10 backdrop-blur-sm border border-white/20 hover:bg-white/15 text-white/80 hover:text-white",
+              : "bg-brand-red/30 backdrop-blur-sm border border-white/20 hover:bg-brand-red/40 text-white/80 hover:text-white",
           )}
           aria-label="View weather"
         >
@@ -216,7 +216,7 @@ function Menu({
     <nav
       className={
         className ||
-        "relative rounded-full border border-transparent bg-white shadow-input flex justify-center space-x-4 px-8 py-6"
+        "relative rounded-full border border-transparent bg-brand-red/30 shadow-input flex justify-center space-x-4 px-8 py-6"
       }
     >
       {children}
@@ -325,7 +325,7 @@ export default function FloatingNav({ className }: { className?: string }) {
     <div
       className={cn(
         "fixed top-0 left-0 right-0 w-full transition-colors duration-300 md:py-5 py-2 overflow-x-hidden",
-        scrolled ? "md:bg-white/60 backdrop-blur-xl" : "bg-transparent",
+        scrolled ? "md:bg-brand-red/20 backdrop-blur-xl" : "bg-transparent",
         mobileOpen ? "z-50" : "z-[5000]",
         className,
       )}
@@ -398,10 +398,7 @@ export default function FloatingNav({ className }: { className?: string }) {
       {/* Mobile Navigation */}
       <div
         className={cn(
-          "md:hidden flex items-center justify-between mx-2 sm:mx-4 px-2 sm:px-4 py-2 backdrop-blur-xl rounded-lg shadow-lg max-w-full transition-colors",
-          scrolled
-            ? "bg-white/60 border border-black/10"
-            : "bg-transparent border border-white/20",
+          "md:hidden flex items-center justify-between mx-2 sm:mx-4 px-2 sm:px-4 py-2 transition-colors",
         )}
       >
         {/* Logo */}
