@@ -75,7 +75,7 @@ export function Partners({ partners }: PartnersProps) {
           id: partner._id,
           image: partner.image
             ? urlFor(partner.image).url()
-            : "/partners/jata.jpg",
+            : "/partners/jata.png",
           description: partner.description,
           className: "h-12 md:h-20 w-auto",
         }))

@@ -30,13 +30,13 @@ const Logos3 = ({
   logos = [
     {
       id: "1",
-      image: "/partners/jata.jpg",
+      image: "/partners/jata.png",
       description: "JATA",
       className: "h-12 md:h-20 w-auto",
     },
     {
       id: "2",
-      image: "/partners/nta.jpg",
+      image: "/partners/nta.png",
       description: "NTA",
       className: "h-12 md:h-20 w-auto",
     },
@@ -54,7 +54,7 @@ const Logos3 = ({
     },
     {
       id: "5",
-      image: "/partners/ustora.jpg",
+      image: "/partners/ustora.png",
       description: "Ustora",
       className: "h-12 md:h-20 w-auto",
     },
