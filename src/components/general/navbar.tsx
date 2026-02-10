@@ -12,10 +12,6 @@ import Image from "next/image"
 import Link from "next/link"
 import {
   Menu as MenuIcon,
-  Facebook,
-  Twitter,
-  Instagram,
-  Linkedin,
   Thermometer,
   Sun,
   Cloud,
@@ -33,12 +29,6 @@ import {
   AccordionTrigger,
   AccordionContent,
 } from "@/components/ui/accordion"
-import {
-  Popover,
-  PopoverTrigger,
-  PopoverContent,
-} from "@/components/ui/popover"
-
 const transition = {
   type: "spring",
   mass: 0.5,
@@ -48,13 +38,6 @@ const transition = {
   restSpeed: 0.001,
 }
 
-const socialLinks = [
-  { icon: Facebook, label: "Facebook", href: "#" },
-  { icon: Twitter, label: "Twitter", href: "#" },
-  { icon: Instagram, label: "Instagram", href: "#" },
-  { icon: Linkedin, label: "LinkedIn", href: "#" },
-]
-
 // Temperature data for cities
 const cityTemperatures = [
   { name: "Aswan", temp: 32, condition: "sunny" },
@@ -62,13 +45,14 @@ const cityTemperatures = [
   { name: "Luxor", temp: 35, condition: "sunny" },
 ]
 
-// Get weather icon based on condition
+// Get weather icon based on condition (inline display)
 const getWeatherIcon = (condition: string, scrolled: boolean) => {
   const iconClass = cn(
-    "w-3.5 h-3.5 shrink-0 transition-colors",
-    scrolled ? "text-amber-500" : "text-amber-300",
+    "w-5 h-5 shrink-0 transition-colors",
+    scrolled
+      ? "text-cyan-500 drop-shadow-[0_0_6px_rgba(6,182,212,0.5)]"
+      : "text-cyan-300 drop-shadow-[0_0_8px_rgba(103,232,249,0.6)]",
   )
-
   switch (condition) {
     case "sunny":
       return <Sun className={iconClass} fill="currentColor" />
@@ -79,75 +63,24 @@ const getWeatherIcon = (condition: string, scrolled: boolean) => {
   }
 }
 
-// Temperature Widget Component
+// Inline weather display (temperature + icon, no popover)
 const TemperatureWidget = ({ scrolled }: { scrolled: boolean }) => {
+  const current = cityTemperatures[0]
   return (
-    <Popover>
-      <PopoverTrigger asChild>
-        <button
-          className={cn(
-            "flex items-center justify-center w-9 h-9 rounded-lg",
-            scrolled
-              ? "bg-gray-50/80 backdrop-blur-sm border border-gray-200/50 shadow-sm hover:bg-gray-100/80 text-gray-700 hover:text-gray-900"
-              : "bg-brand-red/30 backdrop-blur-sm border border-white/20 hover:bg-brand-red/40 text-white/80 hover:text-white",
-          )}
-          aria-label="View weather"
-        >
-          <Thermometer className="w-5 h-5" />
-        </button>
-      </PopoverTrigger>
-      <PopoverContent
-        className="w-80 p-0 bg-white/95 backdrop-blur-xl border border-gray-200/50 shadow-xl z-9999"
-        align="end"
-        sideOffset={8}
-      >
-        <div className="p-4">
-          <div className="flex items-center gap-2 mb-4 pb-3 border-b border-gray-200">
-            <Thermometer className="w-5 h-5 text-amber-500" />
-            <h3 className="font-semibold text-lg text-gray-900">
-              Weather Forecast
-            </h3>
-          </div>
-          <div className="space-y-3">
-            {cityTemperatures.map((city) => (
-              <div
-                key={city.name}
-                className="flex items-center justify-between p-3 rounded-lg bg-gray-50/50 hover:bg-gray-100/50 transition-colors"
-              >
-                <div className="flex items-center gap-3">
-                  <div className="flex items-center justify-center w-10 h-10 rounded-lg bg-white shadow-sm">
-                    {getWeatherIcon(city.condition, true)}
-                  </div>
-                  <div className="flex flex-col">
-                    <span className="font-semibold text-gray-900">
-                      {city.name}
-                    </span>
-                    <span className="text-xs text-gray-500 capitalize">
-                      {city.condition}
-                    </span>
-                  </div>
-                </div>
-                <div className="flex items-baseline gap-1">
-                  <span className="text-2xl font-bold text-gray-900">
-                    {city.temp}
-                  </span>
-                  <span className="text-sm text-gray-500">°C</span>
-                </div>
-              </div>
-            ))}
-          </div>
-          <div className="mt-4 pt-3 border-t border-gray-200">
-            <p className="text-xs text-gray-500 text-center">
-              Last updated:{" "}
-              {new Date().toLocaleTimeString([], {
-                hour: "2-digit",
-                minute: "2-digit",
-              })}
-            </p>
-          </div>
-        </div>
-      </PopoverContent>
-    </Popover>
+    <div
+      className={cn(
+        "flex items-center gap-2 shrink-0",
+        scrolled
+          ? "text-cyan-600 [text-shadow:0_0_8px_rgba(6,182,212,0.4)]"
+          : "text-cyan-300 [text-shadow:0_0_10px_rgba(103,232,249,0.5)]",
+      )}
+      aria-label={`Weather: ${current.temp}°C, ${current.condition}`}
+    >
+      <span className="text-lg font-semibold tabular-nums">
+        {current.temp}°C
+      </span>
+      {getWeatherIcon(current.condition, scrolled)}
+    </div>
   )
 }
 
@@ -371,27 +304,9 @@ export default function FloatingNav({ className }: { className?: string }) {
             ))}
           </div>
         </Menu>
-        {/* Temperature Widget */}
-        <div className="shrink-0 hidden lg:block me-2">
+        {/* Inline weather display */}
+        <div className="shrink-0 hidden lg:flex items-center me-2">
           <TemperatureWidget scrolled={scrolled} />
-        </div>
-        {/* Social Media Icons */}
-        <div className="flex gap-2 shrink-0">
-          {socialLinks.map((social) => (
-            <a
-              key={social.label}
-              href={social.href}
-              className={cn(
-                "w-8 h-8 flex items-center justify-center transition-colors duration-300",
-                scrolled
-                  ? "text-black/70 hover:text-black"
-                  : "text-white/70 hover:text-white",
-              )}
-              aria-label={social.label}
-            >
-              <social.icon className="w-4 h-4" />
-            </a>
-          ))}
         </div>
       </div>
 
@@ -478,21 +393,6 @@ export default function FloatingNav({ className }: { className?: string }) {
                 </Accordion>
               </div>
 
-              {/* Mobile Social Media Icons */}
-              <div className="p-4 border-t border-white/10">
-                <div className="flex justify-center gap-4">
-                  {socialLinks.map((social) => (
-                    <a
-                      key={social.label}
-                      href={social.href}
-                      className="w-8 h-8 flex items-center justify-center text-white/70 hover:text-white transition-colors duration-300"
-                      aria-label={social.label}
-                    >
-                      <social.icon className="w-4 h-4" />
-                    </a>
-                  ))}
-                </div>
-              </div>
             </div>
           </SheetContent>
         </Sheet>

@@ -2,7 +2,7 @@
 
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
-import { Facebook, Instagram, Linkedin, Youtube } from "lucide-react"
+import { Facebook, Instagram } from "lucide-react"
 import Image from "next/image"
 
 const companyLinks = [
@@ -88,15 +88,8 @@ export default function Footer() {
               </Button>
             </form>
 
-            {/* Social Media Icons */}
+            {/* Social Media Icons - Facebook & Instagram only */}
             <div className="flex items-center gap-4 pt-4">
-              <a
-                href="#"
-                className="text-white/70 hover:text-white transition-colors"
-                aria-label="Instagram"
-              >
-                <Instagram className="h-5 w-5" />
-              </a>
               <a
                 href="#"
                 className="text-white/70 hover:text-white transition-colors"
@@ -107,16 +100,9 @@ export default function Footer() {
               <a
                 href="#"
                 className="text-white/70 hover:text-white transition-colors"
-                aria-label="YouTube"
+                aria-label="Instagram"
               >
-                <Youtube className="h-5 w-5" />
-              </a>
-              <a
-                href="#"
-                className="text-white/70 hover:text-white transition-colors"
-                aria-label="LinkedIn"
-              >
-                <Linkedin className="h-5 w-5" />
+                <Instagram className="h-5 w-5" />
               </a>
             </div>
           </div>
