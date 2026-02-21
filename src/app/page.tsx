@@ -15,14 +15,14 @@ import {
   getActivities,
   getTestimonials,
   getInsiderPicks,
-  getDiscoverItems,
+  getPackages,
   getAboutUs,
   getPartners,
   type Destination,
   type Activity,
   type Testimonial,
   type InsiderPick,
-  type DiscoverItem,
+  type Package,
   type AboutUsData,
   type Partner,
 } from "@/lib/sanity/fetch"
@@ -35,7 +35,7 @@ export default async function Home() {
     activities,
     testimonials,
     insiderPicks,
-    discoverItems,
+    packages,
     aboutUs,
     partners,
   ] = await Promise.all([
@@ -43,7 +43,7 @@ export default async function Home() {
     getActivities().catch((): Activity[] => []),
     getTestimonials().catch((): Testimonial[] => []),
     getInsiderPicks().catch((): InsiderPick[] => []),
-    getDiscoverItems().catch((): DiscoverItem[] => []),
+    getPackages().catch((): Package[] => []),
     getAboutUs().catch((): AboutUsData | null => null),
     getPartners().catch((): Partner[] => []),
   ])
@@ -59,7 +59,7 @@ export default async function Home() {
       </div>
       <Pattern rotate={false} />
       <WhereToGo destinations={destinations} />
-      <Discover discoverItems={discoverItems} />
+      <Discover packages={packages} />
       <Pattern rotate={true} />
       <WhatToDo activities={activities} />
       <InsiderPicks insiderPicks={insiderPicks} />

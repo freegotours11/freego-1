@@ -3,6 +3,7 @@
 
 import { useState, useEffect } from "react"
 import Image from "next/image"
+import Link from "next/link"
 import { WobbleCard } from "@/components/ui/wobble-card"
 import {
   Carousel,
@@ -18,6 +19,7 @@ interface Destination {
   title: string
   description: string
   image: any
+  slug?: { current: string }
 }
 
 interface WhereToGoProps {
@@ -31,41 +33,48 @@ const fallbackLocations = [
     description:
       "Wherever you want to go, whatever you want to do – our experts will craft the adventure of your dreams.",
     image: "/insider1.png",
+    slug: undefined,
   },
   {
     title: "Small Group Journeys",
     description:
       "Our guided itineraries bring together likeminded travellers seeking shared experiences.",
     image: "/insider2.png",
+    slug: undefined,
   },
   {
     title: "Safari",
     description:
       "As the original pioneer of the luxury safari, our wildlife adventures remain the most exhilarating in Africa.",
     image: "/deserts-and-oaises.png",
+    slug: undefined,
   },
   {
     title: "Cruises",
     description:
       "From edge-of-the-map Expedition Cruises to enlightening voyages on the world's great rivers – always in five-star luxury.",
     image: "/insider3.png",
+    slug: undefined,
   },
   {
     title: "Private Jet",
     description:
       "This is the ultimate way to travel – hopping between wonders with an unrivaled sense of freedom.",
     image: "/insider4.png",
+    slug: undefined,
   },
 ]
 
 export default function WhereToGo({ destinations }: WhereToGoProps) {
   // Use Sanity data if available, otherwise fallback to static data
+  console.log("destinations", destinations)
   const locations =
     destinations && destinations.length > 0
       ? destinations.map((dest) => ({
           title: dest.title,
           description: dest.description,
           image: dest.image ? urlFor(dest.image).url() : "/insider1.png",
+          slug: dest.slug?.current,
         }))
       : fallbackLocations
   const [carouselApi, setCarouselApi] = useState<CarouselApi>()
@@ -178,12 +187,19 @@ function LocationCard({
   location,
   isLarge = false,
 }: {
-  location: { title: string; description: string; image: string | any }
+  location: {
+    title: string
+    description: string
+    image: string | any
+    slug?: string
+  }
   isLarge?: boolean
 }) {
-  return (
-    <div
-      className={`relative group cursor-pointer overflow-hidden w-full ${
+  console.log("location", location)
+  const inner = (
+    <Link
+      href={`/destinations/${location.slug}`}
+      className={`relative block group cursor-pointer overflow-hidden w-full ${
         isLarge ? "h-80 md:h-96" : "h-72 md:h-80"
       }`}
     >
@@ -197,7 +213,7 @@ function LocationCard({
       />
 
       {/* Dark Overlay */}
-      <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-black/30" />
+      <div className="absolute inset-0 bg-linear-to-t from-black/70 via-black/20 to-black/30" />
 
       {/* Content */}
       <div className="absolute inset-0 flex flex-col justify-between p-6 md:p-8">
@@ -211,6 +227,12 @@ function LocationCard({
           {location.description}
         </p>
       </div>
-    </div>
+    </Link>
   )
+
+  if (location.slug) {
+    return <Link href={`/destinations/${location.slug}`}>{inner}</Link>
+  }
+
+  return inner
 }

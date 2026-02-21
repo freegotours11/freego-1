@@ -10,7 +10,7 @@ import {
   CarouselPrevious,
   CarouselNext,
 } from "@/components/ui/carousel"
-import { Phone } from "lucide-react"
+import { MessageCircle, Phone } from "lucide-react"
 import { urlFor } from "@/lib/sanity/image"
 import { ScatteredCirclePatterns } from "@/components/general/scattered-circle-patterns"
 
@@ -87,11 +87,13 @@ export function AboutUs({ data }: AboutUsProps) {
               asChild
             >
               <a
-                href={`tel:${contactPhone}`}
+                href={`https://wa.me/${contactPhone}`}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex items-center"
               >
-                <Phone className="h-5 w-5 mr-2" />
-                Talk to an Expert Today
+                <MessageCircle className="h-5 w-5 mr-2" />
+                Plan Your Trip
               </a>
             </Button>
           </div>

@@ -41,14 +41,12 @@ const slides = [
 const services = [
   {
     title: "Travel Packages",
-    subtitle:
-      "Carefully designed journeys across Egypt's most iconic regions.",
+    subtitle: "Carefully designed journeys across Egypt's most iconic regions.",
     icon: Package,
   },
   {
     title: "Day Tours & Excursions",
-    subtitle:
-      "Flexible cultural and nature-based experiences.",
+    subtitle: "Flexible cultural and nature-based experiences.",
     icon: Compass,
   },
   {
@@ -89,7 +87,7 @@ export default function Hero() {
           key={i}
           className={cn(
             "absolute inset-0 transition-opacity duration-1000 ease-in-out",
-            i === current ? "opacity-100 z-10" : "opacity-0 z-0"
+            i === current ? "opacity-100 z-10" : "opacity-0 z-0",
           )}
         >
           <div
@@ -102,9 +100,9 @@ export default function Hero() {
       ))}
 
       {/* Static hero content overlay */}
-      <div className="absolute inset-0 z-20 flex items-end justify-start pb-44 px-4 pointer-events-none max-w-7xl mx-auto">
-        <div className="pointer-events-auto space-y-4 md:space-y-6 max-w-4xl">
-          <h1 className="text-white text-4xl md:text-6xl lg:text-7xl font-bold tracking-wider drop-shadow-2xl">
+      <div className="absolute inset-0 z-20 flex items-end justify-start pb-44 px-4 pointer-events-none max-w-7xl mx-auto w-full">
+        <div className="pointer-events-auto space-y-4 md:space-y-6 w-full">
+          <h1 className="text-white text-4xl md:text-6xl lg:text-7xl font-bold tracking-wider drop-shadow-2xl max-w-4xl">
             Discover Egypt, Thoughtfully Curated
           </h1>
           <p className="text-white/95 text-base md:text-lg drop-shadow-lg max-w-2xl">
@@ -112,43 +110,44 @@ export default function Hero() {
             Tours creates meaningful travel experiences shaped by local
             knowledge and delivered with care.
           </p>
-          <div className="flex flex-wrap gap-3 mt-6">
-            <Button
-              variant="ghost"
-              className="p-6 rounded-none text-white font-semibold text-sm md:text-lg border border-gray-300 hover:bg-transparent hover:text-white"
-              aria-label="Discover Egypt"
-            >
-              Discover Egypt
-            </Button>
-            <Button
-              variant="ghost"
-              className="p-6 rounded-none text-white font-semibold text-sm md:text-lg border border-gray-300 hover:bg-transparent hover:text-white"
-              aria-label="Plan Your Trip"
-            >
-              Plan Your Trip
-            </Button>
+          <div className="flex flex-wrap items-center justify-between gap-3 mt-6 w-full">
+            <div className="flex flex-wrap gap-3">
+              <Button
+                variant="ghost"
+                className="p-6 rounded-none text-white font-semibold text-sm md:text-lg border border-gray-300 hover:bg-transparent hover:text-white"
+                aria-label="Discover Egypt"
+              >
+                Discover Egypt
+              </Button>
+              <Button
+                variant="ghost"
+                className="p-6 rounded-none text-white font-semibold text-sm md:text-lg border border-gray-300 hover:bg-transparent hover:text-white"
+                aria-label="Plan Your Trip"
+              >
+                Plan Your Trip
+              </Button>
+            </div>
+            <div className="flex items-center gap-3">
+              <button
+                className="bg-[var(--brand-peach)]/30 backdrop-blur-sm rounded-2xl p-2 md:p-3 transition-all duration-200 text-white focus:outline-none focus:ring-2 focus:ring-[var(--brand-peach)]/50"
+                onClick={prevSlide}
+                aria-label="Previous slide"
+              >
+                <ChevronLeft className="w-5 h-5 md:w-6 md:h-6" />
+              </button>
+              <button
+                className="bg-[var(--brand-peach)]/30 backdrop-blur-sm rounded-2xl p-2 md:p-3 transition-all duration-200 text-white focus:outline-none focus:ring-2 focus:ring-[var(--brand-peach)]/50"
+                onClick={nextSlide}
+                aria-label="Next slide"
+              >
+                <ChevronRight className="w-5 h-5 md:w-6 md:h-6" />
+              </button>
+            </div>
           </div>
         </div>
       </div>
-
-      {/* Navigation Controls - left */}
-      <button
-        className="absolute left-4 md:left-6 top-1/2 -translate-y-1/2 z-20 bg-[var(--brand-peach)]/30 backdrop-blur-sm rounded-2xl p-2 md:p-3 transition-all duration-200 text-white focus:outline-none focus:ring-2 focus:ring-[var(--brand-peach)]/50"
-        onClick={prevSlide}
-        aria-label="Previous slide"
-      >
-        <ChevronLeft className="w-5 h-5 md:w-6 md:h-6" />
-      </button>
-      {/* Navigation Controls - right */}
-      <button
-        className="absolute right-4 md:right-6 top-1/2 -translate-y-1/2 z-20 bg-[var(--brand-peach)]/30 backdrop-blur-sm rounded-2xl p-2 md:p-3 transition-all duration-200 text-white focus:outline-none focus:ring-2 focus:ring-[var(--brand-peach)]/50"
-        onClick={nextSlide}
-        aria-label="Next slide"
-      >
-        <ChevronRight className="w-5 h-5 md:w-6 md:h-6" />
-      </button>
       {/* Quick Access Services */}
-      <div className="absolute bottom-0 left-0 right-0 z-[15] px-2 sm:px-4 md:px-8 py-3 md:py-4 lg:py-6">
+      <div className="absolute bottom-0 left-0 right-0 z-15 px-2 sm:px-4 md:px-8 py-3 md:py-4 lg:py-6">
         <div className="max-w-7xl mx-auto relative">
           <Carousel
             opts={{
@@ -178,7 +177,7 @@ export default function Hero() {
                           "relative w-9 h-9 sm:w-10 sm:h-10 md:w-12 md:h-12 rounded-full flex items-center justify-center flex-shrink-0 transition-all duration-500 ease-in-out",
                           isActive
                             ? "bg-[var(--brand-green)]"
-                            : "bg-transparent border-2 border-white"
+                            : "bg-transparent border-2 border-white",
                         )}
                         style={{
                           perspective: "1000px",

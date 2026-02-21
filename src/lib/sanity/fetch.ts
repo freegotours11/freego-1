@@ -8,15 +8,44 @@ import {
   discoverItemsQuery,
   aboutUsQuery,
   partnersQuery,
+  categoriesQuery,
+  packagesQuery,
+  packagesByDestinationQuery,
+  packageBySlugQuery,
+  bestSellerPackagesQuery,
+  destinationBySlugQuery,
 } from "./queries";
 
 // Type definitions
 export interface Destination {
   _id: string;
   title: string;
+  slug?: { current: string };
   description: string;
   image: any;
   order?: number;
+}
+
+export interface Category {
+  _id: string;
+  title: string;
+  slug: { current: string };
+  order?: number;
+}
+
+export interface Package {
+  _id: string;
+  title: string;
+  slug: { current: string };
+  description?: string;
+  image: any;
+  price?: string;
+  duration?: string;
+  departure?: string;
+  isBestSeller?: boolean;
+  order?: number;
+  destination?: { _id: string; title: string; slug: { current: string } };
+  category?: { _id: string; title: string; slug: { current: string } };
 }
 
 export interface Activity {
@@ -135,5 +164,62 @@ export async function getPartners(): Promise<Partner[]> {
   } catch (error) {
     console.warn("Failed to fetch partners from Sanity:", error);
     return [];
+  }
+}
+
+export async function getCategories(): Promise<Category[]> {
+  try {
+    return await safeFetch<Category[]>(categoriesQuery);
+  } catch (error) {
+    console.warn("Failed to fetch categories from Sanity:", error);
+    return [];
+  }
+}
+
+export async function getPackages(): Promise<Package[]> {
+  try {
+    return await safeFetch<Package[]>(packagesQuery);
+  } catch (error) {
+    console.warn("Failed to fetch packages from Sanity:", error);
+    return [];
+  }
+}
+
+export async function getPackagesByDestination(slug: string): Promise<Package[]> {
+  try {
+    if (!client) throw new Error("Sanity client not configured.");
+    return await client.fetch<Package[]>(packagesByDestinationQuery, { slug });
+  } catch (error) {
+    console.warn("Failed to fetch packages by destination from Sanity:", error);
+    return [];
+  }
+}
+
+export async function getPackageBySlug(slug: string): Promise<Package | null> {
+  try {
+    if (!client) throw new Error("Sanity client not configured.");
+    return await client.fetch<Package | null>(packageBySlugQuery, { slug });
+  } catch (error) {
+    console.warn("Failed to fetch package by slug from Sanity:", error);
+    return null;
+  }
+}
+
+export async function getBestSellerPackages(): Promise<Package[]> {
+  try {
+    return await safeFetch<Package[]>(bestSellerPackagesQuery);
+  } catch (error) {
+    console.warn("Failed to fetch best seller packages from Sanity:", error);
+    return [];
+  }
+}
+
+export async function getDestinationBySlug(slug: string): Promise<Destination | null> {
+  try {
+    if (!client) throw new Error("Sanity client not configured.");
+    return await client.fetch<Destination | null>(destinationBySlugQuery, { slug });
+  } catch (error) {
+    console.warn("Failed to fetch destination by slug from Sanity:", error);
+    return null;
   }
 }

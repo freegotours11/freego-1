@@ -6,7 +6,8 @@ export const destinationsQuery = groq`*[_type == "destination"] | order(order as
   title,
   description,
   image,
-  order
+  order,
+  slug
 }`;
 
 // Activity queries
@@ -61,4 +62,76 @@ export const partnersQuery = groq`*[_type == "partner"] | order(order asc) {
   description,
   image,
   order
+}`;
+
+// Category queries
+export const categoriesQuery = groq`*[_type == "category"] | order(order asc) {
+  _id,
+  title,
+  slug,
+  order
+}`;
+
+// Package queries
+export const packagesQuery = groq`*[_type == "package"] | order(order asc) {
+  _id,
+  title,
+  slug,
+  description,
+  image,
+  price,
+  duration,
+  departure,
+  isBestSeller,
+  destination->{ _id, title, slug },
+  category->{ _id, title, slug }
+}`;
+
+export const packagesByDestinationQuery = groq`*[_type == "package" && destination->slug.current == $slug] | order(order asc) {
+  _id,
+  title,
+  slug,
+  description,
+  image,
+  price,
+  duration,
+  departure,
+  isBestSeller,
+  destination->{ _id, title, slug },
+  category->{ _id, title, slug }
+}`;
+
+export const packageBySlugQuery = groq`*[_type == "package" && slug.current == $slug][0] {
+  _id,
+  title,
+  slug,
+  description,
+  image,
+  price,
+  duration,
+  departure,
+  isBestSeller,
+  destination->{ _id, title, slug },
+  category->{ _id, title, slug }
+}`;
+
+export const bestSellerPackagesQuery = groq`*[_type == "package" && isBestSeller == true] | order(order asc) {
+  _id,
+  title,
+  slug,
+  image,
+  duration,
+  departure,
+  destination->{ title, slug },
+  category->{ title }
+}`;
+
+export const destinationBySlugQuery = groq`*[_type == "destination" && slug.current == $slug][0] {
+  _id,
+  title,
+  slug,
+  description,
+  image,
+  order,
+  slug
 }`;

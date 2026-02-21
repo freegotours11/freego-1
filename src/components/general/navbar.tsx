@@ -10,13 +10,7 @@ import { cn } from "@/lib/utils"
 import { tourismNavItems } from "@/data"
 import Image from "next/image"
 import Link from "next/link"
-import {
-  Menu as MenuIcon,
-  Thermometer,
-  Sun,
-  Cloud,
-  Globe,
-} from "lucide-react"
+import { Menu as MenuIcon, Thermometer, Sun, Cloud, Globe } from "lucide-react"
 import {
   Sheet,
   SheetTrigger,
@@ -24,6 +18,11 @@ import {
   SheetHeader,
   SheetTitle,
 } from "@/components/ui/sheet"
+import {
+  Popover,
+  PopoverTrigger,
+  PopoverContent,
+} from "@/components/ui/popover"
 import {
   Accordion,
   AccordionItem,
@@ -52,10 +51,7 @@ const getWeatherIcon = (condition: string) => {
   switch (condition) {
     case "sunny":
       return (
-        <Sun
-          className={cn(baseClass, "text-yellow-400")}
-          fill="currentColor"
-        />
+        <Sun className={cn(baseClass, "text-yellow-400")} fill="currentColor" />
       )
     case "cloudy":
       return <Cloud className={cn(baseClass, "text-white")} />
@@ -81,16 +77,54 @@ const TemperatureWidget = ({ scrolled }: { scrolled: boolean }) => {
   )
 }
 
-// Language badge: translucent capsule with Language and globe
-const LanguageBadge = () => (
-  <div
-    className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 backdrop-blur-sm border border-white/40 text-white text-sm font-medium shrink-0"
-    aria-label="Language"
-  >
-    <span>Language</span>
-    <Globe className="w-4 h-4 shrink-0" />
-  </div>
-)
+const LANGUAGES = [
+  { value: "en", label: "English" },
+  { value: "ar", label: "العربية" },
+] as const
+
+type LanguageCode = (typeof LANGUAGES)[number]["value"]
+
+// Language selector: popover trigger styled like the original badge, opens English / Arabic
+function LanguageBadge() {
+  const [lang, setLang] = useState<LanguageCode>("en")
+  const [open, setOpen] = useState(false)
+
+  return (
+    <Popover open={open} onOpenChange={setOpen}>
+      <PopoverTrigger
+        aria-label="Select language"
+        className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 backdrop-blur-sm border border-white/40 text-white text-sm font-medium shrink-0 hover:bg-white/15 transition-colors outline-none focus-visible:ring-2 focus-visible:ring-white/50"
+      >
+        <span>{lang === "en" ? "EN" : "AR"}</span>
+        <Globe className="w-4 h-4 shrink-0" />
+      </PopoverTrigger>
+      <PopoverContent
+        align="end"
+        sideOffset={8}
+        className="z-[5010] w-40 p-1 rounded-xl border border-border bg-popover shadow-lg"
+      >
+        {LANGUAGES.map((option) => (
+          <button
+            key={option.value}
+            type="button"
+            onClick={() => {
+              setLang(option.value)
+              setOpen(false)
+            }}
+            className={cn(
+              "flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium transition-colors text-left",
+              lang === option.value
+                ? "bg-accent text-accent-foreground"
+                : "text-popover-foreground hover:bg-accent/50",
+            )}
+          >
+            {option.label}
+          </button>
+        ))}
+      </PopoverContent>
+    </Popover>
+  )
+}
 
 function MenuItem({
   setActive,
@@ -98,12 +132,14 @@ function MenuItem({
   item,
   children,
   scrolled,
+  dark,
 }: {
   setActive: (item: string) => void
   active: string | null
   item: string
   children?: React.ReactNode
   scrolled?: boolean
+  dark?: boolean
 }) {
   return (
     <div className="relative ">
@@ -111,7 +147,7 @@ function MenuItem({
         transition={{ duration: 0.3 }}
         className={cn(
           "cursor-pointer transition-colors",
-          scrolled ? "text-black" : "text-white",
+          dark ? "text-white" : scrolled ? "text-black" : "text-white",
         )}
       >
         {item}
@@ -249,8 +285,15 @@ const MobileProductItem = ({
   )
 }
 
-export default function FloatingNav({ className }: { className?: string }) {
+export default function FloatingNav({
+  className,
+  variant = "default",
+}: {
+  className?: string
+  variant?: "default" | "dark"
+}) {
   const { scrollY } = useScroll()
+  const dark = variant === "dark"
 
   const [scrolled, setScrolled] = useState(false)
   const [active, setActive] = useState<string | null>(null)
@@ -266,7 +309,11 @@ export default function FloatingNav({ className }: { className?: string }) {
     <div
       className={cn(
         "fixed top-0 left-0 right-0 w-full transition-colors duration-300 md:py-5 py-2 overflow-x-hidden",
-        scrolled ? "md:bg-brand-red/20 backdrop-blur-xl" : "bg-transparent",
+        dark
+          ? "md:bg-neutral-800/60 backdrop-blur-xl border-b border-white/5"
+          : scrolled
+            ? "md:bg-brand-red/20 backdrop-blur-xl"
+            : "bg-transparent",
         mobileOpen ? "z-50" : "z-[5000]",
         className,
       )}
@@ -295,6 +342,7 @@ export default function FloatingNav({ className }: { className?: string }) {
                 active={active}
                 item={navItem.name}
                 scrolled={scrolled}
+                dark={dark}
               >
                 <div className="grid grid-cols-2 gap-4 p-4">
                   {navItem.items.map((item, itemIdx) => (
@@ -346,7 +394,11 @@ export default function FloatingNav({ className }: { className?: string }) {
               <MenuIcon
                 className={cn(
                   "w-6 h-6 transition-colors",
-                  scrolled ? "text-black/70" : "text-white/50",
+                  dark
+                    ? "text-white"
+                    : scrolled
+                      ? "text-black/70"
+                      : "text-white/50",
                 )}
               />
             </button>
@@ -401,7 +453,6 @@ export default function FloatingNav({ className }: { className?: string }) {
                   ))}
                 </Accordion>
               </div>
-
             </div>
           </SheetContent>
         </Sheet>
