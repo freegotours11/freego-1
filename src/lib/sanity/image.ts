@@ -1,11 +1,11 @@
-import imageUrlBuilder from "@sanity/image-url";
+import { createImageUrlBuilder } from "@sanity/image-url";
 import { client } from "./client";
 import { projectId, dataset } from "./env";
 
 // Create builder with project configuration
 const builder = client
-  ? imageUrlBuilder(client)
-  : imageUrlBuilder({
+  ? createImageUrlBuilder(client)
+  : createImageUrlBuilder({
       projectId: projectId || "",
       dataset: dataset || "production",
     });
