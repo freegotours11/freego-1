@@ -15,6 +15,7 @@ import {
   Thermometer,
   Sun,
   Cloud,
+  Globe,
 } from "lucide-react"
 import {
   Sheet,
@@ -45,44 +46,51 @@ const cityTemperatures = [
   { name: "Luxor", temp: 35, condition: "sunny" },
 ]
 
-// Get weather icon based on condition (inline display)
-const getWeatherIcon = (condition: string, scrolled: boolean) => {
-  const iconClass = cn(
-    "w-5 h-5 shrink-0 transition-colors",
-    scrolled
-      ? "text-cyan-500 drop-shadow-[0_0_6px_rgba(6,182,212,0.5)]"
-      : "text-cyan-300 drop-shadow-[0_0_8px_rgba(103,232,249,0.6)]",
-  )
+// Get weather icon based on condition (inline display); yellow sun for sunny
+const getWeatherIcon = (condition: string) => {
+  const baseClass = "w-5 h-5 shrink-0 transition-colors"
   switch (condition) {
     case "sunny":
-      return <Sun className={iconClass} fill="currentColor" />
+      return (
+        <Sun
+          className={cn(baseClass, "text-yellow-400")}
+          fill="currentColor"
+        />
+      )
     case "cloudy":
-      return <Cloud className={iconClass} />
+      return <Cloud className={cn(baseClass, "text-white")} />
     default:
-      return <Thermometer className={iconClass} />
+      return <Thermometer className={cn(baseClass, "text-white")} />
   }
 }
 
-// Inline weather display (temperature + icon, no popover)
+// Inline weather display: C°value, الحرارة, icon (match reference image)
 const TemperatureWidget = ({ scrolled }: { scrolled: boolean }) => {
   const current = cityTemperatures[0]
+  const tempDisplay = Number(current.temp).toFixed(1)
   return (
     <div
-      className={cn(
-        "flex items-center gap-2 shrink-0",
-        scrolled
-          ? "text-cyan-600 [text-shadow:0_0_8px_rgba(6,182,212,0.4)]"
-          : "text-cyan-300 [text-shadow:0_0_10px_rgba(103,232,249,0.5)]",
-      )}
-      aria-label={`Weather: ${current.temp}°C, ${current.condition}`}
+      className="flex items-center gap-2 shrink-0 text-white"
+      aria-label={`Weather: ${current.temp}°C, ${current.condition}, Temperature`}
     >
       <span className="text-lg font-semibold tabular-nums">
-        {current.temp}°C
+        C°{tempDisplay}
       </span>
-      {getWeatherIcon(current.condition, scrolled)}
+      {getWeatherIcon(current.condition)}
     </div>
   )
 }
+
+// Language badge: translucent capsule with Language and globe
+const LanguageBadge = () => (
+  <div
+    className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 backdrop-blur-sm border border-white/40 text-white text-sm font-medium shrink-0"
+    aria-label="Language"
+  >
+    <span>Language</span>
+    <Globe className="w-4 h-4 shrink-0" />
+  </div>
+)
 
 function MenuItem({
   setActive,
@@ -304,9 +312,10 @@ export default function FloatingNav({ className }: { className?: string }) {
             ))}
           </div>
         </Menu>
-        {/* Inline weather display */}
-        <div className="shrink-0 hidden lg:flex items-center me-2">
+        {/* Weather + language/currency badge */}
+        <div className="shrink-0 hidden lg:flex items-center gap-3 me-2">
           <TemperatureWidget scrolled={scrolled} />
+          <LanguageBadge />
         </div>
       </div>
 

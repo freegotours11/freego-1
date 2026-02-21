@@ -4,57 +4,68 @@ import { useState } from "react"
 import {
   ChevronLeft,
   ChevronRight,
-  MapPin,
-  Plane,
+  Package,
+  Compass,
   Car,
   Building2,
-  Map,
+  Ship,
 } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { Button } from "../ui/button"
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from "../ui/carousel"
 
 const slides = [
   {
     img: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1920&q=80",
-    text: ["BETWEEN SHADOW", "AND LIGHT"],
   },
   {
     img: "https://images.unsplash.com/photo-1519681393784-d120267933ba?w=1920&q=80",
-    text: ["SILENCE SPEAKS", "THROUGH FORM"],
   },
   {
     img: "https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=1920&q=80",
-    text: ["ESSENCE BEYOND", "PERCEPTION"],
   },
   {
     img: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1920&q=80",
-    text: ["TRUTH IN", "EMPTINESS"],
   },
   {
     img: "https://images.unsplash.com/photo-1519681393784-d120267933ba?w=1920&q=80",
-    text: ["SURRENDER TO", "THE VOID"],
   },
 ]
+
 const services = [
   {
-    name: "Packages",
-    icon: MapPin,
+    title: "Travel Packages",
+    subtitle:
+      "Carefully designed journeys across Egypt's most iconic regions.",
+    icon: Package,
   },
   {
-    name: "Day Trips & Excursions",
-    icon: Plane,
+    title: "Day Tours & Excursions",
+    subtitle:
+      "Flexible cultural and nature-based experiences.",
+    icon: Compass,
   },
   {
-    name: "Transfers",
+    title: "Transfers",
+    subtitle:
+      "Reliable ground and water transportation across all destinations.",
     icon: Car,
   },
   {
-    name: "Hotels",
+    title: "Hotels",
+    subtitle: "Selected accommodations to match your journey style.",
     icon: Building2,
   },
   {
-    name: "Nile Cruises",
-    icon: Map,
+    title: "Nile Cruises",
+    subtitle: "Timeless sailing experiences between Luxor and Aswan.",
+    icon: Ship,
   },
 ]
 
@@ -85,95 +96,136 @@ export default function Hero() {
             className="w-full h-full bg-cover bg-center bg-no-repeat"
             style={{ backgroundImage: `url(${slide.img})` }}
           >
-            <div className="absolute inset-0 bg-black/30 flex items-end justify-start pb-24 ps-4 md:ps-8 lg:ps-16">
-              <div className="space-y-4 md:space-y-6">
-                {slide.text.map((t, j) => (
-                  <span
-                    key={j}
-                    className="block text-white text-4xl md:text-6xl lg:text-8xl font-bold tracking-wider uppercase drop-shadow-2xl"
-                  >
-                    {t}
-                  </span>
-                ))}
-                <Button
-                  variant="ghost"
-                  className="mt-6 p-6 rounded-none text-white font-semibold text-sm md:text-lg border border-gray-300 hover:bg-transparent hover:text-white"
-                  aria-label="Discover more"
-                >
-                  Discover
-                </Button>
-              </div>
-            </div>
+            <div className="absolute inset-0 bg-black/30" />
           </div>
         </div>
       ))}
 
-      {/* Navigation Controls */}
-      <div className="absolute right-4 md:right-24 bottom-24 md:bottom-14 z-20 flex items-center gap-3">
-        <button
-          className="z-20 bg-[var(--brand-peach)]/30 backdrop-blur-sm rounded-2xl p-2 md:p-3 transition-all duration-200 text-white focus:outline-none focus:ring-2 focus:ring-[var(--brand-peach)]/50"
-          onClick={prevSlide}
-          aria-label="Previous slide"
-        >
-          <ChevronLeft className="w-5 h-5 md:w-6 md:h-6" />
-        </button>
-        <button
-          className="z-20 bg-[var(--brand-peach)]/30 backdrop-blur-sm rounded-2xl p-2 md:p-3 transition-all duration-200 text-white focus:outline-none focus:ring-2 focus:ring-[var(--brand-peach)]/50"
-          onClick={nextSlide}
-          aria-label="Next slide"
-        >
-          <ChevronRight className="w-5 h-5 md:w-6 md:h-6" />
-        </button>
-      </div>
-      {/* Services Bar */}
-      <div className="absolute bottom-0 left-0 right-0 z-[15] px-2 sm:px-4 md:px-8 py-3 md:py-4 lg:py-6">
-        <div className="flex items-center justify-center gap-4 md:gap-6 lg:gap-8 flex-wrap">
-          {services.map((service, index) => {
-            const Icon = service.icon
-            const isClicked = clickedService === index
-            const isActive = isClicked
-
-            return (
-              <div
-                key={index}
-                className="flex items-center gap-1.5 sm:gap-2 md:gap-3 cursor-pointer"
-                onClick={() => handleServiceClick(index)}
-              >
-                <div
-                  className={cn(
-                    "relative w-9 h-9 sm:w-10 sm:h-10 md:w-12 md:h-12 rounded-full flex items-center justify-center transition-all duration-500 ease-in-out",
-                    isActive
-                      ? "bg-[var(--brand-green)]"
-                      : "bg-transparent border-2 border-white"
-                  )}
-                  style={{
-                    perspective: "1000px",
-                  }}
-                >
-                  <div
-                    style={{
-                      transform: isActive ? "rotateY(360deg)" : "rotateY(0deg)",
-                      transformStyle: "preserve-3d",
-                      transition: "transform 0.6s cubic-bezier(0.4, 0, 0.2, 1)",
-                      display: "inline-block",
-                    }}
-                  >
-                    <Icon className="w-4 h-4 sm:w-5 sm:h-5 md:w-6 md:h-6 text-white" />
-                  </div>
-                </div>
-                <span className="hidden md:block text-white text-xs sm:text-sm md:text-base font-medium whitespace-nowrap">
-                  {service.name}
-                </span>
-              </div>
-            )
-          })}
+      {/* Static hero content overlay */}
+      <div className="absolute inset-0 z-20 flex items-end justify-start pb-44 px-4 pointer-events-none max-w-7xl mx-auto">
+        <div className="pointer-events-auto space-y-4 md:space-y-6 max-w-4xl">
+          <h1 className="text-white text-4xl md:text-6xl lg:text-7xl font-bold tracking-wider drop-shadow-2xl">
+            Discover Egypt, Thoughtfully Curated
+          </h1>
+          <p className="text-white/95 text-base md:text-lg drop-shadow-lg max-w-2xl">
+            From Cairo and Alexandria to Upper Egypt and the Red Sea, FreeGo
+            Tours creates meaningful travel experiences shaped by local
+            knowledge and delivered with care.
+          </p>
+          <div className="flex flex-wrap gap-3 mt-6">
+            <Button
+              variant="ghost"
+              className="p-6 rounded-none text-white font-semibold text-sm md:text-lg border border-gray-300 hover:bg-transparent hover:text-white"
+              aria-label="Discover Egypt"
+            >
+              Discover Egypt
+            </Button>
+            <Button
+              variant="ghost"
+              className="p-6 rounded-none text-white font-semibold text-sm md:text-lg border border-gray-300 hover:bg-transparent hover:text-white"
+              aria-label="Plan Your Trip"
+            >
+              Plan Your Trip
+            </Button>
+          </div>
         </div>
       </div>
 
-      {/* Counter */}
-      {/* <div className="absolute bottom-20 md:bottom-24 left-1/2 -translate-x-1/2 z-20 bg-(--brand-green) backdrop-blur-sm md:px-6 md:py-3 px-4 py-2 rounded-2xl text-white text-sm font-mono tracking-wider">
-        0{current + 1} / 0{slides.length}
-      </div> */}
+      {/* Navigation Controls - left */}
+      <button
+        className="absolute left-4 md:left-6 top-1/2 -translate-y-1/2 z-20 bg-[var(--brand-peach)]/30 backdrop-blur-sm rounded-2xl p-2 md:p-3 transition-all duration-200 text-white focus:outline-none focus:ring-2 focus:ring-[var(--brand-peach)]/50"
+        onClick={prevSlide}
+        aria-label="Previous slide"
+      >
+        <ChevronLeft className="w-5 h-5 md:w-6 md:h-6" />
+      </button>
+      {/* Navigation Controls - right */}
+      <button
+        className="absolute right-4 md:right-6 top-1/2 -translate-y-1/2 z-20 bg-[var(--brand-peach)]/30 backdrop-blur-sm rounded-2xl p-2 md:p-3 transition-all duration-200 text-white focus:outline-none focus:ring-2 focus:ring-[var(--brand-peach)]/50"
+        onClick={nextSlide}
+        aria-label="Next slide"
+      >
+        <ChevronRight className="w-5 h-5 md:w-6 md:h-6" />
+      </button>
+      {/* Quick Access Services */}
+      <div className="absolute bottom-0 left-0 right-0 z-[15] px-2 sm:px-4 md:px-8 py-3 md:py-4 lg:py-6">
+        <div className="max-w-7xl mx-auto relative">
+          <Carousel
+            opts={{
+              align: "center",
+              loop: true,
+              dragFree: false,
+            }}
+            className="w-full"
+          >
+            <CarouselContent className="-ml-2 md:-ml-4">
+              {services.map((service, index) => {
+                const Icon = service.icon
+                const isClicked = clickedService === index
+                const isActive = isClicked
+
+                return (
+                  <CarouselItem
+                    key={index}
+                    className="pl-2 md:pl-4 basis-[180px] sm:basis-[220px] md:basis-[280px] lg:basis-[300px]"
+                  >
+                    <div
+                      className="flex items-center md:items-start gap-1.5 sm:gap-2 md:gap-3 cursor-pointer"
+                      onClick={() => handleServiceClick(index)}
+                    >
+                      <div
+                        className={cn(
+                          "relative w-9 h-9 sm:w-10 sm:h-10 md:w-12 md:h-12 rounded-full flex items-center justify-center flex-shrink-0 transition-all duration-500 ease-in-out",
+                          isActive
+                            ? "bg-[var(--brand-green)]"
+                            : "bg-transparent border-2 border-white"
+                        )}
+                        style={{
+                          perspective: "1000px",
+                        }}
+                      >
+                        <div
+                          style={{
+                            transform: isActive
+                              ? "rotateY(360deg)"
+                              : "rotateY(0deg)",
+                            transformStyle: "preserve-3d",
+                            transition:
+                              "transform 0.6s cubic-bezier(0.4, 0, 0.2, 1)",
+                            display: "inline-block",
+                          }}
+                        >
+                          <Icon className="w-4 h-4 sm:w-5 sm:h-5 md:w-6 md:h-6 text-white" />
+                        </div>
+                      </div>
+                      <div className="min-w-0 pt-0.5">
+                        <span className="block text-white text-xs sm:text-sm md:text-base font-medium">
+                          {service.title}
+                        </span>
+                        <span className="hidden md:block text-white/85 text-xs mt-0.5 leading-snug">
+                          {service.subtitle}
+                        </span>
+                      </div>
+                    </div>
+                  </CarouselItem>
+                )
+              })}
+            </CarouselContent>
+            <CarouselPrevious
+              variant="ghost"
+              size="icon"
+              className="absolute -left-2 md:-left-4 top-1/2 -translate-y-1/2 h-8 w-8 md:h-9 md:w-9 rounded-full border-0 bg-white/20 hover:bg-white/30 text-white disabled:opacity-30"
+              aria-label="Previous services"
+            />
+            <CarouselNext
+              variant="ghost"
+              size="icon"
+              className="absolute -right-2 md:-right-4 top-1/2 -translate-y-1/2 h-8 w-8 md:h-9 md:w-9 rounded-full border-0 bg-white/20 hover:bg-white/30 text-white disabled:opacity-30"
+              aria-label="Next services"
+            />
+          </Carousel>
+        </div>
+      </div>
     </div>
   )
 }
