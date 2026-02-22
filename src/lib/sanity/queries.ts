@@ -115,6 +115,21 @@ export const packageBySlugQuery = groq`*[_type == "package" && slug.current == $
   category->{ _id, title, slug }
 }`;
 
+export const insiderPickPackagesQuery = groq`*[_type == "package" && isInsiderPick == true] | order(order asc) {
+  _id,
+  title,
+  slug,
+  description,
+  image,
+  price,
+  duration,
+  departure,
+  isBestSeller,
+  isInsiderPick,
+  destination->{ _id, title, slug },
+  category->{ _id, title, slug }
+}`;
+
 export const bestSellerPackagesQuery = groq`*[_type == "package" && isBestSeller == true] | order(order asc) {
   _id,
   title,

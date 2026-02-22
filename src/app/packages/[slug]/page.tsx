@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 import { notFound } from "next/navigation"
 import Image from "next/image"
 import Link from "next/link"
@@ -7,6 +6,7 @@ import Footer from "@/components/landing/footer"
 import { getPackageBySlug, getBestSellerPackages } from "@/lib/sanity/fetch"
 import { urlFor } from "@/lib/sanity/image"
 import type { Package } from "@/lib/sanity/fetch"
+import { BestSellerCard } from "@/components/general/best-seller-card"
 
 export const dynamic = "force-dynamic"
 
@@ -38,7 +38,19 @@ export default async function PackagePage({
     <div className="min-h-screen flex flex-col">
       <Navbar variant="dark" />
 
-      <main className="flex-1 max-w-7xl mx-auto w-full px-4 md:px-8 py-32">
+      <div className="flex-1 relative">
+        <div
+          className="absolute inset-0 pointer-events-none"
+          aria-hidden="true"
+          style={{
+            background: "url('/pattern-bg2.png')",
+            backgroundSize: "200px",
+            backgroundRepeat: "repeat",
+            opacity: 0.03,
+            zIndex: 0,
+          }}
+        />
+      <main className="relative z-10 max-w-7xl mx-auto w-full px-4 md:px-8 py-32">
         <div className="flex flex-col lg:flex-row gap-10">
           {/* Main Content */}
           <div className="flex-1 min-w-0">
@@ -165,37 +177,9 @@ export default async function PackagePage({
           </aside>
         </div>
       </main>
+      </div>
 
       <Footer />
     </div>
-  )
-}
-
-function BestSellerCard({ item }: { item: Package }) {
-  const imageUrl = item.image ? urlFor(item.image).url() : null
-
-  return (
-    <Link href={`/packages/${item.slug.current}`} className="flex gap-3 group">
-      <div className="relative w-20 h-16 rounded-lg overflow-hidden shrink-0">
-        {imageUrl ? (
-          <Image
-            src={imageUrl}
-            alt={item.title}
-            fill
-            className="object-cover transition-transform duration-300 group-hover:scale-105"
-          />
-        ) : (
-          <div className="absolute inset-0 bg-muted" />
-        )}
-      </div>
-      <div className="flex-1 min-w-0">
-        <h4 className="text-sm font-medium leading-tight group-hover:underline line-clamp-2">
-          {item.title}
-        </h4>
-        {item.duration && (
-          <p className="text-xs text-muted-foreground mt-1">{item.duration}</p>
-        )}
-      </div>
-    </Link>
   )
 }

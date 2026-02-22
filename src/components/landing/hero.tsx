@@ -22,19 +22,28 @@ import {
 
 const slides = [
   {
-    img: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1920&q=80",
+    img: "/hero1.jpg",
   },
   {
-    img: "https://images.unsplash.com/photo-1519681393784-d120267933ba?w=1920&q=80",
+    img: "/hero2.jpg",
   },
   {
-    img: "https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=1920&q=80",
+    img: "/hero3.jpg",
   },
   {
-    img: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1920&q=80",
+    img: "/hero4.jpg",
   },
   {
-    img: "https://images.unsplash.com/photo-1519681393784-d120267933ba?w=1920&q=80",
+    img: "/hero5.jpg",
+  },
+  {
+    img: "/hero6.jpg",
+  },
+  {
+    img: "/hero7.jpg",
+  },
+  {
+    img: "/hero8.jpg",
   },
 ]
 
@@ -94,7 +103,7 @@ export default function Hero() {
             className="w-full h-full bg-cover bg-center bg-no-repeat"
             style={{ backgroundImage: `url(${slide.img})` }}
           >
-            <div className="absolute inset-0 bg-black/30" />
+            <div className="absolute inset-0 bg-black/40" />
           </div>
         </div>
       ))}

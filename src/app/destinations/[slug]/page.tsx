@@ -7,9 +7,11 @@ import Footer from "@/components/landing/footer"
 import {
   getDestinationBySlug,
   getPackagesByDestination,
+  getBestSellerPackages,
 } from "@/lib/sanity/fetch"
 import { urlFor } from "@/lib/sanity/image"
 import type { Package } from "@/lib/sanity/fetch"
+import { BestSellerCard } from "@/components/general/best-seller-card"
 
 export const dynamic = "force-dynamic"
 
@@ -20,9 +22,10 @@ export default async function DestinationPage({
 }) {
   const { slug } = await params
 
-  const [destination, packages] = await Promise.all([
+  const [destination, packages, bestSellers] = await Promise.all([
     getDestinationBySlug(slug),
     getPackagesByDestination(slug),
+    getBestSellerPackages(),
   ])
 
   if (!destination) {
@@ -33,10 +36,10 @@ export default async function DestinationPage({
 
   return (
     <div className="min-h-screen flex flex-col">
-      <Navbar variant="dark" />
+      <Navbar />
 
       {/* Hero Section */}
-      <div className="relative w-full h-[50vh] md:h-[60vh] overflow-hidden">
+      <div className="relative w-full h-[50vh] md:h-[70vh] overflow-hidden">
         {heroImage ? (
           <Image
             src={heroImage}
@@ -48,7 +51,8 @@ export default async function DestinationPage({
         ) : (
           <div className="absolute inset-0 bg-brand-red/30" />
         )}
-        <div className="absolute inset-0 bg-linear-to-t from-black/80 via-black/30 to-black/10" />
+        <div className="absolute inset-0 bg-linear-to-b from-black/50 to-transparent" />
+        <div className="absolute inset-0 bg-linear-to-t from-black/30 to-transparent" />
         <div className="absolute inset-0 flex flex-col items-center justify-center text-white text-center px-4">
           <h1 className="text-4xl md:text-6xl font-serif mb-4">
             {destination.title}
@@ -61,24 +65,56 @@ export default async function DestinationPage({
         </div>
       </div>
 
-      {/* Packages Grid */}
-      <main className="flex-1 max-w-7xl mx-auto w-full px-4 md:px-8 py-12 md:py-20">
-        <h2 className="text-2xl md:text-3xl font-medium mb-8">
-          Packages in {destination.title}
-        </h2>
+      {/* Packages + Sidebar */}
+      <div className="flex-1 relative">
+        <div
+          className="absolute inset-0 pointer-events-none"
+          aria-hidden="true"
+          style={{
+            background: "url('/pattern-bg2.png')",
+            backgroundSize: "200px",
+            backgroundRepeat: "repeat",
+            opacity: 0.03,
+            zIndex: 0,
+          }}
+        />
+      <main className="relative z-10 max-w-7xl mx-auto w-full px-4 md:px-8 py-12 md:py-20">
+        <div className="flex flex-col lg:flex-row gap-10">
+          {/* Main Content */}
+          <div className="flex-1 min-w-0">
+            <h2 className="text-2xl md:text-3xl font-medium mb-8">
+              Packages in {destination.title}
+            </h2>
 
-        {packages.length === 0 ? (
-          <p className="text-muted-foreground">
-            No packages available for this destination yet.
-          </p>
-        ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {packages.map((pkg: Package) => (
-              <PackageCard key={pkg._id} pkg={pkg} />
-            ))}
+            {packages.length === 0 ? (
+              <p className="text-muted-foreground">
+                No packages available for this destination yet.
+              </p>
+            ) : (
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                {packages.map((pkg: Package) => (
+                  <PackageCard key={pkg._id} pkg={pkg} />
+                ))}
+              </div>
+            )}
           </div>
-        )}
+
+          {/* Sidebar — Best Sellers */}
+          {bestSellers.length > 0 && (
+            <aside className="w-full lg:w-80 shrink-0 lg:sticky lg:top-24 lg:self-start">
+              <h2 className="text-lg font-semibold uppercase tracking-wider mb-5">
+                Best Sellers
+              </h2>
+              <div className="flex flex-col gap-4">
+                {bestSellers.slice(0, 6).map((item: Package) => (
+                  <BestSellerCard key={item._id} item={item} />
+                ))}
+              </div>
+            </aside>
+          )}
+        </div>
       </main>
+      </div>
 
       <Footer />
     </div>

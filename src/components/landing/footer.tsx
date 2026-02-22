@@ -32,7 +32,7 @@ const policiesLinks = [
 export default function Footer() {
   return (
     <footer className="bg-black text-white pt-16 md:pt-20">
-      <div className="container mx-auto px-4 md:px-6">
+      <div className="container mx-auto px-4 md:px-6 py-4">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24">
           {/* Left Side - Logo and Newsletter */}
           <div className="flex flex-col gap-8">
@@ -55,38 +55,6 @@ export default function Footer() {
                 </p>
               </div>
             </div>
-
-            {/* Newsletter Form */}
-            <form className="flex flex-col gap-4 max-w-md">
-              {/* Email Field */}
-              <Input
-                type="email"
-                placeholder="E-mail Address"
-                className="bg-transparent border-white/30 text-white placeholder:text-white/50 focus:ring-0"
-              />
-
-              {/* Terms Text */}
-              <p className="text-xs text-white/50">
-                By entering your email, you agree to our{" "}
-                <a href="#" className="underline hover:text-white">
-                  Terms of Use
-                </a>{" "}
-                and{" "}
-                <a href="#" className="underline hover:text-white">
-                  Privacy Policy
-                </a>
-                , including receipt of emails and promotions.
-              </p>
-
-              {/* Subscribe Button */}
-              <Button
-                type="submit"
-                variant="outline"
-                className="w-full md:w-auto border-white text-white bg-transparent hover:bg-white hover:text-black transition-colors uppercase tracking-wider font-semibold py-6"
-              >
-                Subscribe
-              </Button>
-            </form>
 
             {/* Social Media Icons - Facebook & Instagram only */}
             <div className="flex items-center gap-4 pt-4">
@@ -169,7 +137,7 @@ export default function Footer() {
         </div>
 
         {/* Copyright */}
-        <div className="pt-8 border-t border-white/10">
+        <div className="py-6 border-t border-white/10">
           <p className="text-sm text-white/50 text-center">
             © {new Date().getFullYear()} FreeGo. All rights reserved.
           </p>

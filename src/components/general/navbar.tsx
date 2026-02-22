@@ -312,7 +312,7 @@ export default function FloatingNav({
         dark
           ? "md:bg-neutral-800/60 backdrop-blur-xl border-b border-white/5"
           : scrolled
-            ? "md:bg-brand-red/20 backdrop-blur-xl"
+            ? "md:bg-[#dfe1d468] backdrop-blur-xl border-b border-white/5"
             : "bg-transparent",
         mobileOpen ? "z-50" : "z-[5000]",
         className,
@@ -363,7 +363,7 @@ export default function FloatingNav({
         {/* Weather + language/currency badge */}
         <div className="shrink-0 hidden lg:flex items-center gap-3 me-2">
           <TemperatureWidget scrolled={scrolled} />
-          <LanguageBadge />
+          {/* <LanguageBadge /> */}
         </div>
       </div>
 

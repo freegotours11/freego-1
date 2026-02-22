@@ -3,6 +3,7 @@
 
 import { useState, useEffect } from "react"
 import Image from "next/image"
+import Link from "next/link"
 import { WobbleCard } from "@/components/ui/wobble-card"
 import {
   Carousel,
@@ -12,16 +13,10 @@ import {
 } from "@/components/ui/carousel"
 import { urlFor } from "@/lib/sanity/image"
 import { ScatteredCirclePatterns } from "@/components/general/scattered-circle-patterns"
-
-interface InsiderPick {
-  _id: string
-  title: string
-  description: string
-  image: any
-}
+import type { Package } from "@/lib/sanity/fetch"
 
 interface InsiderPicksProps {
-  insiderPicks?: InsiderPick[]
+  packages?: Package[]
 }
 
 // Fallback data if Sanity is not configured
@@ -31,53 +26,60 @@ const fallbackItems = [
     description:
       "Discover the ancient tombs of pharaohs in Luxor's most famous necropolis.",
     image: "/insider1.png",
+    href: "",
   },
   {
     title: "Karnak Temple Complex",
     description:
       "Explore the magnificent temple complex dedicated to the god Amun in Luxor.",
     image: "/insider2.png",
+    href: "",
   },
   {
     title: "Philae Temple",
     description:
       "Visit the beautiful island temple dedicated to the goddess Isis in Aswan.",
     image: "/insider3.png",
+    href: "",
   },
   {
     title: "Abu Simbel Temples",
     description:
       "Marvel at Ramesses II's colossal rock-cut temples, one of Egypt's most impressive monuments near Aswan.",
     image: "/insider4.png",
+    href: "",
   },
   {
     title: "Luxor Temple",
     description:
       "Experience the grandeur of this ancient temple complex along the Nile in Luxor.",
     image: "/insider5.png",
+    href: "",
   },
   {
     title: "Nubian Villages",
     description:
       "Immerse yourself in the vibrant culture and colorful architecture of Aswan's Nubian communities.",
     image: "/insider6.png",
+    href: "",
   },
   {
     title: "Temple of Hatshepsut",
     description:
       "Admire the unique mortuary temple of Egypt's female pharaoh, set against the cliffs of Deir el-Bahari in Luxor.",
     image: "/insider7.png",
+    href: "",
   },
 ]
 
-export default function InsiderPicks({ insiderPicks }: InsiderPicksProps) {
-  // Use Sanity data if available, otherwise fallback to static data
+export default function InsiderPicks({ packages }: InsiderPicksProps) {
   const items =
-    insiderPicks && insiderPicks.length > 0
-      ? insiderPicks.map((pick) => ({
-          title: pick.title,
-          description: pick.description,
-          image: pick.image ? urlFor(pick.image).url() : "/insider1.png",
+    packages && packages.length > 0
+      ? packages.map((pkg) => ({
+          title: pkg.title,
+          description: pkg.description || "",
+          image: pkg.image ? urlFor(pkg.image).url() : "/insider1.png",
+          href: `/packages/${pkg.slug.current}`,
         }))
       : fallbackItems
   const [carouselApi, setCarouselApi] = useState<CarouselApi>()
@@ -102,7 +104,7 @@ export default function InsiderPicks({ insiderPicks }: InsiderPicksProps) {
   }, [carouselApi])
 
   return (
-    <section className="relative py-12 md:py-20 px-4 md:px-8 bg-brand-cream overflow-visible">
+    <section className="relative py-12 md:py-20 px-4 md:px-8 bg-[#dfe1d4] overflow-visible">
       <ScatteredCirclePatterns count={3} side="both" opacity={0.5} />
       <div className="relative z-20 max-w-7xl mx-auto">
         {/* Section Header */}
@@ -171,11 +173,10 @@ export default function InsiderPicks({ insiderPicks }: InsiderPicksProps) {
 function InsiderCard({
   item,
 }: {
-  item: { title: string; description: string; image: string | any }
+  item: { title: string; description: string; image: string | any; href?: string }
 }) {
-  return (
+  const content = (
     <div className="relative group overflow-hidden cursor-pointer w-full">
-      {/* Full Image Background */}
       <div className="relative h-72 md:h-80 w-full">
         <Image
           src={item.image}
@@ -184,10 +185,8 @@ function InsiderCard({
           className="object-cover transition-transform duration-500 group-hover:scale-105"
           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
         />
-        {/* Dark Gradient Overlay */}
         <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
 
-        {/* Text Content Overlay */}
         <div className="absolute inset-0 flex flex-col justify-end p-6">
           <h3 className="text-xl md:text-2xl font-bold text-white mb-2">
             {item.title}
@@ -199,4 +198,10 @@ function InsiderCard({
       </div>
     </div>
   )
+
+  if (item.href) {
+    return <Link href={item.href}>{content}</Link>
+  }
+
+  return content
 }

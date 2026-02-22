@@ -1,24 +1,26 @@
 "use client"
 
 import Image from "next/image"
+import { LinkIcon } from "lucide-react"
 import {
   BentoCell,
   BentoGrid,
   ContainerScroll,
 } from "@/components/ui/hero-gallery-scroll-animation"
+import { Button } from "@/components/ui/button"
 
 const IMAGES = [
-  "/aswan.png",
-  "/redsea.png",
-  "/med.png",
-  "/deserts-and-oaises.png",
-  "/insider1.png",
+  "/banner1.jpeg",
+  "/banner4.jpg",
+  "/banner6.jpg",
+  "/banner2.jpg",
+  "/banner5.jpg",
 ]
 
 export default function Banner() {
   return (
     <ContainerScroll className="h-[350vh]">
-      <div className="sticky left-0 top-0 z-0 h-screen w-full px-4 md:px-8 py-20 overflow-hidden">
+      <div className="sticky left-0 top-0 z-0 h-screen w-full px-4 md:px-8 py-20 overflow-hidden relative">
         <div className="max-w-7xl mx-auto h-full">
           <BentoGrid className="h-full gap-2 overflow-hidden">
             {IMAGES.map((imageUrl, index) => (
@@ -36,6 +38,34 @@ export default function Banner() {
               </BentoCell>
             ))}
           </BentoGrid>
+        </div>
+        {/* Dark overlay for text contrast */}
+        <div className="absolute inset-0 bg-black/40 z-10" aria-hidden />
+        {/* CTA Content */}
+        <div className="absolute inset-0 z-20 flex items-center justify-center">
+          <div className="text-center space-y-4 md:space-y-6 px-8">
+            <h2 className="text-3xl md:text-5xl lg:text-7xl font-bold text-white">
+              Start Your Journey
+            </h2>
+            <p className="text-sm md:text-lg text-white/90 max-w-xs sm:max-w-sm md:max-w-lg lg:max-w-2xl mx-auto">
+              Discover the wonders of Egypt. From ancient temples to pristine
+              beaches, your adventure awaits.
+            </p>
+            <Button
+              variant="ghost"
+              asChild
+              className="!py-6 !px-6 !rounded-xs text-white font-semibold text-sm md:text-lg border border-white mt-4 md:mt-8"
+            >
+              <a
+                href="https://wa.me/201066109968"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Book Your Trip
+                <LinkIcon className="w-4 h-4 ml-2 inline-block" />
+              </a>
+            </Button>
+          </div>
         </div>
       </div>
     </ContainerScroll>

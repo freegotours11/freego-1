@@ -13,6 +13,7 @@ import {
   packagesByDestinationQuery,
   packageBySlugQuery,
   bestSellerPackagesQuery,
+  insiderPickPackagesQuery,
   destinationBySlugQuery,
 } from "./queries";
 
@@ -43,6 +44,7 @@ export interface Package {
   duration?: string;
   departure?: string;
   isBestSeller?: boolean;
+  isInsiderPick?: boolean;
   order?: number;
   destination?: { _id: string; title: string; slug: { current: string } };
   category?: { _id: string; title: string; slug: { current: string } };
@@ -210,6 +212,15 @@ export async function getBestSellerPackages(): Promise<Package[]> {
     return await safeFetch<Package[]>(bestSellerPackagesQuery);
   } catch (error) {
     console.warn("Failed to fetch best seller packages from Sanity:", error);
+    return [];
+  }
+}
+
+export async function getInsiderPickPackages(): Promise<Package[]> {
+  try {
+    return await safeFetch<Package[]>(insiderPickPackagesQuery);
+  } catch (error) {
+    console.warn("Failed to fetch insider pick packages from Sanity:", error);
     return [];
   }
 }

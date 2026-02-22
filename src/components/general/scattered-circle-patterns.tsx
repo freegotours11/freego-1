@@ -2,7 +2,14 @@
 "use client"
 
 import { useMemo } from "react"
-import { CirclePattern } from "./circle-pattern"
+import Image from "next/image"
+
+const PATTERN_IMAGES = [
+  "/pattern2.png",
+  // "/pattern3.png",
+  // "/pattern4.png",
+  // "/pattern5.png",
+]
 
 interface ScatteredCirclePatternsProps {
   count?: number
@@ -25,6 +32,7 @@ export function ScatteredCirclePatterns({
       right?: number
       opacity: number
       size: "small" | "medium" | "large"
+      image: string
     }> = []
 
     // Ensure minimum opacity of 0.5
@@ -62,12 +70,16 @@ export function ScatteredCirclePatterns({
       // Add horizontal variation - position closer to center (20-80px from edges)
       const horizontalVariation = 25 + Math.random() * 60
 
+      const randomImage =
+        PATTERN_IMAGES[Math.floor(Math.random() * PATTERN_IMAGES.length)]
+
       if (currentSide === "left") {
         positionsArray.push({
           top: Math.max(5, Math.min(95, top)), // Clamp between 5% and 95%
           left: horizontalVariation,
           opacity: patternOpacity,
           size: sizeVariant,
+          image: randomImage,
         })
       } else {
         positionsArray.push({
@@ -75,6 +87,7 @@ export function ScatteredCirclePatterns({
           right: horizontalVariation,
           opacity: patternOpacity,
           size: sizeVariant,
+          image: randomImage,
         })
       }
     }
@@ -109,7 +122,13 @@ export function ScatteredCirclePatterns({
             opacity: pos.opacity,
           }}
         >
-          <CirclePattern opacity={pos.opacity} />
+          <Image
+            src={pos.image}
+            alt="Circle Pattern"
+            width={100}
+            height={100}
+            className="w-full h-full object-cover"
+          />
         </div>
       ))}
     </div>

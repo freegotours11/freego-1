@@ -99,7 +99,7 @@ export default function WhereToGo({ destinations }: WhereToGoProps) {
   }, [carouselApi])
 
   return (
-    <section className="relative py-8 md:py-20 px-4 md:px-8 bg-background overflow-visible">
+    <section className="relative py-8 md:py-20 px-4 md:px-8 overflow-visible">
       <ScatteredCirclePatterns count={4} side="both" opacity={0.5} />
       <div className="relative z-20 max-w-7xl mx-auto">
         {/* Section Header */}

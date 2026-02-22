@@ -139,7 +139,7 @@ const Gallery4 = ({
                 className="max-w-[320px] pl-[20px] lg:max-w-[360px]"
               >
                 <a href={item.href} className="group">
-                  <div className="group relative h-full min-h-108 max-w-full overflow-hidden md:aspect-5/4 lg:aspect-16/9">
+                  <div className="group relative h-full min-h-108 max-w-full overflow-hidden md:aspect-5/4 lg:aspect-video">
                     <Image
                       width={0}
                       height={0}
@@ -149,11 +149,11 @@ const Gallery4 = ({
                       className="absolute h-full w-full object-cover object-center transition-transform duration-300 group-hover:scale-105"
                     />
                     <div className="absolute inset-0 h-full bg-linear-to-t from-black/90 via-black/40 to-transparent mix-blend-multiply" />
-                    <div className="absolute inset-x-0 bottom-0 flex flex-col items-start p-6 text-white md:p-8">
-                      <div className="mb-2 pt-4 text-xl font-semibold md:mb-3 md:pt-4 lg:pt-4">
+                    <div className="absolute inset-x-0 bottom-0 flex flex-col items-start p-4 text-white">
+                      <div className="pt-4 text-xl font-semibold">
                         {item.title}
                       </div>
-                      <div className="mb-8 line-clamp-2 md:mb-12 lg:mb-9 text-[var(--brand-peach)]">
+                      <div className="mb-6 line-clamp-2 text-brand-peach">
                         {item.description}
                       </div>
                       <div className="flex items-center text-sm">

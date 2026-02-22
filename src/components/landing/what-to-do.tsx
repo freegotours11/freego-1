@@ -100,7 +100,7 @@ export default function WhatToDo({ activities }: WhatToDoProps) {
   return (
     <section className="py-12 md:py-24 lg:py-32 relative overflow-visible">
       {/* Heritage Pattern Background */}
-      <div className="absolute inset-0 bg-brand-red/20" />
+      <div className="absolute inset-0 bg-[#dfe1d4]" />
       {/* <div className="absolute inset-0 heritage-pattern opacity-[0.04]" /> */}
       <ScatteredCirclePatterns count={4} side="both" opacity={0.5} />
 

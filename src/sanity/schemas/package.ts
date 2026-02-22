@@ -67,6 +67,12 @@ export default defineType({
       initialValue: false,
     }),
     defineField({
+      name: "isInsiderPick",
+      title: "Insider Pick",
+      type: "boolean",
+      initialValue: false,
+    }),
+    defineField({
       name: "order",
       title: "Display Order",
       type: "number",
