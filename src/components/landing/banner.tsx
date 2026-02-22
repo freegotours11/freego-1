@@ -45,16 +45,16 @@ export default function Banner() {
         <div className="absolute inset-0 z-20 flex items-center justify-center">
           <div className="text-center space-y-4 md:space-y-6 px-8">
             <h2 className="text-3xl md:text-5xl lg:text-7xl font-bold text-white">
-              Start Your Journey
+              Ready to Plan Your Egypt Trip?
             </h2>
             <p className="text-sm md:text-lg text-white/90 max-w-xs sm:max-w-sm md:max-w-lg lg:max-w-2xl mx-auto">
-              Discover the wonders of Egypt. From ancient temples to pristine
-              beaches, your adventure awaits.
+              Custom itineraries for private travelers, families, and groups —
+              designed by local experts.
             </p>
             <Button
               variant="ghost"
               asChild
-              className="!py-6 !px-6 !rounded-xs text-white font-semibold text-sm md:text-lg border border-white mt-4 md:mt-8"
+              className="p-6! rounded-xs! text-white font-semibold text-sm md:text-lg border border-white mt-4 md:mt-8"
             >
               <a
                 href="https://wa.me/201066109968"

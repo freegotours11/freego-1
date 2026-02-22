@@ -28,7 +28,7 @@ export default function BestSellerDrawer({
       {/* Fixed floating button */}
       <button
         onClick={() => setOpen(true)}
-        className="fixed bottom-6 right-6 z-50 flex items-center gap-2 bg-yellow-500 hover:bg-yellow-600 text-white font-semibold pl-4 pr-5 py-3 rounded-full shadow-lg transition-all hover:scale-105 hover:shadow-xl"
+        className="fixed bottom-6 right-6 z-50 flex items-center gap-2 bg-yellow-500 hover:bg-yellow-600 text-white font-semibold sm:pl-4 sm:pr-5 sm:py-3 rounded-full shadow-lg transition-all hover:scale-105 hover:shadow-xl w-10 h-10 sm:w-auto sm:h-auto justify-center sm:justify-start"
         aria-label="View best sellers"
       >
         <Flame className="w-5 h-5" />

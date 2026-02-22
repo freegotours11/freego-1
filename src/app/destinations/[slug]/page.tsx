@@ -8,6 +8,7 @@ import {
   getDestinationBySlug,
   getPackagesByDestination,
   getBestSellerPackages,
+  getDestinations,
 } from "@/lib/sanity/fetch"
 import { urlFor } from "@/lib/sanity/image"
 import type { Package } from "@/lib/sanity/fetch"
@@ -22,10 +23,11 @@ export default async function DestinationPage({
 }) {
   const { slug } = await params
 
-  const [destination, packages, bestSellers] = await Promise.all([
+  const [destination, packages, bestSellers, destinations] = await Promise.all([
     getDestinationBySlug(slug),
     getPackagesByDestination(slug),
     getBestSellerPackages(),
+    getDestinations().catch(() => []),
   ])
 
   if (!destination) {
@@ -116,7 +118,7 @@ export default async function DestinationPage({
       </main>
       </div>
 
-      <Footer />
+      <Footer destinations={destinations} />
     </div>
   )
 }

@@ -1,43 +1,23 @@
 "use client"
 
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
 import { Facebook, Instagram } from "lucide-react"
 import Image from "next/image"
+import Link from "next/link"
+import type { Destination } from "@/lib/sanity/fetch"
 
-const companyLinks = [
-  { name: "About Us", href: "#" },
-  { name: "FreeGo Philanthropy", href: "#" },
-  { name: "Press", href: "#" },
-  { name: "Careers", href: "#" },
-  { name: "Contact Us", href: "#" },
-]
+interface FooterProps {
+  destinations?: Destination[]
+}
 
-const servicesLinks = [
-  { name: "Travel Brochures", href: "#" },
-  { name: "Guest Protection Program", href: "#" },
-  { name: "FreeGo App", href: "#" },
-  { name: "Trade Hub", href: "#" },
-  { name: "Partner Portal", href: "#" },
-]
-
-const policiesLinks = [
-  { name: "Booking Terms and Conditions", href: "#" },
-  { name: "Terms of Use", href: "#" },
-  { name: "Cookie Preferences", href: "#" },
-  { name: "Privacy Policy", href: "#" },
-  { name: "Data Processing Agreement", href: "#" },
-]
-
-export default function Footer() {
+export default function Footer({ destinations = [] }: FooterProps) {
   return (
-    <footer className="bg-black text-white pt-16 md:pt-20">
-      <div className="container mx-auto px-4 md:px-6 py-4">
+    <footer className="bg-black text-white pt-16">
+      <div className="container mx-auto px-4 md:px-6">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24">
-          {/* Left Side - Logo and Newsletter */}
+          {/* Left Side - Logo and description */}
           <div className="flex flex-col gap-8">
             {/* Logo */}
-            <div className="flex items-start gap-6">
+            <div className="flex items-start flex-col sm:flex-row gap-6">
               <Image
                 src="/logo.png"
                 alt="Freego Logo"
@@ -50,87 +30,99 @@ export default function Footer() {
                   Find your next adventure
                 </h3>
                 <p className="text-sm text-white/70">
-                  FreeGo&apos;s newsletter is packed with inspiration for your
-                  next trip.
+                  FreeGo Tours creates curated travel experiences across Egypt,
+                  operating in Cairo, Alexandria, Luxor, Aswan, the Red Sea, and
+                  Marsa Alam — with a focus on authenticity, flexibility, and
+                  professional service.
                 </p>
               </div>
             </div>
-
-            {/* Social Media Icons - Facebook & Instagram only */}
-            <div className="flex items-center gap-4 pt-4">
-              <a
-                href="#"
-                className="text-white/70 hover:text-white transition-colors"
-                aria-label="Facebook"
-              >
-                <Facebook className="h-5 w-5" />
-              </a>
-              <a
-                href="#"
-                className="text-white/70 hover:text-white transition-colors"
-                aria-label="Instagram"
-              >
-                <Instagram className="h-5 w-5" />
-              </a>
-            </div>
           </div>
 
-          {/* Right Side - Footer Links */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 lg:gap-6">
-            {/* Company Column */}
+          {/* Right Side - Destinations & Contact */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12 pb-6">
+            {/* Destinations */}
             <div className="flex flex-col gap-4">
               <h4 className="text-sm font-semibold uppercase tracking-wider text-white">
-                Company
+                Destinations
               </h4>
-              <ul className="flex flex-col gap-3">
-                {companyLinks.map((link) => (
-                  <li key={link.name}>
-                    <a
-                      href={link.href}
-                      className="text-sm text-white/70 hover:text-white transition-colors"
-                    >
-                      {link.name}
-                    </a>
-                  </li>
+              <div className="text-sm text-white/70 flex flex-col gap-y-1">
+                {destinations.map((dest, i) => (
+                  <div key={dest._id}>
+                    {dest.slug?.current ? (
+                      <Link
+                        href={`/destinations/${dest.slug.current}`}
+                        className="hover:text-white transition-colors inline-block"
+                      >
+                        {dest.title}
+                      </Link>
+                    ) : (
+                      <span>{dest.title}</span>
+                    )}
+                  </div>
                 ))}
-              </ul>
+              </div>
             </div>
 
-            {/* Services Column */}
+            {/* Contact */}
             <div className="flex flex-col gap-4">
               <h4 className="text-sm font-semibold uppercase tracking-wider text-white">
-                Services
+                Contact
               </h4>
               <ul className="flex flex-col gap-3">
-                {servicesLinks.map((link) => (
-                  <li key={link.name}>
-                    <a
-                      href={link.href}
-                      className="text-sm text-white/70 hover:text-white transition-colors"
-                    >
-                      {link.name}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            {/* Policies and Legal Column */}
-            <div className="flex flex-col gap-4">
-              <h4 className="text-sm font-semibold uppercase tracking-wider text-white">
-                Policies and Legal
-              </h4>
-              <ul className="flex flex-col gap-3">
-                {policiesLinks.map((link) => (
-                  <li key={link.name}>
-                    <a
-                      href={link.href}
-                      className="text-sm text-white/70 hover:text-white transition-colors"
-                    >
-                      {link.name}
-                    </a>
-                  </li>
-                ))}
+                <li>
+                  <a
+                    href="#booking"
+                    className="text-sm text-white/70 hover:text-white transition-colors font-medium"
+                  >
+                    Plan Your Trip
+                  </a>
+                </li>
+                <li className="text-sm text-white/70">
+                  <a
+                    href="mailto:info@freegotours.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Email
+                  </a>{" "}
+                  |{" "}
+                  <a
+                    href="tel:+201066109968"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Phone
+                  </a>{" "}
+                  |{" "}
+                  <a
+                    href="https://wa.me/201066109968"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    WhatsApp
+                  </a>
+                </li>
+                <li className="flex items-center gap-4 pt-1">
+                  <a
+                    href="https://www.facebook.com/profile.php?id=61572213110121"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-white/70 hover:text-white transition-colors"
+                    aria-label="Facebook"
+                  >
+                    <Facebook className="h-5 w-5" />
+                  </a>
+                  <a
+                    href="https://www.instagram.com/free_go_tours/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-white/70 hover:text-white transition-colors"
+                    aria-label="Instagram"
+                  >
+                    <Instagram className="h-5 w-5" />
+                  </a>
+                </li>
               </ul>
             </div>
           </div>

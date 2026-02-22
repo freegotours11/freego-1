@@ -104,7 +104,7 @@ export default function InsiderPicks({ packages }: InsiderPicksProps) {
   }, [carouselApi])
 
   return (
-    <section className="relative py-12 md:py-20 px-4 md:px-8 bg-[#dfe1d4] overflow-visible">
+    <section id="insider-picks" className="relative py-12 md:py-20 px-4 md:px-8 bg-[#dfe1d4] overflow-visible">
       <ScatteredCirclePatterns count={3} side="both" opacity={0.5} />
       <div className="relative z-20 max-w-7xl mx-auto">
         {/* Section Header */}
@@ -116,7 +116,8 @@ export default function InsiderPicks({ packages }: InsiderPicksProps) {
             INSIDER PICKS
           </h2>
           <p className="max-w-lg text-muted-foreground">
-            Discover the hidden gems and must-see attractions in Aswan and Luxor
+            Our team&apos;s personal recommendations — must-see landmarks and
+            meaningful experiences across Upper Egypt and beyond.
           </p>
         </div>
 
@@ -173,7 +174,12 @@ export default function InsiderPicks({ packages }: InsiderPicksProps) {
 function InsiderCard({
   item,
 }: {
-  item: { title: string; description: string; image: string | any; href?: string }
+  item: {
+    title: string
+    description: string
+    image: string | any
+    href?: string
+  }
 }) {
   const content = (
     <div className="relative group overflow-hidden cursor-pointer w-full">

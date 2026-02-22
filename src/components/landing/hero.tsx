@@ -19,6 +19,7 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from "../ui/carousel"
+import Link from "next/link"
 
 const slides = [
   {
@@ -90,7 +91,7 @@ export default function Hero() {
   }
 
   return (
-    <div className="relative w-full h-screen overflow-hidden">
+    <div id="hero" className="relative w-full h-screen overflow-hidden">
       {slides.map((slide, i) => (
         <div
           key={i}
@@ -109,7 +110,7 @@ export default function Hero() {
       ))}
 
       {/* Static hero content overlay */}
-      <div className="absolute inset-0 z-20 flex items-end justify-start pb-44 px-4 pointer-events-none max-w-7xl mx-auto w-full">
+      <div className="absolute inset-0 z-20 flex items-end justify-start md:pb-44 pb-24 px-4 pointer-events-none max-w-7xl mx-auto w-full">
         <div className="pointer-events-auto space-y-4 md:space-y-6 w-full">
           <h1 className="text-white text-4xl md:text-6xl lg:text-7xl font-bold tracking-wider drop-shadow-2xl max-w-4xl">
             Discover Egypt, Thoughtfully Curated
@@ -126,14 +127,20 @@ export default function Hero() {
                 className="p-6 rounded-none text-white font-semibold text-sm md:text-lg border border-gray-300 hover:bg-transparent hover:text-white"
                 aria-label="Discover Egypt"
               >
-                Discover Egypt
+                <a href="#where-to-go">Discover Egypt</a>
               </Button>
               <Button
                 variant="ghost"
                 className="p-6 rounded-none text-white font-semibold text-sm md:text-lg border border-gray-300 hover:bg-transparent hover:text-white"
                 aria-label="Plan Your Trip"
               >
-                Plan Your Trip
+                <a
+                  href="https://wa.me/201066109968"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Plan Your Trip
+                </a>
               </Button>
             </div>
             <div className="flex items-center gap-3">

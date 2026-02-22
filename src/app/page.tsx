@@ -4,7 +4,6 @@ import InsiderPicks from "@/components/landing/insider-picks"
 import WhereToGo from "@/components/landing/where-to-go"
 import Discover from "@/components/landing/discover"
 import Footer from "@/components/landing/footer"
-import WhatToDo from "@/components/landing/what-to-do"
 import FixedAd from "@/components/landing/fixed-ad"
 import BestSellerDrawer from "@/components/landing/best-seller-drawer"
 import { Partners } from "@/components/landing/partners"
@@ -13,7 +12,6 @@ import { CustomerReviews } from "@/components/landing/customer-reviews"
 import Pattern from "@/components/general/pattern"
 import {
   getDestinations,
-  getActivities,
   getTestimonials,
   getInsiderPickPackages,
   getPackages,
@@ -21,7 +19,6 @@ import {
   getPartners,
   getBestSellerPackages,
   type Destination,
-  type Activity,
   type Testimonial,
   type Package,
   type AboutUsData,
@@ -34,7 +31,6 @@ export const dynamic = "force-dynamic"
 export default async function Home() {
   const [
     destinations,
-    activities,
     testimonials,
     insiderPickPackages,
     packages,
@@ -43,7 +39,6 @@ export default async function Home() {
     bestSellers,
   ] = await Promise.all([
     getDestinations().catch((): Destination[] => []),
-    getActivities().catch((): Activity[] => []),
     getTestimonials().catch((): Testimonial[] => []),
     getInsiderPickPackages().catch((): Package[] => []),
     getPackages().catch((): Package[] => []),
@@ -94,11 +89,10 @@ export default async function Home() {
         </div>
       </div>
       <Pattern rotate={true} />
-      {/* <WhatToDo activities={activities} /> */}
       <InsiderPicks packages={insiderPickPackages} />
       <CustomerReviews testimonials={testimonials} />
       <Banner />
-      <Footer />
+      <Footer destinations={destinations} />
     </div>
   )
 }

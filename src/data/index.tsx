@@ -20,6 +20,14 @@ export const navItems = [
   },
 ]
 
+// Landing page section navigation (anchor links)
+export const landingNavItems = [
+  { name: "About Us", href: "#about-us" },
+  { name: "Where to Go", href: "#where-to-go" },
+  { name: "Discover", href: "#discover" },
+  { name: "Insider Picks", href: "#insider-picks" },
+]
+
 // Tourism navigation menu data
 export const tourismNavItems = [
   {

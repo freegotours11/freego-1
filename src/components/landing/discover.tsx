@@ -84,7 +84,7 @@ export default function Discover({ packages }: DiscoverProps) {
       : fallbackTourismData
 
   return (
-    <div className="relative overflow-visible">
+    <div id="discover" className="relative overflow-visible">
       <ScatteredCirclePatterns count={3} side="both" opacity={0.5} />
       <div className="relative z-20">
         <Gallery4

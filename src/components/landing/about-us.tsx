@@ -58,7 +58,10 @@ export function AboutUs({ data }: AboutUsProps) {
 
   const contactPhone = data?.contactPhone || "+201066109968"
   return (
-    <section className="relative py-20 px-4 md:px-8 overflow-visible">
+    <section
+      id="about-us"
+      className="relative py-20 px-4 md:px-8 overflow-visible"
+    >
       <ScatteredCirclePatterns count={4} side="both" opacity={0.5} />
       {/* Two-Column Layout */}
       <div className="relative z-20 max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-4 md:gap-0">

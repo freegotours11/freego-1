@@ -3,7 +3,7 @@ import Image from "next/image"
 import Link from "next/link"
 import Navbar from "@/components/general/navbar"
 import Footer from "@/components/landing/footer"
-import { getPackageBySlug, getBestSellerPackages } from "@/lib/sanity/fetch"
+import { getPackageBySlug, getBestSellerPackages, getDestinations } from "@/lib/sanity/fetch"
 import { urlFor } from "@/lib/sanity/image"
 import type { Package } from "@/lib/sanity/fetch"
 import { BestSellerCard } from "@/components/general/best-seller-card"
@@ -18,9 +18,10 @@ export default async function PackagePage({
 }) {
   const { slug } = await params
 
-  const [pkg, bestSellers] = await Promise.all([
+  const [pkg, bestSellers, destinations] = await Promise.all([
     getPackageBySlug(slug),
     getBestSellerPackages(),
+    getDestinations().catch(() => []),
   ])
 
   if (!pkg) {
@@ -159,7 +160,7 @@ export default async function PackagePage({
       </main>
       </div>
 
-      <Footer />
+      <Footer destinations={destinations} />
     </div>
   )
 }

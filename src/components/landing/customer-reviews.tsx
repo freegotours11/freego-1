@@ -44,15 +44,16 @@ const fallbackTestimonials = [
 
 export function CustomerReviews({ testimonials }: CustomerReviewsProps) {
   // Use Sanity data if available, otherwise fallback to static data
-  const testimonialsData = testimonials && testimonials.length > 0
-    ? testimonials.map((testimonial) => ({
-        name: testimonial.name,
-        content: testimonial.content,
-        rating: testimonial.rating || 5,
-      }))
-    : fallbackTestimonials
+  const testimonialsData =
+    testimonials && testimonials.length > 0
+      ? testimonials.map((testimonial) => ({
+          name: testimonial.name,
+          content: testimonial.content,
+          rating: testimonial.rating || 5,
+        }))
+      : fallbackTestimonials
   return (
-    <section className="relative">
+    <section id="customer-reviews" className="relative">
       {/* Background Image */}
       <div
         className="absolute inset-0 bg-cover bg-center bg-no-repeat"
@@ -76,13 +77,17 @@ export function CustomerReviews({ testimonials }: CustomerReviewsProps) {
               <h2 className="text-3xl font-serif md:text-4xl lg:text-5xl text-white">
                 What Our Travelers Say
               </h2>
+              <p className="text-sm md:text-base text-white/80 leading-relaxed">
+                Trusted by travelers and partners for authentic experiences and
+                dependable service across Egypt.
+              </p>
             </div>
             <div className="md:pt-8">
               <Button
                 variant="outline"
                 className="border-white text-white bg-transparent hover:bg-white hover:text-black transition-colors uppercase tracking-wider font-semibold px-8 py-6"
               >
-                Read Our Story
+                <a href="#about-us">Read Our Story</a>
                 <span className="ml-2">↗</span>
               </Button>
             </div>
