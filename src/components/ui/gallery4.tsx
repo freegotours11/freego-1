@@ -1,6 +1,12 @@
 "use client"
 
-import { ArrowLeft, ArrowRight } from "lucide-react"
+import {
+  ArrowLeft,
+  ArrowRight,
+  ChevronLeft,
+  ChevronRight,
+  Truck,
+} from "lucide-react"
 import { useEffect, useState } from "react"
 
 import { Button } from "@/components/ui/button"
@@ -86,36 +92,36 @@ const Gallery4 = ({
                 {description}
               </p>
             </div>
-            <div className="hidden shrink-0 gap-2 md:flex">
+            <div className="shrink-0 gap-2 flex">
               <Button
                 size="icon"
-                variant="ghost"
+                variant="outline"
                 onClick={() => {
                   carouselApi?.scrollPrev()
                 }}
                 disabled={!canScrollPrev}
-                className={`disabled:pointer-events-auto ${
+                className={`h-10 w-10 md:h-12 md:w-12 rounded-full disabled:opacity-30 ${
                   headerTextClassName
-                    ? "text-white hover:bg-white/20"
-                    : "hover:bg-[var(--brand-peach)] hover:text-[var(--brand-green)]"
+                    ? "bg-white/20 backdrop-blur-sm border-white/30 text-white hover:bg-white/30"
+                    : "bg-white shadow-md border-border text-foreground hover:bg-accent"
                 }`}
               >
-                <ArrowLeft className="size-5" />
+                <ArrowLeft className="size-5 md:size-6" />
               </Button>
               <Button
                 size="icon"
-                variant="ghost"
+                variant="outline"
                 onClick={() => {
                   carouselApi?.scrollNext()
                 }}
                 disabled={!canScrollNext}
-                className={`disabled:pointer-events-auto ${
+                className={`h-10 w-10 md:h-12 md:w-12 rounded-full disabled:opacity-30 ${
                   headerTextClassName
-                    ? "text-white hover:bg-white/20"
-                    : "hover:bg-[var(--brand-peach)] hover:text-[var(--brand-green)]"
+                    ? "bg-white/20 backdrop-blur-sm border-white/30 text-white hover:bg-white/30"
+                    : "bg-white shadow-md border-border text-foreground hover:bg-accent"
                 }`}
               >
-                <ArrowRight className="size-5" />
+                <ArrowRight className="size-5 md:size-6" />
               </Button>
             </div>
           </div>
@@ -167,17 +173,26 @@ const Gallery4 = ({
             ))}
           </CarouselContent>
         </Carousel>
-        <div className="mt-8 flex justify-center gap-2">
-          {items.map((_, index) => (
-            <button
-              key={index}
-              className={`h-2 w-2 rounded-full transition-colors ${
-                currentSlide === index ? "bg-primary" : "bg-primary/20"
-              }`}
-              onClick={() => carouselApi?.scrollTo(index)}
-              aria-label={`Go to slide ${index + 1}`}
-            />
-          ))}
+        <div className="mt-8 flex items-center justify-center gap-4 text-sm text-muted-foreground">
+          <button
+            onClick={() => carouselApi?.scrollPrev()}
+            disabled={!canScrollPrev}
+            className="hover:text-foreground transition-colors disabled:opacity-30"
+            aria-label="Previous"
+          >
+            <ChevronLeft className="size-4" />
+          </button>
+          <span className="tabular-nums font-medium">
+            {currentSlide + 1} <span className="mx-1">—</span> {items.length}
+          </span>
+          <button
+            onClick={() => carouselApi?.scrollNext()}
+            disabled={!canScrollNext}
+            className="hover:text-foreground transition-colors disabled:opacity-30"
+            aria-label="Next"
+          >
+            <ChevronRight className="size-4" />
+          </button>
         </div>
       </div>
     </section>

@@ -13,6 +13,7 @@ import {
 } from "@/components/ui/carousel"
 import { urlFor } from "@/lib/sanity/image"
 import { ScatteredCirclePatterns } from "@/components/general/scattered-circle-patterns"
+import { ChevronLeft, ChevronRight } from "lucide-react"
 
 interface Destination {
   _id: string
@@ -67,7 +68,6 @@ const fallbackLocations = [
 
 export default function WhereToGo({ destinations }: WhereToGoProps) {
   // Use Sanity data if available, otherwise fallback to static data
-  console.log("destinations", destinations)
   const locations =
     destinations && destinations.length > 0
       ? destinations.map((dest) => ({
@@ -81,6 +81,10 @@ export default function WhereToGo({ destinations }: WhereToGoProps) {
   const [canScrollPrev, setCanScrollPrev] = useState(false)
   const [canScrollNext, setCanScrollNext] = useState(false)
   const [currentSlide, setCurrentSlide] = useState(0)
+  const [expanded, setExpanded] = useState(false)
+  const INITIAL_COUNT = 5
+  const hasMore = locations.length > INITIAL_COUNT
+  const visibleLocations = expanded ? locations : locations.slice(0, INITIAL_COUNT)
 
   useEffect(() => {
     if (!carouselApi) {
@@ -139,17 +143,26 @@ export default function WhereToGo({ destinations }: WhereToGoProps) {
               ))}
             </CarouselContent>
           </Carousel>
-          <div className="mt-4 flex justify-center gap-2">
-            {locations.map((_, index) => (
-              <button
-                key={index}
-                className={`h-2 w-2 rounded-full transition-colors ${
-                  currentSlide === index ? "bg-primary" : "bg-primary/20"
-                }`}
-                onClick={() => carouselApi?.scrollTo(index)}
-                aria-label={`Go to slide ${index + 1}`}
-              />
-            ))}
+          <div className="mt-4 flex items-center justify-center gap-4 text-sm text-muted-foreground">
+            <button
+              onClick={() => carouselApi?.scrollPrev()}
+              disabled={!canScrollPrev}
+              className="hover:text-foreground transition-colors disabled:opacity-30"
+              aria-label="Previous"
+            >
+              <ChevronLeft className="w-4 h-4" />
+            </button>
+            <span className="tabular-nums font-medium">
+              {currentSlide + 1} <span className="mx-1">—</span> {locations.length}
+            </span>
+            <button
+              onClick={() => carouselApi?.scrollNext()}
+              disabled={!canScrollNext}
+              className="hover:text-foreground transition-colors disabled:opacity-30"
+              aria-label="Next"
+            >
+              <ChevronRight className="w-4 h-4" />
+            </button>
           </div>
         </div>
 
@@ -157,7 +170,7 @@ export default function WhereToGo({ destinations }: WhereToGoProps) {
         <div className="hidden md:flex flex-col gap-4">
           {/* Top Row - 3 Cards */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            {locations.slice(0, 3).map((location, index) => (
+            {visibleLocations.slice(0, 3).map((location, index) => (
               <WobbleCard
                 key={index}
                 containerClassName="rounded-lg"
@@ -168,18 +181,31 @@ export default function WhereToGo({ destinations }: WhereToGoProps) {
             ))}
           </div>
 
-          {/* Bottom Row - 2 Cards */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {locations.slice(3, 5).map((location, index) => (
-              <WobbleCard
-                key={index + 3}
-                containerClassName="rounded-lg"
-                className="h-full"
+          {/* Bottom Row - 2 Cards per row */}
+          {visibleLocations.length > 3 && (
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {visibleLocations.slice(3).map((location, index) => (
+                <WobbleCard
+                  key={index + 3}
+                  containerClassName="rounded-lg"
+                  className="h-full"
+                >
+                  <LocationCard location={location} isLarge />
+                </WobbleCard>
+              ))}
+            </div>
+          )}
+
+          {hasMore && (
+            <div className="flex justify-center mt-4">
+              <button
+                onClick={() => setExpanded(!expanded)}
+                className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors underline underline-offset-4"
               >
-                <LocationCard location={location} isLarge />
-              </WobbleCard>
-            ))}
-          </div>
+                {expanded ? "Show less" : `Show all ${locations.length} destinations`}
+              </button>
+            </div>
+          )}
         </div>
       </div>
     </section>
@@ -198,7 +224,6 @@ function LocationCard({
   }
   isLarge?: boolean
 }) {
-  console.log("location", location)
   const inner = (
     <Link
       href={`/destinations/${location.slug}`}

@@ -1,5 +1,6 @@
 import { defineConfig } from "sanity";
 import { structureTool } from "sanity/structure";
+import type { StructureBuilder } from "sanity/structure";
 import { visionTool } from "@sanity/vision";
 import { schemaTypes } from "./src/sanity/schemas";
 
@@ -12,7 +13,48 @@ export default defineConfig({
 
   basePath: "/studio",
 
-  plugins: [structureTool(), visionTool()],
+  plugins: [
+    structureTool({
+      structure: (S: StructureBuilder) =>
+        S.list()
+          .title("Content")
+          .items([
+            // Singletons
+            S.listItem()
+              .title("Site Settings")
+              .id("siteSettings")
+              .child(
+                S.document()
+                  .schemaType("siteSettings")
+                  .documentId("siteSettings")
+              ),
+            S.listItem()
+              .title("Hero Section")
+              .id("heroSection")
+              .child(
+                S.document()
+                  .schemaType("heroSection")
+                  .documentId("heroSection")
+              ),
+            S.listItem()
+              .title("About Us")
+              .id("aboutUs")
+              .child(
+                S.document().schemaType("aboutUs").documentId("aboutUs")
+              ),
+            S.divider(),
+            // Match landing page section order
+            S.documentTypeListItem("partner").title("Partners"),
+            S.documentTypeListItem("destination").title("Destinations"),
+            S.documentTypeListItem("category").title("Categories"),
+            S.documentTypeListItem("package").title("Packages"),
+            S.documentTypeListItem("insiderPick").title("Insider Picks"),
+            S.documentTypeListItem("discoverItem").title("Discover Items"),
+            S.documentTypeListItem("testimonial").title("Customer Reviews"),
+          ]),
+    }),
+    visionTool(),
+  ],
 
   schema: {
     types: schemaTypes,

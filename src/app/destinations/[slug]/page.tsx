@@ -169,9 +169,9 @@ function PackageCard({ pkg }: { pkg: Package }) {
           )}
         </div>
 
-        {pkg.description && (
+        {pkg.excerpt && (
           <p className="text-sm text-muted-foreground line-clamp-2">
-            {pkg.description}
+            {pkg.excerpt}
           </p>
         )}
 

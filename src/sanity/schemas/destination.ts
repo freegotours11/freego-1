@@ -28,6 +28,7 @@ export default defineType({
       name: "image",
       title: "Image",
       type: "image",
+      description: "Recommended: 1200x800px, landscape orientation (3:2 ratio)",
       options: {
         hotspot: true,
       },

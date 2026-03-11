@@ -1,11 +1,11 @@
 "use client"
-import React, { useState } from "react"
+import React, { useState, useEffect } from "react"
 import { useScroll, useMotionValueEvent } from "motion/react"
 import { cn } from "@/lib/utils"
 import { landingNavItems } from "@/data"
 import Image from "next/image"
 import Link from "next/link"
-import { Menu as MenuIcon, Thermometer, Sun, Cloud, Globe } from "lucide-react"
+import { Menu as MenuIcon, Thermometer, Sun, Cloud, CloudRain } from "lucide-react"
 import {
   Sheet,
   SheetTrigger,
@@ -18,89 +18,110 @@ import {
   PopoverTrigger,
   PopoverContent,
 } from "@/components/ui/popover"
-// Temperature data for cities
-const cityTemperatures = [
-  { name: "Aswan", temp: 32, condition: "sunny" },
-  { name: "Cairo", temp: 28, condition: "cloudy" },
-  { name: "Luxor", temp: 35, condition: "sunny" },
+import BookingForm from "@/components/general/booking-form"
+import { Button } from "@/components/ui/button"
+
+interface CityWeather {
+  name: string
+  temp: number
+  condition: "sunny" | "cloudy" | "rainy" | "unknown"
+}
+
+const CITY_COORDS = [
+  { name: "Aswan", lat: 24.09, lon: 32.9 },
+  { name: "Cairo", lat: 30.04, lon: 31.24 },
+  { name: "Luxor", lat: 25.69, lon: 32.64 },
 ]
 
-// Get weather icon based on condition (inline display); yellow sun for sunny
-const getWeatherIcon = (condition: string) => {
-  const baseClass = "w-5 h-5 shrink-0 transition-colors"
+function weatherCodeToCondition(code: number): CityWeather["condition"] {
+  if (code <= 2) return "sunny"
+  if (code === 3) return "cloudy"
+  if (code >= 45 && code <= 48) return "cloudy"
+  if (code >= 51) return "rainy"
+  return "unknown"
+}
+
+function getWeatherIcon(condition: string, size = "w-4 h-4") {
+  const baseClass = `${size} shrink-0`
   switch (condition) {
     case "sunny":
-      return (
-        <Sun className={cn(baseClass, "text-yellow-400")} fill="currentColor" />
-      )
+      return <Sun className={cn(baseClass, "text-amber-400")} fill="currentColor" />
     case "cloudy":
-      return <Cloud className={cn(baseClass, "text-white")} />
+      return <Cloud className={cn(baseClass, "text-gray-400")} />
+    case "rainy":
+      return <CloudRain className={cn(baseClass, "text-blue-400")} />
     default:
-      return <Thermometer className={cn(baseClass, "text-white")} />
+      return <Thermometer className={cn(baseClass, "text-gray-500")} />
   }
 }
 
-// Inline weather display: C°value, الحرارة, icon (match reference image)
-const TemperatureWidget = () => {
-  const current = cityTemperatures[0]
-  const tempDisplay = Number(current.temp).toFixed(1)
+function TemperatureWidget({
+  cities,
+  scrolled,
+  dark,
+}: {
+  cities: CityWeather[]
+  scrolled: boolean
+  dark: boolean
+}) {
   return (
-    <div
-      className="flex items-center gap-2 shrink-0 text-white"
-      aria-label={`Weather: ${current.temp}°C, ${current.condition}, Temperature`}
-    >
-      <span className="text-lg font-semibold tabular-nums">
-        C°{tempDisplay}
-      </span>
-      {getWeatherIcon(current.condition)}
-    </div>
-  )
-}
-
-const LANGUAGES = [
-  { value: "en", label: "English" },
-  { value: "ar", label: "العربية" },
-] as const
-
-type LanguageCode = (typeof LANGUAGES)[number]["value"]
-
-// Language selector: popover trigger styled like the original badge, opens English / Arabic
-function LanguageBadge() {
-  const [lang, setLang] = useState<LanguageCode>("en")
-  const [open, setOpen] = useState(false)
-
-  return (
-    <Popover open={open} onOpenChange={setOpen}>
-      <PopoverTrigger
-        aria-label="Select language"
-        className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 backdrop-blur-sm border border-white/40 text-white text-sm font-medium shrink-0 hover:bg-white/15 transition-colors outline-none focus-visible:ring-2 focus-visible:ring-white/50"
-      >
-        <span>{lang === "en" ? "EN" : "AR"}</span>
-        <Globe className="w-4 h-4 shrink-0" />
+    <Popover>
+      <PopoverTrigger asChild>
+        <button
+          className={cn(
+            "flex items-center justify-center w-10 h-10 rounded-lg transition-all duration-300 hover:scale-105",
+            dark
+              ? "bg-white/10 backdrop-blur-sm border border-white/20 hover:bg-white/15 text-white/80 hover:text-white"
+              : scrolled
+                ? "bg-gray-50/80 backdrop-blur-sm border border-gray-200/50 shadow-sm hover:bg-gray-100/80 text-gray-700 hover:text-gray-900"
+                : "bg-white/10 backdrop-blur-sm border border-white/20 hover:bg-white/15 text-white/80 hover:text-white",
+          )}
+          aria-label="View weather"
+        >
+          <Thermometer className="w-5 h-5" />
+        </button>
       </PopoverTrigger>
       <PopoverContent
+        className="z-[5010] w-72 p-0 bg-white/95 backdrop-blur-xl border border-gray-200/50 shadow-xl rounded-xl"
         align="end"
         sideOffset={8}
-        className="z-[5010] w-40 p-1 rounded-xl border border-border bg-popover shadow-lg"
       >
-        {LANGUAGES.map((option) => (
-          <button
-            key={option.value}
-            type="button"
-            onClick={() => {
-              setLang(option.value)
-              setOpen(false)
-            }}
-            className={cn(
-              "flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium transition-colors text-left",
-              lang === option.value
-                ? "bg-accent text-accent-foreground"
-                : "text-popover-foreground hover:bg-accent/50",
-            )}
-          >
-            {option.label}
-          </button>
-        ))}
+        <div className="p-4">
+          <div className="flex items-center gap-2 mb-4 pb-3 border-b border-gray-200">
+            <Thermometer className="w-5 h-5 text-amber-500" />
+            <h3 className="font-semibold text-base text-gray-900">
+              Weather
+            </h3>
+          </div>
+          <div className="space-y-2">
+            {cities.map((city) => (
+              <div
+                key={city.name}
+                className="flex items-center justify-between p-3 rounded-lg bg-gray-50/50 hover:bg-gray-100/50 transition-colors"
+              >
+                <div className="flex items-center gap-3">
+                  <div className="flex items-center justify-center w-9 h-9 rounded-lg bg-white shadow-sm">
+                    {getWeatherIcon(city.condition, "w-4 h-4")}
+                  </div>
+                  <div className="flex flex-col">
+                    <span className="font-medium text-sm text-gray-900">
+                      {city.name}
+                    </span>
+                    <span className="text-xs text-gray-500 capitalize">
+                      {city.condition}
+                    </span>
+                  </div>
+                </div>
+                <div className="flex items-baseline gap-0.5">
+                  <span className="text-xl font-bold text-gray-900">
+                    {Math.round(city.temp)}
+                  </span>
+                  <span className="text-xs text-gray-500">°C</span>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
       </PopoverContent>
     </Popover>
   )
@@ -137,12 +158,46 @@ export default function FloatingNav({
 
   const [scrolled, setScrolled] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
+  const [cityTemperatures, setCityTemperatures] = useState<CityWeather[]>([
+    { name: "Aswan", temp: 32, condition: "sunny" },
+    { name: "Cairo", temp: 28, condition: "cloudy" },
+    { name: "Luxor", temp: 35, condition: "sunny" },
+  ])
 
   useMotionValueEvent(scrollY, "change", (latest) => {
     if (typeof latest === "number") {
       setScrolled(latest > 0)
     }
   })
+
+  useEffect(() => {
+    async function fetchWeather() {
+      try {
+        const lats = CITY_COORDS.map((c) => c.lat).join(",")
+        const lons = CITY_COORDS.map((c) => c.lon).join(",")
+        const res = await fetch(
+          `https://api.open-meteo.com/v1/forecast?latitude=${lats}&longitude=${lons}&current=temperature_2m,weather_code&timezone=auto`,
+        )
+        if (!res.ok) return
+        const data = await res.json()
+        // Open-Meteo returns array when multiple coords
+        const results = Array.isArray(data) ? data : [data]
+        const mapped = results.map(
+          (d: { current: { temperature_2m: number; weather_code: number } }, i: number) => ({
+            name: CITY_COORDS[i].name,
+            temp: d.current.temperature_2m,
+            condition: weatherCodeToCondition(d.current.weather_code),
+          }),
+        )
+        if (mapped.length > 0) setCityTemperatures(mapped)
+      } catch {
+        // keep fallback
+      }
+    }
+    fetchWeather()
+    const interval = setInterval(fetchWeather, 30 * 60 * 1000)
+    return () => clearInterval(interval)
+  }, [])
 
   return (
     <div
@@ -185,10 +240,20 @@ export default function FloatingNav({
             ))}
           </div>
         </Menu>
-        {/* Weather + language/currency badge */}
+        {/* Right side: Plan Your Trip + Weather */}
         <div className="shrink-0 hidden lg:flex items-center gap-3 me-2">
-          <TemperatureWidget />
-          {/* <LanguageBadge /> */}
+          <BookingForm
+            trigger={
+              <Button className="bg-brand-orange text-white hover:bg-brand-orange/90 rounded-none text-sm px-4 py-2">
+                Plan Your Trip
+              </Button>
+            }
+          />
+          <TemperatureWidget
+            cities={cityTemperatures}
+            scrolled={scrolled}
+            dark={dark}
+          />
         </div>
       </div>
 
@@ -262,6 +327,15 @@ export default function FloatingNav({
                     </Link>
                   ))}
                 </nav>
+                <div className="mt-4 px-3">
+                  <BookingForm
+                    trigger={
+                      <button className="w-full py-3 text-base font-medium text-white bg-brand-orange hover:bg-brand-orange/90 transition-colors text-center">
+                        Plan Your Trip
+                      </button>
+                    }
+                  />
+                </div>
               </div>
             </div>
           </SheetContent>

@@ -1,16 +1,19 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { client } from "./client";
 import {
+  siteSettingsQuery,
+  heroSectionQuery,
   destinationsQuery,
-  activitiesQuery,
   testimonialsQuery,
   insiderPicksQuery,
   discoverItemsQuery,
   aboutUsQuery,
   partnersQuery,
   categoriesQuery,
+  categoryBySlugQuery,
   packagesQuery,
   packagesByDestinationQuery,
+  packagesByCategoryQuery,
   packageBySlugQuery,
   bestSellerPackagesQuery,
   insiderPickPackagesQuery,
@@ -18,6 +21,31 @@ import {
 } from "./queries";
 
 // Type definitions
+export interface SiteSettings {
+  _id?: string;
+  email?: string;
+  phone?: string;
+  whatsappNumber?: string;
+  facebookUrl?: string;
+  instagramUrl?: string;
+  adImage?: any;
+  adTitle?: string;
+  adDescription?: string;
+  adCtaText?: string;
+  adCtaLink?: string;
+}
+
+export interface HeroSectionData {
+  _id?: string;
+  images?: any[];
+  heading?: string;
+  description?: string;
+  cta1Label?: string;
+  cta1Link?: string;
+  cta2Label?: string;
+  cta2Link?: string;
+}
+
 export interface Destination {
   _id: string;
   title: string;
@@ -31,6 +59,8 @@ export interface Category {
   _id: string;
   title: string;
   slug: { current: string };
+  description?: string;
+  image?: any;
   order?: number;
 }
 
@@ -38,7 +68,8 @@ export interface Package {
   _id: string;
   title: string;
   slug: { current: string };
-  description?: string;
+  excerpt?: string;
+  description?: any[];
   image: any;
   price?: string;
   duration?: string;
@@ -48,15 +79,6 @@ export interface Package {
   order?: number;
   destination?: { _id: string; title: string; slug: { current: string } };
   category?: { _id: string; title: string; slug: { current: string } };
-}
-
-export interface Activity {
-  _id: string;
-  title: string;
-  description: string;
-  image: any;
-  whatsappLink: string;
-  order?: number;
 }
 
 export interface Testimonial {
@@ -106,20 +128,29 @@ async function safeFetch<T>(query: string): Promise<T> {
   return await client.fetch<T>(query);
 }
 
+export async function getSiteSettings(): Promise<SiteSettings | null> {
+  try {
+    return await safeFetch<SiteSettings>(siteSettingsQuery);
+  } catch (error) {
+    console.warn("Failed to fetch site settings from Sanity:", error);
+    return null;
+  }
+}
+
+export async function getHeroSection(): Promise<HeroSectionData | null> {
+  try {
+    return await safeFetch<HeroSectionData>(heroSectionQuery);
+  } catch (error) {
+    console.warn("Failed to fetch hero section from Sanity:", error);
+    return null;
+  }
+}
+
 export async function getDestinations(): Promise<Destination[]> {
   try {
     return await safeFetch<Destination[]>(destinationsQuery);
   } catch (error) {
     console.warn("Failed to fetch destinations from Sanity:", error);
-    return [];
-  }
-}
-
-export async function getActivities(): Promise<Activity[]> {
-  try {
-    return await safeFetch<Activity[]>(activitiesQuery);
-  } catch (error) {
-    console.warn("Failed to fetch activities from Sanity:", error);
     return [];
   }
 }
@@ -178,6 +209,16 @@ export async function getCategories(): Promise<Category[]> {
   }
 }
 
+export async function getCategoryBySlug(slug: string): Promise<Category | null> {
+  try {
+    if (!client) throw new Error("Sanity client not configured.");
+    return await client.fetch<Category | null>(categoryBySlugQuery, { slug });
+  } catch (error) {
+    console.warn("Failed to fetch category by slug from Sanity:", error);
+    return null;
+  }
+}
+
 export async function getPackages(): Promise<Package[]> {
   try {
     return await safeFetch<Package[]>(packagesQuery);
@@ -193,6 +234,16 @@ export async function getPackagesByDestination(slug: string): Promise<Package[]>
     return await client.fetch<Package[]>(packagesByDestinationQuery, { slug });
   } catch (error) {
     console.warn("Failed to fetch packages by destination from Sanity:", error);
+    return [];
+  }
+}
+
+export async function getPackagesByCategory(slug: string): Promise<Package[]> {
+  try {
+    if (!client) throw new Error("Sanity client not configured.");
+    return await client.fetch<Package[]>(packagesByCategoryQuery, { slug });
+  } catch (error) {
+    console.warn("Failed to fetch packages by category from Sanity:", error);
     return [];
   }
 }

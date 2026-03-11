@@ -1,4 +1,4 @@
-import { defineField, defineType } from "sanity";
+import { defineArrayMember, defineField, defineType } from "sanity";
 
 export default defineType({
   name: "package",
@@ -19,14 +19,23 @@ export default defineType({
       validation: (Rule) => Rule.required(),
     }),
     defineField({
-      name: "description",
-      title: "Description",
+      name: "excerpt",
+      title: "Excerpt",
       type: "text",
+      description: "Short description for cards and previews (1-2 sentences)",
+    }),
+    defineField({
+      name: "description",
+      title: "Full Description",
+      type: "array" as const,
+      description: "Rich text description shown on the package detail page",
+      of: [defineArrayMember({ type: "block" })],
     }),
     defineField({
       name: "image",
       title: "Image",
       type: "image",
+      description: "Recommended: 800x600px, landscape orientation (4:3 ratio)",
       options: { hotspot: true },
       validation: (Rule) => Rule.required(),
     }),

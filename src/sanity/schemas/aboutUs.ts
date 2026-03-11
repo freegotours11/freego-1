@@ -19,6 +19,7 @@ export default defineType({
     defineField({
       name: "insiderImages",
       title: "Insider Images",
+      description: "Recommended: 600x600px, square format (1:1 ratio)",
       type: "array" as const,
       of: [
         defineArrayMember({

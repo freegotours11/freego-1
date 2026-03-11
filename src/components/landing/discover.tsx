@@ -6,7 +6,8 @@ import { ScatteredCirclePatterns } from "@/components/general/scattered-circle-p
 interface Package {
   _id: string
   title: string
-  description?: string
+  excerpt?: string
+  description?: any[]
   image: any
   slug: { current: string }
   duration?: string
@@ -77,7 +78,7 @@ export default function Discover({ packages }: DiscoverProps) {
       ? packages.map((pkg) => ({
           _id: pkg._id,
           title: pkg.title,
-          description: pkg.description || "",
+          description: pkg.excerpt || "",
           href: `/packages/${pkg.slug.current}`,
           image: pkg.image ? urlFor(pkg.image).url() : "/insider1.png",
         }))

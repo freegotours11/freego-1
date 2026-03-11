@@ -16,6 +16,7 @@ export default defineType({
       name: "image",
       title: "Image",
       type: "image",
+      description: "Recommended: 200x80px, logo format, PNG with transparency preferred",
       options: {
         hotspot: true,
       },

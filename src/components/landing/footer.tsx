@@ -3,13 +3,20 @@
 import { Facebook, Instagram } from "lucide-react"
 import Image from "next/image"
 import Link from "next/link"
-import type { Destination } from "@/lib/sanity/fetch"
+import type { Destination, SiteSettings } from "@/lib/sanity/fetch"
 
 interface FooterProps {
   destinations?: Destination[]
+  siteSettings?: SiteSettings | null
 }
 
-export default function Footer({ destinations = [] }: FooterProps) {
+export default function Footer({ destinations = [], siteSettings }: FooterProps) {
+  const email = siteSettings?.email || "info@freegotours.com"
+  const phone = siteSettings?.phone || "+201066109968"
+  const whatsappNumber = siteSettings?.whatsappNumber || "201066109968"
+  const facebookUrl = siteSettings?.facebookUrl || "https://www.facebook.com/profile.php?id=61572213110121"
+  const instagramUrl = siteSettings?.instagramUrl || "https://www.instagram.com/free_go_tours/"
+
   return (
     <footer className="bg-black text-white pt-16">
       <div className="container mx-auto px-4 md:px-6">
@@ -47,7 +54,7 @@ export default function Footer({ destinations = [] }: FooterProps) {
                 Destinations
               </h4>
               <div className="text-sm text-white/70 flex flex-col gap-y-1">
-                {destinations.map((dest, i) => (
+                {destinations.map((dest) => (
                   <div key={dest._id}>
                     {dest.slug?.current ? (
                       <Link
@@ -80,7 +87,7 @@ export default function Footer({ destinations = [] }: FooterProps) {
                 </li>
                 <li className="text-sm text-white/70">
                   <a
-                    href="mailto:info@freegotours.com"
+                    href={`mailto:${email}`}
                     target="_blank"
                     rel="noopener noreferrer"
                   >
@@ -88,7 +95,7 @@ export default function Footer({ destinations = [] }: FooterProps) {
                   </a>{" "}
                   |{" "}
                   <a
-                    href="tel:+201066109968"
+                    href={`tel:${phone}`}
                     target="_blank"
                     rel="noopener noreferrer"
                   >
@@ -96,7 +103,7 @@ export default function Footer({ destinations = [] }: FooterProps) {
                   </a>{" "}
                   |{" "}
                   <a
-                    href="https://wa.me/201066109968"
+                    href={`https://wa.me/${whatsappNumber}`}
                     target="_blank"
                     rel="noopener noreferrer"
                   >
@@ -105,7 +112,7 @@ export default function Footer({ destinations = [] }: FooterProps) {
                 </li>
                 <li className="flex items-center gap-4 pt-1">
                   <a
-                    href="https://www.facebook.com/profile.php?id=61572213110121"
+                    href={facebookUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="text-white/70 hover:text-white transition-colors"
@@ -114,7 +121,7 @@ export default function Footer({ destinations = [] }: FooterProps) {
                     <Facebook className="h-5 w-5" />
                   </a>
                   <a
-                    href="https://www.instagram.com/free_go_tours/"
+                    href={instagramUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="text-white/70 hover:text-white transition-colors"

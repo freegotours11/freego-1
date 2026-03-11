@@ -1,5 +1,32 @@
 import { groq } from "next-sanity";
 
+// Site Settings query (singleton)
+export const siteSettingsQuery = groq`*[_type == "siteSettings"][0] {
+  _id,
+  email,
+  phone,
+  whatsappNumber,
+  facebookUrl,
+  instagramUrl,
+  adImage,
+  adTitle,
+  adDescription,
+  adCtaText,
+  adCtaLink
+}`;
+
+// Hero Section query (singleton)
+export const heroSectionQuery = groq`*[_type == "heroSection"][0] {
+  _id,
+  images,
+  heading,
+  description,
+  cta1Label,
+  cta1Link,
+  cta2Label,
+  cta2Link
+}`;
+
 // Destination queries
 export const destinationsQuery = groq`*[_type == "destination"] | order(order asc) {
   _id,
@@ -8,16 +35,6 @@ export const destinationsQuery = groq`*[_type == "destination"] | order(order as
   image,
   order,
   slug
-}`;
-
-// Activity queries
-export const activitiesQuery = groq`*[_type == "activity"] | order(order asc) {
-  _id,
-  title,
-  description,
-  image,
-  whatsappLink,
-  order
 }`;
 
 // Testimonial queries
@@ -69,6 +86,17 @@ export const categoriesQuery = groq`*[_type == "category"] | order(order asc) {
   _id,
   title,
   slug,
+  description,
+  image,
+  order
+}`;
+
+export const categoryBySlugQuery = groq`*[_type == "category" && slug.current == $slug][0] {
+  _id,
+  title,
+  slug,
+  description,
+  image,
   order
 }`;
 
@@ -77,6 +105,7 @@ export const packagesQuery = groq`*[_type == "package"] | order(order asc) {
   _id,
   title,
   slug,
+  excerpt,
   description,
   image,
   price,
@@ -91,6 +120,22 @@ export const packagesByDestinationQuery = groq`*[_type == "package" && destinati
   _id,
   title,
   slug,
+  excerpt,
+  description,
+  image,
+  price,
+  duration,
+  departure,
+  isBestSeller,
+  destination->{ _id, title, slug },
+  category->{ _id, title, slug }
+}`;
+
+export const packagesByCategoryQuery = groq`*[_type == "package" && category->slug.current == $slug] | order(order asc) {
+  _id,
+  title,
+  slug,
+  excerpt,
   description,
   image,
   price,
@@ -105,6 +150,7 @@ export const packageBySlugQuery = groq`*[_type == "package" && slug.current == $
   _id,
   title,
   slug,
+  excerpt,
   description,
   image,
   price,
@@ -119,6 +165,7 @@ export const insiderPickPackagesQuery = groq`*[_type == "package" && isInsiderPi
   _id,
   title,
   slug,
+  excerpt,
   description,
   image,
   price,
@@ -134,6 +181,7 @@ export const bestSellerPackagesQuery = groq`*[_type == "package" && isBestSeller
   _id,
   title,
   slug,
+  excerpt,
   image,
   duration,
   departure,
@@ -147,6 +195,5 @@ export const destinationBySlugQuery = groq`*[_type == "destination" && slug.curr
   slug,
   description,
   image,
-  order,
-  slug
+  order
 }`;

@@ -84,11 +84,11 @@ export function CustomerReviews({ testimonials }: CustomerReviewsProps) {
             </div>
             <div className="md:pt-8">
               <Button
+                asChild
                 variant="outline"
                 className="border-white text-white bg-transparent hover:bg-white hover:text-black transition-colors uppercase tracking-wider font-semibold px-8 py-6"
               >
                 <a href="#about-us">Read Our Story</a>
-                <span className="ml-2">↗</span>
               </Button>
             </div>
           </div>

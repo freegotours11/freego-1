@@ -8,6 +8,7 @@ import { urlFor } from "@/lib/sanity/image"
 import type { Package } from "@/lib/sanity/fetch"
 import { BestSellerCard } from "@/components/general/best-seller-card"
 import BookingForm from "@/components/general/booking-form"
+import { PortableText } from "@portabletext/react"
 
 export const dynamic = "force-dynamic"
 
@@ -123,16 +124,14 @@ export default async function PackagePage({
             )}
 
             {/* Description */}
-            {pkg.description && (
-              <div className="prose prose-neutral max-w-none mb-8">
-                <p className="text-muted-foreground leading-relaxed text-base whitespace-pre-line">
-                  {pkg.description}
-                </p>
+            {pkg.description && Array.isArray(pkg.description) && pkg.description.length > 0 && (
+              <div className="prose prose-neutral max-w-none mb-8 text-muted-foreground">
+                <PortableText value={pkg.description} />
               </div>
             )}
 
             {/* Booking CTA */}
-            <BookingForm pkg={pkg} />
+            <BookingForm />
           </div>
 
           {/* Sidebar — Best Sellers */}

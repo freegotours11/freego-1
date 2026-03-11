@@ -2,18 +2,33 @@
 
 import { useState, useEffect } from "react"
 import Image from "next/image"
+import Link from "next/link"
 import { X } from "lucide-react"
-import { motion, AnimatePresence } from "framer-motion"
+import { motion, AnimatePresence } from "motion/react"
 import { Button } from "@/components/ui/button"
+import type { SiteSettings } from "@/lib/sanity/fetch"
+import { urlFor } from "@/lib/sanity/image"
 
-export default function FixedAd() {
+interface FixedAdProps {
+  siteSettings?: SiteSettings | null
+}
+
+export default function FixedAd({ siteSettings }: FixedAdProps) {
   const [isVisible, setIsVisible] = useState(false)
 
+  const adImage = siteSettings?.adImage
+    ? urlFor(siteSettings.adImage).url()
+    : "/aswan.png"
+  const adTitle = siteSettings?.adTitle || "Aswan: Where History Flows"
+  const adDescription =
+    siteSettings?.adDescription ||
+    "Immerse yourself in the Jewel of the South. Witness majestic temples, soar above the Nile at dawn, and embrace the timeless magic of Egypt\u2019s most serene city."
+  const adCtaText = siteSettings?.adCtaText || "Read More"
+  const adCtaLink = siteSettings?.adCtaLink || "#"
+
   useEffect(() => {
-    // Check if ad was previously dismissed
-    const adDismissed = localStorage.getItem("aswan-ad-dismissed")
+    const adDismissed = localStorage.getItem("freego-ad-dismissed")
     if (!adDismissed) {
-      // Small delay to ensure smooth appearance
       const timer = setTimeout(() => {
         setIsVisible(true)
       }, 500)
@@ -23,8 +38,6 @@ export default function FixedAd() {
 
   const handleClose = () => {
     setIsVisible(false)
-    // Store dismissal in localStorage
-    // localStorage.setItem("aswan-ad-dismissed", "true")
   }
 
   return (
@@ -37,7 +50,6 @@ export default function FixedAd() {
           transition={{ duration: 0.3 }}
           className="fixed left-2 md:left-4 top-1/2 -translate-y-1/2 z-50 w-[280px] sm:w-[320px] md:w-[380px] bg-white shadow-2xl overflow-hidden"
         >
-          {/* Close Button */}
           <button
             onClick={handleClose}
             className="absolute top-2 right-2 z-10 bg-white/90 hover:bg-white p-1.5 transition-colors shadow-sm"
@@ -46,42 +58,30 @@ export default function FixedAd() {
             <X className="w-4 h-4 text-gray-700" />
           </button>
 
-          {/* Image */}
           <div className="relative w-full h-[200px] md:h-[240px]">
             <Image
-              src="/aswan.png"
-              alt="Aswan: Where History Flows"
+              src={adImage}
+              alt={adTitle}
               fill
               className="object-cover"
               sizes="(max-width: 768px) 320px, 380px"
             />
           </div>
 
-          {/* Content */}
           <div className="p-4 md:p-5 space-y-3">
             <h3 className="text-xl md:text-2xl font-bold text-gray-900">
-              Aswan: Where History Flows
+              {adTitle}
             </h3>
             <p className="text-sm md:text-base text-gray-600 leading-relaxed">
-              Immerse yourself in the Jewel of the South. Witness majestic
-              temples, soar above the Nile at dawn, and embrace the timeless
-              magic of Egypt&apos;s most serene city.
+              {adDescription}
             </p>
             <div className="pt-2">
               <Button
                 variant="default"
                 className="w-full bg-[var(--brand-green)] hover:bg-[var(--brand-green)]/90 text-white"
-                onClick={() => {
-                  // Navigate to Aswan section or page
-                  const aswanSection = document.querySelector(
-                    '[data-section="aswan"]'
-                  )
-                  if (aswanSection) {
-                    aswanSection.scrollIntoView({ behavior: "smooth" })
-                  }
-                }}
+                asChild
               >
-                Read More
+                <Link href={adCtaLink}>{adCtaText}</Link>
               </Button>
             </div>
           </div>

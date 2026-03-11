@@ -18,11 +18,17 @@ import {
   getAboutUs,
   getPartners,
   getBestSellerPackages,
+  getSiteSettings,
+  getHeroSection,
+  getCategories,
   type Destination,
   type Testimonial,
   type Package,
   type AboutUsData,
   type Partner,
+  type SiteSettings,
+  type HeroSectionData,
+  type Category,
 } from "@/lib/sanity/fetch"
 import Banner from "@/components/landing/banner"
 
@@ -37,6 +43,9 @@ export default async function Home() {
     aboutUs,
     partners,
     bestSellers,
+    siteSettings,
+    heroData,
+    categories,
   ] = await Promise.all([
     getDestinations().catch((): Destination[] => []),
     getTestimonials().catch((): Testimonial[] => []),
@@ -45,14 +54,17 @@ export default async function Home() {
     getAboutUs().catch((): AboutUsData | null => null),
     getPartners().catch((): Partner[] => []),
     getBestSellerPackages().catch((): Package[] => []),
+    getSiteSettings().catch((): SiteSettings | null => null),
+    getHeroSection().catch((): HeroSectionData | null => null),
+    getCategories().catch((): Category[] => []),
   ])
 
   return (
     <div className="h-screen w-full">
       <Navbar />
-      <FixedAd />
+      <FixedAd siteSettings={siteSettings} />
       <BestSellerDrawer bestSellers={bestSellers} />
-      <Hero />
+      <Hero heroData={heroData} categories={categories} />
       <div className="bg-[#dfe1d4] relative">
         <div
           className="absolute inset-0 pointer-events-none"
@@ -92,7 +104,7 @@ export default async function Home() {
       <InsiderPicks packages={insiderPickPackages} />
       <CustomerReviews testimonials={testimonials} />
       <Banner />
-      <Footer destinations={destinations} />
+      <Footer destinations={destinations} siteSettings={siteSettings} />
     </div>
   )
 }

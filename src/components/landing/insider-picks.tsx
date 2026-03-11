@@ -13,6 +13,7 @@ import {
 } from "@/components/ui/carousel"
 import { urlFor } from "@/lib/sanity/image"
 import { ScatteredCirclePatterns } from "@/components/general/scattered-circle-patterns"
+import { ChevronLeft, ChevronRight } from "lucide-react"
 import type { Package } from "@/lib/sanity/fetch"
 
 interface InsiderPicksProps {
@@ -77,7 +78,7 @@ export default function InsiderPicks({ packages }: InsiderPicksProps) {
     packages && packages.length > 0
       ? packages.map((pkg) => ({
           title: pkg.title,
-          description: pkg.description || "",
+          description: pkg.excerpt || "",
           image: pkg.image ? urlFor(pkg.image).url() : "/insider1.png",
           href: `/packages/${pkg.slug.current}`,
         }))
@@ -86,6 +87,10 @@ export default function InsiderPicks({ packages }: InsiderPicksProps) {
   const [canScrollPrev, setCanScrollPrev] = useState(false)
   const [canScrollNext, setCanScrollNext] = useState(false)
   const [currentSlide, setCurrentSlide] = useState(0)
+  const [expanded, setExpanded] = useState(false)
+  const INITIAL_COUNT = 7
+  const desktopItems = expanded ? items : items.slice(0, INITIAL_COUNT)
+  const hasMore = items.length > INITIAL_COUNT
 
   useEffect(() => {
     if (!carouselApi) {
@@ -142,23 +147,32 @@ export default function InsiderPicks({ packages }: InsiderPicksProps) {
               ))}
             </CarouselContent>
           </Carousel>
-          <div className="mt-4 flex justify-center gap-2">
-            {items.map((_, index) => (
-              <button
-                key={index}
-                className={`h-2 w-2 rounded-full transition-colors ${
-                  currentSlide === index ? "bg-primary" : "bg-primary/20"
-                }`}
-                onClick={() => carouselApi?.scrollTo(index)}
-                aria-label={`Go to slide ${index + 1}`}
-              />
-            ))}
+          <div className="mt-4 flex items-center justify-center gap-4 text-sm text-muted-foreground">
+            <button
+              onClick={() => carouselApi?.scrollPrev()}
+              disabled={!canScrollPrev}
+              className="hover:text-foreground transition-colors disabled:opacity-30"
+              aria-label="Previous"
+            >
+              <ChevronLeft className="w-4 h-4" />
+            </button>
+            <span className="tabular-nums font-medium">
+              {currentSlide + 1} <span className="mx-1">—</span> {items.length}
+            </span>
+            <button
+              onClick={() => carouselApi?.scrollNext()}
+              disabled={!canScrollNext}
+              className="hover:text-foreground transition-colors disabled:opacity-30"
+              aria-label="Next"
+            >
+              <ChevronRight className="w-4 h-4" />
+            </button>
           </div>
         </div>
 
         {/* Desktop Bento Grid */}
         <div className="hidden md:grid grid-cols-1 md:grid-cols-3 gap-4">
-          {items.map((item, i) => (
+          {desktopItems.map((item, i) => (
             <div key={i} className={i === 3 || i === 6 ? "md:col-span-2" : ""}>
               <WobbleCard containerClassName="rounded-lg" className="h-full">
                 <InsiderCard item={item} />
@@ -166,6 +180,16 @@ export default function InsiderPicks({ packages }: InsiderPicksProps) {
             </div>
           ))}
         </div>
+        {hasMore && (
+          <div className="hidden md:flex justify-center mt-8">
+            <button
+              onClick={() => setExpanded(!expanded)}
+              className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors underline underline-offset-4"
+            >
+              {expanded ? "Show less" : `Show all ${items.length} picks`}
+            </button>
+          </div>
+        )}
       </div>
     </section>
   )
