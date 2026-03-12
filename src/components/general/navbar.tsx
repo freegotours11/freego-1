@@ -5,7 +5,13 @@ import { cn } from "@/lib/utils"
 import { landingNavItems } from "@/data"
 import Image from "next/image"
 import Link from "next/link"
-import { Menu as MenuIcon, Thermometer, Sun, Cloud, CloudRain } from "lucide-react"
+import {
+  Menu as MenuIcon,
+  Thermometer,
+  Sun,
+  Cloud,
+  CloudRain,
+} from "lucide-react"
 import {
   Sheet,
   SheetTrigger,
@@ -45,7 +51,9 @@ function getWeatherIcon(condition: string, size = "w-4 h-4") {
   const baseClass = `${size} shrink-0`
   switch (condition) {
     case "sunny":
-      return <Sun className={cn(baseClass, "text-amber-400")} fill="currentColor" />
+      return (
+        <Sun className={cn(baseClass, "text-amber-400")} fill="currentColor" />
+      )
     case "cloudy":
       return <Cloud className={cn(baseClass, "text-gray-400")} />
     case "rainy":
@@ -82,16 +90,14 @@ function TemperatureWidget({
         </button>
       </PopoverTrigger>
       <PopoverContent
-        className="z-[5010] w-72 p-0 bg-white/95 backdrop-blur-xl border border-gray-200/50 shadow-xl rounded-xl"
+        className="z-5010 w-72 p-0 bg-white/95 backdrop-blur-xl border border-gray-200/50 shadow-xl rounded-xl"
         align="end"
         sideOffset={8}
       >
         <div className="p-4">
           <div className="flex items-center gap-2 mb-4 pb-3 border-b border-gray-200">
             <Thermometer className="w-5 h-5 text-amber-500" />
-            <h3 className="font-semibold text-base text-gray-900">
-              Weather
-            </h3>
+            <h3 className="font-semibold text-base text-gray-900">Weather</h3>
           </div>
           <div className="space-y-2">
             {cities.map((city) => (
@@ -183,7 +189,10 @@ export default function FloatingNav({
         // Open-Meteo returns array when multiple coords
         const results = Array.isArray(data) ? data : [data]
         const mapped = results.map(
-          (d: { current: { temperature_2m: number; weather_code: number } }, i: number) => ({
+          (
+            d: { current: { temperature_2m: number; weather_code: number } },
+            i: number,
+          ) => ({
             name: CITY_COORDS[i].name,
             temp: d.current.temperature_2m,
             condition: weatherCodeToCondition(d.current.weather_code),

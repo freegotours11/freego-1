@@ -3,6 +3,7 @@ import React, { useState } from "react"
 import { motion, AnimatePresence } from "motion/react"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
+import { Check, Minus, Plus } from "lucide-react"
 import {
   Dialog,
   DialogContent,
@@ -11,25 +12,73 @@ import {
   DialogDescription,
   DialogTrigger,
 } from "@/components/ui/dialog"
-import { Check, Minus, Plus } from "lucide-react"
+import {
+  SewingPinFilledIcon,
+  SunIcon,
+  GlobeIcon,
+  PersonIcon,
+  HeartFilledIcon,
+  BackpackIcon,
+  CalendarIcon,
+  RocketIcon,
+  HomeIcon,
+  StarFilledIcon,
+  TimerIcon,
+  TransparencyGridIcon,
+  PaperPlaneIcon,
+  CookieIcon,
+  OpacityIcon,
+} from "@radix-ui/react-icons"
 
 const WHATSAPP_NUMBER = "201066109968"
 
 const DESTINATIONS = [
-  { id: "cairo", label: "Cairo & Alexandria", emoji: "\u{1F3DB}\uFE0F" },
-  { id: "luxor", label: "Luxor & Aswan", emoji: "\u26E9\uFE0F" },
-  { id: "redsea", label: "Red Sea & Hurghada", emoji: "\u{1F30A}" },
-  { id: "marsa", label: "Marsa Alam", emoji: "\u{1F420}" },
-  { id: "nile", label: "Nile Journey", emoji: "\u{1F6F6}" },
-  { id: "desert", label: "White Desert", emoji: "\u{1F3DC}\uFE0F" },
+  {
+    id: "cairo",
+    label: "Cairo & Alexandria",
+    icon: <GlobeIcon className="w-5 h-5" />,
+  },
+  {
+    id: "luxor",
+    label: "Luxor & Aswan",
+    icon: <SunIcon className="w-5 h-5" />,
+  },
+  {
+    id: "redsea",
+    label: "Red Sea & Hurghada",
+    icon: <OpacityIcon className="w-5 h-5" />,
+  },
+  {
+    id: "marsa",
+    label: "Marsa Alam",
+    icon: <StarFilledIcon className="w-5 h-5" />,
+  },
+  {
+    id: "nile",
+    label: "Nile Journey",
+    icon: <RocketIcon className="w-5 h-5" />,
+  },
+  {
+    id: "desert",
+    label: "White Desert",
+    icon: <SewingPinFilledIcon className="w-5 h-5" />,
+  },
 ]
 
 const TRIP_TYPES = [
-  { id: "solo", label: "Solo", icon: "\u{1F9CD}" },
-  { id: "couple", label: "Couple", icon: "\u{1F491}" },
-  { id: "family", label: "Family", icon: "\u{1F468}\u200D\u{1F469}\u200D\u{1F467}\u200D\u{1F466}" },
-  { id: "group", label: "Group", icon: "\u{1F465}" },
-  { id: "corporate", label: "Corporate", icon: "\u{1F4BC}" },
+  { id: "solo", label: "Solo", icon: <PersonIcon className="w-5 h-5" /> },
+  {
+    id: "couple",
+    label: "Couple",
+    icon: <HeartFilledIcon className="w-5 h-5" />,
+  },
+  { id: "family", label: "Family", icon: <HomeIcon className="w-5 h-5" /> },
+  { id: "group", label: "Group", icon: <BackpackIcon className="w-5 h-5" /> },
+  {
+    id: "corporate",
+    label: "Corporate",
+    icon: <CalendarIcon className="w-5 h-5" />,
+  },
 ]
 
 const BUDGETS = [
@@ -39,29 +88,97 @@ const BUDGETS = [
   { id: "ultra", label: "Ultra Luxury", sub: "$3,000+ / person" },
 ]
 
-const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+const MONTHS = [
+  "Jan",
+  "Feb",
+  "Mar",
+  "Apr",
+  "May",
+  "Jun",
+  "Jul",
+  "Aug",
+  "Sep",
+  "Oct",
+  "Nov",
+  "Dec",
+]
 
 const SERVICES = [
-  { id: "packages", label: "Multi-Day Tours", icon: "\u{1F5D3}\uFE0F" },
-  { id: "daytrips", label: "Day Tours", icon: "\u{1F4CD}" },
-  { id: "nile_cruise", label: "Nile Cruise", icon: "\u{1F6A2}" },
-  { id: "dahabiya", label: "Dahabiya Sailing", icon: "\u26F5" },
-  { id: "felucca", label: "Felucca Ride", icon: "\u{1F6F6}" },
-  { id: "balloon", label: "Hot Air Balloon", icon: "\u{1F388}" },
-  { id: "transfers", label: "Transfers", icon: "\u{1F697}" },
-  { id: "hotels", label: "Hotels", icon: "\u{1F3E8}" },
-  { id: "desert_safari", label: "Desert Safari", icon: "\u{1F3DC}\uFE0F" },
-  { id: "sound_light", label: "Sound & Light", icon: "\u2728" },
-  { id: "village", label: "Village Tours", icon: "\u{1F33E}" },
-  { id: "water", label: "Water Activities", icon: "\u{1F6A3}" },
+  {
+    id: "packages",
+    label: "Multi-Day Tours",
+    icon: <CalendarIcon className="w-5 h-5" />,
+  },
+  {
+    id: "daytrips",
+    label: "Day Tours",
+    icon: <TimerIcon className="w-5 h-5" />,
+  },
+  {
+    id: "nile_cruise",
+    label: "Nile Cruise",
+    icon: <RocketIcon className="w-5 h-5" />,
+  },
+  {
+    id: "dahabiya",
+    label: "Dahabiya Sailing",
+    icon: <PaperPlaneIcon className="w-5 h-5" />,
+  },
+  {
+    id: "felucca",
+    label: "Felucca Ride",
+    icon: <TransparencyGridIcon className="w-5 h-5" />,
+  },
+  {
+    id: "balloon",
+    label: "Hot Air Balloon",
+    icon: <SunIcon className="w-5 h-5" />,
+  },
+  {
+    id: "transfers",
+    label: "Transfers",
+    icon: <RocketIcon className="w-5 h-5" />,
+  },
+  { id: "hotels", label: "Hotels", icon: <HomeIcon className="w-5 h-5" /> },
+  {
+    id: "desert_safari",
+    label: "Desert Safari",
+    icon: <SunIcon className="w-5 h-5" />,
+  },
+  {
+    id: "sound_light",
+    label: "Sound & Light",
+    icon: <StarFilledIcon className="w-5 h-5" />,
+  },
+  {
+    id: "village",
+    label: "Village Tours",
+    icon: <HomeIcon className="w-5 h-5" />,
+  },
+  {
+    id: "water",
+    label: "Water Activities",
+    icon: <OpacityIcon className="w-5 h-5" />,
+  },
 ]
 
 const STEPS = [
   { title: "Where in Egypt?", sub: "Choose one or more destinations" },
   { title: "Who\u2019s travelling?", sub: "Tell us about your group" },
-  { title: "When are you planning?", sub: "Exact dates or general months", optional: true },
-  { title: "What\u2019s your budget?", sub: "Per person, excluding international flights" },
-  { title: "What interests you?", sub: "Select services you\u2019d like help with", optional: true },
+  {
+    title: "When are you planning?",
+    sub: "Exact dates or general months",
+    optional: true,
+  },
+  {
+    title: "What\u2019s your budget?",
+    sub: "Per person, excluding international flights",
+  },
+  {
+    title: "What interests you?",
+    sub: "Select services you\u2019d like help with",
+    optional: true,
+  },
 ]
 const TOTAL_STEPS = STEPS.length
 
@@ -225,7 +342,8 @@ export default function BookingForm({
       .map((s) => SERVICES.find((x) => x.id === s)?.label)
       .join(", ")
     let pax = `${form.adults} adult${form.adults !== 1 ? "s" : ""}`
-    if (form.kids > 0) pax += `, ${form.kids} child${form.kids !== 1 ? "ren" : ""}`
+    if (form.kids > 0)
+      pax += `, ${form.kids} child${form.kids !== 1 ? "ren" : ""}`
 
     let dateStr = "Flexible / TBD"
     if (form.dateMode === "exact" && form.dateFrom) {
@@ -238,13 +356,14 @@ export default function BookingForm({
     if (form.duration) dateStr += ` \u00B7 ${form.duration}`
 
     const lines = [
-      `Hello FreeGo Tours! \u{1F44B}\n\nI'd like to plan a trip to Egypt:`,
-      `\u{1F4CD} Destinations: ${dest}`,
-      `\u{1F465} ${type} \u00B7 ${pax}`,
-      `\u{1F4C5} Travel dates: ${dateStr}`,
-      `\u{1F4B0} Budget: ${budgetLabel} per person`,
-      svcs ? `\u{1F9F3} Interested in: ${svcs}` : null,
-      form.notes ? `\u{1F4DD} Notes: ${form.notes}` : null,
+      `Hello FreeGo Tours!`,
+      `I'd like to plan a trip to Egypt:`,
+      `Destinations: ${dest}`,
+      `${type} \u00B7 ${pax}`,
+      `Travel dates: ${dateStr}`,
+      `Budget: ${budgetLabel} per person`,
+      svcs ? `Interested in: ${svcs}` : null,
+      form.notes ? `Notes: ${form.notes}` : null,
       `\nPlease help me plan my itinerary!`,
     ]
       .filter(Boolean)
@@ -253,13 +372,19 @@ export default function BookingForm({
   }
 
   // Summary data
-  const sumDest = form.destinations.map((d) => DESTINATIONS.find((x) => x.id === d)?.label)
+  const sumDest = form.destinations.map(
+    (d) => DESTINATIONS.find((x) => x.id === d)?.label,
+  )
   const sumType = TRIP_TYPES.find((x) => x.id === form.tripType)
   const sumBudget = BUDGETS.find((x) => x.id === form.budget)
-  const sumSvcs = form.services.map((s) => SERVICES.find((x) => x.id === s)).filter(Boolean)
+  const sumSvcs = form.services
+    .map((s) => SERVICES.find((x) => x.id === s))
+    .filter(Boolean)
   let sumDate = "Flexible"
   if (form.dateMode === "exact" && form.dateFrom) {
-    sumDate = form.dateTo ? `${form.dateFrom} \u2192 ${form.dateTo}` : `From ${form.dateFrom}`
+    sumDate = form.dateTo
+      ? `${form.dateFrom} \u2192 ${form.dateTo}`
+      : `From ${form.dateFrom}`
   } else if (form.months.length) {
     sumDate = form.months.map((m) => MONTHS[m]).join(", ")
   }
@@ -283,9 +408,7 @@ export default function BookingForm({
               : "Almost there"}
           </DialogTitle>
           <DialogDescription className="text-lg font-serif text-foreground mt-0.5">
-            {step < TOTAL_STEPS
-              ? STEPS[step].title
-              : "Your trip summary"}
+            {step < TOTAL_STEPS ? STEPS[step].title : "Your trip summary"}
           </DialogDescription>
           {step < TOTAL_STEPS && (
             <p className="text-xs text-muted-foreground mt-1">
@@ -333,7 +456,7 @@ export default function BookingForm({
                             : "hover:bg-accent/50",
                         )}
                       >
-                        <span className="text-base">{d.emoji}</span>
+                        <span className="text-base">{d.icon}</span>
                         <span className="font-medium">{d.label}</span>
                         {selected && (
                           <Check className="w-3.5 h-3.5 ml-auto text-brand-red" />
@@ -354,7 +477,9 @@ export default function BookingForm({
                         <button
                           key={t.id}
                           type="button"
-                          onClick={() => setForm((f) => ({ ...f, tripType: t.id }))}
+                          onClick={() =>
+                            setForm((f) => ({ ...f, tripType: t.id }))
+                          }
                           className={cn(
                             "flex items-center gap-1.5 px-3 py-2 text-sm transition-all rounded-md",
                             selected
@@ -396,7 +521,9 @@ export default function BookingForm({
                           ? "bg-accent ring-1 ring-brand-red/40"
                           : "hover:bg-accent/50",
                       )}
-                      onClick={() => setForm((f) => ({ ...f, dateMode: "months" }))}
+                      onClick={() =>
+                        setForm((f) => ({ ...f, dateMode: "months" }))
+                      }
                     >
                       General months
                     </button>
@@ -408,7 +535,9 @@ export default function BookingForm({
                           ? "bg-accent ring-1 ring-brand-red/40"
                           : "hover:bg-accent/50",
                       )}
-                      onClick={() => setForm((f) => ({ ...f, dateMode: "exact" }))}
+                      onClick={() =>
+                        setForm((f) => ({ ...f, dateMode: "exact" }))
+                      }
                     >
                       Exact dates
                     </button>
@@ -569,7 +698,9 @@ export default function BookingForm({
                 <div className="space-y-4 pt-1">
                   <div className="space-y-3 text-sm">
                     <div className="flex gap-3">
-                      <span className="text-base shrink-0">{"\u{1F4CD}"}</span>
+                      <span className="text-base shrink-0">
+                        <SewingPinFilledIcon className="w-5 h-5" />
+                      </span>
                       <div>
                         <p className="text-xs text-muted-foreground uppercase tracking-wider">
                           Destinations
@@ -579,7 +710,7 @@ export default function BookingForm({
                     </div>
                     <div className="flex gap-3">
                       <span className="text-base shrink-0">
-                        {sumType?.icon || "\u{1F465}"}
+                        {sumType?.icon || <PersonIcon className="w-5 h-5" />}
                       </span>
                       <div>
                         <p className="text-xs text-muted-foreground uppercase tracking-wider">
@@ -594,7 +725,9 @@ export default function BookingForm({
                       </div>
                     </div>
                     <div className="flex gap-3">
-                      <span className="text-base shrink-0">{"\u{1F4C5}"}</span>
+                      <span className="text-base shrink-0">
+                        <CalendarIcon className="w-5 h-5" />
+                      </span>
                       <div>
                         <p className="text-xs text-muted-foreground uppercase tracking-wider">
                           Dates
@@ -603,7 +736,9 @@ export default function BookingForm({
                       </div>
                     </div>
                     <div className="flex gap-3">
-                      <span className="text-base shrink-0">{"\u{1F4B0}"}</span>
+                      <span className="text-base shrink-0">
+                        <CookieIcon className="w-5 h-5" />
+                      </span>
                       <div>
                         <p className="text-xs text-muted-foreground uppercase tracking-wider">
                           Budget
@@ -618,7 +753,9 @@ export default function BookingForm({
                     </div>
                     {sumSvcs.length > 0 && (
                       <div className="flex gap-3">
-                        <span className="text-base shrink-0">{"\u{1F9F3}"}</span>
+                        <span className="text-base shrink-0">
+                          <BackpackIcon className="w-5 h-5" />
+                        </span>
                         <div>
                           <p className="text-xs text-muted-foreground uppercase tracking-wider">
                             Services
@@ -631,7 +768,9 @@ export default function BookingForm({
                     )}
                     {form.notes && (
                       <div className="flex gap-3">
-                        <span className="text-base shrink-0">{"\u{1F4DD}"}</span>
+                        <span className="text-base shrink-0">
+                          <PaperPlaneIcon className="w-5 h-5" />
+                        </span>
                         <div>
                           <p className="text-xs text-muted-foreground uppercase tracking-wider">
                             Notes

@@ -152,7 +152,9 @@ export default function Hero({
     const update = () => setSvcCurrent(svcApi.selectedScrollSnap())
     update()
     svcApi.on("select", update)
-    return () => { svcApi.off("select", update) }
+    return () => {
+      svcApi.off("select", update)
+    }
   }, [svcApi])
 
   const nextSlide = () => setCurrent((prev) => (prev + 1) % slides.length)
@@ -236,7 +238,7 @@ export default function Hero({
       {/* Quick Access Services */}
       <div className="absolute bottom-0 left-0 right-0 z-15 px-2 sm:px-4 md:px-8 py-3 md:py-4 lg:py-6">
         {/* Desktop: grid */}
-        <div className="hidden md:grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-3 md:gap-6 max-w-7xl mx-auto">
+        <div className="hidden md:grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-3 md:gap-6">
           {services.map((service, index) => {
             const Icon = service.icon
             return (

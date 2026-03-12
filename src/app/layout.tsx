@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
 import localFont from "next/font/local"
+import { NextIntlClientProvider } from "next-intl"
 import "./globals.css"
 
 const argentCF = localFont({
@@ -145,7 +146,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={`${argentCF.variable} ${mcqueen.variable} antialiased`}>
-        {children}
+        <NextIntlClientProvider>{children}</NextIntlClientProvider>
       </body>
     </html>
   )

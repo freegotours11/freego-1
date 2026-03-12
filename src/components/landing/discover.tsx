@@ -81,6 +81,9 @@ export default function Discover({ packages }: DiscoverProps) {
           description: pkg.excerpt || "",
           href: `/packages/${pkg.slug.current}`,
           image: pkg.image ? urlFor(pkg.image).url() : "/insider1.png",
+          duration: pkg.duration,
+          category: pkg.category?.title,
+          destination: pkg.destination?.title,
         }))
       : fallbackTourismData
 

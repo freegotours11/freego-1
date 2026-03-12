@@ -5,7 +5,9 @@ import {
   ArrowRight,
   ChevronLeft,
   ChevronRight,
-  Truck,
+  Clock,
+  MapPin,
+  Tag,
 } from "lucide-react"
 import { useEffect, useState } from "react"
 
@@ -24,6 +26,9 @@ export interface Gallery4Item {
   description: string
   href: string
   image: string
+  duration?: string
+  category?: string
+  destination?: string
 }
 
 export interface Gallery4Props {
@@ -92,7 +97,7 @@ const Gallery4 = ({
                 {description}
               </p>
             </div>
-            <div className="shrink-0 gap-2 flex">
+            <div className="shrink-0 gap-0 flex">
               <Button
                 size="icon"
                 variant="outline"
@@ -100,13 +105,13 @@ const Gallery4 = ({
                   carouselApi?.scrollPrev()
                 }}
                 disabled={!canScrollPrev}
-                className={`h-10 w-10 md:h-12 md:w-12 rounded-full disabled:opacity-30 ${
+                className={`h-10 w-10 md:h-11 md:w-11 rounded-none border-r-0 transition-all duration-200 disabled:opacity-30 ${
                   headerTextClassName
-                    ? "bg-white/20 backdrop-blur-sm border-white/30 text-white hover:bg-white/30"
-                    : "bg-white shadow-md border-border text-foreground hover:bg-accent"
+                    ? "bg-white/10 backdrop-blur-sm border-white/20 text-white hover:bg-white/20"
+                    : "gradient-primary text-white border-transparent hover:opacity-90"
                 }`}
               >
-                <ArrowLeft className="size-5 md:size-6" />
+                <ArrowLeft className="size-4 md:size-5" />
               </Button>
               <Button
                 size="icon"
@@ -115,13 +120,13 @@ const Gallery4 = ({
                   carouselApi?.scrollNext()
                 }}
                 disabled={!canScrollNext}
-                className={`h-10 w-10 md:h-12 md:w-12 rounded-full disabled:opacity-30 ${
+                className={`h-10 w-10 md:h-11 md:w-11 rounded-none transition-all duration-200 disabled:opacity-30 ${
                   headerTextClassName
-                    ? "bg-white/20 backdrop-blur-sm border-white/30 text-white hover:bg-white/30"
-                    : "bg-white shadow-md border-border text-foreground hover:bg-accent"
+                    ? "bg-white/10 backdrop-blur-sm border-white/20 text-white hover:bg-white/20"
+                    : "gradient-primary text-white border-transparent hover:opacity-90"
                 }`}
               >
-                <ArrowRight className="size-5 md:size-6" />
+                <ArrowRight className="size-4 md:size-5" />
               </Button>
             </div>
           </div>
@@ -142,10 +147,10 @@ const Gallery4 = ({
             {items.map((item) => (
               <CarouselItem
                 key={item._id}
-                className="max-w-[320px] pl-[20px] lg:max-w-[360px]"
+                className="max-w-[320px] pl-[20px] lg:max-w-[272px] xl:max-w-[260px]"
               >
                 <a href={item.href} className="group">
-                  <div className="group relative h-full min-h-108 max-w-full overflow-hidden md:aspect-5/4 lg:aspect-video">
+                  <div className="group relative h-full min-h-108 lg:min-h-96 max-w-full overflow-hidden md:aspect-5/4 lg:aspect-3/4">
                     <Image
                       width={0}
                       height={0}
@@ -154,17 +159,39 @@ const Gallery4 = ({
                       alt={item.title}
                       className="absolute h-full w-full object-cover object-center transition-transform duration-300 group-hover:scale-105"
                     />
-                    <div className="absolute inset-0 h-full bg-linear-to-t from-black/90 via-black/40 to-transparent mix-blend-multiply" />
-                    <div className="absolute inset-x-0 bottom-0 flex flex-col items-start p-4 text-white">
-                      <div className="pt-4 text-xl font-semibold">
+                    <div className="absolute inset-0 h-full bg-linear-to-t from-black/80 via-black/40 to-transparent mix-blend-multiply" />
+                    <div className="absolute inset-0 h-full bg-linear-to-b from-black/30 via-transparent to-transparent" />
+                    {/* Top badges */}
+                    <div className="absolute inset-x-0 top-0 flex flex-wrap gap-1.5 p-3">
+                      {item.category && (
+                        <span className="inline-flex items-center gap-1 rounded-sm bg-white/20 backdrop-blur-md px-2 py-0.5 text-[10px] font-medium uppercase tracking-wider text-white border border-white/10">
+                          <Tag className="size-2.5" />
+                          {item.category}
+                        </span>
+                      )}
+                      {item.duration && (
+                        <span className="inline-flex items-center gap-1 rounded-sm bg-white/20 backdrop-blur-md px-2 py-0.5 text-[10px] font-medium uppercase tracking-wider text-white border border-white/10">
+                          <Clock className="size-2.5" />
+                          {item.duration}
+                        </span>
+                      )}
+                    </div>
+                    <div className="absolute inset-x-0 bottom-0 flex flex-col items-start p-3 lg:p-3.5 text-white">
+                      {item.destination && (
+                        <div className="flex items-center gap-1 text-[11px] text-brand-peach/80 mb-1">
+                          <MapPin className="size-3" />
+                          <span>{item.destination}</span>
+                        </div>
+                      )}
+                      <div className="text-base lg:text-[15px] font-semibold leading-tight">
                         {item.title}
                       </div>
-                      <div className="mb-6 line-clamp-2 text-brand-peach">
+                      <div className="mt-1.5 line-clamp-2 text-[13px] lg:text-xs leading-snug text-brand-peach/90">
                         {item.description}
                       </div>
-                      <div className="flex items-center text-sm">
+                      <div className="mt-3 flex items-center text-xs font-medium tracking-wide uppercase opacity-80 group-hover:opacity-100 transition-opacity">
                         Read more{" "}
-                        <ArrowRight className="ml-2 size-5 transition-transform group-hover:translate-x-1" />
+                        <ArrowRight className="ml-1.5 size-3.5 transition-transform group-hover:translate-x-1" />
                       </div>
                     </div>
                   </div>

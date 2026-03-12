@@ -9,6 +9,7 @@ import type { Package } from "@/lib/sanity/fetch"
 import { BestSellerCard } from "@/components/general/best-seller-card"
 import BookingForm from "@/components/general/booking-form"
 import { PortableText } from "@portabletext/react"
+import { TimerIcon, SewingPinFilledIcon, StarFilledIcon } from "@radix-ui/react-icons"
 
 export const dynamic = "force-dynamic"
 
@@ -101,17 +102,17 @@ export default async function PackagePage({
               )}
               {pkg.duration && (
                 <span className="bg-muted text-muted-foreground text-sm px-3 py-1 rounded-full flex items-center gap-1">
-                  ⏱ {pkg.duration}
+                  <TimerIcon className="w-4 h-4" /> {pkg.duration}
                 </span>
               )}
               {pkg.departure && (
                 <span className="bg-muted text-muted-foreground text-sm px-3 py-1 rounded-full flex items-center gap-1">
-                  📍 {pkg.departure}
+                  <SewingPinFilledIcon className="w-4 h-4" /> {pkg.departure}
                 </span>
               )}
               {pkg.isBestSeller && (
-                <span className="bg-yellow-100 text-yellow-700 text-sm font-medium px-3 py-1 rounded-full">
-                  ⭐ Best Seller
+                <span className="bg-yellow-100 text-yellow-700 text-sm font-medium px-3 py-1 rounded-full flex items-center gap-1">
+                  <StarFilledIcon className="w-4 h-4" /> Best Seller
                 </span>
               )}
             </div>
