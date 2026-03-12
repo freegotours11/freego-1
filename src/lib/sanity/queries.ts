@@ -12,7 +12,12 @@ export const siteSettingsQuery = groq`*[_type == "siteSettings"][0] {
   adTitle,
   adDescription,
   adCtaText,
-  adCtaLink
+  adCtaLink,
+  bannerImages,
+  bannerHeading,
+  bannerDescription,
+  bannerCtaText,
+  bannerCtaLink
 }`;
 
 // Hero Section query (singleton)

@@ -33,6 +33,11 @@ export interface SiteSettings {
   adDescription?: string;
   adCtaText?: string;
   adCtaLink?: string;
+  bannerImages?: any[];
+  bannerHeading?: string;
+  bannerDescription?: string;
+  bannerCtaText?: string;
+  bannerCtaLink?: string;
 }
 
 export interface HeroSectionData {

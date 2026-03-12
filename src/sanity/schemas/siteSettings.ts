@@ -1,4 +1,4 @@
-import { defineField, defineType } from "sanity";
+import { defineArrayMember, defineField, defineType } from "sanity";
 
 export default defineType({
   name: "siteSettings",
@@ -63,6 +63,37 @@ export default defineType({
       title: "Ad Button Link",
       type: "string",
       description: 'e.g. "/destinations/aswan" or a full URL',
+    }),
+    defineField({
+      name: "bannerImages",
+      title: "Banner Images",
+      description: "Recommended: 800x600px landscape. 5 images for the CTA banner grid",
+      type: "array" as const,
+      of: [defineArrayMember({ type: "image", options: { hotspot: true } })],
+    }),
+    defineField({
+      name: "bannerHeading",
+      title: "Banner Heading",
+      type: "string",
+      description: 'e.g. "Ready to Plan Your Egypt Trip?"',
+    }),
+    defineField({
+      name: "bannerDescription",
+      title: "Banner Description",
+      type: "text",
+      description: "Short text below the banner heading",
+    }),
+    defineField({
+      name: "bannerCtaText",
+      title: "Banner Button Text",
+      type: "string",
+      description: 'e.g. "Book Your Trip"',
+    }),
+    defineField({
+      name: "bannerCtaLink",
+      title: "Banner Button Link",
+      type: "string",
+      description: 'e.g. "https://wa.me/201066109968"',
     }),
   ],
   preview: {

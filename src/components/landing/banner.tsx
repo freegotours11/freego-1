@@ -8,8 +8,10 @@ import {
   ContainerScroll,
 } from "@/components/ui/hero-gallery-scroll-animation"
 import { Button } from "@/components/ui/button"
+import type { SiteSettings } from "@/lib/sanity/fetch"
+import { urlFor } from "@/lib/sanity/image"
 
-const IMAGES = [
+const FALLBACK_IMAGES = [
   "/banner1.jpeg",
   "/banner4.jpg",
   "/banner6.jpg",
@@ -17,13 +19,32 @@ const IMAGES = [
   "/banner5.jpg",
 ]
 
-export default function Banner() {
+interface BannerProps {
+  siteSettings?: SiteSettings | null
+}
+
+export default function Banner({ siteSettings }: BannerProps) {
+  const images =
+    siteSettings?.bannerImages && siteSettings.bannerImages.length > 0
+      ? siteSettings.bannerImages.map((img) => urlFor(img).url())
+      : FALLBACK_IMAGES
+
+  const heading =
+    siteSettings?.bannerHeading || "Ready to Plan Your Egypt Trip?"
+  const description =
+    siteSettings?.bannerDescription ||
+    "Custom itineraries for private travelers, families, and groups \u2014 designed by local experts."
+  const ctaText = siteSettings?.bannerCtaText || "Book Your Trip"
+  const ctaLink =
+    siteSettings?.bannerCtaLink || "https://wa.me/201066109968"
+  const isExternal = ctaLink.startsWith("http")
+
   return (
     <ContainerScroll className="h-[350vh]">
       <div className="sticky left-0 top-0 z-0 h-screen w-full px-4 md:px-8 py-20 overflow-hidden relative">
         <div className="max-w-7xl mx-auto h-full">
           <BentoGrid className="h-full gap-2 overflow-hidden">
-            {IMAGES.map((imageUrl, index) => (
+            {images.map((imageUrl, index) => (
               <BentoCell
                 key={index}
                 className="relative overflow-hidden shadow-xl shadow-[var(--brand-green)]/10"
@@ -45,11 +66,10 @@ export default function Banner() {
         <div className="absolute inset-0 z-20 flex items-center justify-center">
           <div className="text-center space-y-4 md:space-y-6 px-8">
             <h2 className="text-3xl md:text-5xl lg:text-7xl font-bold text-white">
-              Ready to Plan Your Egypt Trip?
+              {heading}
             </h2>
             <p className="text-sm md:text-lg text-white/90 max-w-xs sm:max-w-sm md:max-w-lg lg:max-w-2xl mx-auto">
-              Custom itineraries for private travelers, families, and groups —
-              designed by local experts.
+              {description}
             </p>
             <Button
               variant="ghost"
@@ -57,11 +77,12 @@ export default function Banner() {
               className="p-6! rounded-xs! text-white font-semibold text-sm md:text-lg border border-white mt-4 md:mt-8"
             >
               <a
-                href="https://wa.me/201066109968"
-                target="_blank"
-                rel="noopener noreferrer"
+                href={ctaLink}
+                {...(isExternal
+                  ? { target: "_blank", rel: "noopener noreferrer" }
+                  : {})}
               >
-                Book Your Trip
+                {ctaText}
                 <LinkIcon className="w-4 h-4 ml-2 inline-block" />
               </a>
             </Button>

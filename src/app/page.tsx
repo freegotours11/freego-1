@@ -103,7 +103,7 @@ export default async function Home() {
       <Pattern rotate={true} />
       <InsiderPicks packages={insiderPickPackages} />
       <CustomerReviews testimonials={testimonials} />
-      <Banner />
+      <Banner siteSettings={siteSettings} />
       <Footer destinations={destinations} siteSettings={siteSettings} />
     </div>
   )
