@@ -2,22 +2,27 @@
 import { Gallery4 } from "@/components/ui/gallery4"
 import { urlFor } from "@/lib/sanity/image"
 import { ScatteredCirclePatterns } from "@/components/general/scattered-circle-patterns"
+import { getTranslations } from "next-intl/server"
+import { localizedField } from "@/lib/i18n/localized-field"
 
 interface Package {
   _id: string
   title: string
+  title_ar?: string
   excerpt?: string
+  excerpt_ar?: string
   description?: any[]
   image: any
   slug: { current: string }
   duration?: string
   departure?: string
-  category?: { title: string; slug: { current: string } }
-  destination?: { title: string; slug: { current: string } }
+  category?: { title: string; title_ar?: string; slug: { current: string } }
+  destination?: { title: string; title_ar?: string; slug: { current: string } }
 }
 
 interface DiscoverProps {
   packages?: Package[]
+  locale?: string
 }
 
 // Fallback data if Sanity is not configured
@@ -72,18 +77,20 @@ const fallbackTourismData = [
   },
 ]
 
-export default function Discover({ packages }: DiscoverProps) {
+export default async function Discover({ packages, locale = "en" }: DiscoverProps) {
+  const t = await getTranslations("discover")
+
   const tourismData =
     packages && packages.length > 0
       ? packages.map((pkg) => ({
           _id: pkg._id,
-          title: pkg.title,
-          description: pkg.excerpt || "",
+          title: localizedField(pkg, "title", locale),
+          description: localizedField(pkg, "excerpt", locale),
           href: `/packages/${pkg.slug.current}`,
           image: pkg.image ? urlFor(pkg.image).url() : "/insider1.png",
           duration: pkg.duration,
-          category: pkg.category?.title,
-          destination: pkg.destination?.title,
+          category: pkg.category ? localizedField(pkg.category, "title", locale) : undefined,
+          destination: pkg.destination ? localizedField(pkg.destination, "title", locale) : undefined,
         }))
       : fallbackTourismData
 
@@ -92,8 +99,8 @@ export default function Discover({ packages }: DiscoverProps) {
       <ScatteredCirclePatterns count={3} side="both" opacity={0.5} />
       <div className="relative z-20">
         <Gallery4
-          title="POPULAR TRIPS & EXPERIENCES"
-          description="Discover the most captivating trips and experiences across Egypt. From ancient temples to modern adventures, explore the timeless wonders of Aswan and Luxor."
+          title={t("heading")}
+          description={t("description")}
           items={tourismData}
         />
       </div>

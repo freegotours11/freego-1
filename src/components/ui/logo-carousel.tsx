@@ -85,11 +85,11 @@ const Logos3 = ({
           opts={{ loop: true }}
           plugins={[AutoScroll({ playOnInit: true })]}
         >
-          <CarouselContent className="ml-0">
+          <CarouselContent className="ms-0">
             {logos.map((logo) => (
               <CarouselItem
                 key={logo.id}
-                className="flex basis-1/2 justify-center pl-0 md:basis-1/4 lg:basis-1/5 xl:basis-1/6"
+                className="flex basis-1/2 justify-center ps-0 md:basis-1/4 lg:basis-1/5 xl:basis-1/6"
               >
                 <div className="md:mx-10 flex shrink-0 items-center justify-center">
                   <div>

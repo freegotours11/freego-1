@@ -2,16 +2,21 @@
 
 import { Star } from "lucide-react"
 import { Button } from "@/components/ui/button"
+import { useTranslations } from "next-intl"
+import { localizedField } from "@/lib/i18n/localized-field"
 
 interface Testimonial {
   _id: string
   name: string
+  name_ar?: string
   content: string
+  content_ar?: string
   rating: number
 }
 
 interface CustomerReviewsProps {
   testimonials?: Testimonial[]
+  locale?: string
 }
 
 // Fallback data if Sanity is not configured
@@ -42,13 +47,15 @@ const fallbackTestimonials = [
   },
 ]
 
-export function CustomerReviews({ testimonials }: CustomerReviewsProps) {
+export function CustomerReviews({ testimonials, locale = "en" }: CustomerReviewsProps) {
+  const t = useTranslations("reviews")
+
   // Use Sanity data if available, otherwise fallback to static data
   const testimonialsData =
     testimonials && testimonials.length > 0
       ? testimonials.map((testimonial) => ({
-          name: testimonial.name,
-          content: testimonial.content,
+          name: localizedField(testimonial, "name", locale),
+          content: localizedField(testimonial, "content", locale),
           rating: testimonial.rating || 5,
         }))
       : fallbackTestimonials
@@ -72,14 +79,13 @@ export function CustomerReviews({ testimonials }: CustomerReviewsProps) {
           <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-6 mb-16 md:mb-20">
             <div className="flex flex-col gap-4">
               <span className="text-sm font-medium uppercase tracking-wider text-white/70">
-                LIFE, WELL-TRAVELLED SINCE 2010
+                {t("label")}
               </span>
               <h2 className="text-3xl font-serif md:text-4xl lg:text-5xl text-white">
-                What Our Travelers Say
+                {t("heading")}
               </h2>
               <p className="text-sm md:text-base text-white/80 leading-relaxed">
-                Trusted by travelers and partners for authentic experiences and
-                dependable service across Egypt.
+                {t("description")}
               </p>
             </div>
             <div className="md:pt-8">
@@ -88,7 +94,7 @@ export function CustomerReviews({ testimonials }: CustomerReviewsProps) {
                 variant="outline"
                 className="border-white text-white bg-transparent hover:bg-white hover:text-black transition-colors uppercase tracking-wider font-semibold px-8 py-6"
               >
-                <a href="#about-us">Read Our Story</a>
+                <a href="#about-us">{t("readOurStory")}</a>
               </Button>
             </div>
           </div>

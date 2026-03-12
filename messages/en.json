@@ -1,8 +1,186 @@
 {
-  "navbar": {
+  "metadata": {
+    "title": "FREEGO TOURS | Tours and Trips in Aswan and Luxor, Egypt",
+    "description": "Discover ancient wonders with FREEGO TOURS. We offer unforgettable tours, trips, and travel experiences in Aswan and Luxor, Egypt."
+  },
+  "common": {
+    "planYourTrip": "Plan Your Trip",
+    "viewDetails": "View Details",
+    "showAll": "Show all",
+    "showLess": "Show less",
+    "back": "Back",
+    "continue": "Continue",
+    "skip": "Skip",
+    "readMore": "Read more",
     "home": "Home",
-    "about": "About",
-    "services": "Services",
-    "contact": "Contact"
+    "bestSeller": "Best Seller",
+    "bestSellers": "Best Sellers",
+    "noBestSellers": "No best sellers yet.",
+    "noPackages": "No packages available for this destination yet.",
+    "noPackagesCategory": "No packages available for this category yet.",
+    "packagesIn": "Packages in {name}",
+    "categoryPackages": "{name} Packages"
+  },
+  "navbar": {
+    "aboutUs": "About Us",
+    "packages": "Packages",
+    "destinations": "Destinations",
+    "insiderPicks": "Insider Picks",
+    "weather": "Weather",
+    "openMenu": "Open menu",
+    "navigationMenu": "Navigation Menu"
+  },
+  "hero": {
+    "heading": "Discover Egypt, Thoughtfully Curated",
+    "description": "From Cairo and Alexandria to Upper Egypt and the Red Sea, FreeGo Tours creates meaningful travel experiences shaped by local knowledge and delivered with care.",
+    "cta1": "Discover Egypt",
+    "cta2": "Plan Your Trip",
+    "previousSlide": "Previous slide",
+    "nextSlide": "Next slide",
+    "previous": "Previous",
+    "next": "Next"
+  },
+  "partners": {
+    "label": "PARTNERS",
+    "heading": "OUR PARTNERS",
+    "description": "Pick your destination and start your Egypt experience now"
+  },
+  "aboutUs": {
+    "heading": "Why Choose FreeGo?",
+    "cta": "Plan Your Trip"
+  },
+  "whereToGo": {
+    "label": "PICK",
+    "heading": "WHERE TO GO",
+    "description": "Pick your destination and start your Egypt experience now",
+    "showAllDestinations": "Show all {count} destinations"
+  },
+  "discover": {
+    "label": "Discover",
+    "heading": "POPULAR TRIPS & EXPERIENCES",
+    "description": "Discover the most captivating trips and experiences across Egypt. From ancient temples to modern adventures, explore the timeless wonders of Aswan and Luxor."
+  },
+  "insiderPicks": {
+    "label": "ENJOY",
+    "heading": "INSIDER PICKS",
+    "description": "Our team's personal recommendations — must-see landmarks and meaningful experiences across Upper Egypt and beyond.",
+    "showAllPicks": "Show all {count} picks"
+  },
+  "reviews": {
+    "label": "LIFE, WELL-TRAVELLED SINCE 2010",
+    "heading": "What Our Travelers Say",
+    "description": "Trusted by travelers and partners for authentic experiences and dependable service across Egypt.",
+    "readOurStory": "Read Our Story"
+  },
+  "banner": {
+    "heading": "Ready to Plan Your Egypt Trip?",
+    "description": "Custom itineraries for private travelers, families, and groups — designed by local experts.",
+    "cta": "Book Your Trip"
+  },
+  "fixedAd": {
+    "title": "Aswan: Where History Flows",
+    "description": "Immerse yourself in the Jewel of the South. Witness majestic temples, soar above the Nile at dawn, and embrace the timeless magic of Egypt's most serene city.",
+    "cta": "Read More",
+    "closeAd": "Close ad"
+  },
+  "bestSellersDrawer": {
+    "heading": "Best Sellers",
+    "description": "Our most popular travel packages"
+  },
+  "footer": {
+    "findAdventure": "Find your next adventure",
+    "companyDescription": "FreeGo Tours creates curated travel experiences across Egypt, operating in Cairo, Alexandria, Luxor, Aswan, the Red Sea, and Marsa Alam — with a focus on authenticity, flexibility, and professional service.",
+    "destinations": "Destinations",
+    "contact": "Contact",
+    "email": "Email",
+    "phone": "Phone",
+    "whatsApp": "WhatsApp",
+    "copyright": "© {year} FreeGo. All rights reserved."
+  },
+  "booking": {
+    "stepOf": "Step {current} of {total}",
+    "almostThere": "Almost there",
+    "yourTripSummary": "Your trip summary",
+    "optional": "Optional",
+    "step0Title": "Where in Egypt?",
+    "step0Sub": "Choose one or more destinations",
+    "step1Title": "Who's travelling?",
+    "step1Sub": "Tell us about your group",
+    "step2Title": "When are you planning?",
+    "step2Sub": "Exact dates or general months",
+    "step3Title": "What's your budget?",
+    "step3Sub": "Per person, excluding international flights",
+    "step4Title": "What interests you?",
+    "step4Sub": "Select services you'd like help with",
+    "destCairoAlex": "Cairo & Alexandria",
+    "destLuxorAswan": "Luxor & Aswan",
+    "destRedSea": "Red Sea & Hurghada",
+    "destMarsaAlam": "Marsa Alam",
+    "destNile": "Nile Journey",
+    "destDesert": "White Desert",
+    "typeSolo": "Solo",
+    "typeCouple": "Couple",
+    "typeFamily": "Family",
+    "typeGroup": "Group",
+    "typeCorporate": "Corporate",
+    "adults": "Adults",
+    "children": "Children",
+    "generalMonths": "General months",
+    "exactDates": "Exact dates",
+    "monthJan": "Jan",
+    "monthFeb": "Feb",
+    "monthMar": "Mar",
+    "monthApr": "Apr",
+    "monthMay": "May",
+    "monthJun": "Jun",
+    "monthJul": "Jul",
+    "monthAug": "Aug",
+    "monthSep": "Sep",
+    "monthOct": "Oct",
+    "monthNov": "Nov",
+    "monthDec": "Dec",
+    "arrival": "Arrival",
+    "departure": "Departure",
+    "durationLabel": "Duration (optional)",
+    "durationPlaceholder": "e.g. 7 nights, 10 days...",
+    "budgetBudget": "Budget",
+    "budgetBudgetSub": "< $500 / person",
+    "budgetMid": "Mid-range",
+    "budgetMidSub": "$500 – $1,500 / person",
+    "budgetLuxury": "Luxury",
+    "budgetLuxurySub": "$1,500 – $3,000 / person",
+    "budgetUltra": "Ultra Luxury",
+    "budgetUltraSub": "$3,000+ / person",
+    "svcMultiDay": "Multi-Day Tours",
+    "svcDayTours": "Day Tours",
+    "svcNileCruise": "Nile Cruise",
+    "svcDahabiya": "Dahabiya Sailing",
+    "svcFelucca": "Felucca Ride",
+    "svcBalloon": "Hot Air Balloon",
+    "svcTransfers": "Transfers",
+    "svcHotels": "Hotels",
+    "svcDesertSafari": "Desert Safari",
+    "svcSoundLight": "Sound & Light",
+    "svcVillage": "Village Tours",
+    "svcWater": "Water Activities",
+    "anythingElse": "Anything else? (optional)",
+    "notesPlaceholder": "Special requests, accessibility needs...",
+    "summaryDestinations": "Destinations",
+    "summaryTravellers": "Travellers",
+    "summaryDates": "Dates",
+    "summaryBudget": "Budget",
+    "summaryServices": "Services",
+    "summaryNotes": "Notes",
+    "flexible": "Flexible",
+    "sendWhatsApp": "Send to FreeGo on WhatsApp",
+    "editDetails": "Edit details",
+    "review": "Review",
+    "adultSingular": "adult",
+    "adultPlural": "adults",
+    "childSingular": "child",
+    "childPlural": "children"
+  },
+  "packageDetail": {
+    "breadcrumbHome": "Home"
   }
 }

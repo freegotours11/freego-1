@@ -21,11 +21,12 @@ export const navItems = [
 ]
 
 // Landing page section navigation (anchor links)
+// key is used with t(key) for translated display names
 export const landingNavItems = [
-  { name: "About Us", href: "#about-us" },
-  { name: "Packages", href: "#discover" },
-  { name: "Destinations", href: "#where-to-go" },
-  { name: "Insider Picks", href: "#insider-picks" },
+  { key: "aboutUs", href: "#about-us" },
+  { key: "packages", href: "#discover" },
+  { key: "destinations", href: "#where-to-go" },
+  { key: "insiderPicks", href: "#insider-picks" },
 ]
 
 // Tourism navigation menu data

@@ -8,22 +8,31 @@ import { motion, AnimatePresence } from "motion/react"
 import { Button } from "@/components/ui/button"
 import type { SiteSettings } from "@/lib/sanity/fetch"
 import { urlFor } from "@/lib/sanity/image"
+import { useTranslations } from "next-intl"
+import { localizedField } from "@/lib/i18n/localized-field"
 
 interface FixedAdProps {
   siteSettings?: SiteSettings | null
+  locale?: string
 }
 
-export default function FixedAd({ siteSettings }: FixedAdProps) {
+export default function FixedAd({ siteSettings, locale = "en" }: FixedAdProps) {
+  const t = useTranslations("fixedAd")
+  const isRtl = locale === "ar"
   const [isVisible, setIsVisible] = useState(false)
 
   const adImage = siteSettings?.adImage
     ? urlFor(siteSettings.adImage).url()
     : "/aswan.png"
-  const adTitle = siteSettings?.adTitle || "Aswan: Where History Flows"
-  const adDescription =
-    siteSettings?.adDescription ||
-    "Immerse yourself in the Jewel of the South. Witness majestic temples, soar above the Nile at dawn, and embrace the timeless magic of Egypt\u2019s most serene city."
-  const adCtaText = siteSettings?.adCtaText || "Read More"
+  const adTitle = siteSettings
+    ? localizedField(siteSettings, "adTitle", locale) || t("title")
+    : t("title")
+  const adDescription = siteSettings
+    ? localizedField(siteSettings, "adDescription", locale) || t("description")
+    : t("description")
+  const adCtaText = siteSettings
+    ? localizedField(siteSettings, "adCtaText", locale) || t("cta")
+    : t("cta")
   const adCtaLink = siteSettings?.adCtaLink || "#"
 
   useEffect(() => {
@@ -40,20 +49,22 @@ export default function FixedAd({ siteSettings }: FixedAdProps) {
     setIsVisible(false)
   }
 
+  const slideX = isRtl ? 20 : -20
+
   return (
     <AnimatePresence>
       {isVisible && (
         <motion.div
-          initial={{ opacity: 0, x: -20 }}
+          initial={{ opacity: 0, x: slideX }}
           animate={{ opacity: 1, x: 0 }}
-          exit={{ opacity: 0, x: -20 }}
+          exit={{ opacity: 0, x: slideX }}
           transition={{ duration: 0.3 }}
-          className="fixed left-2 md:left-4 top-1/2 -translate-y-1/2 z-50 w-[280px] sm:w-[320px] md:w-[380px] bg-white shadow-2xl overflow-hidden"
+          className="fixed start-2 md:start-4 top-1/2 -translate-y-1/2 z-50 w-[280px] sm:w-[320px] md:w-[380px] bg-white shadow-2xl overflow-hidden"
         >
           <button
             onClick={handleClose}
-            className="absolute top-2 right-2 z-10 bg-white/90 hover:bg-white p-1.5 transition-colors shadow-sm"
-            aria-label="Close ad"
+            className="absolute top-2 end-2 z-10 bg-white/90 hover:bg-white p-1.5 transition-colors shadow-sm"
+            aria-label={t("closeAd")}
           >
             <X className="w-4 h-4 text-gray-700" />
           </button>

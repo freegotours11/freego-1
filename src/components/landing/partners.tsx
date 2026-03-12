@@ -4,10 +4,12 @@
 import { Logos3 } from "@/components/ui/logo-carousel"
 import { urlFor } from "@/lib/sanity/image"
 import { ScatteredCirclePatterns } from "@/components/general/scattered-circle-patterns"
+import { useTranslations } from "next-intl"
 
 interface Partner {
   _id: string
   description: string
+  description_ar?: string
   image: any
   order?: number
 }
@@ -69,6 +71,8 @@ const fallbackLogos = [
 ]
 
 export function Partners({ partners }: PartnersProps) {
+  const t = useTranslations("partners")
+
   const logos =
     partners && partners.length > 0
       ? partners.map((partner) => ({
@@ -88,13 +92,13 @@ export function Partners({ partners }: PartnersProps) {
         {/* Section Header */}
         <div className="flex flex-col gap-4 mb-10">
           <span className="text-sm font-medium uppercase tracking-wider text-muted-foreground">
-            PARTNERS
+            {t("label")}
           </span>
           <h2 className="text-3xl font-medium md:text-4xl lg:text-5xl">
-            OUR PARTNERS
+            {t("heading")}
           </h2>
           <p className="max-w-lg text-muted-foreground">
-            Pick your destination and start your Egypt experience now
+            {t("description")}
           </p>
         </div>
 

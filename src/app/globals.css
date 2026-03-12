@@ -211,6 +211,19 @@ html {
   scroll-behavior: smooth;
 }
 
+[dir="rtl"] {
+  font-family: "Segoe UI", "Tahoma", sans-serif;
+}
+
+[dir="rtl"] h1,
+[dir="rtl"] h2,
+[dir="rtl"] h3,
+[dir="rtl"] h4,
+[dir="rtl"] h5,
+[dir="rtl"] h6 {
+  font-family: var(--font-zarid), "Segoe UI", "Tahoma", sans-serif;
+}
+
 /* Heritage pattern backgrounds */
 .heritage-pattern {
   background-image:

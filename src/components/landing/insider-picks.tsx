@@ -15,9 +15,12 @@ import { urlFor } from "@/lib/sanity/image"
 import { ScatteredCirclePatterns } from "@/components/general/scattered-circle-patterns"
 import { ChevronLeft, ChevronRight } from "lucide-react"
 import type { Package } from "@/lib/sanity/fetch"
+import { useTranslations } from "next-intl"
+import { localizedField } from "@/lib/i18n/localized-field"
 
 interface InsiderPicksProps {
   packages?: Package[]
+  locale?: string
 }
 
 // Fallback data if Sanity is not configured
@@ -73,12 +76,15 @@ const fallbackItems = [
   },
 ]
 
-export default function InsiderPicks({ packages }: InsiderPicksProps) {
+export default function InsiderPicks({ packages, locale = "en" }: InsiderPicksProps) {
+  const t = useTranslations("insiderPicks")
+  const tCommon = useTranslations("common")
+
   const items =
     packages && packages.length > 0
       ? packages.map((pkg) => ({
-          title: pkg.title,
-          description: pkg.excerpt || "",
+          title: localizedField(pkg, "title", locale),
+          description: localizedField(pkg, "excerpt", locale),
           image: pkg.image ? urlFor(pkg.image).url() : "/insider1.png",
           href: `/packages/${pkg.slug.current}`,
         }))
@@ -115,14 +121,13 @@ export default function InsiderPicks({ packages }: InsiderPicksProps) {
         {/* Section Header */}
         <div className="flex flex-col gap-4 mb-16">
           <span className="text-sm font-medium uppercase tracking-wider text-muted-foreground">
-            ENJOY
+            {t("label")}
           </span>
           <h2 className="text-3xl font-medium md:text-4xl lg:text-5xl">
-            INSIDER PICKS
+            {t("heading")}
           </h2>
           <p className="max-w-lg text-muted-foreground">
-            Our team&apos;s personal recommendations — must-see landmarks and
-            meaningful experiences across Upper Egypt and beyond.
+            {t("description")}
           </p>
         </div>
 
@@ -134,9 +139,9 @@ export default function InsiderPicks({ packages }: InsiderPicksProps) {
               dragFree: true,
             }}
           >
-            <CarouselContent className="ml-0">
+            <CarouselContent className="ms-0">
               {items.map((item, i) => (
-                <CarouselItem key={i} className="pl-4">
+                <CarouselItem key={i} className="ps-4">
                   <WobbleCard
                     containerClassName="h-72 rounded-lg"
                     className="h-full"
@@ -152,9 +157,9 @@ export default function InsiderPicks({ packages }: InsiderPicksProps) {
               onClick={() => carouselApi?.scrollPrev()}
               disabled={!canScrollPrev}
               className="hover:text-foreground transition-colors disabled:opacity-30"
-              aria-label="Previous"
+              aria-label={tCommon("back")}
             >
-              <ChevronLeft className="w-4 h-4" />
+              <ChevronLeft className="w-4 h-4 rtl:rotate-180" />
             </button>
             <span className="tabular-nums font-medium">
               {currentSlide + 1} <span className="mx-1">—</span> {items.length}
@@ -163,9 +168,9 @@ export default function InsiderPicks({ packages }: InsiderPicksProps) {
               onClick={() => carouselApi?.scrollNext()}
               disabled={!canScrollNext}
               className="hover:text-foreground transition-colors disabled:opacity-30"
-              aria-label="Next"
+              aria-label={tCommon("continue")}
             >
-              <ChevronRight className="w-4 h-4" />
+              <ChevronRight className="w-4 h-4 rtl:rotate-180" />
             </button>
           </div>
         </div>
@@ -186,7 +191,7 @@ export default function InsiderPicks({ packages }: InsiderPicksProps) {
               onClick={() => setExpanded(!expanded)}
               className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors underline underline-offset-4"
             >
-              {expanded ? "Show less" : `Show all ${items.length} picks`}
+              {expanded ? tCommon("showLess") : t("showAllPicks", { count: items.length })}
             </button>
           </div>
         )}

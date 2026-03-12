@@ -4,13 +4,19 @@ import { Facebook, Instagram } from "lucide-react"
 import Image from "next/image"
 import Link from "next/link"
 import type { Destination, SiteSettings } from "@/lib/sanity/fetch"
+import { useTranslations } from "next-intl"
+import { localizedField } from "@/lib/i18n/localized-field"
 
 interface FooterProps {
   destinations?: Destination[]
   siteSettings?: SiteSettings | null
+  locale?: string
 }
 
-export default function Footer({ destinations = [], siteSettings }: FooterProps) {
+export default function Footer({ destinations = [], siteSettings, locale = "en" }: FooterProps) {
+  const t = useTranslations("footer")
+  const tCommon = useTranslations("common")
+
   const email = siteSettings?.email || "info@freegotours.com"
   const phone = siteSettings?.phone || "+201066109968"
   const whatsappNumber = siteSettings?.whatsappNumber || "201066109968"
@@ -34,13 +40,10 @@ export default function Footer({ destinations = [], siteSettings }: FooterProps)
               />
               <div className="flex flex-col gap-2">
                 <h3 className="text-2xl md:text-3xl font-serif">
-                  Find your next adventure
+                  {t("findAdventure")}
                 </h3>
                 <p className="text-sm text-white/70">
-                  FreeGo Tours creates curated travel experiences across Egypt,
-                  operating in Cairo, Alexandria, Luxor, Aswan, the Red Sea, and
-                  Marsa Alam — with a focus on authenticity, flexibility, and
-                  professional service.
+                  {t("companyDescription")}
                 </p>
               </div>
             </div>
@@ -51,7 +54,7 @@ export default function Footer({ destinations = [], siteSettings }: FooterProps)
             {/* Destinations */}
             <div className="flex flex-col gap-4">
               <h4 className="text-sm font-semibold uppercase tracking-wider text-white">
-                Destinations
+                {t("destinations")}
               </h4>
               <div className="text-sm text-white/70 flex flex-col gap-y-1">
                 {destinations.map((dest) => (
@@ -61,10 +64,10 @@ export default function Footer({ destinations = [], siteSettings }: FooterProps)
                         href={`/destinations/${dest.slug.current}`}
                         className="hover:text-white transition-colors inline-block"
                       >
-                        {dest.title}
+                        {localizedField(dest, "title", locale)}
                       </Link>
                     ) : (
-                      <span>{dest.title}</span>
+                      <span>{localizedField(dest, "title", locale)}</span>
                     )}
                   </div>
                 ))}
@@ -74,7 +77,7 @@ export default function Footer({ destinations = [], siteSettings }: FooterProps)
             {/* Contact */}
             <div className="flex flex-col gap-4">
               <h4 className="text-sm font-semibold uppercase tracking-wider text-white">
-                Contact
+                {t("contact")}
               </h4>
               <ul className="flex flex-col gap-3">
                 <li>
@@ -82,7 +85,7 @@ export default function Footer({ destinations = [], siteSettings }: FooterProps)
                     href="#booking"
                     className="text-sm text-white/70 hover:text-white transition-colors font-medium"
                   >
-                    Plan Your Trip
+                    {tCommon("planYourTrip")}
                   </a>
                 </li>
                 <li className="text-sm text-white/70">
@@ -91,7 +94,7 @@ export default function Footer({ destinations = [], siteSettings }: FooterProps)
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    Email
+                    {t("email")}
                   </a>{" "}
                   |{" "}
                   <a
@@ -99,7 +102,7 @@ export default function Footer({ destinations = [], siteSettings }: FooterProps)
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    Phone
+                    {t("phone")}
                   </a>{" "}
                   |{" "}
                   <a
@@ -107,7 +110,7 @@ export default function Footer({ destinations = [], siteSettings }: FooterProps)
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    WhatsApp
+                    {t("whatsApp")}
                   </a>
                 </li>
                 <li className="flex items-center gap-4 pt-1">
@@ -138,7 +141,7 @@ export default function Footer({ destinations = [], siteSettings }: FooterProps)
         {/* Copyright */}
         <div className="py-6 border-t border-white/10">
           <p className="text-sm text-white/50 text-center">
-            © {new Date().getFullYear()} FreeGo. All rights reserved.
+            {t("copyright", { year: new Date().getFullYear() })}
           </p>
         </div>
       </div>

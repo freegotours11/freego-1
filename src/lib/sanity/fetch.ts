@@ -30,13 +30,19 @@ export interface SiteSettings {
   instagramUrl?: string;
   adImage?: any;
   adTitle?: string;
+  adTitle_ar?: string;
   adDescription?: string;
+  adDescription_ar?: string;
   adCtaText?: string;
+  adCtaText_ar?: string;
   adCtaLink?: string;
   bannerImages?: any[];
   bannerHeading?: string;
+  bannerHeading_ar?: string;
   bannerDescription?: string;
+  bannerDescription_ar?: string;
   bannerCtaText?: string;
+  bannerCtaText_ar?: string;
   bannerCtaLink?: string;
 }
 
@@ -44,18 +50,24 @@ export interface HeroSectionData {
   _id?: string;
   images?: any[];
   heading?: string;
+  heading_ar?: string;
   description?: string;
+  description_ar?: string;
   cta1Label?: string;
+  cta1Label_ar?: string;
   cta1Link?: string;
   cta2Label?: string;
+  cta2Label_ar?: string;
   cta2Link?: string;
 }
 
 export interface Destination {
   _id: string;
   title: string;
+  title_ar?: string;
   slug?: { current: string };
   description: string;
+  description_ar?: string;
   image: any;
   order?: number;
 }
@@ -63,8 +75,10 @@ export interface Destination {
 export interface Category {
   _id: string;
   title: string;
+  title_ar?: string;
   slug: { current: string };
   description?: string;
+  description_ar?: string;
   image?: any;
   order?: number;
 }
@@ -72,9 +86,12 @@ export interface Category {
 export interface Package {
   _id: string;
   title: string;
+  title_ar?: string;
   slug: { current: string };
   excerpt?: string;
+  excerpt_ar?: string;
   description?: any[];
+  description_ar?: any[];
   image: any;
   price?: string;
   duration?: string;
@@ -82,14 +99,16 @@ export interface Package {
   isBestSeller?: boolean;
   isInsiderPick?: boolean;
   order?: number;
-  destination?: { _id: string; title: string; slug: { current: string } };
-  category?: { _id: string; title: string; slug: { current: string } };
+  destination?: { _id: string; title: string; title_ar?: string; slug: { current: string } };
+  category?: { _id: string; title: string; title_ar?: string; slug: { current: string } };
 }
 
 export interface Testimonial {
   _id: string;
   name: string;
+  name_ar?: string;
   content: string;
+  content_ar?: string;
   rating: number;
   order?: number;
 }
@@ -97,7 +116,9 @@ export interface Testimonial {
 export interface InsiderPick {
   _id: string;
   title: string;
+  title_ar?: string;
   description: string;
+  description_ar?: string;
   image: any;
   order?: number;
 }
@@ -105,7 +126,9 @@ export interface InsiderPick {
 export interface DiscoverItem {
   _id: string;
   title: string;
+  title_ar?: string;
   description: string;
+  description_ar?: string;
   image: any;
   href?: string;
   order?: number;
@@ -114,6 +137,7 @@ export interface DiscoverItem {
 export interface AboutUsData {
   _id?: string;
   benefits?: string[];
+  benefits_ar?: string[];
   insiderImages?: any[];
   contactPhone?: string;
 }
@@ -121,6 +145,7 @@ export interface AboutUsData {
 export interface Partner {
   _id: string;
   description: string;
+  description_ar?: string;
   image: any;
   order?: number;
 }

@@ -12,6 +12,7 @@ import {
 import { useEffect, useState } from "react"
 
 import { Button } from "@/components/ui/button"
+import { useTranslations } from "next-intl"
 import {
   Carousel,
   CarouselApi,
@@ -46,6 +47,8 @@ const Gallery4 = ({
   headerClassName = "",
   headerTextClassName = "",
 }: Gallery4Props) => {
+  const tDiscover = useTranslations("discover")
+  const tCommon = useTranslations("common")
   const [carouselApi, setCarouselApi] = useState<CarouselApi>()
   const [canScrollPrev, setCanScrollPrev] = useState(false)
   const [canScrollNext, setCanScrollNext] = useState(false)
@@ -80,7 +83,7 @@ const Gallery4 = ({
                     : "text-muted-foreground"
                 }`}
               >
-                Discover
+                {tDiscover("label")}
               </span>
               <h2
                 className={`text-3xl font-medium md:text-4xl lg:text-5xl ${headerTextClassName}`}
@@ -111,7 +114,7 @@ const Gallery4 = ({
                     : "gradient-primary text-white border-transparent hover:opacity-90"
                 }`}
               >
-                <ArrowLeft className="size-4 md:size-5" />
+                <ArrowLeft className="size-4 md:size-5 rtl:rotate-180" />
               </Button>
               <Button
                 size="icon"
@@ -126,7 +129,7 @@ const Gallery4 = ({
                     : "gradient-primary text-white border-transparent hover:opacity-90"
                 }`}
               >
-                <ArrowRight className="size-4 md:size-5" />
+                <ArrowRight className="size-4 md:size-5 rtl:rotate-180" />
               </Button>
             </div>
           </div>
@@ -143,11 +146,11 @@ const Gallery4 = ({
             },
           }}
         >
-          <CarouselContent className="ml-0 2xl:ml-[max(8rem,calc(50vw-700px))] 2xl:mr-[max(0rem,calc(50vw-700px))]">
+          <CarouselContent className="ms-0 2xl:ms-[max(8rem,calc(50vw-700px))] 2xl:me-[max(0rem,calc(50vw-700px))]">
             {items.map((item) => (
               <CarouselItem
                 key={item._id}
-                className="max-w-[320px] pl-[20px] lg:max-w-[272px] xl:max-w-[260px]"
+                className="max-w-[320px] ps-[20px] lg:max-w-[272px] xl:max-w-[260px]"
               >
                 <a href={item.href} className="group">
                   <div className="group relative h-full min-h-108 lg:min-h-96 max-w-full overflow-hidden md:aspect-5/4 lg:aspect-3/4">
@@ -190,8 +193,8 @@ const Gallery4 = ({
                         {item.description}
                       </div>
                       <div className="mt-3 flex items-center text-xs font-medium tracking-wide uppercase opacity-80 group-hover:opacity-100 transition-opacity">
-                        Read more{" "}
-                        <ArrowRight className="ml-1.5 size-3.5 transition-transform group-hover:translate-x-1" />
+                        {tCommon("readMore")}{" "}
+                        <ArrowRight className="ms-1.5 size-3.5 transition-transform group-hover:translate-x-1 rtl:rotate-180" />
                       </div>
                     </div>
                   </div>
@@ -207,7 +210,7 @@ const Gallery4 = ({
             className="hover:text-foreground transition-colors disabled:opacity-30"
             aria-label="Previous"
           >
-            <ChevronLeft className="size-4" />
+            <ChevronLeft className="size-4 rtl:rotate-180" />
           </button>
           <span className="tabular-nums font-medium">
             {currentSlide + 1} <span className="mx-1">—</span> {items.length}
@@ -218,7 +221,7 @@ const Gallery4 = ({
             className="hover:text-foreground transition-colors disabled:opacity-30"
             aria-label="Next"
           >
-            <ChevronRight className="size-4" />
+            <ChevronRight className="size-4 rtl:rotate-180" />
           </button>
         </div>
       </div>

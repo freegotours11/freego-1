@@ -26,6 +26,8 @@ import {
 } from "@/components/ui/popover"
 import BookingForm from "@/components/general/booking-form"
 import { Button } from "@/components/ui/button"
+import LanguageToggle from "@/components/general/language-toggle"
+import { useTranslations, useLocale } from "next-intl"
 
 interface CityWeather {
   name: string
@@ -67,10 +69,12 @@ function TemperatureWidget({
   cities,
   scrolled,
   dark,
+  weatherLabel,
 }: {
   cities: CityWeather[]
   scrolled: boolean
   dark: boolean
+  weatherLabel: string
 }) {
   return (
     <Popover>
@@ -84,7 +88,7 @@ function TemperatureWidget({
                 ? "bg-gray-50/80 backdrop-blur-sm border border-gray-200/50 shadow-sm hover:bg-gray-100/80 text-gray-700 hover:text-gray-900"
                 : "bg-white/10 backdrop-blur-sm border border-white/20 hover:bg-white/15 text-white/80 hover:text-white",
           )}
-          aria-label="View weather"
+          aria-label={weatherLabel}
         >
           <Thermometer className="w-5 h-5" />
         </button>
@@ -97,7 +101,7 @@ function TemperatureWidget({
         <div className="p-4">
           <div className="flex items-center gap-2 mb-4 pb-3 border-b border-gray-200">
             <Thermometer className="w-5 h-5 text-amber-500" />
-            <h3 className="font-semibold text-base text-gray-900">Weather</h3>
+            <h3 className="font-semibold text-base text-gray-900">{weatherLabel}</h3>
           </div>
           <div className="space-y-2">
             {cities.map((city) => (
@@ -161,6 +165,10 @@ export default function FloatingNav({
 }) {
   const { scrollY } = useScroll()
   const dark = variant === "dark"
+  const t = useTranslations("navbar")
+  const tCommon = useTranslations("common")
+  const locale = useLocale()
+  const isRtl = locale === "ar"
 
   const [scrolled, setScrolled] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
@@ -208,10 +216,19 @@ export default function FloatingNav({
     return () => clearInterval(interval)
   }, [])
 
+  const langToggleClass = cn(
+    "flex items-center justify-center w-10 h-10 rounded-lg transition-all duration-300 hover:scale-105 text-sm font-semibold",
+    dark
+      ? "bg-white/10 backdrop-blur-sm border border-white/20 hover:bg-white/15 text-white/80 hover:text-white"
+      : scrolled
+        ? "bg-gray-50/80 backdrop-blur-sm border border-gray-200/50 shadow-sm hover:bg-gray-100/80 text-gray-700 hover:text-gray-900"
+        : "bg-white/10 backdrop-blur-sm border border-white/20 hover:bg-white/15 text-white/80 hover:text-white",
+  )
+
   return (
     <div
       className={cn(
-        "fixed top-0 left-0 right-0 w-full transition-colors duration-300 md:py-5 py-2 overflow-x-hidden",
+        "fixed top-0 start-0 end-0 w-full transition-colors duration-300 md:py-5 py-2 overflow-x-hidden",
         dark
           ? "md:bg-neutral-800/60 backdrop-blur-xl border-b border-white/5"
           : scrolled
@@ -224,7 +241,7 @@ export default function FloatingNav({
       {/* Desktop Navigation */}
       <div className="hidden md:flex w-full max-w-7xl mx-auto items-center justify-between px-4 lg:px-6">
         {/* Logo */}
-        <Link href="/" className="shrink-0 mr-2 lg:mr-4">
+        <Link href="/" className="shrink-0 me-2 lg:me-4">
           <Image
             src="/logo.png"
             alt="Freego"
@@ -234,7 +251,7 @@ export default function FloatingNav({
           />
         </Link>
         <Menu className="flex py-2 flex-1 items-center justify-center min-w-0">
-          <div className="flex items-center justify-center space-x-2 lg:space-x-4 text-sm lg:text-lg flex-wrap gap-2">
+          <div className="flex items-center justify-center gap-2 lg:gap-4 text-sm lg:text-lg flex-wrap">
             {landingNavItems.map((navItem) => (
               <Link
                 key={navItem.href}
@@ -244,17 +261,17 @@ export default function FloatingNav({
                   dark ? "text-white" : scrolled ? "text-black" : "text-white",
                 )}
               >
-                {navItem.name}
+                {t(navItem.key)}
               </Link>
             ))}
           </div>
         </Menu>
-        {/* Right side: Plan Your Trip + Weather */}
-        <div className="shrink-0 hidden lg:flex items-center gap-3 me-2">
+        {/* Right side: Plan Your Trip + Weather + Language */}
+        <div className="shrink-0 hidden lg:flex items-center gap-3 ms-2">
           <BookingForm
             trigger={
               <Button className="bg-brand-orange text-white hover:bg-brand-orange/90 rounded-none text-sm px-4 py-2">
-                Plan Your Trip
+                {tCommon("planYourTrip")}
               </Button>
             }
           />
@@ -262,7 +279,9 @@ export default function FloatingNav({
             cities={cityTemperatures}
             scrolled={scrolled}
             dark={dark}
+            weatherLabel={t("weather")}
           />
+          <LanguageToggle className={langToggleClass} />
         </div>
       </div>
 
@@ -288,7 +307,7 @@ export default function FloatingNav({
           <SheetTrigger asChild>
             <button
               className="p-2 rounded-xl transition-colors"
-              aria-label="Open menu"
+              aria-label={t("openMenu")}
             >
               <MenuIcon
                 className={cn(
@@ -303,8 +322,11 @@ export default function FloatingNav({
             </button>
           </SheetTrigger>
           <SheetContent
-            side="right"
-            className="w-[85vw] sm:w-[350px] bg-black/80 backdrop-blur-xl border-l border-white/20 p-0"
+            side={isRtl ? "left" : "right"}
+            className={cn(
+              "w-[85vw] sm:w-[350px] bg-black/80 backdrop-blur-xl p-0",
+              isRtl ? "border-e border-white/20" : "border-s border-white/20",
+            )}
           >
             <SheetHeader className="p-4 border-b border-white/10">
               <div className="flex items-center justify-between">
@@ -317,7 +339,8 @@ export default function FloatingNav({
                     className="h-8 w-auto"
                   />
                 </Link>
-                <SheetTitle className="sr-only">Navigation Menu</SheetTitle>
+                <LanguageToggle className="text-white/80 hover:text-white text-sm font-semibold px-3 py-1.5 bg-white/10 rounded-lg" />
+                <SheetTitle className="sr-only">{t("navigationMenu")}</SheetTitle>
               </div>
             </SheetHeader>
 
@@ -332,7 +355,7 @@ export default function FloatingNav({
                       onClick={() => setMobileOpen(false)}
                       className="px-3 py-4 text-base font-medium text-white hover:bg-white/10 rounded-lg transition-colors"
                     >
-                      {navItem.name}
+                      {t(navItem.key)}
                     </Link>
                   ))}
                 </nav>
@@ -340,7 +363,7 @@ export default function FloatingNav({
                   <BookingForm
                     trigger={
                       <button className="w-full py-3 text-base font-medium text-white bg-brand-orange hover:bg-brand-orange/90 transition-colors text-center">
-                        Plan Your Trip
+                        {tCommon("planYourTrip")}
                       </button>
                     }
                   />

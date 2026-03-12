@@ -4,6 +4,10 @@ export default defineType({
   name: "partner",
   title: "Partner",
   type: "document",
+  groups: [
+    { name: "english", title: "English", default: true },
+    { name: "arabic", title: "Arabic (عربي)" },
+  ],
   fields: [
     defineField({
       name: "description",
@@ -11,6 +15,13 @@ export default defineType({
       type: "string",
       description: "Partner name (e.g., 'JATA', 'NTA')",
       validation: (Rule) => Rule.required(),
+      group: "english",
+    }),
+    defineField({
+      name: "description_ar",
+      title: "Description (Arabic)",
+      type: "string",
+      group: "arabic",
     }),
     defineField({
       name: "image",

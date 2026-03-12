@@ -4,6 +4,11 @@ export default defineType({
   name: "aboutUs",
   title: "About Us",
   type: "document",
+  groups: [
+    { name: "english", title: "English", default: true },
+    { name: "arabic", title: "Arabic (عربي)" },
+    { name: "general", title: "General" },
+  ],
   fields: [
     defineField({
       name: "benefits",
@@ -15,6 +20,18 @@ export default defineType({
         }),
       ],
       validation: (Rule) => Rule.required(),
+      group: "english",
+    }),
+    defineField({
+      name: "benefits_ar",
+      title: "Benefits (Arabic)",
+      type: "array" as const,
+      of: [
+        defineArrayMember({
+          type: "text",
+        }),
+      ],
+      group: "arabic",
     }),
     defineField({
       name: "insiderImages",
@@ -30,12 +47,14 @@ export default defineType({
         }),
       ],
       validation: (Rule) => Rule.required(),
+      group: "general",
     }),
     defineField({
       name: "contactPhone",
       title: "Contact Phone",
       type: "string",
       validation: (Rule) => Rule.required(),
+      group: "general",
     }),
   ],
   preview: {

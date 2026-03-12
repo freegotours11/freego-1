@@ -10,6 +10,8 @@ import {
 import { Button } from "@/components/ui/button"
 import type { SiteSettings } from "@/lib/sanity/fetch"
 import { urlFor } from "@/lib/sanity/image"
+import { useTranslations } from "next-intl"
+import { localizedField } from "@/lib/i18n/localized-field"
 
 const FALLBACK_IMAGES = [
   "/banner1.jpeg",
@@ -21,27 +23,33 @@ const FALLBACK_IMAGES = [
 
 interface BannerProps {
   siteSettings?: SiteSettings | null
+  locale?: string
 }
 
-export default function Banner({ siteSettings }: BannerProps) {
+export default function Banner({ siteSettings, locale = "en" }: BannerProps) {
+  const t = useTranslations("banner")
+
   const images =
     siteSettings?.bannerImages && siteSettings.bannerImages.length > 0
       ? siteSettings.bannerImages.map((img) => urlFor(img).url())
       : FALLBACK_IMAGES
 
-  const heading =
-    siteSettings?.bannerHeading || "Ready to Plan Your Egypt Trip?"
-  const description =
-    siteSettings?.bannerDescription ||
-    "Custom itineraries for private travelers, families, and groups \u2014 designed by local experts."
-  const ctaText = siteSettings?.bannerCtaText || "Book Your Trip"
+  const heading = siteSettings
+    ? localizedField(siteSettings, "bannerHeading", locale) || t("heading")
+    : t("heading")
+  const description = siteSettings
+    ? localizedField(siteSettings, "bannerDescription", locale) || t("description")
+    : t("description")
+  const ctaText = siteSettings
+    ? localizedField(siteSettings, "bannerCtaText", locale) || t("cta")
+    : t("cta")
   const ctaLink =
     siteSettings?.bannerCtaLink || "https://wa.me/201066109968"
   const isExternal = ctaLink.startsWith("http")
 
   return (
     <ContainerScroll className="h-[350vh]">
-      <div className="sticky left-0 top-0 z-0 h-screen w-full px-4 md:px-8 py-20 overflow-hidden relative">
+      <div className="sticky start-0 top-0 z-0 h-screen w-full px-4 md:px-8 py-20 overflow-hidden relative">
         <div className="max-w-7xl mx-auto h-full">
           <BentoGrid className="h-full gap-2 overflow-hidden">
             {images.map((imageUrl, index) => (
@@ -83,7 +91,7 @@ export default function Banner({ siteSettings }: BannerProps) {
                   : {})}
               >
                 {ctaText}
-                <LinkIcon className="w-4 h-4 ml-2 inline-block" />
+                <LinkIcon className="w-4 h-4 ms-2 inline-block" />
               </a>
             </Button>
           </div>

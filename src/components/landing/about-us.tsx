@@ -13,15 +13,18 @@ import {
 import { MessageCircle } from "lucide-react"
 import { urlFor } from "@/lib/sanity/image"
 import { ScatteredCirclePatterns } from "@/components/general/scattered-circle-patterns"
+import { useTranslations } from "next-intl"
 
 interface AboutUsData {
   benefits?: string[]
+  benefits_ar?: string[]
   insiderImages?: any[]
   contactPhone?: string
 }
 
 interface AboutUsProps {
   data?: AboutUsData | null
+  locale?: string
 }
 
 // Fallback data if Sanity is not configured
@@ -36,7 +39,7 @@ const fallbackInsiderImages = [
   "/insider8.png",
 ]
 
-const fallbackBenefits = [
+const fallbackBenefitsEn = [
   "Let FreeGo take you on an extraordinary journey.",
   "We have been crafting unique travel experiences for more than a decade, serving diplomats, NGOs, and discerning travelers.",
   "Our unparalleled network of local experts can open every door and arrange the impossible across Egypt and beyond.",
@@ -44,12 +47,26 @@ const fallbackBenefits = [
   "Our dedicated support team provides 24/7 assistance so you can travel with confidence and peace of mind.",
 ]
 
-export function AboutUs({ data }: AboutUsProps) {
-  // Use Sanity data if available, otherwise fallback to static data
+const fallbackBenefitsAr = [
+  "دع فريجو تأخذك في رحلة استثنائية.",
+  "نصنع تجارب سفر فريدة منذ أكثر من عقد، نخدم الدبلوماسيين والمنظمات غير الحكومية والمسافرين المميزين.",
+  "شبكتنا الفريدة من الخبراء المحليين تفتح كل الأبواب وتنظم المستحيل عبر مصر وما بعدها.",
+  "كل رحلة تحجزها مع فريجو تدعم مبادرات المجتمع والحفاظ على البيئة، لضمان سفر مستدام ومسؤول.",
+  "فريق الدعم المتخصص لدينا يوفر مساعدة على مدار الساعة لتسافر بثقة وراحة بال.",
+]
+
+export function AboutUs({ data, locale = "en" }: AboutUsProps) {
+  const t = useTranslations("aboutUs")
+
+  const fallbackBenefits =
+    locale === "ar" ? fallbackBenefitsAr : fallbackBenefitsEn
+
   const benefits =
-    data?.benefits && data.benefits.length > 0
-      ? data.benefits
-      : fallbackBenefits
+    locale === "ar" && data?.benefits_ar && data.benefits_ar.length > 0
+      ? data.benefits_ar
+      : data?.benefits && data.benefits.length > 0
+        ? data.benefits
+        : fallbackBenefits
 
   const insiderImages =
     data?.insiderImages && data.insiderImages.length > 0
@@ -69,7 +86,7 @@ export function AboutUs({ data }: AboutUsProps) {
         <div className="flex flex-col justify-between px-4">
           <div>
             <h2 className="text-3xl md:text-4xl lg:text-5xl font-serif mb-8 md:mb-12 leading-tight">
-              Why Choose FreeGo?
+              {t("heading")}
             </h2>
             <div className="space-y-6 md:space-y-8">
               {benefits.map((benefit, index) => (
@@ -95,8 +112,8 @@ export function AboutUs({ data }: AboutUsProps) {
                 rel="noopener noreferrer"
                 className="inline-flex items-center"
               >
-                <MessageCircle className="h-5 w-5 mr-2" />
-                Plan Your Trip
+                <MessageCircle className="h-5 w-5 me-2" />
+                {t("cta")}
               </a>
             </Button>
           </div>
@@ -111,7 +128,7 @@ export function AboutUs({ data }: AboutUsProps) {
             }}
             className="absolute inset-0 h-full w-full flex"
           >
-            <CarouselContent className="h-full ml-0 flex-1">
+            <CarouselContent className="h-full ms-0 flex-1">
               {insiderImages.map((image, index) => (
                 <CarouselItem
                   key={index}
@@ -131,8 +148,8 @@ export function AboutUs({ data }: AboutUsProps) {
                 </CarouselItem>
               ))}
             </CarouselContent>
-            <CarouselPrevious className="left-4! -translate-y-1/2! h-12 w-12 bg-white border-0 text-black hover:bg-white/90 shadow-lg z-10" />
-            <CarouselNext className="right-4! -translate-y-1/2! h-12 w-12 bg-white border-0 text-black hover:bg-white/90 shadow-lg z-10" />
+            <CarouselPrevious className="start-4! -translate-y-1/2! h-12 w-12 bg-white border-0 text-black hover:bg-white/90 shadow-lg z-10 rtl:rotate-180" />
+            <CarouselNext className="end-4! -translate-y-1/2! h-12 w-12 bg-white border-0 text-black hover:bg-white/90 shadow-lg z-10 rtl:rotate-180" />
           </Carousel>
         </div>
       </div>

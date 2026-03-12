@@ -14,21 +14,26 @@ import {
 import { urlFor } from "@/lib/sanity/image"
 import { ScatteredCirclePatterns } from "@/components/general/scattered-circle-patterns"
 import { ChevronLeft, ChevronRight } from "lucide-react"
+import { useTranslations } from "next-intl"
+import { localizedField } from "@/lib/i18n/localized-field"
 
 interface Destination {
   _id: string
   title: string
+  title_ar?: string
   description: string
+  description_ar?: string
   image: any
   slug?: { current: string }
 }
 
 interface WhereToGoProps {
   destinations?: Destination[]
+  locale?: string
 }
 
 // Fallback data if Sanity is not configured
-const fallbackLocations = [
+const fallbackLocationsEn = [
   {
     title: "Private Travel",
     description:
@@ -66,13 +71,50 @@ const fallbackLocations = [
   },
 ]
 
-export default function WhereToGo({ destinations }: WhereToGoProps) {
+const fallbackLocationsAr = [
+  {
+    title: "سفر خاص",
+    description: "أينما أردت الذهاب، مهما أردت فعله – سيصنع خبراؤنا مغامرة أحلامك.",
+    image: "/insider1.png",
+    slug: undefined,
+  },
+  {
+    title: "رحلات مجموعات صغيرة",
+    description: "برامجنا المصحوبة بمرشدين تجمع مسافرين متشابهين يبحثون عن تجارب مشتركة.",
+    image: "/insider2.png",
+    slug: undefined,
+  },
+  {
+    title: "سفاري",
+    description: "كرائد أصلي للسفاري الفاخرة، تظل مغامراتنا البرية الأكثر إثارة في أفريقيا.",
+    image: "/deserts-and-oaises.png",
+    slug: undefined,
+  },
+  {
+    title: "كروز",
+    description: "من رحلات الاستكشاف البحرية إلى الرحلات المثرية على أعظم أنهار العالم – دائماً بفخامة خمس نجوم.",
+    image: "/insider3.png",
+    slug: undefined,
+  },
+  {
+    title: "طائرة خاصة",
+    description: "هذه هي الطريقة المثلى للسفر – التنقل بين العجائب بإحساس لا مثيل له بالحرية.",
+    image: "/insider4.png",
+    slug: undefined,
+  },
+]
+
+export default function WhereToGo({ destinations, locale = "en" }: WhereToGoProps) {
+  const t = useTranslations("whereToGo")
+  const tCommon = useTranslations("common")
+  const fallbackLocations = locale === "ar" ? fallbackLocationsAr : fallbackLocationsEn
+
   // Use Sanity data if available, otherwise fallback to static data
   const locations =
     destinations && destinations.length > 0
       ? destinations.map((dest) => ({
-          title: dest.title,
-          description: dest.description,
+          title: localizedField(dest, "title", locale),
+          description: localizedField(dest, "description", locale),
           image: dest.image ? urlFor(dest.image).url() : "/insider1.png",
           slug: dest.slug?.current,
         }))
@@ -112,13 +154,13 @@ export default function WhereToGo({ destinations }: WhereToGoProps) {
         {/* Section Header */}
         <div className="flex flex-col gap-4 mb-16">
           <span className="text-sm font-medium uppercase tracking-wider text-muted-foreground">
-            PICK
+            {t("label")}
           </span>
           <h2 className="text-3xl font-medium md:text-4xl lg:text-5xl">
-            WHERE TO GO
+            {t("heading")}
           </h2>
           <p className="max-w-lg text-muted-foreground">
-            Pick your destination and start your Egypt experience now
+            {t("description")}
           </p>
         </div>
 
@@ -130,9 +172,9 @@ export default function WhereToGo({ destinations }: WhereToGoProps) {
               dragFree: true,
             }}
           >
-            <CarouselContent className="ml-0">
+            <CarouselContent className="ms-0">
               {locations.map((location, index) => (
-                <CarouselItem key={index} className="pl-4">
+                <CarouselItem key={index} className="ps-4">
                   <WobbleCard
                     containerClassName="h-80 rounded-lg"
                     className="h-full"
@@ -148,9 +190,9 @@ export default function WhereToGo({ destinations }: WhereToGoProps) {
               onClick={() => carouselApi?.scrollPrev()}
               disabled={!canScrollPrev}
               className="hover:text-foreground transition-colors disabled:opacity-30"
-              aria-label="Previous"
+              aria-label={tCommon("back")}
             >
-              <ChevronLeft className="w-4 h-4" />
+              <ChevronLeft className="w-4 h-4 rtl:rotate-180" />
             </button>
             <span className="tabular-nums font-medium">
               {currentSlide + 1} <span className="mx-1">—</span> {locations.length}
@@ -159,9 +201,9 @@ export default function WhereToGo({ destinations }: WhereToGoProps) {
               onClick={() => carouselApi?.scrollNext()}
               disabled={!canScrollNext}
               className="hover:text-foreground transition-colors disabled:opacity-30"
-              aria-label="Next"
+              aria-label={tCommon("continue")}
             >
-              <ChevronRight className="w-4 h-4" />
+              <ChevronRight className="w-4 h-4 rtl:rotate-180" />
             </button>
           </div>
         </div>
@@ -202,7 +244,7 @@ export default function WhereToGo({ destinations }: WhereToGoProps) {
                 onClick={() => setExpanded(!expanded)}
                 className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors underline underline-offset-4"
               >
-                {expanded ? "Show less" : `Show all ${locations.length} destinations`}
+                {expanded ? tCommon("showLess") : t("showAllDestinations", { count: locations.length })}
               </button>
             </div>
           )}

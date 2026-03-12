@@ -2,9 +2,11 @@ import Image from "next/image"
 import Link from "next/link"
 import { urlFor } from "@/lib/sanity/image"
 import type { Package } from "@/lib/sanity/fetch"
+import { localizedField } from "@/lib/i18n/localized-field"
 
-export function BestSellerCard({ item }: { item: Package }) {
+export function BestSellerCard({ item, locale = "en" }: { item: Package; locale?: string }) {
   const imageUrl = item.image ? urlFor(item.image).url() : null
+  const title = localizedField(item, "title", locale)
 
   return (
     <Link href={`/packages/${item.slug.current}`} className="flex gap-3 group">
@@ -12,7 +14,7 @@ export function BestSellerCard({ item }: { item: Package }) {
         {imageUrl ? (
           <Image
             src={imageUrl}
-            alt={item.title}
+            alt={title}
             fill
             className="object-cover transition-transform duration-300 group-hover:scale-105"
           />
@@ -22,7 +24,7 @@ export function BestSellerCard({ item }: { item: Package }) {
       </div>
       <div className="flex-1 min-w-0">
         <h4 className="text-sm font-medium leading-tight group-hover:underline line-clamp-2">
-          {item.title}
+          {title}
         </h4>
         {item.duration && (
           <p className="text-xs text-muted-foreground mt-1">{item.duration}</p>

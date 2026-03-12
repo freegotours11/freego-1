@@ -4,18 +4,36 @@ export default defineType({
   name: "insiderPick",
   title: "Insider Pick",
   type: "document",
+  groups: [
+    { name: "english", title: "English", default: true },
+    { name: "arabic", title: "Arabic (عربي)" },
+  ],
   fields: [
     defineField({
       name: "title",
       title: "Title",
       type: "string",
       validation: (Rule) => Rule.required(),
+      group: "english",
+    }),
+    defineField({
+      name: "title_ar",
+      title: "Title (Arabic)",
+      type: "string",
+      group: "arabic",
     }),
     defineField({
       name: "description",
       title: "Description",
       type: "text",
       validation: (Rule) => Rule.required(),
+      group: "english",
+    }),
+    defineField({
+      name: "description_ar",
+      title: "Description (Arabic)",
+      type: "text",
+      group: "arabic",
     }),
     defineField({
       name: "image",

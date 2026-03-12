@@ -1,6 +1,6 @@
-import type { Metadata } from "next"
 import localFont from "next/font/local"
 import { NextIntlClientProvider } from "next-intl"
+import { getLocale, getMessages, getTranslations } from "next-intl/server"
 import "./globals.css"
 
 const argentCF = localFont({
@@ -132,21 +132,34 @@ const mcqueen = localFont({
   display: "swap",
 })
 
-export const metadata: Metadata = {
-  title: "FREEGO TOURS | Tours and Trips in Aswan and Luxor, Egypt",
-  description:
-    "Discover ancient wonders with FREEGO TOURS. We offer unforgettable tours, trips, and travel experiences in Aswan and Luxor, Egypt. Explore temples, Nile cruises, and hidden gems.",
+const zarid = localFont({
+  src: "../../public/fonts/zarid.woff",
+  variable: "--font-zarid",
+  display: "swap",
+})
+
+export async function generateMetadata() {
+  const t = await getTranslations("metadata")
+  return {
+    title: t("title"),
+    description: t("description"),
+  }
 }
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode
 }>) {
+  const locale = await getLocale()
+  const messages = await getMessages()
+
   return (
-    <html lang="en">
-      <body className={`${argentCF.variable} ${mcqueen.variable} antialiased`}>
-        <NextIntlClientProvider>{children}</NextIntlClientProvider>
+    <html lang={locale} dir={locale === "ar" ? "rtl" : "ltr"}>
+      <body className={`${argentCF.variable} ${mcqueen.variable} ${zarid.variable} antialiased`}>
+        <NextIntlClientProvider messages={messages}>
+          {children}
+        </NextIntlClientProvider>
       </body>
     </html>
   )

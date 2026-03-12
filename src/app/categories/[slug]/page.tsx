@@ -13,6 +13,8 @@ import {
 import { urlFor } from "@/lib/sanity/image"
 import type { Package } from "@/lib/sanity/fetch"
 import { BestSellerCard } from "@/components/general/best-seller-card"
+import { getLocale, getTranslations } from "next-intl/server"
+import { localizedField } from "@/lib/i18n/localized-field"
 
 export const dynamic = "force-dynamic"
 
@@ -22,6 +24,8 @@ export default async function CategoryPage({
   params: Promise<{ slug: string }>
 }) {
   const { slug } = await params
+  const locale = await getLocale()
+  const t = await getTranslations("common")
 
   const [category, packages, bestSellers, destinations] = await Promise.all([
     getCategoryBySlug(slug),
@@ -35,6 +39,8 @@ export default async function CategoryPage({
   }
 
   const heroImage = category.image ? urlFor(category.image).url() : null
+  const title = localizedField(category, "title", locale)
+  const description = localizedField(category, "description", locale)
 
   return (
     <div className="min-h-screen flex flex-col">
@@ -45,7 +51,7 @@ export default async function CategoryPage({
         {heroImage ? (
           <Image
             src={heroImage}
-            alt={category.title}
+            alt={title}
             fill
             className="object-cover"
             priority
@@ -57,11 +63,11 @@ export default async function CategoryPage({
         <div className="absolute inset-0 bg-linear-to-t from-black/30 to-transparent" />
         <div className="absolute inset-0 flex flex-col items-center justify-center text-white text-center px-4">
           <h1 className="text-4xl md:text-6xl font-serif mb-4">
-            {category.title}
+            {title}
           </h1>
-          {category.description && (
+          {description && (
             <p className="max-w-2xl text-white/90 text-base md:text-lg leading-relaxed">
-              {category.description}
+              {description}
             </p>
           )}
         </div>
@@ -90,24 +96,24 @@ export default async function CategoryPage({
                   href="/"
                   className="hover:text-foreground transition-colors"
                 >
-                  Home
+                  {t("home")}
                 </Link>
                 <span>/</span>
-                <span className="text-foreground">{category.title}</span>
+                <span className="text-foreground">{title}</span>
               </div>
 
               <h2 className="text-2xl md:text-3xl font-medium mb-8">
-                {category.title} Packages
+                {t("categoryPackages", { name: title })}
               </h2>
 
               {packages.length === 0 ? (
                 <p className="text-muted-foreground">
-                  No packages available for this category yet.
+                  {t("noPackagesCategory")}
                 </p>
               ) : (
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   {packages.map((pkg: Package) => (
-                    <PackageCard key={pkg._id} pkg={pkg} />
+                    <PackageCard key={pkg._id} pkg={pkg} locale={locale} />
                   ))}
                 </div>
               )}
@@ -117,11 +123,11 @@ export default async function CategoryPage({
             {bestSellers.length > 0 && (
               <aside className="w-full lg:w-80 shrink-0 lg:sticky lg:top-24 lg:self-start">
                 <h2 className="text-lg font-semibold uppercase tracking-wider mb-5">
-                  Best Sellers
+                  {t("bestSellers")}
                 </h2>
                 <div className="flex flex-col gap-4">
                   {bestSellers.slice(0, 6).map((item: Package) => (
-                    <BestSellerCard key={item._id} item={item} />
+                    <BestSellerCard key={item._id} item={item} locale={locale} />
                   ))}
                 </div>
               </aside>
@@ -130,13 +136,16 @@ export default async function CategoryPage({
         </main>
       </div>
 
-      <Footer destinations={destinations} />
+      <Footer destinations={destinations} locale={locale} />
     </div>
   )
 }
 
-function PackageCard({ pkg }: { pkg: Package }) {
+function PackageCard({ pkg, locale = "en" }: { pkg: Package; locale?: string }) {
   const imageUrl = pkg.image ? urlFor(pkg.image).url() : null
+  const title = localizedField(pkg, "title", locale)
+  const excerpt = localizedField(pkg, "excerpt", locale)
+  const destTitle = pkg.destination ? localizedField(pkg.destination, "title", locale) : null
 
   return (
     <div className="group rounded-xl overflow-hidden border border-border bg-card shadow-sm hover:shadow-md transition-shadow">
@@ -144,27 +153,27 @@ function PackageCard({ pkg }: { pkg: Package }) {
         {imageUrl ? (
           <Image
             src={imageUrl}
-            alt={pkg.title}
+            alt={title}
             fill
             className="object-cover transition-transform duration-500 group-hover:scale-105"
           />
         ) : (
           <div className="absolute inset-0 bg-muted" />
         )}
-        {pkg.destination && (
-          <span className="absolute top-3 left-3 bg-brand-red text-white text-xs font-semibold px-2.5 py-1 rounded-full">
-            {pkg.destination.title}
+        {destTitle && (
+          <span className="absolute top-3 start-3 bg-brand-red text-white text-xs font-semibold px-2.5 py-1 rounded-full">
+            {destTitle}
           </span>
         )}
         {pkg.isBestSeller && (
-          <span className="absolute top-3 right-3 bg-yellow-500 text-white text-xs font-semibold px-2.5 py-1 rounded-full">
+          <span className="absolute top-3 end-3 bg-yellow-500 text-white text-xs font-semibold px-2.5 py-1 rounded-full">
             Best Seller
           </span>
         )}
       </div>
 
       <div className="p-5 flex flex-col gap-3">
-        <h3 className="font-semibold text-lg leading-tight">{pkg.title}</h3>
+        <h3 className="font-semibold text-lg leading-tight">{title}</h3>
 
         <div className="flex flex-wrap gap-3 text-sm text-muted-foreground">
           {pkg.duration && (
@@ -179,9 +188,9 @@ function PackageCard({ pkg }: { pkg: Package }) {
           )}
         </div>
 
-        {pkg.excerpt && (
+        {excerpt && (
           <p className="text-sm text-muted-foreground line-clamp-2">
-            {pkg.excerpt}
+            {excerpt}
           </p>
         )}
 
@@ -191,7 +200,7 @@ function PackageCard({ pkg }: { pkg: Package }) {
           )}
           <Link
             href={`/packages/${pkg.slug.current}`}
-            className="text-sm font-medium text-primary underline underline-offset-2 hover:no-underline ml-auto"
+            className="text-sm font-medium text-primary underline underline-offset-2 hover:no-underline ms-auto"
           >
             View Details →
           </Link>

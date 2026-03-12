@@ -31,6 +31,7 @@ import {
   type Category,
 } from "@/lib/sanity/fetch"
 import Banner from "@/components/landing/banner"
+import { getLocale } from "next-intl/server"
 
 export const dynamic = "force-dynamic"
 
@@ -46,6 +47,7 @@ export default async function Home() {
     siteSettings,
     heroData,
     categories,
+    locale,
   ] = await Promise.all([
     getDestinations().catch((): Destination[] => []),
     getTestimonials().catch((): Testimonial[] => []),
@@ -57,14 +59,15 @@ export default async function Home() {
     getSiteSettings().catch((): SiteSettings | null => null),
     getHeroSection().catch((): HeroSectionData | null => null),
     getCategories().catch((): Category[] => []),
+    getLocale(),
   ])
 
   return (
     <div className="h-screen w-full">
       <Navbar />
-      <FixedAd siteSettings={siteSettings} />
-      <BestSellerDrawer bestSellers={bestSellers} />
-      <Hero heroData={heroData} categories={categories} />
+      <FixedAd siteSettings={siteSettings} locale={locale} />
+      <BestSellerDrawer bestSellers={bestSellers} locale={locale} />
+      <Hero heroData={heroData} categories={categories} locale={locale} />
       <div className="bg-[#dfe1d4] relative">
         <div
           className="absolute inset-0 pointer-events-none"
@@ -79,7 +82,7 @@ export default async function Home() {
         />
         <div className="relative z-10">
           <Partners partners={partners} />
-          <AboutUs data={aboutUs} />
+          <AboutUs data={aboutUs} locale={locale} />
         </div>
       </div>
       <Pattern rotate={false} />
@@ -96,15 +99,15 @@ export default async function Home() {
           }}
         />
         <div className="relative z-10">
-          <WhereToGo destinations={destinations} />
-          <Discover packages={packages} />
+          <WhereToGo destinations={destinations} locale={locale} />
+          <Discover packages={packages} locale={locale} />
         </div>
       </div>
       <Pattern rotate={true} />
-      <InsiderPicks packages={insiderPickPackages} />
-      <CustomerReviews testimonials={testimonials} />
-      <Banner siteSettings={siteSettings} />
-      <Footer destinations={destinations} siteSettings={siteSettings} />
+      <InsiderPicks packages={insiderPickPackages} locale={locale} />
+      <CustomerReviews testimonials={testimonials} locale={locale} />
+      <Banner siteSettings={siteSettings} locale={locale} />
+      <Footer destinations={destinations} siteSettings={siteSettings} locale={locale} />
     </div>
   )
 }

@@ -1,8 +1,186 @@
 {
-  "navbar": {
+  "metadata": {
+    "title": "فريجو تورز | جولات ورحلات في أسوان والأقصر، مصر",
+    "description": "اكتشف عجائب مصر القديمة مع فريجو تورز. نقدم جولات ورحلات وتجارب سفر لا تُنسى في أسوان والأقصر، مصر."
+  },
+  "common": {
+    "planYourTrip": "خطّط رحلتك",
+    "viewDetails": "عرض التفاصيل",
+    "showAll": "عرض الكل",
+    "showLess": "عرض أقل",
+    "back": "رجوع",
+    "continue": "متابعة",
+    "skip": "تخطي",
+    "readMore": "اقرأ المزيد",
     "home": "الرئيسية",
-    "about": "عن الشركة",
-    "services": "الخدمات",
-    "contact": "اتصل بنا"
+    "bestSeller": "الأكثر مبيعاً",
+    "bestSellers": "الأكثر مبيعاً",
+    "noBestSellers": "لا توجد منتجات أكثر مبيعاً حتى الآن.",
+    "noPackages": "لا توجد باقات متاحة لهذه الوجهة حتى الآن.",
+    "noPackagesCategory": "لا توجد باقات متاحة لهذه الفئة حتى الآن.",
+    "packagesIn": "باقات في {name}",
+    "categoryPackages": "باقات {name}"
+  },
+  "navbar": {
+    "aboutUs": "من نحن",
+    "packages": "الباقات",
+    "destinations": "الوجهات",
+    "insiderPicks": "اختيارات مميزة",
+    "weather": "الطقس",
+    "openMenu": "فتح القائمة",
+    "navigationMenu": "قائمة التنقل"
+  },
+  "hero": {
+    "heading": "اكتشف مصر، بعناية فائقة",
+    "description": "من القاهرة والإسكندرية إلى صعيد مصر والبحر الأحمر، تقدم فريجو تورز تجارب سفر هادفة مستوحاة من المعرفة المحلية ومقدمة بعناية.",
+    "cta1": "اكتشف مصر",
+    "cta2": "خطّط رحلتك",
+    "previousSlide": "الشريحة السابقة",
+    "nextSlide": "الشريحة التالية",
+    "previous": "السابق",
+    "next": "التالي"
+  },
+  "partners": {
+    "label": "الشركاء",
+    "heading": "شركاؤنا",
+    "description": "اختر وجهتك وابدأ تجربتك في مصر الآن"
+  },
+  "aboutUs": {
+    "heading": "لماذا تختار فريجو؟",
+    "cta": "خطّط رحلتك"
+  },
+  "whereToGo": {
+    "label": "اختر",
+    "heading": "إلى أين تذهب",
+    "description": "اختر وجهتك وابدأ تجربتك في مصر الآن",
+    "showAllDestinations": "عرض جميع الوجهات ({count})"
+  },
+  "discover": {
+    "label": "اكتشف",
+    "heading": "رحلات وتجارب مميزة",
+    "description": "اكتشف أروع الرحلات والتجارب عبر مصر. من المعابد القديمة إلى المغامرات الحديثة، استكشف عجائب أسوان والأقصر الخالدة."
+  },
+  "insiderPicks": {
+    "label": "استمتع",
+    "heading": "اختيارات مميزة",
+    "description": "توصيات فريقنا الشخصية — معالم لا بد من زيارتها وتجارب هادفة عبر صعيد مصر وما بعده.",
+    "showAllPicks": "عرض جميع الاختيارات ({count})"
+  },
+  "reviews": {
+    "label": "حياة مليئة بالسفر منذ 2010",
+    "heading": "ماذا يقول مسافرونا",
+    "description": "موثوق من المسافرين والشركاء لتجارب أصيلة وخدمة موثوقة عبر مصر.",
+    "readOurStory": "اقرأ قصتنا"
+  },
+  "banner": {
+    "heading": "هل أنت مستعد لتخطيط رحلتك إلى مصر؟",
+    "description": "برامج مخصصة للمسافرين الخاصين والعائلات والمجموعات — صممها خبراء محليون.",
+    "cta": "احجز رحلتك"
+  },
+  "fixedAd": {
+    "title": "أسوان: حيث يتدفق التاريخ",
+    "description": "انغمس في جوهرة الجنوب. شاهد المعابد المهيبة، وحلّق فوق النيل عند الفجر، واحتضن سحر مصر الخالد في أكثر مدنها هدوءاً.",
+    "cta": "اقرأ المزيد",
+    "closeAd": "إغلاق الإعلان"
+  },
+  "bestSellersDrawer": {
+    "heading": "الأكثر مبيعاً",
+    "description": "أشهر باقات السفر لدينا"
+  },
+  "footer": {
+    "findAdventure": "اعثر على مغامرتك القادمة",
+    "companyDescription": "تقدم فريجو تورز تجارب سفر منتقاة عبر مصر، تعمل في القاهرة والإسكندرية والأقصر وأسوان والبحر الأحمر ومرسى علم — مع التركيز على الأصالة والمرونة والخدمة المهنية.",
+    "destinations": "الوجهات",
+    "contact": "تواصل معنا",
+    "email": "البريد الإلكتروني",
+    "phone": "الهاتف",
+    "whatsApp": "واتساب",
+    "copyright": "© {year} فريجو. جميع الحقوق محفوظة."
+  },
+  "booking": {
+    "stepOf": "الخطوة {current} من {total}",
+    "almostThere": "أوشكت على الانتهاء",
+    "yourTripSummary": "ملخص رحلتك",
+    "optional": "اختياري",
+    "step0Title": "إلى أين في مصر؟",
+    "step0Sub": "اختر وجهة واحدة أو أكثر",
+    "step1Title": "من يسافر؟",
+    "step1Sub": "أخبرنا عن مجموعتك",
+    "step2Title": "متى تخطط للسفر؟",
+    "step2Sub": "تواريخ محددة أو أشهر تقريبية",
+    "step3Title": "ما ميزانيتك؟",
+    "step3Sub": "للشخص الواحد، باستثناء الرحلات الدولية",
+    "step4Title": "ما الذي يهمك؟",
+    "step4Sub": "اختر الخدمات التي تود المساعدة بها",
+    "destCairoAlex": "القاهرة والإسكندرية",
+    "destLuxorAswan": "الأقصر وأسوان",
+    "destRedSea": "البحر الأحمر والغردقة",
+    "destMarsaAlam": "مرسى علم",
+    "destNile": "رحلة نيلية",
+    "destDesert": "الصحراء البيضاء",
+    "typeSolo": "فردي",
+    "typeCouple": "زوجين",
+    "typeFamily": "عائلي",
+    "typeGroup": "مجموعة",
+    "typeCorporate": "شركات",
+    "adults": "بالغين",
+    "children": "أطفال",
+    "generalMonths": "أشهر تقريبية",
+    "exactDates": "تواريخ محددة",
+    "monthJan": "يناير",
+    "monthFeb": "فبراير",
+    "monthMar": "مارس",
+    "monthApr": "أبريل",
+    "monthMay": "مايو",
+    "monthJun": "يونيو",
+    "monthJul": "يوليو",
+    "monthAug": "أغسطس",
+    "monthSep": "سبتمبر",
+    "monthOct": "أكتوبر",
+    "monthNov": "نوفمبر",
+    "monthDec": "ديسمبر",
+    "arrival": "الوصول",
+    "departure": "المغادرة",
+    "durationLabel": "المدة (اختياري)",
+    "durationPlaceholder": "مثلاً ٧ ليالٍ، ١٠ أيام...",
+    "budgetBudget": "اقتصادي",
+    "budgetBudgetSub": "< ٥٠٠$ / شخص",
+    "budgetMid": "متوسط",
+    "budgetMidSub": "٥٠٠$ – ١٬٥٠٠$ / شخص",
+    "budgetLuxury": "فاخر",
+    "budgetLuxurySub": "١٬٥٠٠$ – ٣٬٠٠٠$ / شخص",
+    "budgetUltra": "فاخر جداً",
+    "budgetUltraSub": "+٣٬٠٠٠$ / شخص",
+    "svcMultiDay": "جولات متعددة الأيام",
+    "svcDayTours": "جولات يومية",
+    "svcNileCruise": "كروز نيلي",
+    "svcDahabiya": "إبحار بالدهبية",
+    "svcFelucca": "ركوب فلوكة",
+    "svcBalloon": "منطاد الهواء الساخن",
+    "svcTransfers": "التنقلات",
+    "svcHotels": "الفنادق",
+    "svcDesertSafari": "سفاري صحراوي",
+    "svcSoundLight": "الصوت والضوء",
+    "svcVillage": "جولات القرى",
+    "svcWater": "أنشطة مائية",
+    "anythingElse": "أي شيء آخر؟ (اختياري)",
+    "notesPlaceholder": "طلبات خاصة، احتياجات وصول...",
+    "summaryDestinations": "الوجهات",
+    "summaryTravellers": "المسافرون",
+    "summaryDates": "التواريخ",
+    "summaryBudget": "الميزانية",
+    "summaryServices": "الخدمات",
+    "summaryNotes": "ملاحظات",
+    "flexible": "مرن",
+    "sendWhatsApp": "أرسل إلى فريجو عبر واتساب",
+    "editDetails": "تعديل التفاصيل",
+    "review": "مراجعة",
+    "adultSingular": "بالغ",
+    "adultPlural": "بالغين",
+    "childSingular": "طفل",
+    "childPlural": "أطفال"
+  },
+  "packageDetail": {
+    "breadcrumbHome": "الرئيسية"
   }
 }

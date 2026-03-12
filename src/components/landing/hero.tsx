@@ -22,16 +22,22 @@ import {
   CarouselItem,
 } from "../ui/carousel"
 import type { Category } from "@/lib/sanity/fetch"
+import { useTranslations } from "next-intl"
+import { localizedField } from "@/lib/i18n/localized-field"
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 export interface HeroData {
   _id?: string
   images?: any[]
   heading?: string
+  heading_ar?: string
   description?: string
+  description_ar?: string
   cta1Label?: string
+  cta1Label_ar?: string
   cta1Link?: string
   cta2Label?: string
+  cta2Label_ar?: string
   cta2Link?: string
 }
 
@@ -53,7 +59,7 @@ interface ServiceItem {
   href: string
 }
 
-const fallbackServices: ServiceItem[] = [
+const fallbackServicesEn: ServiceItem[] = [
   {
     title: "Travel Packages",
     subtitle: "Carefully designed journeys across Egypt.",
@@ -86,6 +92,39 @@ const fallbackServices: ServiceItem[] = [
   },
 ]
 
+const fallbackServicesAr: ServiceItem[] = [
+  {
+    title: "باقات السفر",
+    subtitle: "رحلات مصممة بعناية عبر مصر.",
+    icon: Package,
+    href: "#",
+  },
+  {
+    title: "جولات يومية",
+    subtitle: "تجارب ثقافية وطبيعية مرنة.",
+    icon: Compass,
+    href: "#",
+  },
+  {
+    title: "التنقلات",
+    subtitle: "نقل بري ومائي موثوق.",
+    icon: Car,
+    href: "#",
+  },
+  {
+    title: "الفنادق",
+    subtitle: "إقامة تناسب أسلوبك.",
+    icon: Building2,
+    href: "#",
+  },
+  {
+    title: "كروز نيلي",
+    subtitle: "تجارب إبحار خالدة.",
+    icon: Ship,
+    href: "#",
+  },
+]
+
 // Map known category slugs to icons
 const CATEGORY_ICON_MAP: Record<string, LucideIcon> = {
   "travel-packages": Package,
@@ -109,10 +148,14 @@ function getCategoryIcon(slug: string): LucideIcon {
 export default function Hero({
   heroData,
   categories,
+  locale = "en",
 }: {
   heroData?: HeroData | null
   categories?: Category[]
+  locale?: string
 }) {
+  const t = useTranslations("hero")
+
   const slides =
     heroData?.images && heroData.images.length > 0
       ? heroData.images.map((img) => {
@@ -123,21 +166,28 @@ export default function Hero({
         })
       : fallbackSlides
 
-  const heading = heroData?.heading || "Discover Egypt, Thoughtfully Curated"
-  const description =
-    heroData?.description ||
-    "From Cairo and Alexandria to Upper Egypt and the Red Sea, FreeGo Tours creates meaningful travel experiences shaped by local knowledge and delivered with care."
-  const cta1Label = heroData?.cta1Label || "Discover Egypt"
+  const heading = heroData
+    ? localizedField(heroData, "heading", locale) || t("heading")
+    : t("heading")
+  const description = heroData
+    ? localizedField(heroData, "description", locale) || t("description")
+    : t("description")
+  const cta1Label = heroData
+    ? localizedField(heroData, "cta1Label", locale) || t("cta1")
+    : t("cta1")
   const cta1Link = heroData?.cta1Link || "#where-to-go"
-  const cta2Label = heroData?.cta2Label || "Plan Your Trip"
+  const cta2Label = heroData
+    ? localizedField(heroData, "cta2Label", locale) || t("cta2")
+    : t("cta2")
   const cta2Link = heroData?.cta2Link || "https://wa.me/201066109968"
   const isCta2External = cta2Link.startsWith("http")
 
+  const fallbackServices = locale === "ar" ? fallbackServicesAr : fallbackServicesEn
   const services: ServiceItem[] =
     categories && categories.length > 0
       ? categories.map((cat) => ({
-          title: cat.title,
-          subtitle: cat.description || "",
+          title: localizedField(cat, "title", locale),
+          subtitle: localizedField(cat, "description", locale),
           icon: getCategoryIcon(cat.slug.current),
           href: `/categories/${cat.slug.current}`,
         }))
@@ -219,16 +269,16 @@ export default function Hero({
               <button
                 className="bg-(--brand-peach)/30 backdrop-blur-sm rounded-2xl p-2 md:p-3 transition-all duration-200 text-white focus:outline-none focus:ring-2 focus:ring-(--brand-peach)/50"
                 onClick={prevSlide}
-                aria-label="Previous slide"
+                aria-label={t("previousSlide")}
               >
-                <ChevronLeft className="w-5 h-5 md:w-6 md:h-6" />
+                <ChevronLeft className="w-5 h-5 md:w-6 md:h-6 rtl:rotate-180" />
               </button>
               <button
                 className="bg-(--brand-peach)/30 backdrop-blur-sm rounded-2xl p-2 md:p-3 transition-all duration-200 text-white focus:outline-none focus:ring-2 focus:ring-(--brand-peach)/50"
                 onClick={nextSlide}
-                aria-label="Next slide"
+                aria-label={t("nextSlide")}
               >
-                <ChevronRight className="w-5 h-5 md:w-6 md:h-6" />
+                <ChevronRight className="w-5 h-5 md:w-6 md:h-6 rtl:rotate-180" />
               </button>
             </div>
           </div>
@@ -236,7 +286,7 @@ export default function Hero({
       </div>
 
       {/* Quick Access Services */}
-      <div className="absolute bottom-0 left-0 right-0 z-15 px-2 sm:px-4 md:px-8 py-3 md:py-4 lg:py-6">
+      <div className="absolute bottom-0 start-0 end-0 z-15 px-2 sm:px-4 md:px-8 py-3 md:py-4 lg:py-6">
         {/* Desktop: grid */}
         <div className="hidden md:grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-3 md:gap-6">
           {services.map((service, index) => {
@@ -270,11 +320,11 @@ export default function Hero({
             opts={{ align: "start", dragFree: true }}
             className="w-full"
           >
-            <CarouselContent className="-ml-2">
+            <CarouselContent className="-ms-2">
               {services.map((service, index) => {
                 const Icon = service.icon
                 return (
-                  <CarouselItem key={index} className="pl-2 basis-[160px]">
+                  <CarouselItem key={index} className="ps-2 basis-[160px]">
                     <Link
                       href={service.href}
                       className="flex items-center gap-1.5"
@@ -296,9 +346,9 @@ export default function Hero({
             <button
               onClick={() => svcApi?.scrollPrev()}
               className="hover:text-white transition-colors"
-              aria-label="Previous"
+              aria-label={t("previous")}
             >
-              <ChevronLeft className="w-4 h-4" />
+              <ChevronLeft className="w-4 h-4 rtl:rotate-180" />
             </button>
             <span className="tabular-nums">
               {svcCurrent + 1} — {services.length}
@@ -306,9 +356,9 @@ export default function Hero({
             <button
               onClick={() => svcApi?.scrollNext()}
               className="hover:text-white transition-colors"
-              aria-label="Next"
+              aria-label={t("next")}
             >
-              <ChevronRight className="w-4 h-4" />
+              <ChevronRight className="w-4 h-4 rtl:rotate-180" />
             </button>
           </div>
         </div>

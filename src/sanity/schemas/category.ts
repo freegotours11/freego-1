@@ -4,12 +4,23 @@ export default defineType({
   name: "category",
   title: "Category",
   type: "document",
+  groups: [
+    { name: "english", title: "English", default: true },
+    { name: "arabic", title: "Arabic (عربي)" },
+  ],
   fields: [
     defineField({
       name: "title",
       title: "Title",
       type: "string",
       validation: (Rule) => Rule.required(),
+      group: "english",
+    }),
+    defineField({
+      name: "title_ar",
+      title: "Title (Arabic)",
+      type: "string",
+      group: "arabic",
     }),
     defineField({
       name: "slug",
@@ -23,6 +34,13 @@ export default defineType({
       title: "Description",
       type: "text",
       description: "Category description shown on the category page",
+      group: "english",
+    }),
+    defineField({
+      name: "description_ar",
+      title: "Description (Arabic)",
+      type: "text",
+      group: "arabic",
     }),
     defineField({
       name: "image",
