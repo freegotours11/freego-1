@@ -9,5 +9,6 @@ export const client = projectId
       apiVersion,
       useCdn,
       token: process.env.SANITY_API_READ_TOKEN,
+      perspective: "published",
     })
   : null;
