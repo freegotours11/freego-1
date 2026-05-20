@@ -67,25 +67,8 @@ export default async function Home() {
       <Navbar />
       <FixedAd siteSettings={siteSettings} locale={locale} />
       <BestSellerDrawer bestSellers={bestSellers} locale={locale} />
-      <Hero heroData={heroData} categories={categories} locale={locale} />
-      <div className="bg-[#dfe1d4] relative">
-        <div
-          className="absolute inset-0 pointer-events-none"
-          aria-hidden="true"
-          style={{
-            background: "url('/pattern-bg.png')",
-            backgroundSize: "200px",
-            backgroundRepeat: "repeat",
-            opacity: 0.03,
-            zIndex: 0,
-          }}
-        />
-        <div className="relative z-10">
-          <Partners partners={partners} />
-          <AboutUs data={aboutUs} locale={locale} />
-        </div>
-      </div>
-      <Pattern rotate={false} />
+      <Hero heroData={heroData} categories={categories} destinations={destinations} locale={locale} />
+      {/* <Pattern rotate={false} /> */}
       <div className="bg-background relative">
         <div
           className="absolute inset-0 pointer-events-none"
@@ -103,11 +86,34 @@ export default async function Home() {
           <Discover packages={packages} locale={locale} />
         </div>
       </div>
-      <Pattern rotate={true} />
-      <InsiderPicks packages={insiderPickPackages} locale={locale} />
+      <div className="bg-brand-cream relative">
+        <div
+          className="absolute inset-0 pointer-events-none"
+          aria-hidden="true"
+          style={{
+            background: "url('/pattern-bg.png')",
+            backgroundSize: "200px",
+            backgroundRepeat: "repeat",
+            opacity: 0.03,
+            zIndex: 0,
+          }}
+        />
+        <div className="relative z-10">
+          <AboutUs data={aboutUs} locale={locale} />
+          <InsiderPicks packages={insiderPickPackages} locale={locale} />
+          <Partners partners={partners} />
+        </div>
+      </div>
+
+      {/* <Pattern rotate={true} /> */}
+
       <CustomerReviews testimonials={testimonials} locale={locale} />
       <Banner siteSettings={siteSettings} locale={locale} />
-      <Footer destinations={destinations} siteSettings={siteSettings} locale={locale} />
+      <Footer
+        destinations={destinations}
+        siteSettings={siteSettings}
+        locale={locale}
+      />
     </div>
   )
 }

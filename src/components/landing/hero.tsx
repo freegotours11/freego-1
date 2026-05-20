@@ -14,14 +14,8 @@ import type { LucideIcon } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { Button } from "../ui/button"
 import { urlFor } from "@/lib/sanity/image"
-import Link from "next/link"
-import {
-  Carousel,
-  CarouselApi,
-  CarouselContent,
-  CarouselItem,
-} from "../ui/carousel"
-import type { Category } from "@/lib/sanity/fetch"
+import { CarouselApi } from "../ui/carousel"
+import type { Category, Destination } from "@/lib/sanity/fetch"
 import { useTranslations } from "next-intl"
 import { localizedField } from "@/lib/i18n/localized-field"
 
@@ -29,10 +23,14 @@ import { localizedField } from "@/lib/i18n/localized-field"
 export interface HeroData {
   _id?: string
   images?: any[]
+  eyebrow?: string
+  eyebrow_ar?: string
   heading?: string
   heading_ar?: string
   description?: string
   description_ar?: string
+  tagline?: string
+  tagline_ar?: string
   cta1Label?: string
   cta1Label_ar?: string
   cta1Link?: string
@@ -148,10 +146,12 @@ function getCategoryIcon(slug: string): LucideIcon {
 export default function Hero({
   heroData,
   categories,
+  destinations,
   locale = "en",
 }: {
   heroData?: HeroData | null
   categories?: Category[]
+  destinations?: Destination[]
   locale?: string
 }) {
   const t = useTranslations("hero")
@@ -166,12 +166,18 @@ export default function Hero({
         })
       : fallbackSlides
 
+  const eyebrow = heroData
+    ? localizedField(heroData, "eyebrow", locale) || t("eyebrow")
+    : t("eyebrow")
   const heading = heroData
     ? localizedField(heroData, "heading", locale) || t("heading")
     : t("heading")
   const description = heroData
     ? localizedField(heroData, "description", locale) || t("description")
     : t("description")
+  const tagline = heroData
+    ? localizedField(heroData, "tagline", locale) || t("tagline")
+    : t("tagline")
   const cta1Label = heroData
     ? localizedField(heroData, "cta1Label", locale) || t("cta1")
     : t("cta1")
@@ -182,16 +188,42 @@ export default function Hero({
   const cta2Link = heroData?.cta2Link || "https://wa.me/201066109968"
   const isCta2External = cta2Link.startsWith("http")
 
-  const fallbackServices = locale === "ar" ? fallbackServicesAr : fallbackServicesEn
+  const fallbackServices =
+    locale === "ar" ? fallbackServicesAr : fallbackServicesEn
+
+  // Build dynamic hero items from destinations and categories with showInHero flag
+  const heroItems: ServiceItem[] = []
+
+  // Destinations
+  if (destinations && destinations.length > 0) {
+    const destItems = destinations
+      .filter((d) => d.showInHero)
+      .sort((a, b) => (a.heroOrder ?? 0) - (b.heroOrder ?? 0))
+      .map((d) => ({
+        title: localizedField(d, "title", locale),
+        subtitle: localizedField(d, "description", locale),
+        icon: getCategoryIcon(d.slug?.current ?? ""),
+        href: `/destinations/${d.slug?.current}`,
+      }))
+    heroItems.push(...destItems)
+  }
+
+  // Categories
+  if (categories && categories.length > 0) {
+    const catItems = categories
+      .filter((c) => c.showInHero)
+      .sort((a, b) => (a.heroOrder ?? 0) - (b.heroOrder ?? 0))
+      .map((c) => ({
+        title: localizedField(c, "title", locale),
+        subtitle: localizedField(c, "description", locale),
+        icon: getCategoryIcon(c.slug.current),
+        href: `/categories/${c.slug.current}`,
+      }))
+    heroItems.push(...catItems)
+  }
+
   const services: ServiceItem[] =
-    categories && categories.length > 0
-      ? categories.map((cat) => ({
-          title: localizedField(cat, "title", locale),
-          subtitle: localizedField(cat, "description", locale),
-          icon: getCategoryIcon(cat.slug.current),
-          href: `/categories/${cat.slug.current}`,
-        }))
-      : fallbackServices
+    heroItems.length > 0 ? heroItems : fallbackServices
 
   const [current, setCurrent] = useState(0)
   const [svcApi, setSvcApi] = useState<CarouselApi>()
@@ -233,25 +265,31 @@ export default function Hero({
       {/* Static hero content overlay */}
       <div className="absolute inset-0 z-20 flex items-end justify-start md:pb-44 pb-24 px-4 pointer-events-none max-w-7xl mx-auto w-full">
         <div className="pointer-events-auto space-y-4 md:space-y-6 w-full">
-          <h1 className="text-white text-4xl md:text-6xl lg:text-7xl font-bold tracking-wider drop-shadow-2xl max-w-4xl">
+          <p className="font-tagline text-sm md:text-base text-brand-peach drop-shadow-lg">
+            {eyebrow}
+          </p>
+          <h1 className="font-display text-white text-4xl md:text-6xl lg:text-7xl tracking-wider drop-shadow-2xl max-w-4xl">
             {heading}
           </h1>
           <p className="text-white/95 text-base md:text-lg drop-shadow-lg max-w-2xl">
             {description}
           </p>
+          <p className="font-tagline text-sm md:text-base text-white/90 drop-shadow-lg max-w-2xl">
+            {tagline}
+          </p>
           <div className="flex flex-wrap items-center justify-between gap-3 mt-6 w-full">
             <div className="flex flex-wrap gap-3">
               <Button
                 variant="ghost"
-                className="p-6 rounded-none text-white font-semibold text-sm md:text-lg border border-gray-300 hover:bg-transparent hover:text-white"
+                className="p-6 rounded-none text-white font-semibold text-sm md:text-lg border border-brand-peach/60 hover:bg-transparent hover:text-white"
                 aria-label={cta1Label}
                 asChild
               >
                 <a href={cta1Link}>{cta1Label}</a>
               </Button>
               <Button
-                variant="ghost"
-                className="p-6 rounded-none text-white font-semibold text-sm md:text-lg border border-gray-300 hover:bg-transparent hover:text-white"
+                variant="default"
+                className="p-6 rounded-none font-semibold text-sm md:text-lg hover:bg-primary/90"
                 aria-label={cta2Label}
                 asChild
               >
@@ -267,99 +305,20 @@ export default function Hero({
             </div>
             <div className="flex items-center gap-3">
               <button
-                className="bg-(--brand-peach)/30 backdrop-blur-sm rounded-2xl p-2 md:p-3 transition-all duration-200 text-white focus:outline-none focus:ring-2 focus:ring-(--brand-peach)/50"
+                className="bg-brand-green/30 backdrop-blur-sm rounded-2xl p-2 md:p-3 transition-all duration-200 text-white focus:outline-none focus:ring-2 focus:ring-brand-green/50"
                 onClick={prevSlide}
                 aria-label={t("previousSlide")}
               >
                 <ChevronLeft className="w-5 h-5 md:w-6 md:h-6 rtl:rotate-180" />
               </button>
               <button
-                className="bg-(--brand-peach)/30 backdrop-blur-sm rounded-2xl p-2 md:p-3 transition-all duration-200 text-white focus:outline-none focus:ring-2 focus:ring-(--brand-peach)/50"
+                className="bg-brand-green/30 backdrop-blur-sm rounded-2xl p-2 md:p-3 transition-all duration-200 text-white focus:outline-none focus:ring-2 focus:ring-brand-green/50"
                 onClick={nextSlide}
                 aria-label={t("nextSlide")}
               >
                 <ChevronRight className="w-5 h-5 md:w-6 md:h-6 rtl:rotate-180" />
               </button>
             </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Quick Access Services */}
-      <div className="absolute bottom-0 start-0 end-0 z-15 px-2 sm:px-4 md:px-8 py-3 md:py-4 lg:py-6">
-        {/* Desktop: grid */}
-        <div className="hidden md:grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-3 md:gap-6">
-          {services.map((service, index) => {
-            const Icon = service.icon
-            return (
-              <Link
-                key={index}
-                href={service.href}
-                className="flex items-center gap-1.5 sm:gap-2 hover:opacity-80 transition-opacity"
-              >
-                <div className="w-9 h-9 sm:w-10 sm:h-10 md:w-12 md:h-12 flex items-center justify-center shrink-0">
-                  <Icon className="w-4 h-4 sm:w-5 sm:h-5 md:w-8 md:h-8 text-white" />
-                </div>
-                <div className="min-w-0">
-                  <span className="block text-white text-xs sm:text-sm font-medium">
-                    {service.title}
-                  </span>
-                  <span className="hidden md:block text-white/85 text-xs leading-snug">
-                    {service.subtitle}
-                  </span>
-                </div>
-              </Link>
-            )
-          })}
-        </div>
-
-        {/* Mobile: carousel */}
-        <div className="md:hidden">
-          <Carousel
-            setApi={setSvcApi}
-            opts={{ align: "start", dragFree: true }}
-            className="w-full"
-          >
-            <CarouselContent className="-ms-2">
-              {services.map((service, index) => {
-                const Icon = service.icon
-                return (
-                  <CarouselItem key={index} className="ps-2 basis-[160px]">
-                    <Link
-                      href={service.href}
-                      className="flex items-center gap-1.5"
-                    >
-                      <div className="w-9 h-9 flex items-center justify-center shrink-0">
-                        <Icon className="w-4 h-4 text-white" />
-                      </div>
-                      <span className="text-white text-xs font-medium">
-                        {service.title}
-                      </span>
-                    </Link>
-                  </CarouselItem>
-                )
-              })}
-            </CarouselContent>
-          </Carousel>
-          {/* Mobile pagination */}
-          <div className="flex items-center justify-center gap-3 mt-2 text-white/60 text-xs">
-            <button
-              onClick={() => svcApi?.scrollPrev()}
-              className="hover:text-white transition-colors"
-              aria-label={t("previous")}
-            >
-              <ChevronLeft className="w-4 h-4 rtl:rotate-180" />
-            </button>
-            <span className="tabular-nums">
-              {svcCurrent + 1} — {services.length}
-            </span>
-            <button
-              onClick={() => svcApi?.scrollNext()}
-              className="hover:text-white transition-colors"
-              aria-label={t("next")}
-            >
-              <ChevronRight className="w-4 h-4 rtl:rotate-180" />
-            </button>
           </div>
         </div>
       </div>

@@ -30,10 +30,14 @@ export const siteSettingsQuery = groq`*[_type == "siteSettings"][0] {
 export const heroSectionQuery = groq`*[_type == "heroSection"][0] {
   _id,
   images,
+  eyebrow,
+  eyebrow_ar,
   heading,
   heading_ar,
   description,
   description_ar,
+  tagline,
+  tagline_ar,
   cta1Label,
   cta1Label_ar,
   cta1Link,
@@ -43,7 +47,7 @@ export const heroSectionQuery = groq`*[_type == "heroSection"][0] {
 }`;
 
 // Destination queries
-export const destinationsQuery = groq`*[_type == "destination"] | order(order asc) {
+export const destinationsQuery = groq`*[_type == "destination"] | order(heroOrder asc) {
   _id,
   title,
   title_ar,
@@ -51,7 +55,9 @@ export const destinationsQuery = groq`*[_type == "destination"] | order(order as
   description_ar,
   image,
   order,
-  slug
+  slug,
+  showInHero,
+  heroOrder
 }`;
 
 // Testimonial queries
@@ -107,7 +113,7 @@ export const partnersQuery = groq`*[_type == "partner"] | order(order asc) {
 }`;
 
 // Category queries
-export const categoriesQuery = groq`*[_type == "category"] | order(order asc) {
+export const categoriesQuery = groq`*[_type == "category"] | order(heroOrder asc) {
   _id,
   title,
   title_ar,
@@ -115,7 +121,9 @@ export const categoriesQuery = groq`*[_type == "category"] | order(order asc) {
   description,
   description_ar,
   image,
-  order
+  order,
+  showInHero,
+  heroOrder
 }`;
 
 export const categoryBySlugQuery = groq`*[_type == "category" && slug.current == $slug][0] {

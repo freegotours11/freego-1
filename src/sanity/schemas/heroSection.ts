@@ -26,6 +26,19 @@ export default defineType({
       group: "general",
     }),
     defineField({
+      name: "eyebrow",
+      title: "Eyebrow",
+      type: "string",
+      description: 'Small label above heading, e.g. "Your Journey Begins Here"',
+      group: "english",
+    }),
+    defineField({
+      name: "eyebrow_ar",
+      title: "Eyebrow (Arabic)",
+      type: "string",
+      group: "arabic",
+    }),
+    defineField({
       name: "heading",
       title: "Heading",
       type: "string",
@@ -49,6 +62,19 @@ export default defineType({
       name: "description_ar",
       title: "Description (Arabic)",
       type: "text",
+      group: "arabic",
+    }),
+    defineField({
+      name: "tagline",
+      title: "Tagline",
+      type: "string",
+      description: 'Lower tagline below description, e.g. "Explore Egypt with the freedom to go further."',
+      group: "english",
+    }),
+    defineField({
+      name: "tagline_ar",
+      title: "Tagline (Arabic)",
+      type: "string",
       group: "arabic",
     }),
     defineField({

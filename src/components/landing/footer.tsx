@@ -32,14 +32,14 @@ export default function Footer({ destinations = [], siteSettings, locale = "en" 
             {/* Logo */}
             <div className="flex items-start flex-col sm:flex-row gap-6">
               <Image
-                src="/logo.png"
-                alt="Freego Logo"
-                width={80}
-                height={80}
-                className="h-20 w-auto"
+                src="/logo-full.png"
+                alt="Free Go Travel & Tourism"
+                width={200}
+                height={120}
+                className="h-24 w-auto max-w-[220px]"
               />
               <div className="flex flex-col gap-2">
-                <h3 className="text-2xl md:text-3xl font-serif">
+                <h3 className="font-display text-2xl md:text-3xl">
                   {t("findAdventure")}
                 </h3>
                 <p className="text-sm text-white/70">

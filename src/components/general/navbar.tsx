@@ -29,6 +29,9 @@ import { Button } from "@/components/ui/button"
 import LanguageToggle from "@/components/general/language-toggle"
 import { useTranslations, useLocale } from "next-intl"
 
+/** Set to true when the Plan Your Trip CTA should be shown again. */
+const SHOW_PLAN_TRIP_BUTTON = false
+
 interface CityWeather {
   name: string
   temp: number
@@ -101,7 +104,9 @@ function TemperatureWidget({
         <div className="p-4">
           <div className="flex items-center gap-2 mb-4 pb-3 border-b border-gray-200">
             <Thermometer className="w-5 h-5 text-amber-500" />
-            <h3 className="font-semibold text-base text-gray-900">{weatherLabel}</h3>
+            <h3 className="font-semibold text-base text-gray-900">
+              {weatherLabel}
+            </h3>
           </div>
           <div className="space-y-2">
             {cities.map((city) => (
@@ -228,11 +233,11 @@ export default function FloatingNav({
   return (
     <div
       className={cn(
-        "fixed top-0 start-0 end-0 w-full transition-colors duration-300 md:py-5 py-2 overflow-x-hidden",
+        "fixed top-0 start-0 end-0 w-full transition-colors duration-300 py-2 overflow-x-hidden",
         dark
           ? "md:bg-neutral-800/60 backdrop-blur-xl border-b border-white/5"
           : scrolled
-            ? "md:bg-[#dfe1d468] backdrop-blur-xl border-b border-white/5"
+            ? "md:bg-brand-cream/80 backdrop-blur-xl border-b border-brand-peach/30"
             : "bg-transparent",
         mobileOpen ? "z-50" : "z-[5000]",
         className,
@@ -245,9 +250,9 @@ export default function FloatingNav({
           <Image
             src="/logo.png"
             alt="Freego"
-            width={100}
-            height={32}
-            className="h-8 lg:h-12 w-auto"
+            width={120}
+            height={40}
+            className="h-9 lg:h-16 w-auto"
           />
         </Link>
         <Menu className="flex py-2 flex-1 items-center justify-center min-w-0">
@@ -257,7 +262,7 @@ export default function FloatingNav({
                 key={navItem.href}
                 href={navItem.href}
                 className={cn(
-                  "cursor-pointer transition-colors hover:opacity-90",
+                  "font-nav cursor-pointer transition-colors hover:opacity-90",
                   dark ? "text-white" : scrolled ? "text-black" : "text-white",
                 )}
               >
@@ -266,15 +271,17 @@ export default function FloatingNav({
             ))}
           </div>
         </Menu>
-        {/* Right side: Plan Your Trip + Weather + Language */}
+        {/* Right side: Weather + Language */}
         <div className="shrink-0 hidden lg:flex items-center gap-3 ms-2">
-          <BookingForm
-            trigger={
-              <Button className="bg-brand-orange text-white hover:bg-brand-orange/90 rounded-none text-sm px-4 py-2">
-                {tCommon("planYourTrip")}
-              </Button>
-            }
-          />
+          {SHOW_PLAN_TRIP_BUTTON && (
+            <BookingForm
+              trigger={
+                <Button className="bg-brand-orange text-white hover:bg-brand-orange/90 rounded-none text-sm px-4 py-2">
+                  {tCommon("planYourTrip")}
+                </Button>
+              }
+            />
+          )}
           <TemperatureWidget
             cities={cityTemperatures}
             scrolled={scrolled}
@@ -340,7 +347,9 @@ export default function FloatingNav({
                   />
                 </Link>
                 <LanguageToggle className="text-white/80 hover:text-white text-sm font-semibold px-3 py-1.5 bg-white/10 rounded-lg" />
-                <SheetTitle className="sr-only">{t("navigationMenu")}</SheetTitle>
+                <SheetTitle className="sr-only">
+                  {t("navigationMenu")}
+                </SheetTitle>
               </div>
             </SheetHeader>
 
@@ -353,21 +362,23 @@ export default function FloatingNav({
                       key={navItem.href}
                       href={navItem.href}
                       onClick={() => setMobileOpen(false)}
-                      className="px-3 py-4 text-base font-medium text-white hover:bg-white/10 rounded-lg transition-colors"
+                      className="font-nav px-3 py-4 text-base text-white hover:bg-white/10 rounded-lg transition-colors"
                     >
                       {t(navItem.key)}
                     </Link>
                   ))}
                 </nav>
-                <div className="mt-4 px-3">
-                  <BookingForm
-                    trigger={
-                      <button className="w-full py-3 text-base font-medium text-white bg-brand-orange hover:bg-brand-orange/90 transition-colors text-center">
-                        {tCommon("planYourTrip")}
-                      </button>
-                    }
-                  />
-                </div>
+                {SHOW_PLAN_TRIP_BUTTON && (
+                  <div className="mt-4 px-3">
+                    <BookingForm
+                      trigger={
+                        <button className="w-full py-3 text-base font-medium text-white bg-brand-orange hover:bg-brand-orange/90 transition-colors text-center">
+                          {tCommon("planYourTrip")}
+                        </button>
+                      }
+                    />
+                  </div>
+                )}
               </div>
             </div>
           </SheetContent>

@@ -49,10 +49,14 @@ export interface SiteSettings {
 export interface HeroSectionData {
   _id?: string;
   images?: any[];
+  eyebrow?: string;
+  eyebrow_ar?: string;
   heading?: string;
   heading_ar?: string;
   description?: string;
   description_ar?: string;
+  tagline?: string;
+  tagline_ar?: string;
   cta1Label?: string;
   cta1Label_ar?: string;
   cta1Link?: string;
@@ -70,6 +74,8 @@ export interface Destination {
   description_ar?: string;
   image: any;
   order?: number;
+  showInHero?: boolean;
+  heroOrder?: number;
 }
 
 export interface Category {
@@ -81,6 +87,8 @@ export interface Category {
   description_ar?: string;
   image?: any;
   order?: number;
+  showInHero?: boolean;
+  heroOrder?: number;
 }
 
 export interface Package {

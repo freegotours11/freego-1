@@ -49,6 +49,20 @@ export default defineType({
       description: "Recommended: 1200x800px landscape. Used as hero image on category page (optional)",
       options: { hotspot: true },
     }),
+    // New fields for hero carousel
+    defineField({
+      name: "showInHero",
+      title: "Show in Hero Carousel",
+      type: "boolean",
+      description: "Toggle to display this category in the hero carousel",
+    }),
+    defineField({
+      name: "heroOrder",
+      title: "Hero Order",
+      type: "number",
+      description: "Order for hero carousel display (lower appears first)",
+    }),
+    // Existing order field
     defineField({
       name: "order",
       title: "Display Order",

@@ -76,7 +76,10 @@ const fallbackItems = [
   },
 ]
 
-export default function InsiderPicks({ packages, locale = "en" }: InsiderPicksProps) {
+export default function InsiderPicks({
+  packages,
+  locale = "en",
+}: InsiderPicksProps) {
   const t = useTranslations("insiderPicks")
   const tCommon = useTranslations("common")
 
@@ -115,20 +118,21 @@ export default function InsiderPicks({ packages, locale = "en" }: InsiderPicksPr
   }, [carouselApi])
 
   return (
-    <section id="insider-picks" className="relative py-12 md:py-20 px-4 md:px-8 bg-[#dfe1d4] overflow-visible">
+    <section
+      id="insider-picks"
+      className="relative py-12 md:py-20 px-4 md:px-8 overflow-visible"
+    >
       <ScatteredCirclePatterns count={3} side="both" opacity={0.5} />
       <div className="relative z-20 max-w-7xl mx-auto">
         {/* Section Header */}
         <div className="flex flex-col gap-4 mb-16">
-          <span className="text-sm font-medium uppercase tracking-wider text-muted-foreground">
+          <span className="font-tagline text-sm text-muted-foreground">
             {t("label")}
           </span>
-          <h2 className="text-3xl font-medium md:text-4xl lg:text-5xl">
+          <h2 className="font-display text-3xl md:text-4xl lg:text-5xl text-card-foreground">
             {t("heading")}
           </h2>
-          <p className="max-w-lg text-muted-foreground">
-            {t("description")}
-          </p>
+          <p className="max-w-lg text-muted-foreground">{t("description")}</p>
         </div>
 
         {/* Mobile Carousel */}
@@ -191,7 +195,9 @@ export default function InsiderPicks({ packages, locale = "en" }: InsiderPicksPr
               onClick={() => setExpanded(!expanded)}
               className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors underline underline-offset-4"
             >
-              {expanded ? tCommon("showLess") : t("showAllPicks", { count: items.length })}
+              {expanded
+                ? tCommon("showLess")
+                : t("showAllPicks", { count: items.length })}
             </button>
           </div>
         )}

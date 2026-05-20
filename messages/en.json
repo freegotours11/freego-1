@@ -31,8 +31,10 @@
     "navigationMenu": "Navigation Menu"
   },
   "hero": {
-    "heading": "Discover Egypt, Thoughtfully Curated",
-    "description": "From Cairo and Alexandria to Upper Egypt and the Red Sea, FreeGo Tours creates meaningful travel experiences shaped by local knowledge and delivered with care.",
+    "eyebrow": "Your Journey Begins Here",
+    "heading": "Experience Egypt Like Never Before",
+    "description": "Welcome to Free Go, where your dream Egyptian adventure takes flight. We don't just book tours; we craft lifelong memories through the heart of the Nile and the sands of time. Whether you are wandering through the majestic temples of Philae or exploring the vibrant Nubian Village, we are here to ensure every moment is seamless and extraordinary.",
+    "tagline": "Explore Egypt with the freedom to go further.",
     "cta1": "Discover Egypt",
     "cta2": "Plan Your Trip",
     "previousSlide": "Previous slide",

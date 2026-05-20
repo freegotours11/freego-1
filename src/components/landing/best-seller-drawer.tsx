@@ -2,6 +2,7 @@
 
 import { useState } from "react"
 import { Flame } from "lucide-react"
+import { motion } from "motion/react"
 import {
   Sheet,
   SheetContent,
@@ -9,6 +10,7 @@ import {
   SheetTitle,
   SheetDescription,
 } from "@/components/ui/sheet"
+import { AnimatedFireIcon } from "@/components/ui/animated-fire-icon"
 import { BestSellerCard } from "@/components/general/best-seller-card"
 import type { Package } from "@/lib/sanity/fetch"
 import { useTranslations, useLocale } from "next-intl"
@@ -31,26 +33,47 @@ export default function BestSellerDrawer({
   return (
     <>
       {/* Fixed floating button */}
-      <button
-        onClick={() => setOpen(true)}
-        className="fixed bottom-6 end-6 z-50 flex items-center gap-2 bg-yellow-500 hover:bg-yellow-600 text-white font-semibold sm:ps-4 sm:pe-5 sm:py-3 rounded-full shadow-lg transition-all hover:scale-105 hover:shadow-xl w-10 h-10 sm:w-auto sm:h-auto justify-center sm:justify-start"
-        aria-label={t("heading")}
+      <motion.div
+        className="fixed bottom-6 end-6 z-50"
+        initial={{ opacity: 0, scale: 0.8 }}
+        animate={{
+          opacity: 1,
+          scale: open ? 1 : [1, 1.05, 1],
+        }}
+        transition={{
+          opacity: { duration: 0.3 },
+          scale: open
+            ? { duration: 0.2 }
+            : {
+                duration: 0.5,
+                repeat: Infinity,
+                repeatDelay: 7.5,
+                ease: "easeInOut",
+              },
+        }}
       >
-        <Flame className="w-5 h-5" />
-        <span className="hidden sm:inline text-sm">{t("heading")}</span>
-      </button>
+        <button
+          onClick={() => setOpen(true)}
+          className="relative flex items-center gap-2 bg-brand-red hover:bg-brand-red/90 text-white font-semibold ps-3 pe-4 py-2.5 sm:ps-4 sm:pe-5 sm:py-3 rounded-full shadow-[0_0_20px_rgba(197,160,89,0.45)] transition-all hover:scale-105 hover:shadow-[0_0_28px_rgba(197,160,89,0.55)] min-h-14 justify-center"
+          aria-label={t("heading")}
+        >
+          <AnimatedFireIcon size={28} />
+          <span className="text-sm whitespace-nowrap">{t("heading")}</span>
+        </button>
+      </motion.div>
 
       {/* Slide-out sheet */}
       <Sheet open={open} onOpenChange={setOpen}>
-        <SheetContent side={isRtl ? "left" : "right"} className="overflow-y-auto z-9999">
+        <SheetContent
+          side={isRtl ? "left" : "right"}
+          className="overflow-y-auto z-9999"
+        >
           <SheetHeader>
             <SheetTitle className="flex items-center gap-2 text-lg uppercase tracking-wider">
-              <Flame className="w-5 h-5 text-yellow-500" />
+              <Flame className="w-5 h-5 text-red-500" />
               {t("heading")}
             </SheetTitle>
-            <SheetDescription>
-              {t("description")}
-            </SheetDescription>
+            <SheetDescription>{t("description")}</SheetDescription>
           </SheetHeader>
 
           <div className="flex flex-col gap-4 px-4 pb-6">

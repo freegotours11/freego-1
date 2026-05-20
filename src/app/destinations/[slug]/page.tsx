@@ -62,7 +62,7 @@ export default async function DestinationPage({
         <div className="absolute inset-0 bg-linear-to-b from-black/50 to-transparent" />
         <div className="absolute inset-0 bg-linear-to-t from-black/30 to-transparent" />
         <div className="absolute inset-0 flex flex-col items-center justify-center text-white text-center px-4">
-          <h1 className="text-4xl md:text-6xl font-serif mb-4">
+          <h1 className="font-display text-4xl md:text-6xl mb-4">
             {title}
           </h1>
           {description && (
@@ -110,7 +110,7 @@ export default async function DestinationPage({
           {/* Sidebar — Best Sellers */}
           {bestSellers.length > 0 && (
             <aside className="w-full lg:w-80 shrink-0 lg:sticky lg:top-24 lg:self-start">
-              <h2 className="text-lg font-semibold uppercase tracking-wider mb-5">
+              <h2 className="font-tagline text-lg mb-5">
                 {t("bestSellers")}
               </h2>
               <div className="flex flex-col gap-4">
@@ -163,7 +163,7 @@ function PackageCard({ pkg, locale = "en" }: { pkg: Package; locale?: string }) 
 
       {/* Content */}
       <div className="p-5 flex flex-col gap-3">
-        <h3 className="font-semibold text-lg leading-tight">{title}</h3>
+        <h3 className="font-card-title text-lg leading-tight">{title}</h3>
 
         <div className="flex flex-wrap gap-3 text-sm text-muted-foreground">
           {pkg.duration && (

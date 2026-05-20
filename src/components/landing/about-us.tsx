@@ -85,7 +85,7 @@ export function AboutUs({ data, locale = "en" }: AboutUsProps) {
         {/* Left Column - Text Content */}
         <div className="flex flex-col justify-between px-4">
           <div>
-            <h2 className="text-3xl md:text-4xl lg:text-5xl font-serif mb-8 md:mb-12 leading-tight">
+            <h2 className="font-display text-3xl md:text-4xl lg:text-5xl mb-8 md:mb-12 leading-tight text-card-foreground">
               {t("heading")}
             </h2>
             <div className="space-y-6 md:space-y-8">

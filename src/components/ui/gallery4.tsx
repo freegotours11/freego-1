@@ -77,7 +77,7 @@ const Gallery4 = ({
           <div className="mb-8 flex items-end justify-between md:mb-14 lg:mb-16">
             <div className="flex flex-col gap-4">
               <span
-                className={`text-sm font-medium uppercase tracking-wider ${
+                className={`font-tagline text-sm ${
                   headerTextClassName
                     ? "text-white/70"
                     : "text-muted-foreground"
@@ -86,7 +86,7 @@ const Gallery4 = ({
                 {tDiscover("label")}
               </span>
               <h2
-                className={`text-3xl font-medium md:text-4xl lg:text-5xl ${headerTextClassName}`}
+                className={`font-display text-3xl md:text-4xl lg:text-5xl ${headerTextClassName}`}
               >
                 {title}
               </h2>
@@ -186,7 +186,7 @@ const Gallery4 = ({
                           <span>{item.destination}</span>
                         </div>
                       )}
-                      <div className="text-base lg:text-[15px] font-semibold leading-tight">
+                      <div className="font-card-title text-base lg:text-[15px] leading-tight">
                         {item.title}
                       </div>
                       <div className="mt-1.5 line-clamp-2 text-[13px] lg:text-xs leading-snug text-brand-peach/90">

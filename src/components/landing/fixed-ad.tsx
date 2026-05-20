@@ -11,6 +11,9 @@ import { urlFor } from "@/lib/sanity/image"
 import { useTranslations } from "next-intl"
 import { localizedField } from "@/lib/i18n/localized-field"
 
+/** Set to true when the fixed ad should be shown again. */
+const SHOW_FIXED_AD = false
+
 interface FixedAdProps {
   siteSettings?: SiteSettings | null
   locale?: string
@@ -36,6 +39,7 @@ export default function FixedAd({ siteSettings, locale = "en" }: FixedAdProps) {
   const adCtaLink = siteSettings?.adCtaLink || "#"
 
   useEffect(() => {
+    if (!SHOW_FIXED_AD) return
     const adDismissed = localStorage.getItem("freego-ad-dismissed")
     if (!adDismissed) {
       const timer = setTimeout(() => {
@@ -50,6 +54,8 @@ export default function FixedAd({ siteSettings, locale = "en" }: FixedAdProps) {
   }
 
   const slideX = isRtl ? 20 : -20
+
+  if (!SHOW_FIXED_AD) return null
 
   return (
     <AnimatePresence>

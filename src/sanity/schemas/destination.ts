@@ -58,6 +58,19 @@ export default defineType({
       type: "number",
       description: "Lower numbers appear first",
     }),
+    // New fields for hero carousel
+    defineField({
+      name: "showInHero",
+      title: "Show in Hero Carousel",
+      type: "boolean",
+      description: "Toggle to display this destination in the hero carousel",
+    }),
+    defineField({
+      name: "heroOrder",
+      title: "Hero Order",
+      type: "number",
+      description: "Order for hero carousel display (lower appears first)",
+    }),
   ],
   preview: {
     select: {

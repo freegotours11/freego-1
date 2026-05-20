@@ -78,10 +78,10 @@ export function CustomerReviews({ testimonials, locale = "en" }: CustomerReviews
           {/* Section Header */}
           <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-6 mb-16 md:mb-20">
             <div className="flex flex-col gap-4">
-              <span className="text-sm font-medium uppercase tracking-wider text-white/70">
+              <span className="font-tagline text-sm text-white/70">
                 {t("label")}
               </span>
-              <h2 className="text-3xl font-serif md:text-4xl lg:text-5xl text-white">
+              <h2 className="font-display text-3xl md:text-4xl lg:text-5xl text-white">
                 {t("heading")}
               </h2>
               <p className="text-sm md:text-base text-white/80 leading-relaxed">

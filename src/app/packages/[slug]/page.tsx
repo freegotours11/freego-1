@@ -84,7 +84,7 @@ export default async function PackagePage({
             </div>
 
             {/* Title */}
-            <h1 className="text-3xl md:text-4xl font-serif mb-4">
+            <h1 className="font-display text-3xl md:text-4xl mb-4">
               {title}
             </h1>
 
@@ -145,7 +145,7 @@ export default async function PackagePage({
 
           {/* Sidebar — Best Sellers */}
           <aside className="w-full lg:w-80 shrink-0 sticky top-24 self-start">
-            <h2 className="text-lg font-semibold uppercase tracking-wider mb-5">
+            <h2 className="font-tagline text-lg mb-5">
               {t("bestSellers")}
             </h2>
 

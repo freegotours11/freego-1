@@ -4,7 +4,7 @@ export default function Pattern({ rotate = false }: { rotate: boolean }) {
   return (
     <div
       className={cn(
-        "w-full bg-linear-to-b from-[#dfe1d4] to-background overflow-hidden",
+        "w-full bg-linear-to-b from-brand-cream to-background overflow-hidden",
         rotate ? "rotate-180!" : "rotate-0!",
       )}
     >
