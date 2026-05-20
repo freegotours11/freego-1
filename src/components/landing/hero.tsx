@@ -1,20 +1,10 @@
 "use client"
 
-import { useState, useEffect } from "react"
-import {
-  ChevronLeft,
-  ChevronRight,
-  Package,
-  Compass,
-  Car,
-  Building2,
-  Ship,
-} from "lucide-react"
-import type { LucideIcon } from "lucide-react"
+import { useEffect, useMemo, useState } from "react"
+import { ChevronLeft, ChevronRight } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { Button } from "../ui/button"
 import { urlFor } from "@/lib/sanity/image"
-import { CarouselApi } from "../ui/carousel"
 import type { Category, Destination } from "@/lib/sanity/fetch"
 import { useTranslations } from "next-intl"
 import { localizedField } from "@/lib/i18n/localized-field"
@@ -39,108 +29,88 @@ export interface HeroData {
   cta2Link?: string
 }
 
-const fallbackSlides = [
-  { img: "/hero1.jpg" },
-  { img: "/hero2.jpg" },
-  { img: "/hero3.jpg" },
-  { img: "/hero4.jpg" },
-  { img: "/hero5.jpg" },
-  { img: "/hero6.jpg" },
-  { img: "/hero7.jpg" },
-  { img: "/hero8.jpg" },
-]
-
-interface ServiceItem {
-  title: string
-  subtitle: string
-  icon: LucideIcon
-  href: string
+interface HeroSlide {
+  id: string
+  img: string
+  title?: string
+  description?: string
+  href?: string
+  isDynamic: boolean
+  heroOrder: number
+  sourceIndex: number
 }
 
-const fallbackServicesEn: ServiceItem[] = [
+const AUTO_SLIDE_INTERVAL_MS = 6000
+const UNORDERED_HERO_ITEM = Number.MAX_SAFE_INTEGER
+
+const fallbackSlides: HeroSlide[] = [
   {
-    title: "Travel Packages",
-    subtitle: "Carefully designed journeys across Egypt.",
-    icon: Package,
-    href: "#",
+    id: "fallback-1",
+    img: "/hero1.jpg",
+    isDynamic: false,
+    heroOrder: 1,
+    sourceIndex: 0,
   },
   {
-    title: "Day Tours & Excursions",
-    subtitle: "Flexible cultural and nature-based experiences.",
-    icon: Compass,
-    href: "#",
+    id: "fallback-2",
+    img: "/hero2.jpg",
+    isDynamic: false,
+    heroOrder: 2,
+    sourceIndex: 1,
   },
   {
-    title: "Transfers",
-    subtitle: "Reliable ground and water transportation.",
-    icon: Car,
-    href: "#",
+    id: "fallback-3",
+    img: "/hero3.jpg",
+    isDynamic: false,
+    heroOrder: 3,
+    sourceIndex: 2,
   },
   {
-    title: "Hotels",
-    subtitle: "Accommodations to match your style.",
-    icon: Building2,
-    href: "#",
+    id: "fallback-4",
+    img: "/hero4.jpg",
+    isDynamic: false,
+    heroOrder: 4,
+    sourceIndex: 3,
   },
   {
-    title: "Nile Cruises",
-    subtitle: "Timeless sailing experiences.",
-    icon: Ship,
-    href: "#",
+    id: "fallback-5",
+    img: "/hero5.jpg",
+    isDynamic: false,
+    heroOrder: 5,
+    sourceIndex: 4,
+  },
+  {
+    id: "fallback-6",
+    img: "/hero6.jpg",
+    isDynamic: false,
+    heroOrder: 6,
+    sourceIndex: 5,
+  },
+  {
+    id: "fallback-7",
+    img: "/hero7.jpg",
+    isDynamic: false,
+    heroOrder: 7,
+    sourceIndex: 6,
+  },
+  {
+    id: "fallback-8",
+    img: "/hero8.jpg",
+    isDynamic: false,
+    heroOrder: 8,
+    sourceIndex: 7,
   },
 ]
 
-const fallbackServicesAr: ServiceItem[] = [
-  {
-    title: "باقات السفر",
-    subtitle: "رحلات مصممة بعناية عبر مصر.",
-    icon: Package,
-    href: "#",
-  },
-  {
-    title: "جولات يومية",
-    subtitle: "تجارب ثقافية وطبيعية مرنة.",
-    icon: Compass,
-    href: "#",
-  },
-  {
-    title: "التنقلات",
-    subtitle: "نقل بري ومائي موثوق.",
-    icon: Car,
-    href: "#",
-  },
-  {
-    title: "الفنادق",
-    subtitle: "إقامة تناسب أسلوبك.",
-    icon: Building2,
-    href: "#",
-  },
-  {
-    title: "كروز نيلي",
-    subtitle: "تجارب إبحار خالدة.",
-    icon: Ship,
-    href: "#",
-  },
-]
+function getSanityImageUrl(image: any) {
+  if (!image) return ""
 
-// Map known category slugs to icons
-const CATEGORY_ICON_MAP: Record<string, LucideIcon> = {
-  "travel-packages": Package,
-  packages: Package,
-  "day-tours": Compass,
-  "day-tours-excursions": Compass,
-  excursions: Compass,
-  transfers: Car,
-  hotels: Building2,
-  "nile-cruises": Ship,
-  cruises: Ship,
+  const builder = urlFor(image)
+  return "width" in builder ? builder.width(1920).url() : builder.url()
 }
 
-function getCategoryIcon(slug: string): LucideIcon {
-  for (const [key, icon] of Object.entries(CATEGORY_ICON_MAP)) {
-    if (slug.includes(key)) return icon
-  }
-  return Compass
+function isHeroSlide(slide: HeroSlide | null): slide is HeroSlide {
+  return Boolean(slide)
 }
 
 export default function Hero({
@@ -156,101 +126,142 @@ export default function Hero({
 }) {
   const t = useTranslations("hero")
 
-  const slides =
-    heroData?.images && heroData.images.length > 0
-      ? heroData.images.map((img) => {
-          const builder = urlFor(img)
-          const url =
-            "width" in builder ? builder.width(1920).url() : builder.url()
-          return { img: url }
-        })
-      : fallbackSlides
+  const dynamicSlides = useMemo(() => {
+    const destinationSlides = (destinations ?? [])
+      .map((destination, index): HeroSlide | null => {
+        const slug = destination.slug?.current
+        const img = getSanityImageUrl(destination.image)
+
+        if (!destination.showInHero || !slug || !img) {
+          return null
+        }
+
+        return {
+          id: `destination-${destination._id}`,
+          img,
+          title: localizedField(destination, "title", locale),
+          description: localizedField(destination, "description", locale),
+          href: `/destinations/${slug}`,
+          isDynamic: true,
+          heroOrder: destination.heroOrder ?? UNORDERED_HERO_ITEM,
+          sourceIndex: index,
+        }
+      })
+      .filter(isHeroSlide)
+
+    const categorySourceOffset = destinations?.length ?? 0
+    const categorySlides = (categories ?? [])
+      .map((category, index): HeroSlide | null => {
+        const slug = category.slug?.current
+        const img = getSanityImageUrl(category.image)
+
+        if (!category.showInHero || !slug || !img) {
+          return null
+        }
+
+        return {
+          id: `category-${category._id}`,
+          img,
+          title: localizedField(category, "title", locale),
+          description: localizedField(category, "description", locale),
+          href: `/categories/${slug}`,
+          isDynamic: true,
+          heroOrder: category.heroOrder ?? UNORDERED_HERO_ITEM,
+          sourceIndex: categorySourceOffset + index,
+        }
+      })
+      .filter(isHeroSlide)
+
+    return [...destinationSlides, ...categorySlides].sort(
+      (a, b) => a.heroOrder - b.heroOrder || a.sourceIndex - b.sourceIndex,
+    )
+  }, [categories, destinations, locale])
+
+  const staticSlides = useMemo(() => {
+    if (!heroData?.images?.length) {
+      return fallbackSlides
+    }
+
+    return heroData.images
+      .map((image, index): HeroSlide | null => {
+        const img = getSanityImageUrl(image)
+
+        if (!img) {
+          return null
+        }
+
+        return {
+          id: `hero-image-${index}`,
+          img,
+          isDynamic: false,
+          heroOrder: index,
+          sourceIndex: index,
+        }
+      })
+      .filter(isHeroSlide)
+  }, [heroData])
+
+  const slides = dynamicSlides.length > 0 ? dynamicSlides : staticSlides
+  const isDynamicHero = dynamicSlides.length > 0
+  const [current, setCurrent] = useState(0)
+  const visibleCurrent = current < slides.length ? current : 0
+  const activeSlide = slides[visibleCurrent] ?? slides[0]
+
+  useEffect(() => {
+    if (slides.length <= 1) return
+
+    const intervalId = window.setInterval(() => {
+      setCurrent((prev) => (prev + 1) % slides.length)
+    }, AUTO_SLIDE_INTERVAL_MS)
+
+    return () => window.clearInterval(intervalId)
+  }, [slides.length])
 
   const eyebrow = heroData
     ? localizedField(heroData, "eyebrow", locale) || t("eyebrow")
     : t("eyebrow")
-  const heading = heroData
+  const fallbackHeading = heroData
     ? localizedField(heroData, "heading", locale) || t("heading")
     : t("heading")
-  const description = heroData
+  const fallbackDescription = heroData
     ? localizedField(heroData, "description", locale) || t("description")
     : t("description")
+  const heading = isDynamicHero
+    ? activeSlide?.title || fallbackHeading
+    : fallbackHeading
+  const description = isDynamicHero
+    ? activeSlide?.description || ""
+    : fallbackDescription
   const tagline = heroData
     ? localizedField(heroData, "tagline", locale) || t("tagline")
     : t("tagline")
   const cta1Label = heroData
     ? localizedField(heroData, "cta1Label", locale) || t("cta1")
     : t("cta1")
-  const cta1Link = heroData?.cta1Link || "#where-to-go"
+  const cta1Link = isDynamicHero
+    ? activeSlide?.href || "#where-to-go"
+    : heroData?.cta1Link || "#where-to-go"
   const cta2Label = heroData
     ? localizedField(heroData, "cta2Label", locale) || t("cta2")
     : t("cta2")
   const cta2Link = heroData?.cta2Link || "https://wa.me/201066109968"
   const isCta2External = cta2Link.startsWith("http")
 
-  const fallbackServices =
-    locale === "ar" ? fallbackServicesAr : fallbackServicesEn
-
-  // Build dynamic hero items from destinations and categories with showInHero flag
-  const heroItems: ServiceItem[] = []
-
-  // Destinations
-  if (destinations && destinations.length > 0) {
-    const destItems = destinations
-      .filter((d) => d.showInHero)
-      .sort((a, b) => (a.heroOrder ?? 0) - (b.heroOrder ?? 0))
-      .map((d) => ({
-        title: localizedField(d, "title", locale),
-        subtitle: localizedField(d, "description", locale),
-        icon: getCategoryIcon(d.slug?.current ?? ""),
-        href: `/destinations/${d.slug?.current}`,
-      }))
-    heroItems.push(...destItems)
-  }
-
-  // Categories
-  if (categories && categories.length > 0) {
-    const catItems = categories
-      .filter((c) => c.showInHero)
-      .sort((a, b) => (a.heroOrder ?? 0) - (b.heroOrder ?? 0))
-      .map((c) => ({
-        title: localizedField(c, "title", locale),
-        subtitle: localizedField(c, "description", locale),
-        icon: getCategoryIcon(c.slug.current),
-        href: `/categories/${c.slug.current}`,
-      }))
-    heroItems.push(...catItems)
-  }
-
-  const services: ServiceItem[] =
-    heroItems.length > 0 ? heroItems : fallbackServices
-
-  const [current, setCurrent] = useState(0)
-  const [svcApi, setSvcApi] = useState<CarouselApi>()
-  const [svcCurrent, setSvcCurrent] = useState(0)
-
-  useEffect(() => {
-    if (!svcApi) return
-    const update = () => setSvcCurrent(svcApi.selectedScrollSnap())
-    update()
-    svcApi.on("select", update)
-    return () => {
-      svcApi.off("select", update)
-    }
-  }, [svcApi])
-
-  const nextSlide = () => setCurrent((prev) => (prev + 1) % slides.length)
+  const nextSlide = () =>
+    setCurrent((prev) => (slides.length ? (prev + 1) % slides.length : 0))
   const prevSlide = () =>
-    setCurrent((prev) => (prev - 1 + slides.length) % slides.length)
+    setCurrent((prev) =>
+      slides.length ? (prev - 1 + slides.length) % slides.length : 0,
+    )
 
   return (
     <div id="hero" className="relative w-full h-screen overflow-hidden">
       {slides.map((slide, i) => (
         <div
-          key={i}
+          key={slide.id}
           className={cn(
             "absolute inset-0 transition-opacity duration-1000 ease-in-out",
-            i === current ? "opacity-100 z-10" : "opacity-0 z-0",
+            i === visibleCurrent ? "opacity-100 z-10" : "opacity-0 z-0",
           )}
         >
           <div
@@ -262,7 +273,6 @@ export default function Hero({
         </div>
       ))}
 
-      {/* Static hero content overlay */}
       <div className="absolute inset-0 z-20 flex items-end justify-start md:pb-44 pb-24 px-4 pointer-events-none max-w-7xl mx-auto w-full">
         <div className="pointer-events-auto space-y-4 md:space-y-6 w-full">
           <p className="font-tagline text-sm md:text-base text-brand-peach drop-shadow-lg">
@@ -271,9 +281,11 @@ export default function Hero({
           <h1 className="font-display text-white text-4xl md:text-6xl lg:text-7xl tracking-wider drop-shadow-2xl max-w-4xl">
             {heading}
           </h1>
-          <p className="text-white/95 text-base md:text-lg drop-shadow-lg max-w-2xl">
-            {description}
-          </p>
+          {description && (
+            <p className="text-white/95 text-base md:text-lg drop-shadow-lg max-w-2xl">
+              {description}
+            </p>
+          )}
           <p className="font-tagline text-sm md:text-base text-white/90 drop-shadow-lg max-w-2xl">
             {tagline}
           </p>
