@@ -24,13 +24,12 @@ import {
   PopoverTrigger,
   PopoverContent,
 } from "@/components/ui/popover"
-import BookingForm from "@/components/general/booking-form"
 import { Button } from "@/components/ui/button"
 import LanguageToggle from "@/components/general/language-toggle"
 import { useTranslations, useLocale } from "next-intl"
 
 /** Set to true when the Plan Your Trip CTA should be shown again. */
-const SHOW_PLAN_TRIP_BUTTON = false
+const SHOW_PLAN_TRIP_BUTTON = true
 
 interface CityWeather {
   name: string
@@ -274,13 +273,9 @@ export default function FloatingNav({
         {/* Right side: Weather + Language */}
         <div className="shrink-0 hidden lg:flex items-center gap-3 ms-2">
           {SHOW_PLAN_TRIP_BUTTON && (
-            <BookingForm
-              trigger={
-                <Button className="bg-brand-orange text-white hover:bg-brand-orange/90 rounded-none text-sm px-4 py-2">
-                  {tCommon("planYourTrip")}
-                </Button>
-              }
-            />
+            <Button asChild className="bg-brand-orange text-white hover:bg-brand-orange/90 rounded-md text-sm px-4 py-2">
+              <Link href="/plan-your-trip">{tCommon("planYourTrip")}</Link>
+            </Button>
           )}
           <TemperatureWidget
             cities={cityTemperatures}
@@ -370,13 +365,13 @@ export default function FloatingNav({
                 </nav>
                 {SHOW_PLAN_TRIP_BUTTON && (
                   <div className="mt-4 px-3">
-                    <BookingForm
-                      trigger={
-                        <button className="w-full py-3 text-base font-medium text-white bg-brand-orange hover:bg-brand-orange/90 transition-colors text-center">
-                          {tCommon("planYourTrip")}
-                        </button>
-                      }
-                    />
+                    <Link
+                      href="/plan-your-trip"
+                      onClick={() => setMobileOpen(false)}
+                      className="block w-full py-3 text-base font-medium text-white bg-brand-orange hover:bg-brand-orange/90 transition-colors text-center rounded-md"
+                    >
+                      {tCommon("planYourTrip")}
+                    </Link>
                   </div>
                 )}
               </div>

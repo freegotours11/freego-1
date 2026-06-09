@@ -103,7 +103,7 @@ export function AboutUs({ data, locale = "en" }: AboutUsProps) {
             <Button
               size="lg"
               variant="outline"
-              className="w-full md:w-auto border border-gray-800 rounded-none uppercase tracking-wider font-semibold bg-transparent px-8 py-6 text-sm md:text-base hover:bg-transparent hover:text-foreground transition-colors"
+              className="w-full md:w-auto border border-gray-800 rounded-md uppercase tracking-wider font-semibold bg-transparent px-8 py-6 text-sm md:text-base hover:bg-transparent hover:text-foreground transition-colors"
               asChild
             >
               <a
@@ -120,7 +120,7 @@ export function AboutUs({ data, locale = "en" }: AboutUsProps) {
         </div>
 
         {/* Right Column - Image Slider */}
-        <div className="relative min-h-[500px] lg:min-h-0 h-full">
+        <div className="relative min-h-[500px] lg:min-h-0 h-full rounded-lg overflow-hidden">
           <Carousel
             opts={{
               loop: true,

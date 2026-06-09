@@ -54,8 +54,8 @@
 }
 
 :root {
-  /* Heritage style - straight edges */
-  --radius: 0rem;
+  /* Friendly heritage style - soft corners (~10px base) */
+  --radius: 0.625rem;
 
   /* Brand Colors - Free Go logo palette (legacy var names kept) */
   --brand-green: #c5a059; /* Gold - primary accent (brand-red alias) */

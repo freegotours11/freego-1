@@ -91,6 +91,14 @@ export interface Category {
   heroOrder?: number;
 }
 
+export interface ItineraryDay {
+  day?: number;
+  title?: string;
+  description?: string;
+  overnight?: string;
+  meals?: string;
+}
+
 export interface Package {
   _id: string;
   title: string;
@@ -101,9 +109,25 @@ export interface Package {
   description?: any[];
   description_ar?: any[];
   image: any;
+  gallery?: any[];
   price?: string;
+  priceFrom?: number;
   duration?: string;
+  durationDays?: number;
   departure?: string;
+  tourType?: string;
+  groupSize?: string;
+  citiesCount?: number;
+  rating?: number;
+  reviewsCount?: number;
+  highlights?: string[];
+  highlights_ar?: string[];
+  included?: string[];
+  included_ar?: string[];
+  excluded?: string[];
+  excluded_ar?: string[];
+  itinerary?: ItineraryDay[];
+  itinerary_ar?: ItineraryDay[];
   isBestSeller?: boolean;
   isInsiderPick?: boolean;
   order?: number;

@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 import { notFound } from "next/navigation"
 import Image from "next/image"
 import Link from "next/link"
@@ -7,12 +6,12 @@ import Footer from "@/components/landing/footer"
 import {
   getDestinationBySlug,
   getPackagesByDestination,
-  getBestSellerPackages,
   getDestinations,
 } from "@/lib/sanity/fetch"
 import { urlFor } from "@/lib/sanity/image"
-import type { Package } from "@/lib/sanity/fetch"
-import { BestSellerCard } from "@/components/general/best-seller-card"
+import PackageExplorer from "@/components/packages/package-explorer"
+import PlanTripForm, { type PlanTripDestinationOption } from "@/components/general/plan-trip-form"
+import { getSiteSettings } from "@/lib/sanity/fetch"
 import { getLocale, getTranslations } from "next-intl/server"
 import { localizedField } from "@/lib/i18n/localized-field"
 
@@ -27,11 +26,11 @@ export default async function DestinationPage({
   const locale = await getLocale()
   const t = await getTranslations("common")
 
-  const [destination, packages, bestSellers, destinations] = await Promise.all([
+  const [destination, packages, destinations, siteSettings] = await Promise.all([
     getDestinationBySlug(slug),
     getPackagesByDestination(slug),
-    getBestSellerPackages(),
     getDestinations().catch(() => []),
+    getSiteSettings().catch(() => null),
   ])
 
   if (!destination) {
@@ -41,6 +40,10 @@ export default async function DestinationPage({
   const heroImage = destination.image ? urlFor(destination.image).url() : null
   const title = localizedField(destination, "title", locale)
   const description = localizedField(destination, "description", locale)
+
+  const destinationOptions: PlanTripDestinationOption[] = destinations
+    .filter((d) => d.slug?.current)
+    .map((d) => ({ slug: d.slug!.current, label: localizedField(d, "title", locale) }))
 
   return (
     <div className="min-h-screen flex flex-col">
@@ -86,116 +89,45 @@ export default async function DestinationPage({
             zIndex: 0,
           }}
         />
-      <main className="relative z-10 max-w-7xl mx-auto w-full px-4 md:px-8 py-12 md:py-20">
-        <div className="flex flex-col lg:flex-row gap-10">
-          {/* Main Content */}
-          <div className="flex-1 min-w-0">
-            <h2 className="text-2xl md:text-3xl font-medium mb-8">
-              {t("packagesIn", { name: title })}
-            </h2>
+      <main className="relative z-10 max-w-7xl mx-auto w-full px-4 md:px-8 py-12 md:py-16">
+        {/* Intro + Plan CTA */}
+        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-8">
+          <h2 className="text-2xl md:text-3xl font-medium">
+            {t("packagesIn", { name: title })}
+          </h2>
+          <Link
+            href={`/plan-your-trip?destination=${slug}`}
+            className="inline-flex items-center justify-center rounded-md bg-brand-orange text-white text-sm font-semibold px-5 py-2.5 hover:bg-brand-orange/90 transition-colors shrink-0"
+          >
+            {t("helpMePlan")}
+          </Link>
+        </div>
 
+        <div className="flex flex-col xl:flex-row gap-8">
+          <div className="flex-1 min-w-0">
             {packages.length === 0 ? (
-              <p className="text-muted-foreground">
-                {t("noPackages")}
-              </p>
+              <p className="text-muted-foreground">{t("noPackages")}</p>
             ) : (
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                {packages.map((pkg: Package) => (
-                  <PackageCard key={pkg._id} pkg={pkg} locale={locale} />
-                ))}
-              </div>
+              <PackageExplorer packages={packages} locale={locale} />
             )}
           </div>
 
-          {/* Sidebar — Best Sellers */}
-          {bestSellers.length > 0 && (
-            <aside className="w-full lg:w-80 shrink-0 lg:sticky lg:top-24 lg:self-start">
-              <h2 className="font-tagline text-lg mb-5">
-                {t("bestSellers")}
-              </h2>
-              <div className="flex flex-col gap-4">
-                {bestSellers.slice(0, 6).map((item: Package) => (
-                  <BestSellerCard key={item._id} item={item} locale={locale} />
-                ))}
-              </div>
-            </aside>
-          )}
+          {/* Plan Your Trip form */}
+          <aside className="xl:w-[340px] shrink-0">
+            <div className="xl:sticky xl:top-24">
+              <PlanTripForm
+                variant="compact"
+                destinations={destinationOptions}
+                preselectedSlug={slug}
+                whatsappNumber={siteSettings?.whatsappNumber || undefined}
+              />
+            </div>
+          </aside>
         </div>
       </main>
       </div>
 
       <Footer destinations={destinations} locale={locale} />
-    </div>
-  )
-}
-
-function PackageCard({ pkg, locale = "en" }: { pkg: Package; locale?: string }) {
-  const imageUrl = pkg.image ? urlFor(pkg.image).url() : null
-  const title = localizedField(pkg, "title", locale)
-  const excerpt = localizedField(pkg, "excerpt", locale)
-  const categoryTitle = pkg.category ? localizedField(pkg.category, "title", locale) : null
-
-  return (
-    <div className="group rounded-xl overflow-hidden border border-border bg-card shadow-sm hover:shadow-md transition-shadow">
-      {/* Image */}
-      <div className="relative h-56 overflow-hidden">
-        {imageUrl ? (
-          <Image
-            src={imageUrl}
-            alt={title}
-            fill
-            className="object-cover transition-transform duration-500 group-hover:scale-105"
-          />
-        ) : (
-          <div className="absolute inset-0 bg-muted" />
-        )}
-        {categoryTitle && (
-          <span className="absolute top-3 start-3 bg-brand-red text-white text-xs font-semibold px-2.5 py-1 rounded-full">
-            {categoryTitle}
-          </span>
-        )}
-        {pkg.isBestSeller && (
-          <span className="absolute top-3 end-3 bg-yellow-500 text-white text-xs font-semibold px-2.5 py-1 rounded-full">
-            Best Seller
-          </span>
-        )}
-      </div>
-
-      {/* Content */}
-      <div className="p-5 flex flex-col gap-3">
-        <h3 className="font-card-title text-lg leading-tight">{title}</h3>
-
-        <div className="flex flex-wrap gap-3 text-sm text-muted-foreground">
-          {pkg.duration && (
-            <span className="flex items-center gap-1">
-              <span>⏱</span> {pkg.duration}
-            </span>
-          )}
-          {pkg.departure && (
-            <span className="flex items-center gap-1">
-              <span>📍</span> {pkg.departure}
-            </span>
-          )}
-        </div>
-
-        {excerpt && (
-          <p className="text-sm text-muted-foreground line-clamp-2">
-            {excerpt}
-          </p>
-        )}
-
-        <div className="flex items-center justify-between mt-auto pt-2">
-          {pkg.price && (
-            <span className="font-semibold text-brand-red">{pkg.price}</span>
-          )}
-          <Link
-            href={`/packages/${pkg.slug.current}`}
-            className="text-sm font-medium text-primary underline underline-offset-2 hover:no-underline ms-auto"
-          >
-            View Details →
-          </Link>
-        </div>
-      </div>
     </div>
   )
 }
