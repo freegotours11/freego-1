@@ -1,19 +1,46 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { notFound } from "next/navigation"
-import Image from "next/image"
 import Link from "next/link"
 import Navbar from "@/components/general/navbar"
 import Footer from "@/components/landing/footer"
-import { getPackageBySlug, getBestSellerPackages, getDestinations } from "@/lib/sanity/fetch"
+import {
+  getPackageBySlug,
+  getPackagesByDestination,
+  getDestinations,
+  getSiteSettings,
+} from "@/lib/sanity/fetch"
+import type { Package, ItineraryDay } from "@/lib/sanity/fetch"
 import { urlFor } from "@/lib/sanity/image"
-import type { Package } from "@/lib/sanity/fetch"
-import { BestSellerCard } from "@/components/general/best-seller-card"
-import BookingForm from "@/components/general/booking-form"
+import { PackageCard } from "@/components/packages/package-card"
+import PackageGallery from "@/components/packages/package-gallery"
+import PackageTabNav from "@/components/packages/package-tab-nav"
+import ItineraryAccordion from "@/components/packages/itinerary-accordion"
+import EnquiryWidget from "@/components/packages/enquiry-widget"
 import { PortableText } from "@portabletext/react"
-import { TimerIcon, SewingPinFilledIcon, StarFilledIcon } from "@radix-ui/react-icons"
+import {
+  TimerIcon,
+  SewingPinFilledIcon,
+  StarFilledIcon,
+  PersonIcon,
+  HomeIcon,
+  CheckCircledIcon,
+  CrossCircledIcon,
+} from "@radix-ui/react-icons"
 import { getLocale, getTranslations } from "next-intl/server"
-import { localizedField, localizedBlockField } from "@/lib/i18n/localized-field"
+import { localizedField, localizedBlockField, localizedArray } from "@/lib/i18n/localized-field"
 
 export const dynamic = "force-dynamic"
+
+const TOUR_TYPE_LABEL_KEYS: Record<string, string> = {
+  package: "ttPackage",
+  multiDay: "ttMultiDay",
+  dayTrip: "ttDayTrip",
+  shoreExcursion: "ttShoreExcursion",
+}
+const GROUP_SIZE_LABEL_KEYS: Record<string, string> = {
+  private: "gsPrivate",
+  smallGroup: "gsSmallGroup",
+}
 
 export default async function PackagePage({
   params,
@@ -23,22 +50,66 @@ export default async function PackagePage({
   const { slug } = await params
   const locale = await getLocale()
   const t = await getTranslations("common")
+  const tDetail = await getTranslations("packageDetail")
+  const tExplore = await getTranslations("explore")
 
-  const [pkg, bestSellers, destinations] = await Promise.all([
+  const [pkg, destinations, siteSettings] = await Promise.all([
     getPackageBySlug(slug),
-    getBestSellerPackages(),
     getDestinations().catch(() => []),
+    getSiteSettings().catch(() => null),
   ])
 
   if (!pkg) {
     notFound()
   }
 
-  const heroImage = pkg.image ? urlFor(pkg.image).url() : null
   const title = localizedField(pkg, "title", locale)
   const categoryTitle = pkg.category ? localizedField(pkg.category, "title", locale) : null
   const destTitle = pkg.destination ? localizedField(pkg.destination, "title", locale) : null
   const descriptionBlocks = localizedBlockField(pkg, "description", locale)
+  const highlights = localizedArray<Package, string>(pkg, "highlights", locale)
+  const included = localizedArray<Package, string>(pkg, "included", locale)
+  const excluded = localizedArray<Package, string>(pkg, "excluded", locale)
+  const itinerary = localizedArray<Package, ItineraryDay>(pkg, "itinerary", locale)
+
+  // Gallery: main image first, then any gallery images
+  const galleryUrls = [
+    pkg.image ? urlFor(pkg.image).url() : null,
+    ...(pkg.gallery || []).map((img: any) => urlFor(img).url()),
+  ].filter(Boolean) as string[]
+
+  // Related tours (same destination, excluding current)
+  let related: Package[] = []
+  if (pkg.destination?.slug?.current) {
+    related = (await getPackagesByDestination(pkg.destination.slug.current).catch(() => []))
+      .filter((p) => p._id !== pkg._id)
+      .slice(0, 3)
+  }
+
+  const destinationOptions = destinations
+    .filter((d) => d.slug?.current)
+    .map((d) => ({ slug: d.slug!.current, label: localizedField(d, "title", locale) }))
+
+  const tourTypeLabel = pkg.tourType && TOUR_TYPE_LABEL_KEYS[pkg.tourType]
+    ? tExplore(TOUR_TYPE_LABEL_KEYS[pkg.tourType])
+    : null
+  const groupSizeLabel = pkg.groupSize && GROUP_SIZE_LABEL_KEYS[pkg.groupSize]
+    ? tExplore(GROUP_SIZE_LABEL_KEYS[pkg.groupSize])
+    : null
+
+  const hasOverview = (descriptionBlocks && descriptionBlocks.length > 0) || highlights.length > 0
+  const hasItinerary = itinerary.length > 0
+  const hasIncluded = included.length > 0 || excluded.length > 0
+  const hasReviews = typeof pkg.rating === "number" && pkg.rating > 0
+  const hasRelated = related.length > 0
+
+  // Build the sticky tab nav only from sections that have content
+  const tabs: { id: string; label: string }[] = []
+  if (hasOverview) tabs.push({ id: "overview", label: tDetail("tabOverview") })
+  if (hasItinerary) tabs.push({ id: "itinerary", label: tDetail("tabItinerary") })
+  if (hasIncluded) tabs.push({ id: "included", label: tDetail("tabIncluded") })
+  if (hasReviews) tabs.push({ id: "reviews", label: tDetail("tabReviews") })
+  if (hasRelated) tabs.push({ id: "related", label: tDetail("tabRelated") })
 
   return (
     <div className="min-h-screen flex flex-col">
@@ -56,119 +127,218 @@ export default async function PackagePage({
             zIndex: 0,
           }}
         />
-      <main className="relative z-10 max-w-7xl mx-auto w-full px-4 md:px-8 py-32">
-        <div className="flex flex-col lg:flex-row gap-10">
-          {/* Main Content */}
-          <div className="flex-1 min-w-0">
-            {/* Breadcrumb */}
-            <div className="flex items-center gap-2 text-sm text-muted-foreground mb-4 flex-wrap">
-              <Link
-                href="/"
-                className="hover:text-foreground transition-colors"
-              >
-                {t("home")}
-              </Link>
-              <span>/</span>
-              {pkg.destination && (
-                <>
-                  <Link
-                    href={`/destinations/${pkg.destination.slug.current}`}
-                    className="hover:text-foreground transition-colors"
-                  >
-                    {destTitle}
-                  </Link>
-                  <span>/</span>
-                </>
-              )}
-              <span className="text-foreground">{title}</span>
-            </div>
-
-            {/* Title */}
-            <h1 className="font-display text-3xl md:text-4xl mb-4">
-              {title}
-            </h1>
-
-            {/* Hero Image */}
-            {heroImage && (
-              <div className="relative w-full h-72 md:h-96 rounded-xl overflow-hidden mb-8">
-                <Image
-                  src={heroImage}
-                  alt={title}
-                  fill
-                  className="object-cover"
-                  priority
-                />
-              </div>
+        <main className="relative z-10 max-w-7xl mx-auto w-full px-4 md:px-8 pt-28 pb-16">
+          {/* Breadcrumb */}
+          <div className="flex items-center gap-2 text-sm text-muted-foreground mb-4 flex-wrap">
+            <Link href="/" className="hover:text-foreground transition-colors">
+              {t("home")}
+            </Link>
+            <span>/</span>
+            {pkg.destination && (
+              <>
+                <Link
+                  href={`/destinations/${pkg.destination.slug.current}`}
+                  className="hover:text-foreground transition-colors"
+                >
+                  {destTitle}
+                </Link>
+                <span>/</span>
+              </>
             )}
+            <span className="text-foreground">{title}</span>
+          </div>
 
-            {/* Meta row */}
-            <div className="flex flex-wrap gap-3 mb-6">
-              {categoryTitle && (
-                <span className="bg-brand-red/10 text-brand-red text-sm font-medium px-3 py-1 rounded-full">
-                  {categoryTitle}
-                </span>
-              )}
-              {pkg.duration && (
-                <span className="bg-muted text-muted-foreground text-sm px-3 py-1 rounded-full flex items-center gap-1">
-                  <TimerIcon className="w-4 h-4" /> {pkg.duration}
-                </span>
-              )}
-              {pkg.departure && (
-                <span className="bg-muted text-muted-foreground text-sm px-3 py-1 rounded-full flex items-center gap-1">
-                  <SewingPinFilledIcon className="w-4 h-4" /> {pkg.departure}
+          {/* Title + rating */}
+          <div className="mb-5">
+            <h1 className="font-display text-3xl md:text-4xl mb-2">{title}</h1>
+            <div className="flex flex-wrap items-center gap-3">
+              {hasReviews && (
+                <span className="flex items-center gap-1.5 text-sm">
+                  <StarFilledIcon className="w-4 h-4 text-yellow-500" />
+                  <span className="font-semibold">{pkg.rating!.toFixed(1)}</span>
+                  {pkg.reviewsCount ? (
+                    <span className="text-muted-foreground">
+                      {tDetail("reviewsCount", { count: pkg.reviewsCount })}
+                    </span>
+                  ) : null}
                 </span>
               )}
               {pkg.isBestSeller && (
-                <span className="bg-yellow-100 text-yellow-700 text-sm font-medium px-3 py-1 rounded-full flex items-center gap-1">
-                  <StarFilledIcon className="w-4 h-4" /> {t("bestSeller")}
+                <span className="inline-flex items-center gap-1 bg-yellow-100 text-yellow-700 text-xs font-semibold px-2.5 py-1 rounded-full">
+                  <StarFilledIcon className="w-3.5 h-3.5" /> {tDetail("topRated")}
                 </span>
               )}
             </div>
-
-            {/* Price badge */}
-            {pkg.price && (
-              <div className="inline-block bg-brand-red text-white font-semibold text-lg px-5 py-2 rounded-lg mb-6">
-                {pkg.price}
-              </div>
-            )}
-
-            {/* Description */}
-            {descriptionBlocks && Array.isArray(descriptionBlocks) && descriptionBlocks.length > 0 && (
-              <div className="prose prose-neutral max-w-none mb-8 text-muted-foreground">
-                <PortableText value={descriptionBlocks} />
-              </div>
-            )}
-
-            {/* Booking CTA */}
-            <BookingForm />
           </div>
 
-          {/* Sidebar — Best Sellers */}
-          <aside className="w-full lg:w-80 shrink-0 sticky top-24 self-start">
-            <h2 className="font-tagline text-lg mb-5">
-              {t("bestSellers")}
-            </h2>
+          {/* Gallery */}
+          {galleryUrls.length > 0 && (
+            <div className="mb-6">
+              <PackageGallery images={galleryUrls} alt={title} />
+            </div>
+          )}
 
-            {bestSellers.length === 0 ? (
-              <p className="text-sm text-muted-foreground">
-                {t("noBestSellers")}
-              </p>
-            ) : (
-              <div className="flex flex-col gap-4">
-                {bestSellers
-                  .filter((b) => b._id !== pkg._id)
-                  .slice(0, 6)
-                  .map((item: Package) => (
-                    <BestSellerCard key={item._id} item={item} locale={locale} />
-                  ))}
-              </div>
+          {/* Facts bar */}
+          <div className="flex flex-wrap gap-x-8 gap-y-3 border-y border-border py-4 mb-8">
+            {(pkg.duration || pkg.durationDays) && (
+              <Fact icon={<TimerIcon className="w-5 h-5" />} label={tDetail("factDuration")} value={pkg.duration || `${pkg.durationDays} ${tDetail("days")}`} />
             )}
-          </aside>
-        </div>
-      </main>
+            {tourTypeLabel && (
+              <Fact icon={<HomeIcon className="w-5 h-5" />} label={tDetail("factType")} value={tourTypeLabel} />
+            )}
+            {groupSizeLabel && (
+              <Fact icon={<PersonIcon className="w-5 h-5" />} label={tDetail("factGroup")} value={groupSizeLabel} />
+            )}
+            {destTitle && (
+              <Fact
+                icon={<SewingPinFilledIcon className="w-5 h-5" />}
+                label={tDetail("factDestination")}
+                value={pkg.citiesCount ? `${destTitle} · ${tDetail("citiesCount", { count: pkg.citiesCount })}` : destTitle}
+              />
+            )}
+            {categoryTitle && (
+              <Fact icon={<StarFilledIcon className="w-5 h-5" />} label={tDetail("factTheme")} value={categoryTitle} />
+            )}
+          </div>
+
+          {/* Two-column layout */}
+          <div className="flex flex-col lg:flex-row gap-10">
+            <div className="flex-1 min-w-0">
+              {tabs.length > 1 && <PackageTabNav tabs={tabs} />}
+
+              {/* Overview */}
+              {hasOverview && (
+                <section id="overview" className="scroll-mt-28 mb-12">
+                  <h2 className="font-display text-2xl mb-4">{tDetail("tabOverview")}</h2>
+                  {descriptionBlocks && descriptionBlocks.length > 0 && (
+                    <div className="prose prose-neutral max-w-none text-muted-foreground mb-6">
+                      <PortableText value={descriptionBlocks} />
+                    </div>
+                  )}
+                  {highlights.length > 0 && (
+                    <div className="bg-accent/40 rounded-xl p-5">
+                      <h3 className="font-tagline text-sm mb-3">{tDetail("highlights")}</h3>
+                      <ul className="grid sm:grid-cols-2 gap-2">
+                        {highlights.map((h, i) => (
+                          <li key={i} className="flex gap-2 text-sm">
+                            <CheckCircledIcon className="w-4 h-4 mt-0.5 text-brand-red shrink-0" />
+                            <span>{h}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+                </section>
+              )}
+
+              {/* Itinerary */}
+              {hasItinerary && (
+                <section id="itinerary" className="scroll-mt-28 mb-12">
+                  <h2 className="font-display text-2xl mb-4">{tDetail("tabItinerary")}</h2>
+                  <ItineraryAccordion days={itinerary} />
+                </section>
+              )}
+
+              {/* Included & Excluded */}
+              {hasIncluded && (
+                <section id="included" className="scroll-mt-28 mb-12">
+                  <h2 className="font-display text-2xl mb-4">{tDetail("tabIncluded")}</h2>
+                  <div className="grid sm:grid-cols-2 gap-6">
+                    {included.length > 0 && (
+                      <div>
+                        <h3 className="font-tagline text-sm mb-3 text-green-700">{tDetail("included")}</h3>
+                        <ul className="space-y-2">
+                          {included.map((item, i) => (
+                            <li key={i} className="flex gap-2 text-sm">
+                              <CheckCircledIcon className="w-4 h-4 mt-0.5 text-green-600 shrink-0" />
+                              <span>{item}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    )}
+                    {excluded.length > 0 && (
+                      <div>
+                        <h3 className="font-tagline text-sm mb-3 text-red-700">{tDetail("excluded")}</h3>
+                        <ul className="space-y-2">
+                          {excluded.map((item, i) => (
+                            <li key={i} className="flex gap-2 text-sm">
+                              <CrossCircledIcon className="w-4 h-4 mt-0.5 text-red-500 shrink-0" />
+                              <span>{item}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    )}
+                  </div>
+                </section>
+              )}
+
+              {/* Reviews */}
+              {hasReviews && (
+                <section id="reviews" className="scroll-mt-28 mb-12">
+                  <h2 className="font-display text-2xl mb-4">{tDetail("tabReviews")}</h2>
+                  <div className="flex items-center gap-4 bg-accent/40 rounded-xl p-6">
+                    <div className="text-center">
+                      <div className="text-4xl font-display text-brand-red">{pkg.rating!.toFixed(1)}</div>
+                      <div className="flex justify-center mt-1">
+                        {Array.from({ length: 5 }).map((_, i) => (
+                          <StarFilledIcon
+                            key={i}
+                            className={i < Math.round(pkg.rating!) ? "w-4 h-4 text-yellow-500" : "w-4 h-4 text-border"}
+                          />
+                        ))}
+                      </div>
+                    </div>
+                    <div className="text-sm text-muted-foreground">
+                      {pkg.reviewsCount
+                        ? tDetail("basedOnReviews", { count: pkg.reviewsCount })
+                        : tDetail("travellerRated")}
+                    </div>
+                  </div>
+                </section>
+              )}
+
+              {/* Related */}
+              {hasRelated && (
+                <section id="related" className="scroll-mt-28 mb-4">
+                  <h2 className="font-display text-2xl mb-4">{tDetail("tabRelated")}</h2>
+                  <div className="flex flex-col gap-5">
+                    {related.map((rp) => (
+                      <PackageCard key={rp._id} pkg={rp} locale={locale} />
+                    ))}
+                  </div>
+                </section>
+              )}
+            </div>
+
+            {/* Sticky enquiry sidebar */}
+            <aside className="w-full lg:w-80 shrink-0 lg:sticky lg:top-24 lg:self-start">
+              <EnquiryWidget
+                price={pkg.price}
+                packageTitle={title}
+                whatsappNumber={siteSettings?.whatsappNumber || undefined}
+                destinations={destinationOptions}
+                preselectedSlug={pkg.destination?.slug?.current}
+              />
+            </aside>
+          </div>
+        </main>
       </div>
 
       <Footer destinations={destinations} locale={locale} />
+    </div>
+  )
+}
+
+function Fact({ icon, label, value }: { icon: React.ReactNode; label: string; value: string }) {
+  return (
+    <div className="flex items-center gap-2.5">
+      <span className="text-brand-red shrink-0">{icon}</span>
+      <div className="leading-tight">
+        <p className="text-xs text-muted-foreground uppercase tracking-wider">{label}</p>
+        <p className="text-sm font-medium">{value}</p>
+      </div>
     </div>
   )
 }

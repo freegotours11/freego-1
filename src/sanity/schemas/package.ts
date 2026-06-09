@@ -89,6 +89,172 @@ export default defineType({
       group: "general",
     }),
     defineField({
+      name: "priceFrom",
+      title: "Price From (number)",
+      type: "number",
+      description:
+        "Numeric starting price in USD. Used for price filtering & sorting. The text 'Price' field above is still what visitors see.",
+      group: "general",
+    }),
+    defineField({
+      name: "durationDays",
+      title: "Duration (days, number)",
+      type: "number",
+      description:
+        "Whole number of days. Used for the duration filter buckets & sorting. The text 'Duration' field above is still what visitors see.",
+      group: "general",
+    }),
+    defineField({
+      name: "tourType",
+      title: "Tour Type",
+      type: "string",
+      description: "Used for the Trip Type filter on listing pages.",
+      options: {
+        list: [
+          { title: "Travel Package", value: "package" },
+          { title: "Multi-Day Tour", value: "multiDay" },
+          { title: "Day Trip", value: "dayTrip" },
+          { title: "Shore Excursion", value: "shoreExcursion" },
+        ],
+        layout: "radio",
+      },
+      group: "general",
+    }),
+    defineField({
+      name: "groupSize",
+      title: "Group Size",
+      type: "string",
+      description: "Used for the Group Size filter on listing pages.",
+      options: {
+        list: [
+          { title: "Private", value: "private" },
+          { title: "Small Group", value: "smallGroup" },
+        ],
+        layout: "radio",
+      },
+      group: "general",
+    }),
+    defineField({
+      name: "citiesCount",
+      title: "Number of Cities",
+      type: "number",
+      description: 'Optional. Shows as "N Cities" in the facts bar.',
+      group: "general",
+    }),
+    defineField({
+      name: "rating",
+      title: "Rating (0–5)",
+      type: "number",
+      description: "Optional. Average review score, shows as stars on cards & detail page.",
+      validation: (Rule) => Rule.min(0).max(5),
+      group: "general",
+    }),
+    defineField({
+      name: "reviewsCount",
+      title: "Reviews Count",
+      type: "number",
+      description: "Optional. Number of reviews shown next to the rating.",
+      group: "general",
+    }),
+    defineField({
+      name: "gallery",
+      title: "Gallery",
+      type: "array" as const,
+      description: "Additional photos shown in the detail-page gallery.",
+      of: [defineArrayMember({ type: "image", options: { hotspot: true } })],
+      group: "general",
+    }),
+    defineField({
+      name: "highlights",
+      title: "Highlights",
+      type: "array" as const,
+      description: "Short bullet highlights shown in the Overview section.",
+      of: [defineArrayMember({ type: "string" })],
+      group: "english",
+    }),
+    defineField({
+      name: "highlights_ar",
+      title: "Highlights (Arabic)",
+      type: "array" as const,
+      of: [defineArrayMember({ type: "string" })],
+      group: "arabic",
+    }),
+    defineField({
+      name: "included",
+      title: "What's Included",
+      type: "array" as const,
+      of: [defineArrayMember({ type: "string" })],
+      group: "english",
+    }),
+    defineField({
+      name: "included_ar",
+      title: "What's Included (Arabic)",
+      type: "array" as const,
+      of: [defineArrayMember({ type: "string" })],
+      group: "arabic",
+    }),
+    defineField({
+      name: "excluded",
+      title: "What's Excluded",
+      type: "array" as const,
+      of: [defineArrayMember({ type: "string" })],
+      group: "english",
+    }),
+    defineField({
+      name: "excluded_ar",
+      title: "What's Excluded (Arabic)",
+      type: "array" as const,
+      of: [defineArrayMember({ type: "string" })],
+      group: "arabic",
+    }),
+    defineField({
+      name: "itinerary",
+      title: "Itinerary (day by day)",
+      type: "array" as const,
+      of: [
+        defineArrayMember({
+          type: "object",
+          name: "itineraryDay",
+          fields: [
+            { name: "day", title: "Day", type: "number" },
+            { name: "title", title: "Title", type: "string" },
+            { name: "description", title: "Description", type: "text" },
+            { name: "overnight", title: "Overnight", type: "string" },
+            { name: "meals", title: "Meals", type: "string" },
+          ],
+          preview: {
+            select: { title: "title", subtitle: "day" },
+            prepare({ title, subtitle }) {
+              return {
+                title: title || "Day",
+                subtitle: subtitle ? `Day ${subtitle}` : "",
+              };
+            },
+          },
+        }),
+      ],
+      group: "english",
+    }),
+    defineField({
+      name: "itinerary_ar",
+      title: "Itinerary (Arabic)",
+      type: "array" as const,
+      of: [
+        defineArrayMember({
+          type: "object",
+          name: "itineraryDayAr",
+          fields: [
+            { name: "day", title: "Day", type: "number" },
+            { name: "title", title: "Title", type: "string" },
+            { name: "description", title: "Description", type: "text" },
+            { name: "overnight", title: "Overnight", type: "string" },
+            { name: "meals", title: "Meals", type: "string" },
+          ],
+        }),
+      ],
+      group: "arabic",
+    }),
+    defineField({
       name: "destination",
       title: "Destination",
       type: "reference",
