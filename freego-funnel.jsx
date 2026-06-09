@@ -367,7 +367,7 @@ export default function FreeGoFunnel() {
 
                     {form.kids > 0 && (
                       <div className="kids-ages-wrap">
-                        <div className="kids-ages-label">Children's ages <span className="optional-tag">Optional</span></div>
+                        <div className="kids-ages-label">Children&apos;s ages <span className="optional-tag">Optional</span></div>
                         <div className="age-grid">
                           {KID_AGE_GROUPS.map(group => {
                             const count = form.kidAges[group] || 0;

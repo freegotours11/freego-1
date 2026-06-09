@@ -100,7 +100,7 @@ const Gallery4 = ({
                 {description}
               </p>
             </div>
-            <div className="shrink-0 gap-0 flex">
+            <div className="shrink-0 gap-0 flex rounded-lg overflow-hidden">
               <Button
                 size="icon"
                 variant="outline"
@@ -110,8 +110,8 @@ const Gallery4 = ({
                 disabled={!canScrollPrev}
                 className={`h-10 w-10 md:h-11 md:w-11 rounded-none border-r-0 transition-all duration-200 disabled:opacity-30 ${
                   headerTextClassName
-                    ? "bg-white/10 backdrop-blur-sm border-white/20 text-white hover:bg-white/20"
-                    : "gradient-primary text-white border-transparent hover:opacity-90"
+                    ? "bg-white/10 backdrop-blur-sm border-white/20 text-white hover:bg-white/20 hover:text-white"
+                    : "gradient-primary text-white border-transparent hover:opacity-90 hover:text-white"
                 }`}
               >
                 <ArrowLeft className="size-4 md:size-5 rtl:rotate-180" />
@@ -126,7 +126,7 @@ const Gallery4 = ({
                 className={`h-10 w-10 md:h-11 md:w-11 rounded-none transition-all duration-200 disabled:opacity-30 ${
                   headerTextClassName
                     ? "bg-white/10 backdrop-blur-sm border-white/20 text-white hover:bg-white/20"
-                    : "gradient-primary text-white border-transparent hover:opacity-90"
+                    : "gradient-primary text-white border-transparent hover:opacity-90 hover:text-white"
                 }`}
               >
                 <ArrowRight className="size-4 md:size-5 rtl:rotate-180" />
@@ -153,7 +153,7 @@ const Gallery4 = ({
                 className="max-w-[320px] ps-[20px] lg:max-w-[272px] xl:max-w-[260px]"
               >
                 <a href={item.href} className="group">
-                  <div className="group relative h-full min-h-108 lg:min-h-96 max-w-full overflow-hidden md:aspect-5/4 lg:aspect-3/4">
+                  <div className="group relative h-full min-h-108 lg:min-h-96 max-w-full overflow-hidden md:aspect-5/4 lg:aspect-3/4 rounded-lg">
                     <Image
                       width={0}
                       height={0}

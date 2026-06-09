@@ -244,7 +244,7 @@ export default function Hero({
   const cta2Label = heroData
     ? localizedField(heroData, "cta2Label", locale) || t("cta2")
     : t("cta2")
-  const cta2Link = heroData?.cta2Link || "https://wa.me/201066109968"
+  const cta2Link = heroData?.cta2Link || "/plan-your-trip"
   const isCta2External = cta2Link.startsWith("http")
 
   const nextSlide = () =>
@@ -293,7 +293,7 @@ export default function Hero({
             <div className="flex flex-wrap gap-3">
               <Button
                 variant="ghost"
-                className="p-6 rounded-none text-white font-semibold text-sm md:text-lg border border-brand-peach/60 hover:bg-transparent hover:text-white"
+                className="p-6 rounded-md text-white font-semibold text-sm md:text-lg border border-brand-peach/60 hover:bg-transparent hover:text-white"
                 aria-label={cta1Label}
                 asChild
               >
@@ -301,7 +301,7 @@ export default function Hero({
               </Button>
               <Button
                 variant="default"
-                className="p-6 rounded-none font-semibold text-sm md:text-lg hover:bg-primary/90"
+                className="p-6 rounded-md font-semibold text-sm md:text-lg hover:bg-primary/90"
                 aria-label={cta2Label}
                 asChild
               >

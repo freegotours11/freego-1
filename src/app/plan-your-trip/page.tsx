@@ -1,0 +1,65 @@
+import Navbar from "@/components/general/navbar"
+import Footer from "@/components/landing/footer"
+import PlanTripForm, { type PlanTripDestinationOption } from "@/components/general/plan-trip-form"
+import { getDestinations, getSiteSettings } from "@/lib/sanity/fetch"
+import { getLocale, getTranslations } from "next-intl/server"
+import { localizedField } from "@/lib/i18n/localized-field"
+
+export const dynamic = "force-dynamic"
+
+export default async function PlanYourTripPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ destination?: string }>
+}) {
+  const { destination } = await searchParams
+  const locale = await getLocale()
+  const t = await getTranslations("planTrip")
+
+  const [destinations, siteSettings] = await Promise.all([
+    getDestinations().catch(() => []),
+    getSiteSettings().catch(() => null),
+  ])
+
+  const options: PlanTripDestinationOption[] = destinations
+    .filter((d) => d.slug?.current)
+    .map((d) => ({ slug: d.slug!.current, label: localizedField(d, "title", locale) }))
+
+  const preselectedSlug = options.find((o) => o.slug === destination)?.slug
+
+  return (
+    <div className="min-h-screen flex flex-col">
+      <Navbar variant="dark" />
+
+      <div className="flex-1 relative">
+        <div
+          className="absolute inset-0 pointer-events-none"
+          aria-hidden="true"
+          style={{
+            background: "url('/pattern-bg2.png')",
+            backgroundSize: "200px",
+            backgroundRepeat: "repeat",
+            opacity: 0.03,
+            zIndex: 0,
+          }}
+        />
+        <main className="relative z-10 max-w-2xl mx-auto w-full px-4 md:px-8 pt-32 pb-20">
+          <div className="text-center mb-8">
+            <p className="font-tagline text-sm text-brand-red mb-2">{t("eyebrow")}</p>
+            <h1 className="font-display text-3xl md:text-5xl mb-3">{t("heading")}</h1>
+            <p className="text-muted-foreground max-w-xl mx-auto">{t("description")}</p>
+          </div>
+
+          <PlanTripForm
+            variant="page"
+            destinations={options}
+            preselectedSlug={preselectedSlug}
+            whatsappNumber={siteSettings?.whatsappNumber || undefined}
+          />
+        </main>
+      </div>
+
+      <Footer destinations={destinations} locale={locale} />
+    </div>
+  )
+}
