@@ -2,13 +2,24 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { useMemo, useState } from "react"
 import { useTranslations } from "next-intl"
-import { MixerHorizontalIcon, Cross2Icon } from "@radix-ui/react-icons"
+import { MixerHorizontalIcon } from "@radix-ui/react-icons"
 import { cn } from "@/lib/utils"
 import { localizedField } from "@/lib/i18n/localized-field"
 import type { Package } from "@/lib/sanity/fetch"
+import {
+  Sheet,
+  SheetContent,
+  SheetFooter,
+  SheetClose,
+} from "@/components/ui/sheet"
 import { PackageCard } from "./package-card"
 
-type SortKey = "recommended" | "priceLow" | "priceHigh" | "durationShort" | "durationLong"
+type SortKey =
+  | "recommended"
+  | "priceLow"
+  | "priceHigh"
+  | "durationShort"
+  | "durationLong"
 
 const DURATION_BUCKETS = [
   { id: "1", min: 0, max: 1 },
@@ -40,9 +51,17 @@ function toggle<T>(arr: T[], val: T): T[] {
   return arr.includes(val) ? arr.filter((x) => x !== val) : [...arr, val]
 }
 
-function FilterSection({ title, children }: { title: string; children: React.ReactNode }) {
+function FilterSection({
+  title,
+  children,
+  className,
+}: {
+  title: string
+  children: React.ReactNode
+  className?: string
+}) {
   return (
-    <div className="border-b border-border py-4 first:pt-0">
+    <div className={cn("border-b border-border py-4 first:pt-0", className)}>
       <h4 className="font-tagline text-sm mb-3">{title}</h4>
       <div className="space-y-1.5">{children}</div>
     </div>
@@ -67,12 +86,20 @@ function CheckRow({
       <span
         className={cn(
           "w-4 h-4 rounded border flex items-center justify-center shrink-0 transition-colors",
-          checked ? "bg-brand-red border-brand-red" : "border-border group-hover:border-brand-red/50",
+          checked
+            ? "bg-brand-red border-brand-red"
+            : "border-border group-hover:border-brand-red/50",
         )}
       >
         {checked && (
           <svg viewBox="0 0 12 12" className="w-3 h-3 text-white" fill="none">
-            <path d="M2.5 6.5l2.5 2.5 4.5-5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+            <path
+              d="M2.5 6.5l2.5 2.5 4.5-5"
+              stroke="currentColor"
+              strokeWidth="1.6"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
           </svg>
         )}
       </span>
@@ -89,6 +116,7 @@ export default function PackageExplorer({
   locale?: string
 }) {
   const t = useTranslations("explore")
+  const isRtl = locale === "ar"
 
   const [tourTypes, setTourTypes] = useState<string[]>([])
   const [categories, setCategories] = useState<string[]>([])
@@ -100,18 +128,27 @@ export default function PackageExplorer({
 
   // Derive available filter options from the data
   const availableTourTypes = useMemo(
-    () => Array.from(new Set(packages.map((p) => p.tourType).filter(Boolean))) as string[],
+    () =>
+      Array.from(
+        new Set(packages.map((p) => p.tourType).filter(Boolean)),
+      ) as string[],
     [packages],
   )
   const availableGroupSizes = useMemo(
-    () => Array.from(new Set(packages.map((p) => p.groupSize).filter(Boolean))) as string[],
+    () =>
+      Array.from(
+        new Set(packages.map((p) => p.groupSize).filter(Boolean)),
+      ) as string[],
     [packages],
   )
   const availableCategories = useMemo(() => {
     const map = new Map<string, string>()
     for (const p of packages) {
       if (p.category?.slug?.current) {
-        map.set(p.category.slug.current, localizedField(p.category, "title", locale))
+        map.set(
+          p.category.slug.current,
+          localizedField(p.category, "title", locale),
+        )
       }
     }
     return Array.from(map, ([slug, title]) => ({ slug, title }))
@@ -119,9 +156,20 @@ export default function PackageExplorer({
 
   const filtered = useMemo(() => {
     const result = packages.filter((p) => {
-      if (tourTypes.length && !(p.tourType && tourTypes.includes(p.tourType))) return false
-      if (groupSizes.length && !(p.groupSize && groupSizes.includes(p.groupSize))) return false
-      if (categories.length && !(p.category?.slug?.current && categories.includes(p.category.slug.current)))
+      if (tourTypes.length && !(p.tourType && tourTypes.includes(p.tourType)))
+        return false
+      if (
+        groupSizes.length &&
+        !(p.groupSize && groupSizes.includes(p.groupSize))
+      )
+        return false
+      if (
+        categories.length &&
+        !(
+          p.category?.slug?.current &&
+          categories.includes(p.category.slug.current)
+        )
+      )
         return false
       if (durationBucket) {
         const b = DURATION_BUCKETS.find((x) => x.id === durationBucket)
@@ -141,22 +189,40 @@ export default function PackageExplorer({
     const sorted = [...result]
     switch (sort) {
       case "priceLow":
-        sorted.sort((a, b) => num(a.priceFrom, Infinity) - num(b.priceFrom, Infinity))
+        sorted.sort(
+          (a, b) => num(a.priceFrom, Infinity) - num(b.priceFrom, Infinity),
+        )
         break
       case "priceHigh":
-        sorted.sort((a, b) => num(b.priceFrom, -Infinity) - num(a.priceFrom, -Infinity))
+        sorted.sort(
+          (a, b) => num(b.priceFrom, -Infinity) - num(a.priceFrom, -Infinity),
+        )
         break
       case "durationShort":
-        sorted.sort((a, b) => num(a.durationDays, Infinity) - num(b.durationDays, Infinity))
+        sorted.sort(
+          (a, b) =>
+            num(a.durationDays, Infinity) - num(b.durationDays, Infinity),
+        )
         break
       case "durationLong":
-        sorted.sort((a, b) => num(b.durationDays, -Infinity) - num(a.durationDays, -Infinity))
+        sorted.sort(
+          (a, b) =>
+            num(b.durationDays, -Infinity) - num(a.durationDays, -Infinity),
+        )
         break
       default:
         sorted.sort((a, b) => num(a.order, Infinity) - num(b.order, Infinity))
     }
     return sorted
-  }, [packages, tourTypes, groupSizes, categories, durationBucket, priceBucket, sort])
+  }, [
+    packages,
+    tourTypes,
+    groupSizes,
+    categories,
+    durationBucket,
+    priceBucket,
+    sort,
+  ])
 
   const hasActiveFilters =
     tourTypes.length > 0 ||
@@ -207,14 +273,20 @@ export default function PackageExplorer({
               key={tt}
               checked={tourTypes.includes(tt)}
               onChange={() => setTourTypes((s) => toggle(s, tt))}
-              label={TOUR_TYPE_LABEL_KEYS[tt] ? t(TOUR_TYPE_LABEL_KEYS[tt]) : tt}
+              label={
+                TOUR_TYPE_LABEL_KEYS[tt] ? t(TOUR_TYPE_LABEL_KEYS[tt]) : tt
+              }
             />
           ))}
         </FilterSection>
       )}
 
       <FilterSection title={t("duration")}>
-        <CheckRow checked={!durationBucket} onChange={() => setDurationBucket("")} label={t("any")} />
+        <CheckRow
+          checked={!durationBucket}
+          onChange={() => setDurationBucket("")}
+          label={t("any")}
+        />
         {DURATION_BUCKETS.map((b) => (
           <CheckRow
             key={b.id}
@@ -226,7 +298,11 @@ export default function PackageExplorer({
       </FilterSection>
 
       <FilterSection title={t("price")}>
-        <CheckRow checked={!priceBucket} onChange={() => setPriceBucket("")} label={t("any")} />
+        <CheckRow
+          checked={!priceBucket}
+          onChange={() => setPriceBucket("")}
+          label={t("any")}
+        />
         {PRICE_BUCKETS.map((b) => (
           <CheckRow
             key={b.id}
@@ -238,13 +314,15 @@ export default function PackageExplorer({
       </FilterSection>
 
       {availableGroupSizes.length > 0 && (
-        <FilterSection title={t("groupSize")}>
+        <FilterSection title={t("groupSize")} className="border-b-0">
           {availableGroupSizes.map((gs) => (
             <CheckRow
               key={gs}
               checked={groupSizes.includes(gs)}
               onChange={() => setGroupSizes((s) => toggle(s, gs))}
-              label={GROUP_SIZE_LABEL_KEYS[gs] ? t(GROUP_SIZE_LABEL_KEYS[gs]) : gs}
+              label={
+                GROUP_SIZE_LABEL_KEYS[gs] ? t(GROUP_SIZE_LABEL_KEYS[gs]) : gs
+              }
             />
           ))}
         </FilterSection>
@@ -253,9 +331,9 @@ export default function PackageExplorer({
   )
 
   return (
-    <div className="flex flex-col lg:flex-row gap-8">
+    <div className="flex flex-col lg:flex-row gap-4">
       {/* Desktop sidebar */}
-      <aside className="hidden lg:block w-72 shrink-0">
+      <aside className="hidden lg:block w-64 shrink-0">
         <div className="lg:sticky lg:top-24 bg-card border border-border rounded-xl p-5">
           {sidebar}
         </div>
@@ -275,7 +353,9 @@ export default function PackageExplorer({
             >
               <MixerHorizontalIcon className="w-4 h-4" /> {t("filters")}
             </button>
-            <label className="text-sm text-muted-foreground hidden sm:inline">{t("sortBy")}</label>
+            <label className="text-sm text-muted-foreground hidden sm:inline">
+              {t("sortBy")}
+            </label>
             <select
               value={sort}
               onChange={(e) => setSort(e.target.value as SortKey)}
@@ -294,7 +374,10 @@ export default function PackageExplorer({
           <div className="text-center py-16 text-muted-foreground">
             <p>{t("noResults")}</p>
             {hasActiveFilters && (
-              <button onClick={clearAll} className="mt-3 text-brand-red hover:underline text-sm">
+              <button
+                onClick={clearAll}
+                className="mt-3 text-brand-red hover:underline text-sm"
+              >
                 {t("clearAll")}
               </button>
             )}
@@ -308,27 +391,24 @@ export default function PackageExplorer({
         )}
       </div>
 
-      {/* Mobile filter drawer */}
-      {mobileOpen && (
-        <div className="fixed inset-0 z-[9998] lg:hidden">
-          <div className="absolute inset-0 bg-black/40" onClick={() => setMobileOpen(false)} />
-          <div className="absolute inset-y-0 start-0 w-[85%] max-w-sm bg-background p-5 overflow-y-auto shadow-xl">
-            <div className="flex items-center justify-between mb-4">
-              <span className="font-display text-lg">{t("filters")}</span>
-              <button onClick={() => setMobileOpen(false)} aria-label="Close">
-                <Cross2Icon className="w-5 h-5" />
+      <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
+        <SheetContent
+          side={isRtl ? "right" : "left"}
+          className="w-[85%] max-w-sm p-5 overflow-y-auto flex flex-col gap-4 z-5001"
+        >
+          {sidebar}
+          <SheetFooter className="p-0">
+            <SheetClose asChild>
+              <button
+                type="button"
+                className="w-full rounded-md bg-brand-orange text-white font-semibold py-2.5"
+              >
+                {t("showResults", { count: filtered.length })}
               </button>
-            </div>
-            {sidebar}
-            <button
-              onClick={() => setMobileOpen(false)}
-              className="mt-6 w-full rounded-md bg-brand-orange text-white font-semibold py-2.5"
-            >
-              {t("showResults", { count: filtered.length })}
-            </button>
-          </div>
-        </div>
-      )}
+            </SheetClose>
+          </SheetFooter>
+        </SheetContent>
+      </Sheet>
     </div>
   )
 }

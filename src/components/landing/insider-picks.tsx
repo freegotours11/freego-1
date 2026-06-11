@@ -120,12 +120,12 @@ export default function InsiderPicks({
   return (
     <section
       id="insider-picks"
-      className="relative py-12 md:py-20 px-4 md:px-8 overflow-visible"
+      className="relative py-12 md:py-20 overflow-visible"
     >
       <ScatteredCirclePatterns count={3} side="both" opacity={0.5} />
       <div className="relative z-20 max-w-7xl mx-auto">
         {/* Section Header */}
-        <div className="flex flex-col gap-4 mb-16">
+        <div className="flex flex-col gap-4 mb-8 md:mb-16 px-4 md:px-8">
           <span className="font-tagline text-sm text-muted-foreground">
             {t("label")}
           </span>
@@ -145,7 +145,7 @@ export default function InsiderPicks({
           >
             <CarouselContent className="ms-0">
               {items.map((item, i) => (
-                <CarouselItem key={i} className="ps-4">
+                <CarouselItem key={i} className="pe-4">
                   <WobbleCard
                     containerClassName="h-72 rounded-lg"
                     className="h-full"
@@ -180,7 +180,7 @@ export default function InsiderPicks({
         </div>
 
         {/* Desktop Bento Grid */}
-        <div className="hidden md:grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div className="hidden md:grid grid-cols-1 md:grid-cols-3 gap-4 md:px-8">
           {desktopItems.map((item, i) => (
             <div key={i} className={i === 3 || i === 6 ? "md:col-span-2" : ""}>
               <WobbleCard containerClassName="rounded-lg" className="h-full">

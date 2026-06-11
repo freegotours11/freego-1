@@ -13,15 +13,22 @@ interface FooterProps {
   locale?: string
 }
 
-export default function Footer({ destinations = [], siteSettings, locale = "en" }: FooterProps) {
+export default function Footer({
+  destinations = [],
+  siteSettings,
+  locale = "en",
+}: FooterProps) {
   const t = useTranslations("footer")
   const tCommon = useTranslations("common")
 
   const email = siteSettings?.email || "info@freegotours.com"
   const phone = siteSettings?.phone || "+201066109968"
   const whatsappNumber = siteSettings?.whatsappNumber || "201066109968"
-  const facebookUrl = siteSettings?.facebookUrl || "https://www.facebook.com/profile.php?id=61572213110121"
-  const instagramUrl = siteSettings?.instagramUrl || "https://www.instagram.com/free_go_tours/"
+  const facebookUrl =
+    siteSettings?.facebookUrl ||
+    "https://www.facebook.com/profile.php?id=61572213110121"
+  const instagramUrl =
+    siteSettings?.instagramUrl || "https://www.instagram.com/free_go_tours/"
 
   return (
     <footer className="bg-black text-white pt-16">
@@ -57,7 +64,7 @@ export default function Footer({ destinations = [], siteSettings, locale = "en" 
                 {t("destinations")}
               </h4>
               <div className="text-sm text-white/70 flex flex-col gap-y-1">
-                {destinations.map((dest) => (
+                {destinations.slice(0, 5).map((dest) => (
                   <div key={dest._id}>
                     {dest.slug?.current ? (
                       <Link

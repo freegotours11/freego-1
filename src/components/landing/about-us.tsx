@@ -83,7 +83,7 @@ export function AboutUs({ data, locale = "en" }: AboutUsProps) {
       {/* Two-Column Layout */}
       <div className="relative z-20 max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-4 md:gap-0">
         {/* Left Column - Text Content */}
-        <div className="flex flex-col justify-between px-4">
+        <div className="flex flex-col justify-between md:px-4">
           <div>
             <h2 className="font-display text-3xl md:text-4xl lg:text-5xl mb-8 md:mb-12 leading-tight text-card-foreground">
               {t("heading")}

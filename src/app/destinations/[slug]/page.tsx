@@ -10,7 +10,9 @@ import {
 } from "@/lib/sanity/fetch"
 import { urlFor } from "@/lib/sanity/image"
 import PackageExplorer from "@/components/packages/package-explorer"
-import PlanTripForm, { type PlanTripDestinationOption } from "@/components/general/plan-trip-form"
+import PlanTripForm, {
+  type PlanTripDestinationOption,
+} from "@/components/general/plan-trip-form"
 import { getSiteSettings } from "@/lib/sanity/fetch"
 import { getLocale, getTranslations } from "next-intl/server"
 import { localizedField } from "@/lib/i18n/localized-field"
@@ -26,12 +28,14 @@ export default async function DestinationPage({
   const locale = await getLocale()
   const t = await getTranslations("common")
 
-  const [destination, packages, destinations, siteSettings] = await Promise.all([
-    getDestinationBySlug(slug),
-    getPackagesByDestination(slug),
-    getDestinations().catch(() => []),
-    getSiteSettings().catch(() => null),
-  ])
+  const [destination, packages, destinations, siteSettings] = await Promise.all(
+    [
+      getDestinationBySlug(slug),
+      getPackagesByDestination(slug),
+      getDestinations().catch(() => []),
+      getSiteSettings().catch(() => null),
+    ],
+  )
 
   if (!destination) {
     notFound()
@@ -43,7 +47,10 @@ export default async function DestinationPage({
 
   const destinationOptions: PlanTripDestinationOption[] = destinations
     .filter((d) => d.slug?.current)
-    .map((d) => ({ slug: d.slug!.current, label: localizedField(d, "title", locale) }))
+    .map((d) => ({
+      slug: d.slug!.current,
+      label: localizedField(d, "title", locale),
+    }))
 
   return (
     <div className="min-h-screen flex flex-col">
@@ -65,9 +72,7 @@ export default async function DestinationPage({
         <div className="absolute inset-0 bg-linear-to-b from-black/50 to-transparent" />
         <div className="absolute inset-0 bg-linear-to-t from-black/30 to-transparent" />
         <div className="absolute inset-0 flex flex-col items-center justify-center text-white text-center px-4">
-          <h1 className="font-display text-4xl md:text-6xl mb-4">
-            {title}
-          </h1>
+          <h1 className="font-display text-4xl md:text-6xl mb-4">{title}</h1>
           {description && (
             <p className="max-w-2xl text-white/90 text-base md:text-lg leading-relaxed">
               {description}
@@ -89,42 +94,42 @@ export default async function DestinationPage({
             zIndex: 0,
           }}
         />
-      <main className="relative z-10 max-w-7xl mx-auto w-full px-4 md:px-8 py-12 md:py-16">
-        {/* Intro + Plan CTA */}
-        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-8">
-          <h2 className="text-2xl md:text-3xl font-medium">
-            {t("packagesIn", { name: title })}
-          </h2>
-          <Link
-            href={`/plan-your-trip?destination=${slug}`}
-            className="inline-flex items-center justify-center rounded-md bg-brand-orange text-white text-sm font-semibold px-5 py-2.5 hover:bg-brand-orange/90 transition-colors shrink-0"
-          >
-            {t("helpMePlan")}
-          </Link>
-        </div>
-
-        <div className="flex flex-col xl:flex-row gap-8">
-          <div className="flex-1 min-w-0">
-            {packages.length === 0 ? (
-              <p className="text-muted-foreground">{t("noPackages")}</p>
-            ) : (
-              <PackageExplorer packages={packages} locale={locale} />
-            )}
+        <main className="relative z-10 max-w-7xl mx-auto w-full px-4 md:px-8 py-12 md:py-16">
+          {/* Intro + Plan CTA */}
+          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-8">
+            <h2 className="text-2xl md:text-3xl font-medium">
+              {t("packagesIn", { name: title })}
+            </h2>
+            <Link
+              href={`/plan-your-trip?destination=${slug}`}
+              className="inline-flex items-center justify-center rounded-md bg-brand-orange text-white text-sm font-semibold px-5 py-2.5 hover:bg-brand-orange/90 transition-colors shrink-0"
+            >
+              {t("helpMePlan")}
+            </Link>
           </div>
 
-          {/* Plan Your Trip form */}
-          <aside className="xl:w-[340px] shrink-0">
-            <div className="xl:sticky xl:top-24">
-              <PlanTripForm
-                variant="compact"
-                destinations={destinationOptions}
-                preselectedSlug={slug}
-                whatsappNumber={siteSettings?.whatsappNumber || undefined}
-              />
+          <div className="flex flex-col xl:flex-row gap-4">
+            <div className="flex-1 min-w-0">
+              {packages.length === 0 ? (
+                <p className="text-muted-foreground">{t("noPackages")}</p>
+              ) : (
+                <PackageExplorer packages={packages} locale={locale} />
+              )}
             </div>
-          </aside>
-        </div>
-      </main>
+
+            {/* Plan Your Trip form */}
+            <aside className="xl:w-[340px] shrink-0">
+              <div className="xl:sticky xl:top-24">
+                <PlanTripForm
+                  variant="compact"
+                  destinations={destinationOptions}
+                  preselectedSlug={slug}
+                  whatsappNumber={siteSettings?.whatsappNumber || undefined}
+                />
+              </div>
+            </aside>
+          </div>
+        </main>
       </div>
 
       <Footer destinations={destinations} locale={locale} />

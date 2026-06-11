@@ -1,0 +1,522 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - generic [ref=e4]:
+      - link "Freego" [ref=e5] [cursor=pointer]:
+        - /url: /
+        - img "Freego" [ref=e6]
+      - button "Open menu" [ref=e7]:
+        - img [ref=e8]
+    - generic [ref=e9]:
+      - img "Day Tours & Excursions" [ref=e10]
+      - generic [ref=e13]:
+        - heading "Day Tours & Excursions" [level=1] [ref=e14]
+        - paragraph [ref=e15]: Cultural and nature-based experiences.
+    - main [ref=e17]:
+      - generic [ref=e18]:
+        - link "Home" [ref=e19] [cursor=pointer]:
+          - /url: /
+        - generic [ref=e20]: /
+        - generic [ref=e21]: Day Tours & Excursions
+      - generic [ref=e22]:
+        - heading "Day Tours & Excursions Packages" [level=2] [ref=e23]
+        - link "Help Me Plan My Trip" [ref=e24] [cursor=pointer]:
+          - /url: /plan-your-trip
+      - generic [ref=e26]:
+        - generic [ref=e27]:
+          - paragraph [ref=e28]: 17 tours
+          - generic [ref=e29]:
+            - button "Filters" [ref=e30]:
+              - img [ref=e31]
+              - text: Filters
+            - combobox [ref=e33]:
+              - option "Recommended" [selected]
+              - 'option "Price: Low to High"'
+              - 'option "Price: High to Low"'
+              - 'option "Duration: Short to Long"'
+              - 'option "Duration: Long to Short"'
+        - generic [ref=e34]:
+          - generic [ref=e35]:
+            - link "Philae Temple Day Tours & Excursions" [ref=e36] [cursor=pointer]:
+              - /url: /packages/philae-temple
+              - img "Philae Temple" [ref=e37]
+              - generic [ref=e38]: Day Tours & Excursions
+            - generic [ref=e39]:
+              - generic [ref=e40]:
+                - img [ref=e41]
+                - text: Best Seller
+              - heading "Philae Temple" [level=3] [ref=e44]:
+                - link "Philae Temple" [ref=e45] [cursor=pointer]:
+                  - /url: /packages/philae-temple
+              - generic [ref=e46]:
+                - generic [ref=e47]:
+                  - img [ref=e48]
+                  - text: Half Day
+                - generic [ref=e50]:
+                  - img [ref=e51]
+                  - text: Aswan
+              - paragraph [ref=e53]: Step into history at the enchanting Temple of Isis on Philae Island, where ancient Egyptian mythology meets the serene beauty of the Nile.
+              - generic [ref=e54]:
+                - generic [ref=e55]:
+                  - generic [ref=e56]: From
+                  - generic [ref=e57]: From $50
+                - link "View Details" [ref=e58] [cursor=pointer]:
+                  - /url: /packages/philae-temple
+          - generic [ref=e59]:
+            - link "1 Day Tour to Luxor from Hurghada Day Tours & Excursions" [ref=e60] [cursor=pointer]:
+              - /url: /packages/1-day-tour-to-luxor-from-hurghada
+              - img "1 Day Tour to Luxor from Hurghada" [ref=e61]
+              - generic [ref=e62]: Day Tours & Excursions
+            - generic [ref=e63]:
+              - generic [ref=e64]:
+                - img [ref=e65]
+                - text: Best Seller
+              - heading "1 Day Tour to Luxor from Hurghada" [level=3] [ref=e68]:
+                - link "1 Day Tour to Luxor from Hurghada" [ref=e69] [cursor=pointer]:
+                  - /url: /packages/1-day-tour-to-luxor-from-hurghada
+              - generic [ref=e70]:
+                - generic [ref=e71]:
+                  - img [ref=e72]
+                  - text: Full Day
+                - generic [ref=e74]:
+                  - img [ref=e75]
+                  - text: Hurghada
+              - paragraph [ref=e77]: A full-day cultural journey from the Red Sea to the heart of ancient Thebes, exploring Luxor’s most iconic temples and royal tombs.
+              - generic [ref=e78]:
+                - generic [ref=e79]:
+                  - generic [ref=e80]: From
+                  - generic [ref=e81]: From $160
+                - link "View Details" [ref=e82] [cursor=pointer]:
+                  - /url: /packages/1-day-tour-to-luxor-from-hurghada
+          - generic [ref=e83]:
+            - link "Felucca Sail around Elephantine Island & New Cataract Day Tours & Excursions" [ref=e84] [cursor=pointer]:
+              - /url: /packages/felucca-sail-around-elephantine-island-and-new-cataract
+              - img "Felucca Sail around Elephantine Island & New Cataract" [ref=e85]
+              - generic [ref=e86]: Day Tours & Excursions
+            - generic [ref=e87]:
+              - generic [ref=e88]:
+                - img [ref=e89]
+                - text: Best Seller
+              - heading "Felucca Sail around Elephantine Island & New Cataract" [level=3] [ref=e92]:
+                - link "Felucca Sail around Elephantine Island & New Cataract" [ref=e93] [cursor=pointer]:
+                  - /url: /packages/felucca-sail-around-elephantine-island-and-new-cataract
+              - generic [ref=e94]:
+                - generic [ref=e95]:
+                  - img [ref=e96]
+                  - text: 1 Hour
+                - generic [ref=e98]:
+                  - img [ref=e99]
+                  - text: Aswan
+              - paragraph [ref=e101]: A relaxing felucca sail with stunning Nile views and sunset scenery.
+              - generic [ref=e102]:
+                - generic [ref=e103]:
+                  - generic [ref=e104]: From
+                  - generic [ref=e105]: From $25
+                - link "View Details" [ref=e106] [cursor=pointer]:
+                  - /url: /packages/felucca-sail-around-elephantine-island-and-new-cataract
+          - generic [ref=e107]:
+            - link "Kalabsha Temple Tour Day Tours & Excursions" [ref=e108] [cursor=pointer]:
+              - /url: /packages/kalabsha-temple-tour
+              - img "Kalabsha Temple Tour" [ref=e109]
+              - generic [ref=e110]: Day Tours & Excursions
+            - generic [ref=e111]:
+              - heading "Kalabsha Temple Tour" [level=3] [ref=e113]:
+                - link "Kalabsha Temple Tour" [ref=e114] [cursor=pointer]:
+                  - /url: /packages/kalabsha-temple-tour
+              - generic [ref=e115]:
+                - generic [ref=e116]:
+                  - img [ref=e117]
+                  - text: Half Day
+                - generic [ref=e119]:
+                  - img [ref=e120]
+                  - text: Aswan
+              - paragraph [ref=e122]: Explore the impressive Kalabsha Temple located on Lake Nasser with a peaceful boat ride experience.
+              - generic [ref=e123]:
+                - generic [ref=e124]:
+                  - generic [ref=e125]: From
+                  - generic [ref=e126]: From $55
+                - link "View Details" [ref=e127] [cursor=pointer]:
+                  - /url: /packages/kalabsha-temple-tour
+          - generic [ref=e128]:
+            - link "Hot Air Balloon Experience Day Tours & Excursions" [ref=e129] [cursor=pointer]:
+              - /url: /packages/hot-air-balloon-experience
+              - img "Hot Air Balloon Experience" [ref=e130]
+              - generic [ref=e131]: Day Tours & Excursions
+            - generic [ref=e132]:
+              - generic [ref=e133]:
+                - img [ref=e134]
+                - text: Best Seller
+              - heading "Hot Air Balloon Experience" [level=3] [ref=e137]:
+                - link "Hot Air Balloon Experience" [ref=e138] [cursor=pointer]:
+                  - /url: /packages/hot-air-balloon-experience
+              - generic [ref=e139]:
+                - generic [ref=e140]:
+                  - img [ref=e141]
+                  - text: Early Morning Experience
+                - generic [ref=e143]:
+                  - img [ref=e144]
+                  - text: Luxor
+              - paragraph [ref=e146]: An unforgettable sunrise experience floating above Luxor’s temples, Nile, and farmlands.
+              - generic [ref=e147]:
+                - generic [ref=e148]:
+                  - generic [ref=e149]: From
+                  - generic [ref=e150]: From $75
+                - link "View Details" [ref=e151] [cursor=pointer]:
+                  - /url: /packages/hot-air-balloon-experience
+          - generic [ref=e152]:
+            - link "East Bank Highlights Day Tour Day Tours & Excursions" [ref=e153] [cursor=pointer]:
+              - /url: /packages/east-bank-highlights-day-tour
+              - img "East Bank Highlights Day Tour" [ref=e154]
+              - generic [ref=e155]: Day Tours & Excursions
+            - generic [ref=e156]:
+              - generic [ref=e157]:
+                - img [ref=e158]
+                - text: Best Seller
+              - heading "East Bank Highlights Day Tour" [level=3] [ref=e161]:
+                - link "East Bank Highlights Day Tour" [ref=e162] [cursor=pointer]:
+                  - /url: /packages/east-bank-highlights-day-tour
+              - generic [ref=e163]:
+                - generic [ref=e164]:
+                  - img [ref=e165]
+                  - text: Half Day
+                - generic [ref=e167]:
+                  - img [ref=e168]
+                  - text: Luxor
+              - paragraph [ref=e170]: Discover Luxor’s East Bank, home to Karnak and Luxor Temples, on a half-day journey through ancient Thebes.
+              - generic [ref=e171]:
+                - generic [ref=e172]:
+                  - generic [ref=e173]: From
+                  - generic [ref=e174]: From $40
+                - link "View Details" [ref=e175] [cursor=pointer]:
+                  - /url: /packages/east-bank-highlights-day-tour
+          - generic [ref=e176]:
+            - link "East & West Bank Highlights Day Tour Day Tours & Excursions" [ref=e177] [cursor=pointer]:
+              - /url: /packages/east-and-west-bank-highlights-day-tour
+              - img "East & West Bank Highlights Day Tour" [ref=e178]
+              - generic [ref=e179]: Day Tours & Excursions
+            - generic [ref=e180]:
+              - generic [ref=e181]:
+                - img [ref=e182]
+                - text: Best Seller
+              - heading "East & West Bank Highlights Day Tour" [level=3] [ref=e185]:
+                - link "East & West Bank Highlights Day Tour" [ref=e186] [cursor=pointer]:
+                  - /url: /packages/east-and-west-bank-highlights-day-tour
+              - generic [ref=e187]:
+                - generic [ref=e188]:
+                  - img [ref=e189]
+                  - text: Full Day
+                - generic [ref=e191]:
+                  - img [ref=e192]
+                  - text: Luxor
+              - paragraph [ref=e194]: A complete day tour covering Luxor’s most important East and West Bank sites.
+              - generic [ref=e195]:
+                - generic [ref=e196]:
+                  - generic [ref=e197]: From
+                  - generic [ref=e198]: From $80
+                - link "View Details" [ref=e199] [cursor=pointer]:
+                  - /url: /packages/east-and-west-bank-highlights-day-tour
+          - generic [ref=e200]:
+            - link "Banana Island Tour with Felucca Experience Day Tours & Excursions" [ref=e201] [cursor=pointer]:
+              - /url: /packages/banana-island-tour-with-felucca-experience
+              - img "Banana Island Tour with Felucca Experience" [ref=e202]
+              - generic [ref=e203]: Day Tours & Excursions
+            - generic [ref=e204]:
+              - generic [ref=e205]:
+                - img [ref=e206]
+                - text: Best Seller
+              - heading "Banana Island Tour with Felucca Experience" [level=3] [ref=e209]:
+                - link "Banana Island Tour with Felucca Experience" [ref=e210] [cursor=pointer]:
+                  - /url: /packages/banana-island-tour-with-felucca-experience
+              - generic [ref=e211]:
+                - generic [ref=e212]:
+                  - img [ref=e213]
+                  - text: 3 Hours
+                - generic [ref=e215]:
+                  - img [ref=e216]
+                  - text: Luxor
+              - paragraph [ref=e218]: A relaxing Nile experience combining a traditional felucca sail with a visit to the lush Banana Island.
+              - generic [ref=e219]:
+                - generic [ref=e220]:
+                  - generic [ref=e221]: From
+                  - generic [ref=e222]: From $ 30
+                - link "View Details" [ref=e223] [cursor=pointer]:
+                  - /url: /packages/banana-island-tour-with-felucca-experience
+          - generic [ref=e224]:
+            - link "Authentic Village Day in the Luxor Countryside Day Tours & Excursions" [ref=e225] [cursor=pointer]:
+              - /url: /packages/authentic-village-day-in-the-luxor-countryside
+              - img "Authentic Village Day in the Luxor Countryside" [ref=e226]
+              - generic [ref=e227]: Day Tours & Excursions
+            - generic [ref=e228]:
+              - generic [ref=e229]:
+                - img [ref=e230]
+                - text: Best Seller
+              - heading "Authentic Village Day in the Luxor Countryside" [level=3] [ref=e233]:
+                - link "Authentic Village Day in the Luxor Countryside" [ref=e234] [cursor=pointer]:
+                  - /url: /packages/authentic-village-day-in-the-luxor-countryside
+              - generic [ref=e235]:
+                - generic [ref=e236]:
+                  - img [ref=e237]
+                  - text: Half Day
+                - generic [ref=e239]:
+                  - img [ref=e240]
+                  - text: Luxor Countryside
+              - paragraph [ref=e242]: A cultural immersion into real Egyptian rural life away from tourist areas.
+              - generic [ref=e243]:
+                - generic [ref=e244]:
+                  - generic [ref=e245]: From
+                  - generic [ref=e246]: From $40
+                - link "View Details" [ref=e247] [cursor=pointer]:
+                  - /url: /packages/authentic-village-day-in-the-luxor-countryside
+          - generic [ref=e248]:
+            - link "Abu Simbel Tour Day Tours & Excursions" [ref=e249] [cursor=pointer]:
+              - /url: /packages/abu-simbel-tour
+              - img "Abu Simbel Tour" [ref=e250]
+              - generic [ref=e251]: Day Tours & Excursions
+            - generic [ref=e252]:
+              - generic [ref=e253]:
+                - img [ref=e254]
+                - text: Best Seller
+              - heading "Abu Simbel Tour" [level=3] [ref=e257]:
+                - link "Abu Simbel Tour" [ref=e258] [cursor=pointer]:
+                  - /url: /packages/abu-simbel-tour
+              - generic [ref=e259]:
+                - generic [ref=e260]:
+                  - img [ref=e261]
+                  - text: Full Day
+                - generic [ref=e263]:
+                  - img [ref=e264]
+                  - text: Aswan
+              - paragraph [ref=e266]: A full day journey to explore the magnificent temples of Abu Simbel, one of Egypt’s most impressive ancient sites.
+              - generic [ref=e267]:
+                - generic [ref=e268]:
+                  - generic [ref=e269]: From
+                  - generic [ref=e270]: From $85
+                - link "View Details" [ref=e271] [cursor=pointer]:
+                  - /url: /packages/abu-simbel-tour
+          - generic [ref=e272]:
+            - link "Felucca Ride Day Tours & Excursions" [ref=e273] [cursor=pointer]:
+              - /url: /packages/felucca-ride
+              - img "Felucca Ride" [ref=e274]
+              - generic [ref=e275]: Day Tours & Excursions
+            - generic [ref=e276]:
+              - generic [ref=e277]:
+                - img [ref=e278]
+                - text: Best Seller
+              - heading "Felucca Ride" [level=3] [ref=e281]:
+                - link "Felucca Ride" [ref=e282] [cursor=pointer]:
+                  - /url: /packages/felucca-ride
+              - generic [ref=e283]:
+                - generic [ref=e284]:
+                  - img [ref=e285]
+                  - text: One Hour
+                - generic [ref=e287]:
+                  - img [ref=e288]
+                  - text: Luxor
+              - paragraph [ref=e290]: Indulge in a magical sunset felucca cruise on the Nile in Luxor, where gentle waves and breathtaking views create a peaceful, unforgettable experience.
+              - generic [ref=e291]:
+                - generic [ref=e292]:
+                  - generic [ref=e293]: From
+                  - generic [ref=e294]: From $25
+                - link "View Details" [ref=e295] [cursor=pointer]:
+                  - /url: /packages/felucca-ride
+          - generic [ref=e296]:
+            - link "West Bank Highlights Day Tour Day Tours & Excursions" [ref=e297] [cursor=pointer]:
+              - /url: /packages/west-bank-highlights-day-tour
+              - img "West Bank Highlights Day Tour" [ref=e298]
+              - generic [ref=e299]: Day Tours & Excursions
+            - generic [ref=e300]:
+              - generic [ref=e301]:
+                - img [ref=e302]
+                - text: Best Seller
+              - heading "West Bank Highlights Day Tour" [level=3] [ref=e305]:
+                - link "West Bank Highlights Day Tour" [ref=e306] [cursor=pointer]:
+                  - /url: /packages/west-bank-highlights-day-tour
+              - generic [ref=e307]:
+                - generic [ref=e308]:
+                  - img [ref=e309]
+                  - text: Half Day
+                - generic [ref=e311]:
+                  - img [ref=e312]
+                  - text: Luxor
+              - paragraph [ref=e314]: Explore Luxor’s West Bank, a journey through ancient Egypt’s royal tombs and timeless funerary traditions.
+              - generic [ref=e315]:
+                - generic [ref=e316]:
+                  - generic [ref=e317]: From
+                  - generic [ref=e318]: From $50
+                - link "View Details" [ref=e319] [cursor=pointer]:
+                  - /url: /packages/west-bank-highlights-day-tour
+          - generic [ref=e320]:
+            - link "Abu Simbel Shared Tour Day Tours & Excursions" [ref=e321] [cursor=pointer]:
+              - /url: /packages/abu-simbel-shared-tour
+              - img "Abu Simbel Shared Tour" [ref=e322]
+              - generic [ref=e323]: Day Tours & Excursions
+            - generic [ref=e324]:
+              - generic [ref=e325]:
+                - img [ref=e326]
+                - text: Best Seller
+              - heading "Abu Simbel Shared Tour" [level=3] [ref=e329]:
+                - link "Abu Simbel Shared Tour" [ref=e330] [cursor=pointer]:
+                  - /url: /packages/abu-simbel-shared-tour
+              - generic [ref=e331]:
+                - generic [ref=e332]:
+                  - img [ref=e333]
+                  - text: Half Day / Early Morning
+                - generic [ref=e335]:
+                  - img [ref=e336]
+                  - text: Aswan
+              - paragraph [ref=e338]: Join a shared early morning trip from Aswan to the magnificent Abu Simbel Temples, one of the most impressive monuments of ancient Egypt. Travel comfortably by air-conditioned vehicle with other travelers and enjoy the scenic desert journey to Lake Nasser.
+              - generic [ref=e339]:
+                - generic [ref=e340]:
+                  - generic [ref=e341]: From
+                  - generic [ref=e342]: From $40
+                - link "View Details" [ref=e343] [cursor=pointer]:
+                  - /url: /packages/abu-simbel-shared-tour
+          - generic [ref=e344]:
+            - link "Philae Temple, Tingar Island & Dinner Day Tours & Excursions" [ref=e345] [cursor=pointer]:
+              - /url: /packages/philae-temple-tingar-island-and-dinner
+              - img "Philae Temple, Tingar Island & Dinner" [ref=e346]
+              - generic [ref=e347]: Day Tours & Excursions
+            - generic [ref=e348]:
+              - generic [ref=e349]:
+                - img [ref=e350]
+                - text: Best Seller
+              - heading "Philae Temple, Tingar Island & Dinner" [level=3] [ref=e353]:
+                - link "Philae Temple, Tingar Island & Dinner" [ref=e354] [cursor=pointer]:
+                  - /url: /packages/philae-temple-tingar-island-and-dinner
+              - generic [ref=e355]:
+                - generic [ref=e356]:
+                  - img [ref=e357]
+                  - text: Full Day
+                - generic [ref=e359]:
+                  - img [ref=e360]
+                  - text: Aswan
+              - paragraph [ref=e362]: Enjoy an experience in Aswan visiting Philae Temple, then sail to Tingar Island to relax and enjoy a delicious dinner in a peaceful setting.
+              - generic [ref=e363]:
+                - generic [ref=e364]:
+                  - generic [ref=e365]: From
+                  - generic [ref=e366]: From $75
+                - link "View Details" [ref=e367] [cursor=pointer]:
+                  - /url: /packages/philae-temple-tingar-island-and-dinner
+          - generic [ref=e368]:
+            - link "Land Tour from Luxor to Aswan via Edfu & Kom Ombo Day Tours & Excursions" [ref=e369] [cursor=pointer]:
+              - /url: /packages/land-tour-from-luxor-to-aswan-via-edfu-and-kom-ombo
+              - img "Land Tour from Luxor to Aswan via Edfu & Kom Ombo" [ref=e370]
+              - generic [ref=e371]: Day Tours & Excursions
+            - generic [ref=e372]:
+              - generic [ref=e373]:
+                - img [ref=e374]
+                - text: Best Seller
+              - heading "Land Tour from Luxor to Aswan via Edfu & Kom Ombo" [level=3] [ref=e377]:
+                - link "Land Tour from Luxor to Aswan via Edfu & Kom Ombo" [ref=e378] [cursor=pointer]:
+                  - /url: /packages/land-tour-from-luxor-to-aswan-via-edfu-and-kom-ombo
+              - generic [ref=e379]:
+                - generic [ref=e380]:
+                  - img [ref=e381]
+                  - text: Full Day
+                - generic [ref=e383]:
+                  - img [ref=e384]
+                  - text: Luxor
+              - paragraph [ref=e386]: Start a full-day journey from Luxor to Aswan, visiting the Edfu Temple and Kom Ombo Temple along the way. Travel comfortably by private car and enjoy scenic Nile and desert views on a cultural and historic trip between two iconic cities.
+              - generic [ref=e387]:
+                - generic [ref=e388]:
+                  - generic [ref=e389]: From
+                  - generic [ref=e390]: From $85
+                - link "View Details" [ref=e391] [cursor=pointer]:
+                  - /url: /packages/land-tour-from-luxor-to-aswan-via-edfu-and-kom-ombo
+          - generic [ref=e392]:
+            - link "Felucca Ride with Lunch on Board Day Tours & Excursions" [ref=e393] [cursor=pointer]:
+              - /url: /packages/felucca-ride-with-lunch-on-board
+              - img "Felucca Ride with Lunch on Board" [ref=e394]
+              - generic [ref=e395]: Day Tours & Excursions
+            - generic [ref=e396]:
+              - generic [ref=e397]:
+                - img [ref=e398]
+                - text: Best Seller
+              - heading "Felucca Ride with Lunch on Board" [level=3] [ref=e401]:
+                - link "Felucca Ride with Lunch on Board" [ref=e402] [cursor=pointer]:
+                  - /url: /packages/felucca-ride-with-lunch-on-board
+              - generic [ref=e403]:
+                - generic [ref=e404]:
+                  - img [ref=e405]
+                  - text: 2 Hours
+                - generic [ref=e407]:
+                  - img [ref=e408]
+                  - text: Luxor
+              - paragraph [ref=e410]: A peaceful felucca sail along the Nile combined with a delicious lunch served onboard.
+              - generic [ref=e411]:
+                - generic [ref=e412]:
+                  - generic [ref=e413]: From
+                  - generic [ref=e414]: From $35
+                - link "View Details" [ref=e415] [cursor=pointer]:
+                  - /url: /packages/felucca-ride-with-lunch-on-board
+          - generic [ref=e416]:
+            - link "Dendera & Abydos Day Tour Day Tours & Excursions" [ref=e417] [cursor=pointer]:
+              - /url: /packages/dendera-and-abydos-day-tour
+              - img "Dendera & Abydos Day Tour" [ref=e418]
+              - generic [ref=e419]: Day Tours & Excursions
+            - generic [ref=e420]:
+              - generic [ref=e421]:
+                - img [ref=e422]
+                - text: Best Seller
+              - heading "Dendera & Abydos Day Tour" [level=3] [ref=e425]:
+                - link "Dendera & Abydos Day Tour" [ref=e426] [cursor=pointer]:
+                  - /url: /packages/dendera-and-abydos-day-tour
+              - generic [ref=e427]:
+                - generic [ref=e428]:
+                  - img [ref=e429]
+                  - text: Full Day
+                - generic [ref=e431]:
+                  - img [ref=e432]
+                  - text: From Luxor
+              - paragraph [ref=e434]: Discover Upper Egypt on a day tour to Dendera Temple and Abydos, where vibrant colors and beautifully preserved carvings bring ancient history and spirituality to life.
+              - generic [ref=e435]:
+                - generic [ref=e436]:
+                  - generic [ref=e437]: From
+                  - generic [ref=e438]: From $95
+                - link "View Details" [ref=e439] [cursor=pointer]:
+                  - /url: /packages/dendera-and-abydos-day-tour
+    - contentinfo [ref=e440]:
+      - generic [ref=e441]:
+        - generic [ref=e442]:
+          - generic [ref=e444]:
+            - img "Free Go Travel & Tourism" [ref=e445]
+            - generic [ref=e446]:
+              - heading "Find your next adventure" [level=3] [ref=e447]
+              - paragraph [ref=e448]: FreeGo Tours creates curated travel experiences across Egypt, operating in Cairo, Alexandria, Luxor, Aswan, the Red Sea, and Marsa Alam — with a focus on authenticity, flexibility, and professional service.
+          - generic [ref=e449]:
+            - generic [ref=e450]:
+              - heading "Destinations" [level=4] [ref=e451]
+              - generic [ref=e452]:
+                - link "Aswan" [ref=e454] [cursor=pointer]:
+                  - /url: /destinations/luxor-and-aswan-upper-egypt
+                - link "Luxor" [ref=e456] [cursor=pointer]:
+                  - /url: /destinations/Luxor
+                - link "Cairo & Alexandria" [ref=e458] [cursor=pointer]:
+                  - /url: /destinations/cairo-and-alexandria
+                - link "Nile Journeys" [ref=e460] [cursor=pointer]:
+                  - /url: /destinations/nile-journeys
+            - generic [ref=e461]:
+              - heading "Contact" [level=4] [ref=e462]
+              - list [ref=e463]:
+                - listitem [ref=e464]:
+                  - link "Plan Your Trip" [ref=e465] [cursor=pointer]:
+                    - /url: "#booking"
+                - listitem [ref=e466]:
+                  - link "Email" [ref=e467] [cursor=pointer]:
+                    - /url: mailto:info@freegotours.com
+                  - text: "|"
+                  - link "Phone" [ref=e468] [cursor=pointer]:
+                    - /url: tel:+201066109968
+                  - text: "|"
+                  - link "WhatsApp" [ref=e469] [cursor=pointer]:
+                    - /url: https://wa.me/201066109968
+                - listitem [ref=e470]:
+                  - link "Facebook" [ref=e471] [cursor=pointer]:
+                    - /url: https://www.facebook.com/profile.php?id=61572213110121
+                    - img [ref=e472]
+                  - link "Instagram" [ref=e474] [cursor=pointer]:
+                    - /url: https://www.instagram.com/free_go_tours/
+                    - img [ref=e475]
+        - paragraph [ref=e479]: © 2026 FreeGo. All rights reserved.
+  - button "Open Next.js Dev Tools" [ref=e485] [cursor=pointer]:
+    - img [ref=e486]
+  - alert [ref=e489]

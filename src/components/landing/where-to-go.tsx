@@ -74,40 +74,49 @@ const fallbackLocationsEn = [
 const fallbackLocationsAr = [
   {
     title: "سفر خاص",
-    description: "أينما أردت الذهاب، مهما أردت فعله – سيصنع خبراؤنا مغامرة أحلامك.",
+    description:
+      "أينما أردت الذهاب، مهما أردت فعله – سيصنع خبراؤنا مغامرة أحلامك.",
     image: "/insider1.png",
     slug: undefined,
   },
   {
     title: "رحلات مجموعات صغيرة",
-    description: "برامجنا المصحوبة بمرشدين تجمع مسافرين متشابهين يبحثون عن تجارب مشتركة.",
+    description:
+      "برامجنا المصحوبة بمرشدين تجمع مسافرين متشابهين يبحثون عن تجارب مشتركة.",
     image: "/insider2.png",
     slug: undefined,
   },
   {
     title: "سفاري",
-    description: "كرائد أصلي للسفاري الفاخرة، تظل مغامراتنا البرية الأكثر إثارة في أفريقيا.",
+    description:
+      "كرائد أصلي للسفاري الفاخرة، تظل مغامراتنا البرية الأكثر إثارة في أفريقيا.",
     image: "/deserts-and-oaises.png",
     slug: undefined,
   },
   {
     title: "كروز",
-    description: "من رحلات الاستكشاف البحرية إلى الرحلات المثرية على أعظم أنهار العالم – دائماً بفخامة خمس نجوم.",
+    description:
+      "من رحلات الاستكشاف البحرية إلى الرحلات المثرية على أعظم أنهار العالم – دائماً بفخامة خمس نجوم.",
     image: "/insider3.png",
     slug: undefined,
   },
   {
     title: "طائرة خاصة",
-    description: "هذه هي الطريقة المثلى للسفر – التنقل بين العجائب بإحساس لا مثيل له بالحرية.",
+    description:
+      "هذه هي الطريقة المثلى للسفر – التنقل بين العجائب بإحساس لا مثيل له بالحرية.",
     image: "/insider4.png",
     slug: undefined,
   },
 ]
 
-export default function WhereToGo({ destinations, locale = "en" }: WhereToGoProps) {
+export default function WhereToGo({
+  destinations,
+  locale = "en",
+}: WhereToGoProps) {
   const t = useTranslations("whereToGo")
   const tCommon = useTranslations("common")
-  const fallbackLocations = locale === "ar" ? fallbackLocationsAr : fallbackLocationsEn
+  const fallbackLocations =
+    locale === "ar" ? fallbackLocationsAr : fallbackLocationsEn
 
   // Use Sanity data if available, otherwise fallback to static data
   const locations =
@@ -126,7 +135,9 @@ export default function WhereToGo({ destinations, locale = "en" }: WhereToGoProp
   const [expanded, setExpanded] = useState(false)
   const INITIAL_COUNT = 5
   const hasMore = locations.length > INITIAL_COUNT
-  const visibleLocations = expanded ? locations : locations.slice(0, INITIAL_COUNT)
+  const visibleLocations = expanded
+    ? locations
+    : locations.slice(0, INITIAL_COUNT)
 
   useEffect(() => {
     if (!carouselApi) {
@@ -147,21 +158,19 @@ export default function WhereToGo({ destinations, locale = "en" }: WhereToGoProp
   return (
     <section
       id="where-to-go"
-      className="relative py-8 md:py-20 px-4 md:px-8 overflow-visible"
+      className="relative py-8 md:py-20 overflow-visible"
     >
       <ScatteredCirclePatterns count={4} side="both" opacity={0.5} />
       <div className="relative z-20 max-w-7xl mx-auto">
         {/* Section Header */}
-        <div className="flex flex-col gap-4 mb-16">
+        <div className="flex flex-col gap-4 mb-16 px-4 md:px-8">
           <span className="font-tagline text-sm text-muted-foreground">
             {t("label")}
           </span>
           <h2 className="font-display text-3xl md:text-4xl lg:text-5xl text-card-foreground">
             {t("heading")}
           </h2>
-          <p className="max-w-lg text-muted-foreground">
-            {t("description")}
-          </p>
+          <p className="max-w-lg text-muted-foreground">{t("description")}</p>
         </div>
 
         {/* Mobile Carousel */}
@@ -174,7 +183,7 @@ export default function WhereToGo({ destinations, locale = "en" }: WhereToGoProp
           >
             <CarouselContent className="ms-0">
               {locations.map((location, index) => (
-                <CarouselItem key={index} className="ps-4">
+                <CarouselItem key={index} className="pe-4">
                   <WobbleCard
                     containerClassName="h-80 rounded-lg"
                     className="h-full"
@@ -195,7 +204,8 @@ export default function WhereToGo({ destinations, locale = "en" }: WhereToGoProp
               <ChevronLeft className="w-4 h-4 rtl:rotate-180" />
             </button>
             <span className="tabular-nums font-medium">
-              {currentSlide + 1} <span className="mx-1">—</span> {locations.length}
+              {currentSlide + 1} <span className="mx-1">—</span>{" "}
+              {locations.length}
             </span>
             <button
               onClick={() => carouselApi?.scrollNext()}
@@ -209,7 +219,7 @@ export default function WhereToGo({ destinations, locale = "en" }: WhereToGoProp
         </div>
 
         {/* Desktop Grid Layout */}
-        <div className="hidden md:flex flex-col gap-4">
+        <div className="hidden md:flex flex-col gap-4 md:px-8">
           {/* Top Row - 3 Cards */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {visibleLocations.slice(0, 3).map((location, index) => (
@@ -244,7 +254,9 @@ export default function WhereToGo({ destinations, locale = "en" }: WhereToGoProp
                 onClick={() => setExpanded(!expanded)}
                 className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors underline underline-offset-4"
               >
-                {expanded ? tCommon("showLess") : t("showAllDestinations", { count: locations.length })}
+                {expanded
+                  ? tCommon("showLess")
+                  : t("showAllDestinations", { count: locations.length })}
               </button>
             </div>
           )}
@@ -269,7 +281,7 @@ function LocationCard({
   const inner = (
     <Link
       href={`/destinations/${location.slug}`}
-      className={`relative block group cursor-pointer overflow-hidden w-full ${
+      className={`relative block group cursor-pointer overflow-hidden w-full h-full ${
         isLarge ? "h-80 md:h-96" : "h-72 md:h-80"
       }`}
     >

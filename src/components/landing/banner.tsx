@@ -38,24 +38,24 @@ export default function Banner({ siteSettings, locale = "en" }: BannerProps) {
     ? localizedField(siteSettings, "bannerHeading", locale) || t("heading")
     : t("heading")
   const description = siteSettings
-    ? localizedField(siteSettings, "bannerDescription", locale) || t("description")
+    ? localizedField(siteSettings, "bannerDescription", locale) ||
+      t("description")
     : t("description")
   const ctaText = siteSettings
     ? localizedField(siteSettings, "bannerCtaText", locale) || t("cta")
     : t("cta")
-  const ctaLink =
-    siteSettings?.bannerCtaLink || "https://wa.me/201066109968"
+  const ctaLink = siteSettings?.bannerCtaLink || "https://wa.me/201066109968"
   const isExternal = ctaLink.startsWith("http")
 
   return (
     <ContainerScroll className="h-[350vh]">
-      <div className="sticky start-0 top-0 z-0 h-screen w-full px-4 md:px-8 py-20 overflow-hidden relative">
+      <div className="sticky start-0 top-0 z-0 h-screen w-full px-4 md:px-8 py-20 overflow-hidden">
         <div className="max-w-7xl mx-auto h-full">
           <BentoGrid className="h-full gap-2 overflow-hidden">
             {images.map((imageUrl, index) => (
               <BentoCell
                 key={index}
-                className="relative overflow-hidden shadow-xl shadow-[var(--brand-green)]/10"
+                className="relative overflow-hidden shadow-xl shadow-[var(--brand-green)]/10 rounded-lg"
               >
                 <Image
                   className="size-full object-cover object-center"
@@ -82,7 +82,7 @@ export default function Banner({ siteSettings, locale = "en" }: BannerProps) {
             <Button
               variant="ghost"
               asChild
-              className="p-6! rounded-xs! text-white font-semibold text-sm md:text-lg border border-white mt-4 md:mt-8"
+              className="p-6! rounded-lg! text-white font-semibold text-sm md:text-lg border border-white mt-4 md:mt-8"
             >
               <a
                 href={ctaLink}

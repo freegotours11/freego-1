@@ -34,7 +34,7 @@ export default function PackageTabNav({
   }
 
   return (
-    <nav className="sticky top-16 lg:top-20 z-30 -mx-4 px-4 md:mx-0 md:px-0 bg-background/95 backdrop-blur border-b border-border mb-8">
+    <nav className="sticky top-20 lg:top-22 z-30 -mx-4 px-4 md:mx-0 md:px-0 bg-background/95 backdrop-blur border-b border-border mb-8">
       <div className="flex gap-1 overflow-x-auto no-scrollbar">
         {tabs.map((tab) => (
           <button

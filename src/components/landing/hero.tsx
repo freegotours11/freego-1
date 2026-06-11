@@ -317,14 +317,14 @@ export default function Hero({
             </div>
             <div className="flex items-center gap-3">
               <button
-                className="bg-brand-green/30 backdrop-blur-sm rounded-2xl p-2 md:p-3 transition-all duration-200 text-white focus:outline-none focus:ring-2 focus:ring-brand-green/50"
+                className="bg-brand-green/30 backdrop-blur-sm rounded-2xl p-2 md:p-3 transition-all duration-200 text-white focus:outline-none focus:ring-2 focus:ring-brand-green/50 border border-brand-green/50"
                 onClick={prevSlide}
                 aria-label={t("previousSlide")}
               >
                 <ChevronLeft className="w-5 h-5 md:w-6 md:h-6 rtl:rotate-180" />
               </button>
               <button
-                className="bg-brand-green/30 backdrop-blur-sm rounded-2xl p-2 md:p-3 transition-all duration-200 text-white focus:outline-none focus:ring-2 focus:ring-brand-green/50"
+                className="bg-brand-green/30 backdrop-blur-sm rounded-2xl p-2 md:p-3 transition-all duration-200 text-white focus:outline-none focus:ring-2 focus:ring-brand-green/50 border border-brand-green/50"
                 onClick={nextSlide}
                 aria-label={t("nextSlide")}
               >

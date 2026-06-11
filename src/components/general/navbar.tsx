@@ -238,7 +238,7 @@ export default function FloatingNav({
           : scrolled
             ? "md:bg-brand-cream/80 backdrop-blur-xl border-b border-brand-peach/30"
             : "bg-transparent",
-        mobileOpen ? "z-50" : "z-[5000]",
+        mobileOpen ? "z-50" : "z-5000",
         className,
       )}
     >
@@ -249,9 +249,10 @@ export default function FloatingNav({
           <Image
             src="/logo.png"
             alt="Freego"
-            width={120}
-            height={40}
-            className="h-9 lg:h-16 w-auto"
+            width={0}
+            height={0}
+            sizes="100vw"
+            className="h-14 lg:h-18 w-auto"
           />
         </Link>
         <Menu className="flex py-2 flex-1 items-center justify-center min-w-0">
@@ -273,7 +274,10 @@ export default function FloatingNav({
         {/* Right side: Weather + Language */}
         <div className="shrink-0 hidden lg:flex items-center gap-3 ms-2">
           {SHOW_PLAN_TRIP_BUTTON && (
-            <Button asChild className="bg-brand-orange text-white hover:bg-brand-orange/90 rounded-md text-sm px-4 py-2">
+            <Button
+              asChild
+              className="bg-brand-orange text-white hover:bg-brand-orange/90 rounded-md text-sm px-4 py-2"
+            >
               <Link href="/plan-your-trip">{tCommon("planYourTrip")}</Link>
             </Button>
           )}
@@ -298,9 +302,10 @@ export default function FloatingNav({
           <Image
             src="/logo.png"
             alt="Freego"
-            width={80}
-            height={26}
-            className="h-8 w-auto"
+            width={0}
+            height={0}
+            sizes="100vw"
+            className="h-12 w-auto"
           />
         </Link>
 
@@ -338,7 +343,7 @@ export default function FloatingNav({
                     alt="Freego"
                     width={80}
                     height={26}
-                    className="h-8 w-auto"
+                    className="h-12 w-auto"
                   />
                 </Link>
                 <LanguageToggle className="text-white/80 hover:text-white text-sm font-semibold px-3 py-1.5 bg-white/10 rounded-lg" />
