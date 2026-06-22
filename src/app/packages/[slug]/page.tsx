@@ -7,7 +7,6 @@ import {
   getPackageBySlug,
   getPackagesByDestination,
   getDestinations,
-  getSiteSettings,
 } from "@/lib/sanity/fetch"
 import type { Package, ItineraryDay } from "@/lib/sanity/fetch"
 import { urlFor } from "@/lib/sanity/image"
@@ -53,10 +52,9 @@ export default async function PackagePage({
   const tDetail = await getTranslations("packageDetail")
   const tExplore = await getTranslations("explore")
 
-  const [pkg, destinations, siteSettings] = await Promise.all([
+  const [pkg, destinations] = await Promise.all([
     getPackageBySlug(slug),
     getDestinations().catch(() => []),
-    getSiteSettings().catch(() => null),
   ])
 
   if (!pkg) {
@@ -317,7 +315,6 @@ export default async function PackagePage({
               <EnquiryWidget
                 price={pkg.price}
                 packageTitle={title}
-                whatsappNumber={siteSettings?.whatsappNumber || undefined}
                 destinations={destinationOptions}
                 preselectedSlug={pkg.destination?.slug?.current}
               />

@@ -17,13 +17,11 @@ export default function BookingForm({
   destinations,
   preselectedSlug,
   defaultRequirements,
-  whatsappNumber,
 }: {
   trigger?: React.ReactNode
   destinations?: PlanTripDestinationOption[]
   preselectedSlug?: string
   defaultRequirements?: string
-  whatsappNumber?: string
 }) {
   const tCommon = useTranslations("common")
   const [open, setOpen] = useState(false)
@@ -55,9 +53,9 @@ export default function BookingForm({
           destinations={destinations}
           preselectedSlug={preselectedSlug}
           defaultRequirements={defaultRequirements}
-          whatsappNumber={whatsappNumber}
         />
       </DialogContent>
     </Dialog>
   )
 }
+

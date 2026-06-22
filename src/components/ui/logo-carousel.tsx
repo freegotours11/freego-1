@@ -80,26 +80,28 @@ const Logos3 = ({
 }: Logos3Props) => {
   return (
     <section className="pt-10">
-      <div className="relative mx-auto flex items-center justify-center w-full">
+      <div className="relative mx-auto flex items-center justify-center w-full min-h-[48px] md:min-h-[80px]">
         <Carousel
-          opts={{ loop: true }}
-          plugins={[AutoScroll({ playOnInit: true })]}
+          opts={{ loop: true, align: "start" }}
+          plugins={[
+            AutoScroll({ playOnInit: true, stopOnInteraction: false }),
+          ]}
         >
           <CarouselContent className="ms-0">
             {logos.map((logo) => (
               <CarouselItem
                 key={logo.id}
-                className="flex basis-1/2 justify-center ps-0 md:basis-1/4 lg:basis-1/5 xl:basis-1/6"
+                className="flex basis-1/2 justify-center ps-0 sm:basis-1/3 md:basis-1/4 lg:basis-1/5 xl:basis-1/6"
               >
-                <div className="md:mx-10 flex shrink-0 items-center justify-center">
+                <div className="mx-6 md:mx-10 flex shrink-0 items-center justify-center">
                   <div>
                     <Image
-                      width={0}
-                      height={0}
-                      sizes="100vw"
+                      width={160}
+                      height={80}
                       src={logo.image}
                       alt={logo.description}
                       className={logo.className}
+                      style={{ width: "auto", height: "auto" }}
                     />
                   </div>
                 </div>

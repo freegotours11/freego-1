@@ -1,7 +1,7 @@
 import Navbar from "@/components/general/navbar"
 import Footer from "@/components/landing/footer"
 import PlanTripForm, { type PlanTripDestinationOption } from "@/components/general/plan-trip-form"
-import { getDestinations, getSiteSettings } from "@/lib/sanity/fetch"
+import { getDestinations } from "@/lib/sanity/fetch"
 import { getLocale, getTranslations } from "next-intl/server"
 import { localizedField } from "@/lib/i18n/localized-field"
 
@@ -16,10 +16,7 @@ export default async function PlanYourTripPage({
   const locale = await getLocale()
   const t = await getTranslations("planTrip")
 
-  const [destinations, siteSettings] = await Promise.all([
-    getDestinations().catch(() => []),
-    getSiteSettings().catch(() => null),
-  ])
+  const destinations = await getDestinations().catch(() => [])
 
   const options: PlanTripDestinationOption[] = destinations
     .filter((d) => d.slug?.current)
@@ -54,7 +51,6 @@ export default async function PlanYourTripPage({
             variant="page"
             destinations={options}
             preselectedSlug={preselectedSlug}
-            whatsappNumber={siteSettings?.whatsappNumber || undefined}
           />
         </main>
       </div>

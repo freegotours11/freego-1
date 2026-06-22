@@ -1,6 +1,8 @@
 import localFont from "next/font/local"
 import { NextIntlClientProvider } from "next-intl"
 import { getLocale, getMessages, getTranslations } from "next-intl/server"
+import GoogleAnalytics from "@/components/general/google-analytics"
+import { Toaster } from "@/components/ui/sonner"
 import "./globals.css"
 
 const argentCF = localFont({
@@ -140,9 +142,17 @@ const zarid = localFont({
 
 export async function generateMetadata() {
   const t = await getTranslations("metadata")
+  const gscVerification = process.env.NEXT_PUBLIC_GSC_VERIFICATION
   return {
     title: t("title"),
     description: t("description"),
+    ...(gscVerification
+      ? {
+          verification: {
+            google: gscVerification,
+          },
+        }
+      : {}),
   }
 }
 
@@ -159,8 +169,10 @@ export default async function RootLayout({
       <body className={`${argentCF.variable} ${mcqueen.variable} ${zarid.variable} antialiased`}>
         <NextIntlClientProvider messages={messages}>
           {children}
+          <Toaster position="top-center" richColors />
         </NextIntlClientProvider>
       </body>
+      <GoogleAnalytics />
     </html>
   )
 }

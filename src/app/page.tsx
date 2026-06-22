@@ -99,8 +99,8 @@ export default async function Home() {
           }}
         />
         <div className="relative z-10">
-          <AboutUs data={aboutUs} locale={locale} />
           <InsiderPicks packages={insiderPickPackages} locale={locale} />
+          <AboutUs data={aboutUs} locale={locale} />
           <Partners partners={partners} />
         </div>
       </div>

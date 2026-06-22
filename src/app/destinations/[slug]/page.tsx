@@ -13,7 +13,6 @@ import PackageExplorer from "@/components/packages/package-explorer"
 import PlanTripForm, {
   type PlanTripDestinationOption,
 } from "@/components/general/plan-trip-form"
-import { getSiteSettings } from "@/lib/sanity/fetch"
 import { getLocale, getTranslations } from "next-intl/server"
 import { localizedField } from "@/lib/i18n/localized-field"
 
@@ -28,12 +27,11 @@ export default async function DestinationPage({
   const locale = await getLocale()
   const t = await getTranslations("common")
 
-  const [destination, packages, destinations, siteSettings] = await Promise.all(
+  const [destination, packages, destinations] = await Promise.all(
     [
       getDestinationBySlug(slug),
       getPackagesByDestination(slug),
       getDestinations().catch(() => []),
-      getSiteSettings().catch(() => null),
     ],
   )
 
@@ -124,7 +122,6 @@ export default async function DestinationPage({
                   variant="compact"
                   destinations={destinationOptions}
                   preselectedSlug={slug}
-                  whatsappNumber={siteSettings?.whatsappNumber || undefined}
                 />
               </div>
             </aside>

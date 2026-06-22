@@ -133,7 +133,7 @@ export default function WhereToGo({
   const [canScrollNext, setCanScrollNext] = useState(false)
   const [currentSlide, setCurrentSlide] = useState(0)
   const [expanded, setExpanded] = useState(false)
-  const INITIAL_COUNT = 5
+  const INITIAL_COUNT = 6
   const hasMore = locations.length > INITIAL_COUNT
   const visibleLocations = expanded
     ? locations
@@ -154,6 +154,104 @@ export default function WhereToGo({
       carouselApi.off("select", updateSelection)
     }
   }, [carouselApi])
+
+  // Build adaptive grid rows based on card count
+  function buildGridRows() {
+    const count = visibleLocations.length
+    if (count <= 3) {
+      // Single row of up to 3 equal cards
+      return (
+        <div className={`grid gap-4 ${count === 1 ? "grid-cols-1" : count === 2 ? "grid-cols-1 md:grid-cols-2" : "grid-cols-1 md:grid-cols-3"}`}>
+          {visibleLocations.map((location, index) => (
+            <WobbleCard
+              key={index}
+              containerClassName="rounded-lg"
+              className="h-full"
+            >
+              <LocationCard location={location} />
+            </WobbleCard>
+          ))}
+        </div>
+      )
+    }
+    if (count === 4) {
+      // Bento grid: alternating wide and narrow cards
+      return (
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          {visibleLocations.map((location, index) => {
+            const isWide = index === 0 || index === 3
+            return (
+              <div key={index} className={isWide ? "md:col-span-2" : "md:col-span-1"}>
+                <WobbleCard
+                  containerClassName="rounded-lg h-full"
+                  className="h-full"
+                >
+                  <LocationCard location={location} isLarge={true} />
+                </WobbleCard>
+              </div>
+            )
+          })}
+        </div>
+      )
+    }
+    if (count === 5) {
+      // 3 top + 2 bottom (original layout)
+      return (
+        <>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            {visibleLocations.slice(0, 3).map((location, index) => (
+              <WobbleCard
+                key={index}
+                containerClassName="rounded-lg"
+                className="h-full"
+              >
+                <LocationCard location={location} />
+              </WobbleCard>
+            ))}
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {visibleLocations.slice(3).map((location, index) => (
+              <WobbleCard
+                key={index + 3}
+                containerClassName="rounded-lg"
+                className="h-full"
+              >
+                <LocationCard location={location} isLarge />
+              </WobbleCard>
+            ))}
+          </div>
+        </>
+      )
+    }
+    // 6+ cards: rows of 3
+    const rows: typeof visibleLocations[] = []
+    for (let i = 0; i < count; i += 3) {
+      rows.push(visibleLocations.slice(i, i + 3))
+    }
+    return (
+      <>
+        {rows.map((row, rowIndex) => {
+          const cols = row.length
+          return (
+            <div
+              key={rowIndex}
+              className={`grid gap-4 ${cols === 1 ? "grid-cols-1" : cols === 2 ? "grid-cols-1 md:grid-cols-2" : "grid-cols-1 md:grid-cols-3"}`}
+            >
+              {row.map((location, index) => (
+                <WobbleCard
+                  key={rowIndex * 3 + index}
+                  containerClassName="rounded-lg"
+                  className="h-full"
+                >
+                  <LocationCard location={location} isLarge={cols <= 2} />
+                </WobbleCard>
+              ))}
+            </div>
+          )
+        })}
+      </>
+    )
+  }
 
   return (
     <section
@@ -218,35 +316,9 @@ export default function WhereToGo({
           </div>
         </div>
 
-        {/* Desktop Grid Layout */}
+        {/* Desktop Grid Layout — adaptive for 3/4/5/6+ cards */}
         <div className="hidden md:flex flex-col gap-4 md:px-8">
-          {/* Top Row - 3 Cards */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            {visibleLocations.slice(0, 3).map((location, index) => (
-              <WobbleCard
-                key={index}
-                containerClassName="rounded-lg"
-                className="h-full"
-              >
-                <LocationCard location={location} />
-              </WobbleCard>
-            ))}
-          </div>
-
-          {/* Bottom Row - 2 Cards per row */}
-          {visibleLocations.length > 3 && (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {visibleLocations.slice(3).map((location, index) => (
-                <WobbleCard
-                  key={index + 3}
-                  containerClassName="rounded-lg"
-                  className="h-full"
-                >
-                  <LocationCard location={location} isLarge />
-                </WobbleCard>
-              ))}
-            </div>
-          )}
+          {buildGridRows()}
 
           {hasMore && (
             <div className="flex justify-center mt-4">

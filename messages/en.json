@@ -272,6 +272,9 @@
     "infantsAge": "( 0 to 2 years )",
     "requirementsPlaceholder": "Please advise your tour requirements",
     "submit": "Submit",
-    "note": "We'll reply on WhatsApp within 24 hours."
+    "note": "We'll respond to your email within 24 hours.",
+    "successTitle": "Booking Sent!",
+    "successMessage": "Thank you! Your booking request has been sent. We'll get back to you within 24 hours.",
+    "errorMessage": "Something went wrong. Please try again."
   }
 }

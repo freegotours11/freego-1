@@ -86,7 +86,7 @@ const Gallery4 = ({
                 {tDiscover("label")}
               </span>
               <h2
-                className={`font-display text-3xl md:text-4xl lg:text-5xl ${headerTextClassName}`}
+                className={`font-display text-3xl md:text-4xl lg:text-5xl ${headerTextClassName || "text-card-foreground"}`}
               >
                 {title}
               </h2>
