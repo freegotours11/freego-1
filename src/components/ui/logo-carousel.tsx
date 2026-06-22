@@ -101,7 +101,7 @@ const Logos3 = ({
                       src={logo.image}
                       alt={logo.description}
                       className={logo.className}
-                      style={{ width: "auto", height: "auto" }}
+                      style={{ width: "auto", height: "auto", maxWidth: "100%", objectFit: "contain" }}
                     />
                   </div>
                 </div>

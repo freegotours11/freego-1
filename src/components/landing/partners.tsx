@@ -86,7 +86,7 @@ export function Partners({ partners }: PartnersProps) {
       : fallbackLogos
 
   return (
-    <section id="partners" className="relative py-20 px-4 md:px-8 overflow-visible">
+    <section id="partners" className="relative py-20 px-4 md:px-8 overflow-hidden">
       <ScatteredCirclePatterns count={2} side="both" opacity={0.5} />
       <div className="relative z-20 max-w-7xl mx-auto">
         {/* Section Header */}
