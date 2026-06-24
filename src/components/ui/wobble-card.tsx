@@ -1,5 +1,5 @@
 "use client"
-import React, { useState } from "react"
+import React from "react"
 import { motion } from "motion/react"
 import { cn } from "@/lib/utils"
 
@@ -9,7 +9,7 @@ export const WobbleCard = ({
   className,
   showNoise = false,
   backgroundColor = "transparent",
-  disableOnTouch = true,
+  disableOnTouch = true, // Kept for backward compatibility
 }: {
   children: React.ReactNode
   containerClassName?: string
@@ -18,41 +18,11 @@ export const WobbleCard = ({
   backgroundColor?: string
   disableOnTouch?: boolean
 }) => {
-  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 })
-  const [isHovering, setIsHovering] = useState(false)
-  const [isTouchDevice] = useState(() =>
-    typeof window !== "undefined" &&
-      ("ontouchstart" in window ||
-        navigator.maxTouchPoints > 0 ||
-        // @ts-expect-error - msMaxTouchPoints is a legacy IE property
-        navigator.msMaxTouchPoints > 0)
-  )
-
-  const handleMouseMove = (event: React.MouseEvent<HTMLElement>) => {
-    if (disableOnTouch && isTouchDevice) return
-    
-    const { clientX, clientY } = event
-    const rect = event.currentTarget.getBoundingClientRect()
-    const x = (clientX - (rect.left + rect.width / 2)) / 20
-    const y = (clientY - (rect.top + rect.height / 2)) / 20
-    setMousePosition({ x, y })
-  }
-
-  const shouldWobble = !(disableOnTouch && isTouchDevice) && isHovering
-
   return (
     <motion.section
-      onMouseMove={handleMouseMove}
-      onMouseEnter={() => setIsHovering(true)}
-      onMouseLeave={() => {
-        setIsHovering(false)
-        setMousePosition({ x: 0, y: 0 })
-      }}
+      whileHover={disableOnTouch ? { y: -8 } : {}}
+      transition={{ type: "spring", stiffness: 300, damping: 20 }}
       style={{
-        transform: shouldWobble
-          ? `translate3d(${mousePosition.x}px, ${mousePosition.y}px, 0) scale3d(1, 1, 1)`
-          : "translate3d(0px, 0px, 0) scale3d(1, 1, 1)",
-        transition: "transform 0.1s ease-out",
         backgroundColor: backgroundColor,
       }}
       className={cn(
@@ -67,18 +37,10 @@ export const WobbleCard = ({
             "0 10px 32px rgba(34, 42, 53, 0.12), 0 1px 1px rgba(0, 0, 0, 0.05), 0 0 0 1px rgba(34, 42, 53, 0.05), 0 4px 6px rgba(34, 42, 53, 0.08), 0 24px 108px rgba(47, 48, 55, 0.10)",
         }}
       >
-        <motion.div
-          style={{
-            transform: shouldWobble
-              ? `translate3d(${-mousePosition.x}px, ${-mousePosition.y}px, 0) scale3d(1.03, 1.03, 1)`
-              : "translate3d(0px, 0px, 0) scale3d(1, 1, 1)",
-            transition: "transform 0.1s ease-out",
-          }}
-          className={cn("h-full", className)}
-        >
+        <div className={cn("h-full", className)}>
           {showNoise && <Noise />}
           {children}
-        </motion.div>
+        </div>
       </div>
     </motion.section>
   )
