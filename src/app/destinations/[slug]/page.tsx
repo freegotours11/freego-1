@@ -8,7 +8,7 @@ import {
   getPackagesByDestination,
   getDestinations,
 } from "@/lib/sanity/fetch"
-import { urlFor } from "@/lib/sanity/image"
+import { urlFor, urlForOg } from "@/lib/sanity/image"
 import PackageExplorer from "@/components/packages/package-explorer"
 import PlanTripForm, {
   type PlanTripDestinationOption,
@@ -17,6 +17,33 @@ import { getLocale, getTranslations } from "next-intl/server"
 import { localizedField } from "@/lib/i18n/localized-field"
 
 export const dynamic = "force-dynamic"
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>
+}) {
+  const { slug } = await params
+  const locale = await getLocale()
+  const destination = await getDestinationBySlug(slug)
+  if (!destination) return { title: "Destination" }
+  const title = localizedField(destination, "title", locale)
+  const description = localizedField(destination, "description", locale)
+  const imageUrl = destination.image ? urlForOg(destination.image) : undefined
+  return {
+    title,
+    description: description || undefined,
+    openGraph: {
+      title,
+      description: description || undefined,
+      ...(imageUrl ? { images: [{ url: imageUrl, width: 1200, height: 630, alt: title }] } : {}),
+    },
+    twitter: {
+      title,
+      ...(imageUrl ? { images: [imageUrl] } : {}),
+    },
+  }
+}
 
 export default async function DestinationPage({
   params,

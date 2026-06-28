@@ -31,9 +31,27 @@ import {
   type Category,
 } from "@/lib/sanity/fetch"
 import Banner from "@/components/landing/banner"
-import { getLocale } from "next-intl/server"
+import { getLocale, getTranslations } from "next-intl/server"
 
 export const dynamic = "force-dynamic"
+
+export async function generateMetadata() {
+  const t = await getTranslations("metadata")
+  return {
+    title: { absolute: t("title") },
+    description: t("description"),
+    openGraph: {
+      title: t("title"),
+      description: t("description"),
+      images: [{ url: "/hero3.jpg", width: 1200, height: 630, alt: "FreeGo Tours — Egypt Travel Experiences" }],
+    },
+    twitter: {
+      title: t("title"),
+      description: t("description"),
+      images: ["/hero3.jpg"],
+    },
+  }
+}
 
 export default async function Home() {
   const [

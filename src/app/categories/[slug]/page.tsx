@@ -8,12 +8,35 @@ import {
   getPackagesByCategory,
   getDestinations,
 } from "@/lib/sanity/fetch"
-import { urlFor } from "@/lib/sanity/image"
+import { urlFor, urlForOg } from "@/lib/sanity/image"
 import PackageExplorer from "@/components/packages/package-explorer"
 import { getLocale, getTranslations } from "next-intl/server"
 import { localizedField } from "@/lib/i18n/localized-field"
 
 export const dynamic = "force-dynamic"
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>
+}) {
+  const { slug } = await params
+  const locale = await getLocale()
+  const category = await getCategoryBySlug(slug)
+  if (!category) return { title: "Tour Category" }
+  const title = localizedField(category, "title", locale)
+  const description = localizedField(category, "description", locale)
+  const imageUrl = category.image ? urlForOg(category.image) : undefined
+  return {
+    title,
+    description: description || undefined,
+    openGraph: {
+      title,
+      description: description || undefined,
+      ...(imageUrl ? { images: [{ url: imageUrl, width: 1200, height: 630, alt: title }] } : {}),
+    },
+  }
+}
 
 export default async function CategoryPage({
   params,

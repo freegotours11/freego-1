@@ -15,8 +15,18 @@ export const dynamic = "force-dynamic"
 export async function generateMetadata() {
   const t = await getTranslations("destinationsPage")
   return {
-    title: `${t("heading")} | FreeGo Tours`,
+    title: t("heading"),
     description: t("description"),
+    openGraph: {
+      title: t("heading"),
+      description: t("description"),
+      images: [{ url: "/aswan.png", width: 1200, height: 630, alt: "Egypt Destinations — FreeGo Tours" }],
+    },
+    twitter: {
+      title: t("heading"),
+      description: t("description"),
+      images: ["/aswan.png"],
+    },
   }
 }
 

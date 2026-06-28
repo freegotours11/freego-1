@@ -9,7 +9,7 @@ import {
   getDestinations,
   getSiteSettings,
 } from "@/lib/sanity/fetch"
-import { urlFor } from "@/lib/sanity/image"
+import { urlFor, urlForOg } from "@/lib/sanity/image"
 import { PortableText } from "@portabletext/react"
 import { ArrowLeftIcon, SewingPinFilledIcon } from "@radix-ui/react-icons"
 import { getLocale, getTranslations } from "next-intl/server"
@@ -37,12 +37,26 @@ export async function generateMetadata({
   const { slug } = await params
   const locale = await getLocale()
   const post = await getPostBySlug(slug)
-  if (!post) return { title: "Blog | FreeGo Tours" }
+  if (!post) return { title: "Blog" }
   const title = localizedField(post, "title", locale)
-  const description = localizedField(post, "excerpt", locale)
+  const description = localizedField(post, "excerpt", locale) || undefined
+  const imageUrl = post.coverImage ? urlForOg(post.coverImage) : undefined
   return {
-    title: `${title} | FreeGo Tours`,
-    description: description || undefined,
+    title,
+    description,
+    openGraph: {
+      title,
+      description,
+      type: "article",
+      ...(post.publishedAt ? { publishedTime: post.publishedAt } : {}),
+      authors: [post.author || "FreeGo Team"],
+      ...(imageUrl ? { images: [{ url: imageUrl, width: 1200, height: 630, alt: title }] } : {}),
+    },
+    twitter: {
+      title,
+      description,
+      ...(imageUrl ? { images: [imageUrl] } : {}),
+    },
   }
 }
 
@@ -77,8 +91,29 @@ export default async function BlogPostPage({
     .filter((p) => p._id !== post._id)
     .slice(0, 3)
 
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://freego.tours"
+  const articleJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: title,
+    ...(localizedField(post, "excerpt", locale) ? { description: localizedField(post, "excerpt", locale) } : {}),
+    ...(coverUrl ? { image: coverUrl } : {}),
+    author: { "@type": "Organization", name: author },
+    publisher: {
+      "@type": "Organization",
+      name: "FreeGo Tours",
+      logo: { "@type": "ImageObject", url: `${siteUrl}/logo.png` },
+    },
+    ...(post.publishedAt ? { datePublished: post.publishedAt } : {}),
+    mainEntityOfPage: `${siteUrl}/blog/${post.slug.current}`,
+  }
+
   return (
     <div className="min-h-screen flex flex-col">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
+      />
       <Navbar variant="dark" />
 
       {/* Cover hero */}

@@ -7,6 +7,19 @@ import { localizedField } from "@/lib/i18n/localized-field"
 
 export const dynamic = "force-dynamic"
 
+export async function generateMetadata() {
+  const t = await getTranslations("planTrip")
+  return {
+    title: t("heading"),
+    description: t("description"),
+    openGraph: {
+      title: t("heading"),
+      description: t("description"),
+      images: [{ url: "/hero3.jpg", width: 1200, height: 630, alt: "Plan Your Egypt Trip — FreeGo Tours" }],
+    },
+  }
+}
+
 export default async function PlanYourTripPage({
   searchParams,
 }: {

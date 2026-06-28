@@ -140,20 +140,61 @@ const zarid = localFont({
   display: "swap",
 })
 
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://freego.tours"
+
 export async function generateMetadata() {
   const t = await getTranslations("metadata")
   const gscVerification = process.env.NEXT_PUBLIC_GSC_VERIFICATION
   return {
-    title: t("title"),
+    metadataBase: new URL(SITE_URL),
+    title: {
+      default: t("title"),
+      template: "%s | FreeGo Tours",
+    },
     description: t("description"),
-    ...(gscVerification
-      ? {
-          verification: {
-            google: gscVerification,
-          },
-        }
-      : {}),
+    keywords: [
+      "Egypt tours", "Aswan tours", "Luxor tours", "Nile cruise",
+      "Egypt travel packages", "Egypt travel agency", "FreeGo Tours",
+      "Upper Egypt tours", "ancient Egypt tours",
+    ],
+    openGraph: {
+      siteName: "FreeGo Tours",
+      locale: "en_US",
+      type: "website",
+      url: SITE_URL,
+      title: t("title"),
+      description: t("description"),
+      images: [{ url: "/hero3.jpg", width: 1200, height: 630, alt: "FreeGo Tours — Egypt Travel Experiences" }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: t("title"),
+      description: t("description"),
+      images: ["/hero3.jpg"],
+    },
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
+    },
+    ...(gscVerification ? { verification: { google: gscVerification } } : {}),
   }
+}
+
+const orgJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "TravelAgency",
+  name: "FreeGo Tours",
+  url: SITE_URL,
+  logo: `${SITE_URL}/logo.png`,
+  description:
+    "FreeGo Tours creates curated travel experiences across Egypt — Aswan, Luxor, Cairo, Alexandria, Red Sea, and Marsa Alam.",
+  areaServed: { "@type": "Country", name: "Egypt" },
+  contactPoint: {
+    "@type": "ContactPoint",
+    contactType: "customer support",
+    availableLanguage: ["English", "Arabic"],
+  },
 }
 
 export default async function RootLayout({
@@ -167,6 +208,10 @@ export default async function RootLayout({
   return (
     <html lang={locale} dir={locale === "ar" ? "rtl" : "ltr"}>
       <body className={`${argentCF.variable} ${mcqueen.variable} ${zarid.variable} antialiased`}>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }}
+        />
         <NextIntlClientProvider messages={messages}>
           {children}
           <Toaster position="top-center" richColors />

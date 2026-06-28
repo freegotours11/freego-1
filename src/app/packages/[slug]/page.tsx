@@ -9,7 +9,7 @@ import {
   getDestinations,
 } from "@/lib/sanity/fetch"
 import type { Package, ItineraryDay } from "@/lib/sanity/fetch"
-import { urlFor } from "@/lib/sanity/image"
+import { urlFor, urlForOg } from "@/lib/sanity/image"
 import { PackageCard } from "@/components/packages/package-card"
 import PackageGallery from "@/components/packages/package-gallery"
 import PackageTabNav from "@/components/packages/package-tab-nav"
@@ -29,6 +29,34 @@ import { getLocale, getTranslations } from "next-intl/server"
 import { localizedField, localizedBlockField, localizedArray } from "@/lib/i18n/localized-field"
 
 export const dynamic = "force-dynamic"
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>
+}) {
+  const { slug } = await params
+  const locale = await getLocale()
+  const pkg = await getPackageBySlug(slug)
+  if (!pkg) return { title: "Tour Package" }
+  const title = localizedField(pkg, "title", locale)
+  const description = pkg.excerpt || undefined
+  const imageUrl = pkg.image ? urlForOg(pkg.image) : undefined
+  return {
+    title,
+    description,
+    openGraph: {
+      title,
+      description,
+      type: "website",
+      ...(imageUrl ? { images: [{ url: imageUrl, width: 1200, height: 630, alt: title }] } : {}),
+    },
+    twitter: {
+      title,
+      ...(imageUrl ? { images: [imageUrl] } : {}),
+    },
+  }
+}
 
 const TOUR_TYPE_LABEL_KEYS: Record<string, string> = {
   package: "ttPackage",
@@ -109,8 +137,26 @@ export default async function PackagePage({
   if (hasReviews) tabs.push({ id: "reviews", label: tDetail("tabReviews") })
   if (hasRelated) tabs.push({ id: "related", label: tDetail("tabRelated") })
 
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://freego.tours"
+  const packageJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "TouristTrip",
+    name: title,
+    ...(pkg.excerpt ? { description: pkg.excerpt } : {}),
+    ...(galleryUrls[0] ? { image: galleryUrls[0] } : {}),
+    ...(pkg.duration ? { duration: pkg.duration } : {}),
+    provider: { "@type": "TravelAgency", name: "FreeGo Tours", url: siteUrl },
+    ...(pkg.priceFrom
+      ? { offers: { "@type": "Offer", price: pkg.priceFrom, priceCurrency: "USD", availability: "https://schema.org/InStock" } }
+      : {}),
+  }
+
   return (
     <div className="min-h-screen flex flex-col">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(packageJsonLd) }}
+      />
       <Navbar variant="dark" />
 
       <div className="flex-1 relative">

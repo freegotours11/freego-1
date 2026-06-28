@@ -8,6 +8,7 @@ import { MagnifyingGlassIcon } from "@radix-ui/react-icons"
 import { WobbleCard } from "@/components/ui/wobble-card"
 import { urlFor } from "@/lib/sanity/image"
 import { localizedField } from "@/lib/i18n/localized-field"
+import { useDebounce } from "@/lib/hooks/use-debounce"
 import type { Destination } from "@/lib/sanity/fetch"
 
 type SortKey = "featured" | "az"
@@ -22,7 +23,8 @@ export default function DestinationsExplorer({
   locale = "en",
 }: DestinationsExplorerProps) {
   const t = useTranslations("destinationsPage")
-  const [query, setQuery] = useState("")
+  const [inputValue, setInputValue] = useState("")
+  const query = useDebounce(inputValue, 300)
   const [sort, setSort] = useState<SortKey>("featured")
 
   const items = useMemo(() => {
@@ -59,8 +61,8 @@ export default function DestinationsExplorer({
           <MagnifyingGlassIcon className="absolute start-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
           <input
             type="text"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
+            value={inputValue}
+            onChange={(e) => setInputValue(e.target.value)}
             placeholder={t("searchPlaceholder")}
             className="w-full rounded-md border border-border bg-background ps-9 pe-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-red/40"
           />
