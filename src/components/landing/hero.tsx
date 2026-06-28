@@ -1,6 +1,7 @@
 "use client"
 
 import { useEffect, useMemo, useState } from "react"
+import Image from "next/image"
 import { ChevronLeft, ChevronRight } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { Button } from "../ui/button"
@@ -264,12 +265,18 @@ export default function Hero({
             i === visibleCurrent ? "opacity-100 z-10" : "opacity-0 z-0",
           )}
         >
-          <div
-            className="w-full h-full bg-cover bg-center bg-no-repeat"
-            style={{ backgroundImage: `url(${slide.img})` }}
-          >
+          <>
+            <Image
+              src={slide.img}
+              alt={slide.title || "FreeGo Tours"}
+              fill
+              className="object-cover object-center"
+              priority={i === 0}
+              sizes="100vw"
+              quality={75}
+            />
             <div className="absolute inset-0 bg-black/40" />
-          </div>
+          </>
         </div>
       ))}
 

@@ -10,6 +10,7 @@ import { Partners } from "@/components/landing/partners"
 import { AboutUs } from "@/components/landing/about-us"
 import { CustomerReviews } from "@/components/landing/customer-reviews"
 import Pattern from "@/components/general/pattern"
+import DeferredBg from "@/components/general/deferred-bg"
 import {
   getDestinations,
   getTestimonials,
@@ -88,34 +89,14 @@ export default async function Home() {
       <Hero heroData={heroData} categories={categories} destinations={destinations} locale={locale} />
       {/* <Pattern rotate={false} /> */}
       <div className="bg-background relative">
-        <div
-          className="absolute inset-0 pointer-events-none"
-          aria-hidden="true"
-          style={{
-            background: "url('/pattern-bg2.png')",
-            backgroundSize: "200px",
-            backgroundRepeat: "repeat",
-            opacity: 0.03,
-            zIndex: 0,
-          }}
-        />
+        <DeferredBg src="/pattern-bg2.png" />
         <div className="relative z-10">
           <WhereToGo destinations={destinations} locale={locale} />
           <Discover packages={packages} locale={locale} />
         </div>
       </div>
       <div className="bg-brand-cream relative">
-        <div
-          className="absolute inset-0 pointer-events-none"
-          aria-hidden="true"
-          style={{
-            background: "url('/pattern-bg.png')",
-            backgroundSize: "200px",
-            backgroundRepeat: "repeat",
-            opacity: 0.03,
-            zIndex: 0,
-          }}
-        />
+        <DeferredBg src="/pattern-bg.png" />
         <div className="relative z-10">
           <InsiderPicks packages={insiderPickPackages} locale={locale} />
           <AboutUs data={aboutUs} locale={locale} />

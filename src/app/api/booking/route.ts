@@ -72,26 +72,24 @@ export async function POST(request: Request) {
                 <a href="mailto:${email}" style="color: #2563eb; text-decoration: none;">${email}</a>
               </td>
             </tr>
-            ${
-              nationality
-                ? `<tr>
+            ${nationality
+        ? `<tr>
               <td style="padding: 10px 0; border-bottom: 1px solid #f3f4f6; font-weight: 600; vertical-align: top;">Nationality</td>
               <td style="padding: 10px 0; border-bottom: 1px solid #f3f4f6;">${nationality}</td>
             </tr>`
-                : ""
-            }
+        : ""
+      }
             <tr>
               <td style="padding: 10px 0; border-bottom: 1px solid #f3f4f6; font-weight: 600; vertical-align: top;">Phone</td>
               <td style="padding: 10px 0; border-bottom: 1px solid #f3f4f6;">${phone}</td>
             </tr>
-            ${
-              destinations
-                ? `<tr>
+            ${destinations
+        ? `<tr>
               <td style="padding: 10px 0; border-bottom: 1px solid #f3f4f6; font-weight: 600; vertical-align: top;">Destinations</td>
               <td style="padding: 10px 0; border-bottom: 1px solid #f3f4f6;">${destinations}</td>
             </tr>`
-                : ""
-            }
+        : ""
+      }
             <tr>
               <td style="padding: 10px 0; border-bottom: 1px solid #f3f4f6; font-weight: 600; vertical-align: top;">Dates</td>
               <td style="padding: 10px 0; border-bottom: 1px solid #f3f4f6;">${dateRange}</td>
@@ -100,14 +98,13 @@ export async function POST(request: Request) {
               <td style="padding: 10px 0; border-bottom: 1px solid #f3f4f6; font-weight: 600; vertical-align: top;">Travellers</td>
               <td style="padding: 10px 0; border-bottom: 1px solid #f3f4f6;">${pax}</td>
             </tr>
-            ${
-              requirements
-                ? `<tr>
+            ${requirements
+        ? `<tr>
               <td style="padding: 10px 0; font-weight: 600; vertical-align: top;">Requirements</td>
               <td style="padding: 10px 0;">${requirements.replace(/\n/g, "<br/>")}</td>
             </tr>`
-                : ""
-            }
+        : ""
+      }
           </table>
         </div>
 
@@ -156,7 +153,6 @@ export async function POST(request: Request) {
 
     return NextResponse.json({ success: true })
   } catch (error) {
-    console.error("Booking email error:", error)
     return NextResponse.json(
       { error: "Failed to send booking email. Please try again." },
       { status: 500 },

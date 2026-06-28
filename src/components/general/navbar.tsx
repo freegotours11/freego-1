@@ -258,9 +258,9 @@ export default function FloatingNav({
           <Image
             src="/logo.png"
             alt="Freego"
-            width={0}
-            height={0}
-            sizes="100vw"
+            width={160}
+            height={160}
+            priority
             className="h-14 lg:h-18 w-auto"
           />
         </Link>
@@ -311,9 +311,9 @@ export default function FloatingNav({
           <Image
             src="/logo.png"
             alt="Freego"
-            width={0}
-            height={0}
-            sizes="100vw"
+            width={128}
+            height={128}
+            priority
             className="h-12 w-auto"
           />
         </Link>

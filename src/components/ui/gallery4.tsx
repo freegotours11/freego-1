@@ -169,12 +169,11 @@ const Gallery4 = ({
                 <a href={item.href} className="group">
                   <div className="group relative h-full min-h-108 lg:min-h-96 max-w-full overflow-hidden md:aspect-5/4 lg:aspect-3/4 rounded-lg">
                     <Image
-                      width={0}
-                      height={0}
-                      sizes="100vw"
+                      fill
                       src={item.image}
                       alt={item.title}
-                      className="absolute h-full w-full object-cover object-center transition-transform duration-300 group-hover:scale-105"
+                      sizes="(max-width: 1024px) 320px, 272px"
+                      className="object-cover object-center transition-transform duration-300 group-hover:scale-105"
                     />
                     <div className="absolute inset-0 h-full bg-linear-to-t from-black/80 via-black/40 to-transparent mix-blend-multiply" />
                     <div className="absolute inset-0 h-full bg-linear-to-b from-black/30 via-transparent to-transparent" />

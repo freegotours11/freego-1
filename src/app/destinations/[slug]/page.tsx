@@ -2,6 +2,7 @@ import { notFound } from "next/navigation"
 import Image from "next/image"
 import Link from "next/link"
 import Navbar from "@/components/general/navbar"
+import DeferredBg from "@/components/general/deferred-bg"
 import Footer from "@/components/landing/footer"
 import {
   getDestinationBySlug,
@@ -108,17 +109,7 @@ export default async function DestinationPage({
 
       {/* Packages + Sidebar */}
       <div className="flex-1 relative">
-        <div
-          className="absolute inset-0 pointer-events-none"
-          aria-hidden="true"
-          style={{
-            background: "url('/pattern-bg2.png')",
-            backgroundSize: "200px",
-            backgroundRepeat: "repeat",
-            opacity: 0.03,
-            zIndex: 0,
-          }}
-        />
+        <DeferredBg src="/pattern-bg2.png" />
         <main className="relative z-10 max-w-7xl mx-auto w-full px-4 md:px-8 py-12 md:py-16">
           {/* Intro + Plan CTA */}
           <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-8">

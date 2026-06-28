@@ -2,6 +2,7 @@
 import { notFound } from "next/navigation"
 import Link from "next/link"
 import Navbar from "@/components/general/navbar"
+import DeferredBg from "@/components/general/deferred-bg"
 import Footer from "@/components/landing/footer"
 import {
   getPackageBySlug,
@@ -160,17 +161,7 @@ export default async function PackagePage({
       <Navbar variant="dark" />
 
       <div className="flex-1 relative">
-        <div
-          className="absolute inset-0 pointer-events-none"
-          aria-hidden="true"
-          style={{
-            background: "url('/pattern-bg2.png')",
-            backgroundSize: "200px",
-            backgroundRepeat: "repeat",
-            opacity: 0.03,
-            zIndex: 0,
-          }}
-        />
+        <DeferredBg src="/pattern-bg2.png" />
         <main className="relative z-10 max-w-7xl mx-auto w-full px-4 md:px-8 pt-28 pb-16">
           {/* Breadcrumb */}
           <div className="flex items-center gap-2 text-sm text-muted-foreground mb-4 flex-wrap">
