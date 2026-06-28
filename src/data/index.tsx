@@ -27,6 +27,7 @@ export const landingNavItems = [
   { key: "packages", href: "#discover" },
   { key: "destinations", href: "#where-to-go" },
   { key: "insiderPicks", href: "#insider-picks" },
+  { key: "blog", href: "/blog" },
 ]
 
 // Tourism navigation menu data

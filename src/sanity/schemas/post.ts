@@ -1,0 +1,133 @@
+import { defineField, defineType } from "sanity";
+
+export default defineType({
+  name: "post",
+  title: "Blog Post",
+  type: "document",
+  groups: [
+    { name: "english", title: "English", default: true },
+    { name: "arabic", title: "Arabic (عربي)" },
+    { name: "general", title: "General" },
+  ],
+  fields: [
+    defineField({
+      name: "title",
+      title: "Title",
+      type: "string",
+      validation: (Rule) => Rule.required(),
+      group: "english",
+    }),
+    defineField({
+      name: "title_ar",
+      title: "Title (Arabic)",
+      type: "string",
+      group: "arabic",
+    }),
+    defineField({
+      name: "excerpt",
+      title: "Excerpt",
+      type: "text",
+      rows: 3,
+      description: "Short summary shown on the blog listing and cards",
+      group: "english",
+    }),
+    defineField({
+      name: "excerpt_ar",
+      title: "Excerpt (Arabic)",
+      type: "text",
+      rows: 3,
+      group: "arabic",
+    }),
+    defineField({
+      name: "body",
+      title: "Body",
+      type: "array",
+      of: [{ type: "block" }],
+      group: "english",
+    }),
+    defineField({
+      name: "body_ar",
+      title: "Body (Arabic)",
+      type: "array",
+      of: [{ type: "block" }],
+      group: "arabic",
+    }),
+    defineField({
+      name: "slug",
+      title: "Slug",
+      type: "slug",
+      options: { source: "title" },
+      validation: (Rule) => Rule.required(),
+      group: "general",
+    }),
+    defineField({
+      name: "coverImage",
+      title: "Cover Image",
+      type: "image",
+      description: "Recommended: 1200x800px, landscape orientation (3:2 ratio)",
+      options: {
+        hotspot: true,
+      },
+      group: "general",
+    }),
+    defineField({
+      name: "author",
+      title: "Author",
+      type: "string",
+      initialValue: "FreeGo Team",
+      group: "general",
+    }),
+    defineField({
+      name: "publishedAt",
+      title: "Published At",
+      type: "datetime",
+      initialValue: () => new Date().toISOString(),
+      group: "general",
+    }),
+    defineField({
+      name: "tags",
+      title: "Tags",
+      type: "array",
+      of: [{ type: "string" }],
+      options: { layout: "tags" },
+      description: "Topics used to filter the blog (e.g. Aswan, Travel Tips, Culture)",
+      group: "general",
+    }),
+    defineField({
+      name: "relatedDestination",
+      title: "Related Destination",
+      type: "reference",
+      to: [{ type: "destination" }],
+      description: "Optional — links the article to a destination page",
+      group: "general",
+    }),
+    defineField({
+      name: "featured",
+      title: "Featured",
+      type: "boolean",
+      description: "Highlight this article",
+      group: "general",
+    }),
+    defineField({
+      name: "order",
+      title: "Display Order",
+      type: "number",
+      description: "Lower numbers appear first (within the same date)",
+      group: "general",
+    }),
+  ],
+  preview: {
+    select: {
+      title: "title",
+      subtitle: "author",
+      media: "coverImage",
+    },
+  },
+  orderings: [
+    {
+      title: "Published Date, New",
+      name: "publishedAtDesc",
+      by: [{ field: "publishedAt", direction: "desc" }],
+    },
+  ],
+});

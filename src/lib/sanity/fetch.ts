@@ -18,6 +18,8 @@ import {
   bestSellerPackagesQuery,
   insiderPickPackagesQuery,
   destinationBySlugQuery,
+  postsQuery,
+  postBySlugQuery,
 } from "./queries";
 
 // Type definitions
@@ -182,6 +184,30 @@ export interface Partner {
   order?: number;
 }
 
+export interface Post {
+  _id: string;
+  title: string;
+  title_ar?: string;
+  slug: { current: string };
+  excerpt?: string;
+  excerpt_ar?: string;
+  body?: any[];
+  body_ar?: any[];
+  coverImage?: any;
+  author?: string;
+  publishedAt?: string;
+  tags?: string[];
+  featured?: boolean;
+  order?: number;
+  relatedDestination?: {
+    _id: string;
+    title: string;
+    title_ar?: string;
+    slug: { current: string };
+    image?: any;
+  };
+}
+
 // Helper function to safely fetch data
 async function safeFetch<T>(query: string): Promise<T> {
   if (!client) {
@@ -344,6 +370,25 @@ export async function getDestinationBySlug(slug: string): Promise<Destination | 
     return await client.fetch<Destination | null>(destinationBySlugQuery, { slug });
   } catch (error) {
     console.warn("Failed to fetch destination by slug from Sanity:", error);
+    return null;
+  }
+}
+
+export async function getPosts(): Promise<Post[]> {
+  try {
+    return await safeFetch<Post[]>(postsQuery);
+  } catch (error) {
+    console.warn("Failed to fetch posts from Sanity:", error);
+    return [];
+  }
+}
+
+export async function getPostBySlug(slug: string): Promise<Post | null> {
+  try {
+    if (!client) throw new Error("Sanity client not configured.");
+    return await client.fetch<Post | null>(postBySlugQuery, { slug });
+  } catch (error) {
+    console.warn("Failed to fetch post by slug from Sanity:", error);
     return null;
   }
 }

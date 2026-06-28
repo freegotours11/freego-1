@@ -102,6 +102,8 @@ export default async function Discover({ packages, locale = "en" }: DiscoverProp
           title={t("heading")}
           description={t("description")}
           items={tourismData}
+          ctaHref="/experiences"
+          ctaLabel={t("viewAll")}
         />
       </div>
     </div>

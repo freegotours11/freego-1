@@ -285,3 +285,35 @@ export const destinationBySlugQuery = groq`*[_type == "destination" && slug.curr
   image,
   order
 }`;
+
+// Blog post queries
+export const postsQuery = groq`*[_type == "post"] | order(publishedAt desc, order asc) {
+  _id,
+  title,
+  title_ar,
+  slug,
+  excerpt,
+  excerpt_ar,
+  coverImage,
+  author,
+  publishedAt,
+  tags,
+  featured
+}`;
+
+export const postBySlugQuery = groq`*[_type == "post" && slug.current == $slug][0] {
+  _id,
+  title,
+  title_ar,
+  slug,
+  excerpt,
+  excerpt_ar,
+  body,
+  body_ar,
+  coverImage,
+  author,
+  publishedAt,
+  tags,
+  featured,
+  relatedDestination->{ _id, title, title_ar, slug, image }
+}`;

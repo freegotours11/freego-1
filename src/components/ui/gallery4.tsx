@@ -20,6 +20,7 @@ import {
   CarouselItem,
 } from "@/components/ui/carousel"
 import Image from "next/image"
+import Link from "next/link"
 
 export interface Gallery4Item {
   _id: string
@@ -38,6 +39,8 @@ export interface Gallery4Props {
   items: Gallery4Item[]
   headerClassName?: string
   headerTextClassName?: string
+  ctaHref?: string
+  ctaLabel?: string
 }
 
 const Gallery4 = ({
@@ -46,6 +49,8 @@ const Gallery4 = ({
   items,
   headerClassName = "",
   headerTextClassName = "",
+  ctaHref,
+  ctaLabel,
 }: Gallery4Props) => {
   const tDiscover = useTranslations("discover")
   const tCommon = useTranslations("common")
@@ -99,6 +104,15 @@ const Gallery4 = ({
               >
                 {description}
               </p>
+              {ctaHref && ctaLabel && (
+                <Link
+                  href={ctaHref}
+                  className="inline-flex w-fit items-center justify-center gap-2 rounded-md bg-brand-orange text-white text-sm font-medium px-5 py-2.5 hover:bg-brand-orange/90 transition-colors"
+                >
+                  {ctaLabel}
+                  <ArrowRight className="w-4 h-4 rtl:rotate-180" />
+                </Link>
+              )}
             </div>
             <div className="shrink-0 gap-0 flex rounded-lg overflow-hidden">
               <Button

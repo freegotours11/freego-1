@@ -27,6 +27,7 @@ import {
 import { Button } from "@/components/ui/button"
 import LanguageToggle from "@/components/general/language-toggle"
 import { useTranslations, useLocale } from "next-intl"
+import { usePathname } from "next/navigation"
 
 /** Set to true when the Plan Your Trip CTA should be shown again. */
 const SHOW_PLAN_TRIP_BUTTON = true
@@ -174,6 +175,14 @@ export default function FloatingNav({
   const locale = useLocale()
   const isRtl = locale === "ar"
 
+  const pathname = usePathname()
+  const isHome = pathname === "/" || pathname === ""
+
+  const resolveHref = (href: string) => {
+    if (href.startsWith("#") && !isHome) return `/${href}`
+    return href
+  }
+
   const [scrolled, setScrolled] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
   const [cityTemperatures, setCityTemperatures] = useState<CityWeather[]>([
@@ -260,7 +269,7 @@ export default function FloatingNav({
             {landingNavItems.map((navItem) => (
               <Link
                 key={navItem.href}
-                href={navItem.href}
+                href={resolveHref(navItem.href)}
                 className={cn(
                   "font-nav cursor-pointer transition-colors hover:opacity-90",
                   dark ? "text-white" : scrolled ? "text-black" : "text-white",
@@ -360,7 +369,7 @@ export default function FloatingNav({
                   {landingNavItems.map((navItem) => (
                     <Link
                       key={navItem.href}
-                      href={navItem.href}
+                      href={resolveHref(navItem.href)}
                       onClick={() => setMobileOpen(false)}
                       className="font-nav px-3 py-4 text-base text-white hover:bg-white/10 rounded-lg transition-colors"
                     >

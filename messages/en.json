@@ -28,6 +28,7 @@
     "packages": "Packages",
     "destinations": "Destinations",
     "insiderPicks": "Insider Picks",
+    "blog": "Blog",
     "weather": "Weather",
     "openMenu": "Open menu",
     "navigationMenu": "Navigation Menu"
@@ -57,12 +58,14 @@
     "label": "PICK",
     "heading": "WHERE TO GO",
     "description": "Pick your destination and start your Egypt experience now",
-    "showAllDestinations": "Show all {count} destinations"
+    "showAllDestinations": "Show all {count} destinations",
+    "viewAll": "View all destinations"
   },
   "discover": {
     "label": "Discover",
     "heading": "POPULAR TRIPS & EXPERIENCES",
-    "description": "Discover the most captivating trips and experiences across Egypt. From ancient temples to modern adventures, explore the timeless wonders of Aswan and Luxor."
+    "description": "Discover the most captivating trips and experiences across Egypt. From ancient temples to modern adventures, explore the timeless wonders of Aswan and Luxor.",
+    "viewAll": "View all packages"
   },
   "insiderPicks": {
     "label": "ENJOY",
@@ -248,6 +251,34 @@
     "ttShoreExcursion": "Shore Excursion",
     "gsPrivate": "Private",
     "gsSmallGroup": "Small Group"
+  },
+  "destinationsPage": {
+    "label": "EXPLORE EGYPT",
+    "heading": "Destinations",
+    "description": "From the temples of Luxor to the serene shores of Aswan — discover every corner of Egypt and find the perfect place to begin your journey.",
+    "searchPlaceholder": "Search destinations...",
+    "sortFeatured": "Featured",
+    "sortAZ": "A – Z",
+    "resultsCount": "{count} destinations",
+    "noResults": "No destinations match your search."
+  },
+  "experiencesPage": {
+    "label": "THINGS TO DO",
+    "heading": "Experiences",
+    "description": "Browse our full collection of tours and experiences across Egypt. Filter by theme, trip type, duration, price, and group size to find your perfect adventure."
+  },
+  "blog": {
+    "label": "JOURNAL",
+    "heading": "Travel Blog",
+    "description": "Stories, guides, and insider tips for exploring Egypt — from ancient wonders to hidden gems along the Nile.",
+    "searchPlaceholder": "Search articles...",
+    "allTopics": "All Topics",
+    "readArticle": "Read article",
+    "by": "By",
+    "publishedOn": "Published on",
+    "relatedArticles": "Related Articles",
+    "backToBlog": "Back to Blog",
+    "noResults": "No articles found."
   },
   "planTrip": {
     "eyebrow": "TAILOR-MADE",

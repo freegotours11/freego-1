@@ -8,6 +8,7 @@ import category from "./category";
 import packageSchema from "./package";
 import siteSettings from "./siteSettings";
 import heroSection from "./heroSection";
+import post from "./post";
 
 export const schemaTypes = [
   siteSettings,
@@ -20,4 +21,5 @@ export const schemaTypes = [
   insiderPick,
   discoverItem,
   testimonial,
+  post,
 ];

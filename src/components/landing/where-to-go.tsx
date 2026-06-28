@@ -261,14 +261,23 @@ export default function WhereToGo({
       <ScatteredCirclePatterns count={4} side="both" opacity={0.5} />
       <div className="relative z-20 max-w-7xl mx-auto">
         {/* Section Header */}
-        <div className="flex flex-col gap-4 mb-16 px-4 md:px-8">
-          <span className="font-tagline text-sm text-muted-foreground">
-            {t("label")}
-          </span>
-          <h2 className="font-display text-3xl md:text-4xl lg:text-5xl text-card-foreground">
-            {t("heading")}
-          </h2>
-          <p className="max-w-lg text-muted-foreground">{t("description")}</p>
+        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-16 px-4 md:px-8">
+          <div className="flex flex-col gap-4">
+            <span className="font-tagline text-sm text-muted-foreground">
+              {t("label")}
+            </span>
+            <h2 className="font-display text-3xl md:text-4xl lg:text-5xl text-card-foreground">
+              {t("heading")}
+            </h2>
+            <p className="max-w-lg text-muted-foreground">{t("description")}</p>
+          </div>
+          <Link
+            href="/destinations"
+            className="shrink-0 inline-flex items-center justify-center gap-2 rounded-md bg-brand-orange text-white text-sm font-medium px-5 py-2.5 hover:bg-brand-orange/90 transition-colors"
+          >
+            {t("viewAll")}
+            <ChevronRight className="w-4 h-4 rtl:rotate-180" />
+          </Link>
         </div>
 
         {/* Mobile Carousel */}
