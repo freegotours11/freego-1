@@ -309,7 +309,7 @@ export default function Hero({
               </Button>
               <Button
                 variant="default"
-                className="p-6 rounded-md font-semibold text-sm md:text-lg hover:bg-primary/90"
+                className="p-6 rounded-md font-semibold text-sm md:text-lg bg-[#7a5c28] text-white hover:bg-[#7a5c28]/90"
                 aria-label={cta2Label}
                 asChild
               >

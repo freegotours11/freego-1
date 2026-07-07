@@ -1,4 +1,3 @@
-/* eslint-disable react-hooks/purity */
 "use client"
 
 import { useMemo } from "react"
@@ -10,6 +9,23 @@ const PATTERN_IMAGES = [
   // "/pattern4.png",
   // "/pattern5.png",
 ]
+
+/**
+ * Deterministic pseudo-random generator (mulberry32). Using a seeded PRNG
+ * instead of Math.random() keeps the "scattered" layout identical on the
+ * server and the client, which avoids the hydration mismatch (React #418)
+ * that Math.random()-in-render was causing.
+ */
+function mulberry32(seed: number): () => number {
+  let a = seed >>> 0
+  return () => {
+    a |= 0
+    a = (a + 0x6d2b79f5) | 0
+    let t = Math.imul(a ^ (a >>> 15), 1 | a)
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296
+  }
+}
 
 interface ScatteredCirclePatternsProps {
   count?: number
@@ -38,6 +54,13 @@ export function ScatteredCirclePatterns({
     // Ensure minimum opacity of 0.5
     const minOpacity = Math.max(opacity, 0.5)
 
+    // Seed the PRNG from the props so the layout is stable across renders and
+    // identical between server and client.
+    const sideSeed = side === "left" ? 2 : side === "right" ? 3 : 1
+    const rand = mulberry32(
+      count * 1000 + sideSeed * 100 + Math.round(minOpacity * 10),
+    )
+
     // Calculate spacing to evenly distribute patterns vertically
     const verticalSpacing = 80 / count // Distribute across 80% of height (10% to 90%)
 
@@ -45,17 +68,17 @@ export function ScatteredCirclePatterns({
       // Distribute patterns more evenly across the height
       const baseTop = 10 + i * verticalSpacing
       const topVariation = Math.min(verticalSpacing * 0.3, 10) // Allow some variation but keep spacing
-      const top = baseTop + (Math.random() - 0.5) * topVariation
+      const top = baseTop + (rand() - 0.5) * topVariation
 
       // Ensure opacity is at least 0.5
       const patternOpacity = Math.max(
-        minOpacity * (0.8 + Math.random() * 0.2), // Vary between 80-100% of minOpacity
+        minOpacity * (0.8 + rand() * 0.2), // Vary between 80-100% of minOpacity
         0.5,
       )
 
       // Randomly assign size
       const sizeVariant = ["small", "medium", "large"][
-        Math.floor(Math.random() * 3)
+        Math.floor(rand() * 3)
       ] as "small" | "medium" | "large"
 
       // Alternate sides more intelligently for "both" mode
@@ -68,10 +91,10 @@ export function ScatteredCirclePatterns({
       }
 
       // Add horizontal variation - position closer to center (20-80px from edges)
-      const horizontalVariation = 25 + Math.random() * 60
+      const horizontalVariation = 25 + rand() * 60
 
       const randomImage =
-        PATTERN_IMAGES[Math.floor(Math.random() * PATTERN_IMAGES.length)]
+        PATTERN_IMAGES[Math.floor(rand() * PATTERN_IMAGES.length)]
 
       if (currentSide === "left") {
         positionsArray.push({

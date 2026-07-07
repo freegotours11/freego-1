@@ -224,7 +224,7 @@ const Gallery4 = ({
             onClick={() => carouselApi?.scrollPrev()}
             disabled={!canScrollPrev}
             className="hover:text-foreground transition-colors disabled:opacity-30"
-            aria-label="Previous"
+            aria-label={tCommon("back")}
           >
             <ChevronLeft className="size-4 rtl:rotate-180" />
           </button>
@@ -235,7 +235,7 @@ const Gallery4 = ({
             onClick={() => carouselApi?.scrollNext()}
             disabled={!canScrollNext}
             className="hover:text-foreground transition-colors disabled:opacity-30"
-            aria-label="Next"
+            aria-label={tCommon("continue")}
           >
             <ChevronRight className="size-4 rtl:rotate-180" />
           </button>
