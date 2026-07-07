@@ -54,7 +54,7 @@ export default function BestSellerDrawer({
       >
         <button
           onClick={() => setOpen(true)}
-          className="relative flex items-center gap-2 bg-brand-red hover:bg-brand-red/90 text-white font-semibold ps-3 pe-4 py-2.5 sm:ps-4 sm:pe-5 sm:py-3 rounded-full shadow-[0_0_20px_rgba(197,160,89,0.45)] transition-all hover:scale-105 hover:shadow-[0_0_28px_rgba(197,160,89,0.55)] min-h-14 justify-center"
+          className="relative flex items-center gap-2 bg-[#7a5c28] hover:bg-[#7a5c28]/90 text-white font-semibold ps-3 pe-4 py-2.5 sm:ps-4 sm:pe-5 sm:py-3 rounded-full shadow-[0_0_20px_rgba(197,160,89,0.45)] transition-all hover:scale-105 hover:shadow-[0_0_28px_rgba(197,160,89,0.55)] min-h-14 justify-center"
           aria-label={t("heading")}
         >
           <AnimatedFireIcon size={28} />

@@ -1,16 +1,20 @@
+import nextDynamic from "next/dynamic"
 import Hero from "@/components/landing/hero"
 import Navbar from "@/components/general/navbar"
 import InsiderPicks from "@/components/landing/insider-picks"
 import WhereToGo from "@/components/landing/where-to-go"
 import Discover from "@/components/landing/discover"
 import Footer from "@/components/landing/footer"
-import FixedAd from "@/components/landing/fixed-ad"
-import BestSellerDrawer from "@/components/landing/best-seller-drawer"
 import { Partners } from "@/components/landing/partners"
 import { AboutUs } from "@/components/landing/about-us"
-import { CustomerReviews } from "@/components/landing/customer-reviews"
-import Pattern from "@/components/general/pattern"
 import DeferredBg from "@/components/general/deferred-bg"
+
+const FixedAd = nextDynamic(() => import("@/components/landing/fixed-ad"))
+const BestSellerDrawer = nextDynamic(() => import("@/components/landing/best-seller-drawer"))
+const CustomerReviews = nextDynamic(
+  () => import("@/components/landing/customer-reviews").then((mod) => ({ default: mod.CustomerReviews })),
+)
+const Banner = nextDynamic(() => import("@/components/landing/banner"))
 import {
   getDestinations,
   getTestimonials,
@@ -31,7 +35,7 @@ import {
   type HeroSectionData,
   type Category,
 } from "@/lib/sanity/fetch"
-import Banner from "@/components/landing/banner"
+// Banner is dynamically imported above
 import { getLocale, getTranslations } from "next-intl/server"
 
 export const dynamic = "force-dynamic"

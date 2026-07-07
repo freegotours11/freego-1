@@ -62,6 +62,7 @@ export default function Banner({ siteSettings, locale = "en" }: BannerProps) {
                   src={imageUrl}
                   alt={`Travel destination ${index + 1}`}
                   fill
+                  loading="lazy"
                   sizes="(max-width: 768px) 100vw, 50vw"
                 />
               </BentoCell>
@@ -69,7 +70,7 @@ export default function Banner({ siteSettings, locale = "en" }: BannerProps) {
           </BentoGrid>
         </div>
         {/* Dark overlay for text contrast */}
-        <div className="absolute inset-0 bg-black/40 z-10" aria-hidden />
+        <div className="absolute inset-0 bg-black/40 z-10" aria-hidden="true" />
         {/* CTA Content */}
         <div className="absolute inset-0 z-20 flex items-center justify-center">
           <div className="text-center space-y-4 md:space-y-6 px-8">

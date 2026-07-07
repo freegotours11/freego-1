@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { useEffect, useRef } from "react"
 
 interface DeferredBgProps {
   src: string
@@ -9,25 +9,23 @@ interface DeferredBgProps {
 }
 
 export default function DeferredBg({ src, size = "200px", opacity = 0.03 }: DeferredBgProps) {
-  const [mounted, setMounted] = useState(false)
+  const ref = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
-    setMounted(true)
-  }, [])
-
-  if (!mounted) return null
+    const el = ref.current
+    if (!el) return
+    el.style.background = `url('${src}')`
+    el.style.backgroundSize = size
+    el.style.backgroundRepeat = "repeat"
+    el.style.opacity = String(opacity)
+  }, [src, size, opacity])
 
   return (
     <div
-      className="absolute inset-0 pointer-events-none"
+      ref={ref}
+      className="absolute inset-0 pointer-events-none transition-opacity duration-500"
       aria-hidden="true"
-      style={{
-        background: `url('${src}')`,
-        backgroundSize: size,
-        backgroundRepeat: "repeat",
-        opacity,
-        zIndex: 0,
-      }}
+      style={{ opacity: 0, zIndex: 0 }}
     />
   )
 }

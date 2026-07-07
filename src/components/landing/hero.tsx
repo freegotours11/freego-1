@@ -272,10 +272,11 @@ export default function Hero({
               fill
               className="object-cover object-center"
               priority={i === 0}
+              loading={i === 0 ? "eager" : "lazy"}
               sizes="100vw"
-              quality={75}
+              quality={i === 0 ? 75 : 60}
             />
-            <div className="absolute inset-0 bg-black/40" />
+            <div className="absolute inset-0 bg-black/40" aria-hidden="true" />
           </>
         </div>
       ))}

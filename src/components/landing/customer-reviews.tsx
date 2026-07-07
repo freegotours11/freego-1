@@ -69,7 +69,7 @@ export function CustomerReviews({ testimonials, locale = "en" }: CustomerReviews
         }}
       >
         {/* Dark Overlay */}
-        <div className="absolute inset-0 bg-black/60" />
+        <div className="absolute inset-0 bg-black/60" aria-hidden="true" />
       </div>
 
       {/* Content */}

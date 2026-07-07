@@ -122,6 +122,7 @@ const Gallery4 = ({
                   carouselApi?.scrollPrev()
                 }}
                 disabled={!canScrollPrev}
+                aria-label={tCommon("back")}
                 className={`h-10 w-10 md:h-11 md:w-11 rounded-none border-r-0 transition-all duration-200 disabled:opacity-30 ${
                   headerTextClassName
                     ? "bg-white/10 backdrop-blur-sm border-white/20 text-white hover:bg-white/20 hover:text-white"
@@ -137,6 +138,7 @@ const Gallery4 = ({
                   carouselApi?.scrollNext()
                 }}
                 disabled={!canScrollNext}
+                aria-label={tCommon("continue")}
                 className={`h-10 w-10 md:h-11 md:w-11 rounded-none transition-all duration-200 disabled:opacity-30 ${
                   headerTextClassName
                     ? "bg-white/10 backdrop-blur-sm border-white/20 text-white hover:bg-white/20"
@@ -172,6 +174,7 @@ const Gallery4 = ({
                       fill
                       src={item.image}
                       alt={item.title}
+                      loading="lazy"
                       sizes="(max-width: 1024px) 320px, 272px"
                       className="object-cover object-center transition-transform duration-300 group-hover:scale-105"
                     />

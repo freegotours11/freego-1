@@ -287,7 +287,7 @@ export default function FloatingNav({
               asChild
               className="bg-brand-orange text-white hover:bg-brand-orange/90 rounded-md text-sm px-4 py-2"
             >
-              <Link href="/plan-your-trip">{tCommon("planYourTrip")}</Link>
+              <Link href="/plan-your-trip" aria-label={tCommon("planYourTrip")}>{tCommon("planYourTrip")}</Link>
             </Button>
           )}
           <TemperatureWidget
