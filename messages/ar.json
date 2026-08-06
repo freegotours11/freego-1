@@ -102,7 +102,8 @@
     "email": "البريد الإلكتروني",
     "phone": "الهاتف",
     "whatsApp": "واتساب",
-    "copyright": "© {year} فريجو. جميع الحقوق محفوظة."
+    "copyright": "© {year} فريجو. جميع الحقوق محفوظة.",
+    "poweredBy": "بدعم من Alef"
   },
   "booking": {
     "stepOf": "الخطوة {current} من {total}",

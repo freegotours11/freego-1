@@ -146,10 +146,18 @@ export default function Footer({
         </div>
 
         {/* Copyright */}
-        <div className="py-6 border-t border-white/10">
+        <div className="py-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-4">
           <p className="text-sm text-white/50 text-center">
             {t("copyright", { year: new Date().getFullYear() })}
           </p>
+          <a
+            href="https://alefegy.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-sm text-white/50 hover:text-white transition-colors text-center"
+          >
+            {t("poweredBy")}
+          </a>
         </div>
       </div>
     </footer>

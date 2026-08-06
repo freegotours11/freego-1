@@ -102,7 +102,8 @@
     "email": "Email",
     "phone": "Phone",
     "whatsApp": "WhatsApp",
-    "copyright": "© {year} FreeGo. All rights reserved."
+    "copyright": "© {year} FreeGo. All rights reserved.",
+    "poweredBy": "Powered by Alef"
   },
   "booking": {
     "stepOf": "Step {current} of {total}",
