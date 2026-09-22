@@ -20,7 +20,8 @@ defineField({
   name: "heading_ar",
   title: "Heading (Arabic)",
   type: "string",
-  // أو "arabic" لو فيه مجموعة اسم عربي عندك
+  group: "arabic",
+
 }),
     defineField({
       name: "benefits",
