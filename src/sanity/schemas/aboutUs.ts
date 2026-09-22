@@ -7,9 +7,22 @@ export default defineType({
   groups: [
     { name: "english", title: "English", default: true },
     { name: "arabic", title: "Arabic (عربي)" },
+    { name: "german", title: "German" },
     { name: "general", title: "General" },
   ],
   fields: [
+    defineField({
+  name: "heading",
+  title: "Heading (English)",
+  type: "string",
+  group: "english",
+}),
+defineField({
+  name: "heading_ar",
+  title: "Heading (Arabic)",
+  type: "string",
+  group: "english", // أو "arabic" لو فيه مجموعة اسم عربي عندك
+}),
     defineField({
       name: "benefits",
       title: "Benefits",
