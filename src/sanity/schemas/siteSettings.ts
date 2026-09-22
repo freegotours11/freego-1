@@ -11,6 +11,33 @@ export default defineType({
   ],
   fields: [
     defineField({
+      name: "qrCode",
+      title: "QR Code",
+      type: "image",
+      description: "Square QR code image. Recommended: 512x512px",
+      group: "general",
+    }),
+    defineField({
+      name: "qrCodeLabel",
+      title: "QR Code Label",
+      type: "string",
+      description: 'e.g. "Scan to chat on WhatsApp"',
+      group: "english",
+    }),
+    defineField({
+      name: "qrCodeLabel_ar",
+      title: "QR Code Label (Arabic)",
+      type: "string",
+      group: "arabic",
+    }),
+    defineField({
+      name: "qrCodeLink",
+      title: "QR Code Destination",
+      type: "url",
+      description: "e.g. https://wa.me/201066109968",
+      group: "general",
+    }),
+    defineField({
       name: "email",
       title: "Email",
       type: "string",

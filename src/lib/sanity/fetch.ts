@@ -28,6 +28,10 @@ export interface SiteSettings {
   email?: string;
   phone?: string;
   whatsappNumber?: string;
+  qrCode?: any;
+  qrCodeLabel?: string;
+  qrCodeLabel_ar?: string;
+  qrCodeLink?: string;
   facebookUrl?: string;
   instagramUrl?: string;
   adImage?: any;
