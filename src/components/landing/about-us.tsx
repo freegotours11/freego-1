@@ -16,8 +16,12 @@ import { ScatteredCirclePatterns } from "@/components/general/scattered-circle-p
 import { useTranslations } from "next-intl"
 
 interface AboutUsData {
+  heading?: string
+  heading_ar?: string
   benefits?: string[]
   benefits_ar?: string[]
+  ctaText?: string
+  ctaText_ar?: string
   insiderImages?: any[]
   contactPhone?: string
 }
@@ -68,6 +72,16 @@ export function AboutUs({ data, locale = "en" }: AboutUsProps) {
         ? data.benefits
         : fallbackBenefits
 
+  const heading =
+    (locale === "ar" ? data?.heading_ar : data?.heading) ||
+    data?.heading ||
+    t("heading")
+
+  const ctaText =
+    (locale === "ar" ? data?.ctaText_ar : data?.ctaText) ||
+    data?.ctaText ||
+    t("cta")
+
   const insiderImages =
     data?.insiderImages && data.insiderImages.length > 0
       ? data.insiderImages.map((img) => urlFor(img).url())
@@ -86,7 +100,7 @@ export function AboutUs({ data, locale = "en" }: AboutUsProps) {
         <div className="flex flex-col justify-between md:px-4">
           <div>
             <h2 className="font-display text-3xl md:text-4xl lg:text-5xl mb-8 md:mb-12 leading-tight text-card-foreground">
-              {t("heading")}
+              {heading}
             </h2>
             <div className="space-y-6 md:space-y-8">
               {benefits.map((benefit, index) => (
@@ -113,7 +127,7 @@ export function AboutUs({ data, locale = "en" }: AboutUsProps) {
                 className="inline-flex items-center"
               >
                 <MessageCircle className="h-5 w-5 me-2" />
-                {t("cta")}
+                {ctaText}
               </a>
             </Button>
           </div>

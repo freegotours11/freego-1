@@ -11,8 +11,22 @@ export default defineType({
   ],
   fields: [
     defineField({
+      name: "heading",
+      title: "Heading",
+      type: "string",
+      description: 'Section heading, e.g. "Why Choose FreeGo?"',
+      group: "english",
+    }),
+    defineField({
+      name: "heading_ar",
+      title: "Heading (Arabic)",
+      type: "string",
+      group: "arabic",
+    }),
+    defineField({
       name: "benefits",
       title: "Benefits",
+      description: "Each entry renders as its own paragraph",
       type: "array" as const,
       of: [
         defineArrayMember({
@@ -25,12 +39,26 @@ export default defineType({
     defineField({
       name: "benefits_ar",
       title: "Benefits (Arabic)",
+      description: "Each entry renders as its own paragraph",
       type: "array" as const,
       of: [
         defineArrayMember({
           type: "text",
         }),
       ],
+      group: "arabic",
+    }),
+    defineField({
+      name: "ctaText",
+      title: "Button Text",
+      type: "string",
+      description: 'WhatsApp button label, e.g. "Plan Your Trip"',
+      group: "english",
+    }),
+    defineField({
+      name: "ctaText_ar",
+      title: "Button Text (Arabic)",
+      type: "string",
       group: "arabic",
     }),
     defineField({
@@ -53,13 +81,17 @@ export default defineType({
       name: "contactPhone",
       title: "Contact Phone",
       type: "string",
+      description: "WhatsApp number the button links to, e.g. +201066109968",
       validation: (Rule) => Rule.required(),
       group: "general",
     }),
   ],
   preview: {
     select: {
-      title: "About Us Settings",
+      heading: "heading",
+    },
+    prepare({ heading }: { heading?: string }) {
+      return { title: heading || "About Us" };
     },
   },
 });

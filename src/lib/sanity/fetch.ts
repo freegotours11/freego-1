@@ -170,8 +170,12 @@ export interface DiscoverItem {
 
 export interface AboutUsData {
   _id?: string;
+  heading?: string;
+  heading_ar?: string;
   benefits?: string[];
   benefits_ar?: string[];
+  ctaText?: string;
+  ctaText_ar?: string;
   insiderImages?: any[];
   contactPhone?: string;
 }

@@ -4,6 +4,11 @@ import type { StructureBuilder } from "sanity/structure";
 import { visionTool } from "@sanity/vision";
 import { schemaTypes } from "./src/sanity/schemas";
 
+// Types that must exist exactly once, stored under a fixed document ID.
+// The front-end queries these by that exact ID, so extra copies would be
+// edited in the Studio but never rendered on the site.
+const singletonTypes = new Set(["siteSettings", "heroSection", "aboutUs"]);
+
 export default defineConfig({
   name: "default",
   title: "FreeGo Travel Agency",
@@ -60,5 +65,19 @@ export default defineConfig({
 
   schema: {
     types: schemaTypes,
+  },
+
+  document: {
+    // Keep singletons out of the global "create new" menu
+    newDocumentOptions: (prev) =>
+      prev.filter((item) => !singletonTypes.has(item.templateId)),
+    // Singletons can be edited and published, but not duplicated or deleted
+    actions: (prev, { schemaType }) =>
+      singletonTypes.has(schemaType)
+        ? prev.filter(
+            ({ action }) =>
+              action && ["publish", "discardChanges", "restore"].includes(action)
+          )
+        : prev,
   },
 });

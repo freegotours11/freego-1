@@ -1,7 +1,7 @@
 import { groq } from "next-sanity";
 
 // Site Settings query (singleton)
-export const siteSettingsQuery = groq`*[_type == "siteSettings"][0] {
+export const siteSettingsQuery = groq`*[_type == "siteSettings" && _id == "siteSettings"][0] {
   _id,
   email,
   phone,
@@ -27,7 +27,7 @@ export const siteSettingsQuery = groq`*[_type == "siteSettings"][0] {
 }`;
 
 // Hero Section query (singleton)
-export const heroSectionQuery = groq`*[_type == "heroSection"][0] {
+export const heroSectionQuery = groq`*[_type == "heroSection" && _id == "heroSection"][0] {
   _id,
   images,
   eyebrow,
@@ -95,10 +95,14 @@ export const discoverItemsQuery = groq`*[_type == "discoverItem"] | order(order 
 }`;
 
 // About Us query (singleton)
-export const aboutUsQuery = groq`*[_type == "aboutUs"][0] {
+export const aboutUsQuery = groq`*[_type == "aboutUs" && _id == "aboutUs"][0] {
   _id,
+  heading,
+  heading_ar,
   benefits,
   benefits_ar,
+  ctaText,
+  ctaText_ar,
   insiderImages,
   contactPhone
 }`;
