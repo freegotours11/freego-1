@@ -6,6 +6,7 @@ import Link from "next/link"
 import type { Destination, SiteSettings } from "@/lib/sanity/fetch"
 import { useTranslations } from "next-intl"
 import { localizedField } from "@/lib/i18n/localized-field"
+import { urlFor } from "@/lib/sanity/image"
 
 interface FooterProps {
   destinations?: Destination[]
@@ -29,6 +30,9 @@ export default function Footer({
     "https://www.facebook.com/profile.php?id=61572213110121"
   const instagramUrl =
     siteSettings?.instagramUrl || "https://www.instagram.com/free_go_tours/"
+    const qrLabel =
+    locale === "ar" ? siteSettings?.qrCodeLabel_ar : siteSettings?.qrCodeLabel
+  const qrLink = siteSettings?.qrCodeLink || `https://wa.me/${whatsappNumber}`
 
   return (
     <footer className="bg-black text-white pt-16">
@@ -120,6 +124,30 @@ export default function Footer({
                     {t("whatsApp")}
                   </a>
                 </li>
+                {siteSettings?.qrCode && (
+                  <li className="pt-4">
+                    <a
+                      href={qrLink}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex flex-col items-start gap-2"
+                    >
+                      <Image
+                        src={urlFor(siteSettings.qrCode)
+                          .width(256)
+                          .height(256)
+                          .url()}
+                        alt={qrLabel || "QR code"}
+                        width={120}
+                        height={120}
+                        className="rounded-lg bg-white p-2"
+                      />
+                      {qrLabel && (
+                        <span className="text-sm text-white/70">{qrLabel}</span>
+                      )}
+                    </a>
+                  </li>
+                )}
                 <li className="flex items-center gap-4 pt-1">
                   <a
                     href={facebookUrl}
