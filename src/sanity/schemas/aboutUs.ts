@@ -15,13 +15,12 @@ export default defineType({
   name: "heading",
   title: "Heading (English)",
   type: "string",
-  group: "english",
 }),
 defineField({
   name: "heading_ar",
   title: "Heading (Arabic)",
   type: "string",
-  group: "english", // أو "arabic" لو فيه مجموعة اسم عربي عندك
+  // أو "arabic" لو فيه مجموعة اسم عربي عندك
 }),
     defineField({
       name: "benefits",
