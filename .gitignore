@@ -10,6 +10,11 @@
 !.yarn/releases
 !.yarn/versions
 
+# this project uses pnpm - other package managers' lockfiles cause
+# "frozen-lockfile" build failures when they drift from package.json
+package-lock.json
+yarn.lock
+
 # testing
 /coverage
 
