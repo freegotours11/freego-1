@@ -359,13 +359,10 @@ function LocationCard({
   }
   isLarge?: boolean
 }) {
-  const inner = (
-    <Link
-      href={`/destinations/${location.slug}`}
-      className={`relative block group cursor-pointer overflow-hidden w-full h-full ${
-        isLarge ? "h-80 md:h-96" : "h-72 md:h-80"
-      }`}
-    >
+  const sizeClassName = isLarge ? "h-80 md:h-96" : "h-72 md:h-80"
+
+  const content = (
+    <>
       {/* Background Image */}
       <Image
         src={location.image}
@@ -391,12 +388,26 @@ function LocationCard({
           {location.description}
         </p>
       </div>
-    </Link>
+    </>
   )
 
-  if (location.slug) {
-    return <Link href={`/destinations/${location.slug}`}>{inner}</Link>
+  // Without a slug there is nowhere to link to, so render a plain card
+  if (!location.slug) {
+    return (
+      <div
+        className={`relative block group overflow-hidden w-full h-full ${sizeClassName}`}
+      >
+        {content}
+      </div>
+    )
   }
 
-  return inner
+  return (
+    <Link
+      href={`/destinations/${location.slug}`}
+      className={`relative block group cursor-pointer overflow-hidden w-full h-full ${sizeClassName}`}
+    >
+      {content}
+    </Link>
+  )
 }
