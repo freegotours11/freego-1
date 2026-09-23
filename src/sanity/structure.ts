@@ -1,15 +1,31 @@
 import type {StructureResolver} from 'sanity/structure'
 
-// https://www.sanity.io/docs/structure-builder-cheat-sheet
+// المستندات المفردة (singletons) اللي ليها مستند واحد بس
+const SINGLETONS = [
+  {id: 'siteSettings', title: 'Site Settings'},
+  {id: 'heroSection', title: 'Hero Section'},
+  {id: 'aboutUs', title: 'About Us'},
+]
+
+const SINGLETON_IDS = SINGLETONS.map((s) => s.id)
+
 export const structure: StructureResolver = (S) =>
   S.list()
-    .title('Blog')
+    .title('Content')
     .items([
-      S.documentTypeListItem('post').title('Posts'),
-      S.documentTypeListItem('category').title('Categories'),
-      S.documentTypeListItem('author').title('Authors'),
+      ...SINGLETONS.map((s) =>
+        S.listItem()
+          .title(s.title)
+          .id(s.id)
+          .child(
+            S.document()
+              .schemaType(s.id)
+              .documentId(s.id)
+              .title(s.title),
+          ),
+      ),
       S.divider(),
       ...S.documentTypeListItems().filter(
-        (item) => item.getId() && !['post', 'category', 'author'].includes(item.getId()!),
+        (item) => !SINGLETON_IDS.includes(item.getId() as string),
       ),
     ])

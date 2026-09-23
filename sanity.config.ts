@@ -1,64 +1,25 @@
-import { defineConfig } from "sanity";
-import { structureTool } from "sanity/structure";
-import type { StructureBuilder } from "sanity/structure";
-import { visionTool } from "@sanity/vision";
-import { schemaTypes } from "./src/sanity/schemas";
+'use client'
+
+/**
+ * This configuration is used to for the Sanity Studio that’s mounted on the `/app/studio/[[...tool]]/page.tsx` route
+ */
+
+import {visionTool} from '@sanity/vision'
+import {defineConfig} from 'sanity'
+import {structureTool} from 'sanity/structure'
+import {structure} from './structure'
+import {apiVersion, dataset, projectId} from './src/sanity/env'
+import {schema} from './src/sanity/schemaTypes'
 
 export default defineConfig({
-  name: "default",
-  title: "FreeGo Travel Agency",
-
-  projectId: process.env.NEXT_PUBLIC_SANITY_PROJECT_ID || "a21213jm",
-  dataset: process.env.NEXT_PUBLIC_SANITY_DATASET || "production",
-
-  basePath: "/studio",
-
+  basePath: '/studio',
+  projectId,
+  dataset,
+  schema,
   plugins: [
-    structureTool({
-      structure: (S: StructureBuilder) =>
-        S.list()
-          .title("Content")
-          .items([
-            // Singletons
-            S.listItem()
-              .title("Site Settings")
-              .id("siteSettings")
-              .child(
-                S.document()
-                  .schemaType("siteSettings")
-                  .documentId("siteSettings")
-              ),
-            S.listItem()
-              .title("Hero Section")
-              .id("heroSection")
-              .child(
-                S.document()
-                  .schemaType("heroSection")
-                  .documentId("heroSection")
-              ),
-            S.listItem()
-              .title("About Us")
-              .id("aboutUs")
-              .child(
-                S.document().schemaType("aboutUs").documentId("aboutUs")
-              ),
-            S.divider(),
-            // Match landing page section order
-            S.documentTypeListItem("partner").title("Partners"),
-            S.documentTypeListItem("destination").title("Destinations"),
-            S.documentTypeListItem("category").title("Categories"),
-            S.documentTypeListItem("package").title("Packages"),
-            S.documentTypeListItem("insiderPick").title("Insider Picks"),
-            S.documentTypeListItem("discoverItem").title("Discover Items"),
-            S.documentTypeListItem("testimonial").title("Customer Reviews"),
-            S.divider(),
-            S.documentTypeListItem("post").title("Blog Posts"),
-          ]),
-    }),
-    visionTool(),
+    structureTool({structure}),
+    // Vision is for querying with GROQ from inside the Studio
+    // https://www.sanity.io/docs/the-vision-plugin
+    visionTool({defaultApiVersion: apiVersion}),
   ],
-
-  schema: {
-    types: schemaTypes,
-  },
-});
+})
