@@ -1,6 +1,6 @@
 import { getLocale, getTranslations } from "next-intl/server"
-import { client } from "@/sanity/lib/client"
-import { urlFor } from "@/sanity/lib/image"
+import { client } from "@/lib/sanity/client"
+import { urlFor } from "@/lib/sanity/image"
 import Image from "next/image"
 import Link from "next/link"
 import {
@@ -40,7 +40,8 @@ function TikTokIcon({ className }: { className?: string }) {
 }
 
 export async function generateMetadata() {
-  const { page } = await client.fetch(QUERY)
+  const data = client ? await client.fetch(QUERY) : null
+  const page = data?.page
   const locale = await getLocale()
   const isAr = locale === "ar"
   return {
@@ -53,7 +54,10 @@ export default async function ContactPage() {
   const t = await getTranslations("contact")
   const locale = await getLocale()
   const isAr = locale === "ar"
-  const { page, settings: s } = await client.fetch(QUERY)
+
+  const data = client ? await client.fetch(QUERY) : null
+  const page = data?.page
+  const s = data?.settings
 
   const pick = (en?: string, ar?: string) => (isAr ? ar || en : en)
 
@@ -90,6 +94,7 @@ export default async function ContactPage() {
   ].filter(Boolean) as { label: string; href: string; Icon: React.ElementType }[]
 
   const hasQr = Boolean(page?.showQrCode && s?.qrCode?.asset)
+  const hasMap = Boolean(page?.mapEmbedUrl)
 
   return (
     <main className="relative isolate overflow-hidden">
@@ -114,11 +119,12 @@ export default async function ContactPage() {
         />
 
         <h1 className="text-4xl font-bold sm:text-5xl">{heading}</h1>
+
         {subheading && (
           <p className="mt-4 max-w-2xl text-lg text-gray-600">{subheading}</p>
         )}
 
-        {/* الصف الأول: تليفون وواتساب وإيميل */}
+        {/* الصف الأول */}
         <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {cards.map((c) => (
             <a
@@ -134,9 +140,9 @@ export default async function ContactPage() {
           ))}
         </div>
 
-        {/* الصف التاني: العنوان وساعات العمل */}
-        {(address || hours) && (
-          <div className="mt-5 grid gap-5 sm:grid-cols-2">
+        {/* الصف التاني: العنوان وساعات العمل والخريطة */}
+        {(address || hours || hasMap) && (
+          <div className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {address && (
               <div className="rounded-2xl border border-brand-peach/40 bg-white/80 p-6 backdrop-blur-sm">
                 <MapPin className="h-6 w-6 text-brand-orange" />
@@ -144,6 +150,7 @@ export default async function ContactPage() {
                 <p className="mt-1 whitespace-pre-line text-lg font-medium">{address}</p>
               </div>
             )}
+
             {hours && (
               <div className="rounded-2xl border border-brand-peach/40 bg-white/80 p-6 backdrop-blur-sm">
                 <Clock className="h-6 w-6 text-brand-orange" />
@@ -151,10 +158,20 @@ export default async function ContactPage() {
                 <p className="mt-1 text-lg font-medium">{hours}</p>
               </div>
             )}
+
+            {hasMap && (
+              <iframe
+                src={page.mapEmbedUrl}
+                title="Map"
+                className="h-full min-h-[240px] w-full rounded-2xl border border-brand-peach/40"
+                loading="lazy"
+                allowFullScreen
+              />
+            )}
           </div>
         )}
 
-        {/* الصف التالت: السوشيال جنب الـ QR */}
+        {/* الصف التالت: السوشيال والـ QR */}
         {(hasQr || socials.length > 0) && (
           <div className="mt-5 grid gap-5 sm:grid-cols-2">
             {socials.length > 0 && (
@@ -197,16 +214,6 @@ export default async function ContactPage() {
               </div>
             )}
           </div>
-        )}
-
-        {page?.mapEmbedUrl && (
-          <iframe
-            src={page.mapEmbedUrl}
-            title="Map"
-            className="mt-12 h-96 w-full rounded-2xl border border-brand-peach/40"
-            loading="lazy"
-            allowFullScreen
-          />
         )}
       </div>
     </main>
