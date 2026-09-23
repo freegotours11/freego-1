@@ -61,6 +61,7 @@ const fallbackBenefitsAr = [
 
 export function AboutUs({ data, locale = "en" }: AboutUsProps) {
   const t = useTranslations("aboutUs")
+  const isAr = locale === "ar"
 
   const fallbackBenefits =
     locale === "ar" ? fallbackBenefitsAr : fallbackBenefitsEn
@@ -91,8 +92,7 @@ export function AboutUs({ data, locale = "en" }: AboutUsProps) {
   return (
     <section
       id="about-us"
-      className="relative py-20 px-4 md:px-8 overflow-visible"
-    >
+      className="relative isolate py-20 px-4 md:px-8 overflow-visible"    >
       <ScatteredCirclePatterns count={4} side="both" opacity={0.5} />
       {/* Two-Column Layout */}
       <div className="relative z-20 max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-4 md:gap-0">
@@ -104,9 +104,11 @@ export function AboutUs({ data, locale = "en" }: AboutUsProps) {
             </h2>
             <div className="space-y-6 md:space-y-8">
               {benefits.map((benefit, index) => (
-                <p
+             <p
                   key={index}
-                  className="text-base md:text-lg text-muted-foreground leading-relaxed"
+                  className={`${
+                    isAr ? "text-lg md:text-2xl" : "text-lg md:text-xl"
+                  } font-medium text-foreground/80 leading-relaxed`}
                 >
                   {benefit}
                 </p>

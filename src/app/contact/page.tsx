@@ -89,12 +89,13 @@ export default async function ContactPage() {
     s?.tiktokUrl && { label: "TikTok", href: s.tiktokUrl, Icon: TikTokIcon },
   ].filter(Boolean) as { label: string; href: string; Icon: React.ElementType }[]
 
+  const hasQr = Boolean(page?.showQrCode && s?.qrCode?.asset)
+
   return (
     <main className="relative isolate overflow-hidden">
       <ScatteredCirclePatterns count={5} side="both" opacity={0.3} />
 
       <div className="relative z-10 mx-auto max-w-5xl px-4 pt-32 pb-20 sm:px-6">
-        {/* زرار الرجوع للرئيسية */}
         <Link
           href="/"
           className="mb-8 inline-flex items-center gap-2 rounded-full border border-brand-peach/40 bg-white/80 px-5 py-2.5 text-sm font-medium text-gray-700 backdrop-blur-sm transition-all hover:border-brand-orange hover:text-brand-orange"
@@ -117,6 +118,7 @@ export default async function ContactPage() {
           <p className="mt-4 max-w-2xl text-lg text-gray-600">{subheading}</p>
         )}
 
+        {/* الصف الأول: تليفون وواتساب وإيميل */}
         <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {cards.map((c) => (
             <a
@@ -132,8 +134,9 @@ export default async function ContactPage() {
           ))}
         </div>
 
+        {/* الصف التاني: العنوان وساعات العمل */}
         {(address || hours) && (
-          <div className="mt-8 grid gap-5 sm:grid-cols-2">
+          <div className="mt-5 grid gap-5 sm:grid-cols-2">
             {address && (
               <div className="rounded-2xl border border-brand-peach/40 bg-white/80 p-6 backdrop-blur-sm">
                 <MapPin className="h-6 w-6 text-brand-orange" />
@@ -151,39 +154,48 @@ export default async function ContactPage() {
           </div>
         )}
 
-        {page?.showQrCode && s?.qrCode?.asset && (
-          <div className="mt-10 flex flex-col items-center gap-3 rounded-2xl border border-brand-peach/40 bg-white/80 p-8 backdrop-blur-sm">
-            <Image
-              src={urlFor(s.qrCode).width(320).height(320).url()}
-              alt={qrLabel || "QR code"}
-              width={160}
-              height={160}
-              className="rounded-lg"
-            />
-            {qrLabel && <span className="text-sm text-gray-600">{qrLabel}</span>}
-          </div>
-        )}
+        {/* الصف التالت: السوشيال جنب الـ QR */}
+        {(hasQr || socials.length > 0) && (
+          <div className="mt-5 grid gap-5 sm:grid-cols-2">
+            {socials.length > 0 && (
+              <div className="flex flex-col justify-center rounded-2xl border border-brand-peach/40 bg-white/80 p-6 backdrop-blur-sm">
+                <h2 className="text-sm font-semibold tracking-wide text-gray-500 uppercase">
+                  {t("followUs")}
+                </h2>
+                <div className="mt-5 flex flex-wrap gap-3">
+                  {socials.map(({ label, href, Icon }) => (
+                    <a
+                      key={label}
+                      href={href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={label}
+                      title={label}
+                      className="flex h-14 w-14 items-center justify-center rounded-xl border-2 border-brand-orange/30 text-gray-600 transition-all hover:scale-105 hover:border-brand-orange hover:bg-brand-orange hover:text-white"
+                    >
+                      <Icon className="h-6 w-6" />
+                    </a>
+                  ))}
+                </div>
+              </div>
+            )}
 
-        {socials.length > 0 && (
-          <div className="mt-14">
-            <h2 className="text-sm font-semibold tracking-wide text-gray-500 uppercase">
-              {t("followUs")}
-            </h2>
-            <div className="mt-4 flex flex-wrap gap-3">
-              {socials.map(({ label, href, Icon }) => (
-                <a
-                  key={label}
-                  href={href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={label}
-                  title={label}
-                  className="flex h-12 w-12 items-center justify-center rounded-full border border-brand-peach/40 bg-white/80 text-gray-600 backdrop-blur-sm transition-all hover:scale-105 hover:border-brand-orange hover:bg-brand-orange hover:text-white"
-                >
-                  <Icon className="h-5 w-5" />
-                </a>
-              ))}
-            </div>
+            {hasQr && (
+              <div className="flex flex-col items-center justify-center gap-3 rounded-2xl border border-brand-peach/40 bg-white/80 p-6 backdrop-blur-sm">
+                <div className="rounded-xl border-2 border-brand-orange/30 p-3">
+                  <Image
+                    src={urlFor(s.qrCode).width(400).height(400).url()}
+                    alt={qrLabel || "QR code"}
+                    width={140}
+                    height={140}
+                    className="rounded-md"
+                  />
+                </div>
+                {qrLabel && (
+                  <span className="text-center text-sm text-gray-600">{qrLabel}</span>
+                )}
+              </div>
+            )}
           </div>
         )}
 
