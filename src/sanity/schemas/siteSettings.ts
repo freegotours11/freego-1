@@ -71,6 +71,12 @@ export default defineType({
       group: "general",
     }),
     defineField({
+      name: "tiktokUrl",
+      title: "TikTok URL",
+      type: "url",
+      group: "general",
+    }),
+    defineField({
       name: "adImage",
       title: "Ad Image",
       type: "image",

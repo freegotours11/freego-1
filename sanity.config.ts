@@ -1,83 +1,28 @@
-import { defineConfig } from "sanity";
-import { structureTool } from "sanity/structure";
-import type { StructureBuilder } from "sanity/structure";
-import { visionTool } from "@sanity/vision";
-import { schemaTypes } from "./src/sanity/schemas";
+'use client'
 
-// Types that must exist exactly once, stored under a fixed document ID.
-// The front-end queries these by that exact ID, so extra copies would be
-// edited in the Studio but never rendered on the site.
-const singletonTypes = new Set(["siteSettings", "heroSection", "aboutUs"]);
+/**
+ * This configuration is used to for the Sanity Studio that’s mounted on the `/app/studio/[[...tool]]/page.tsx` route
+ */
+
+import {visionTool} from '@sanity/vision'
+import {defineConfig} from 'sanity'
+import {structureTool} from 'sanity/structure'
+
+// Go to https://www.sanity.io/docs/api-versioning to learn how API versioning works
+import {apiVersion, dataset, projectId} from './src/sanity/env'
+import {schema} from './src/sanity/schemaTypes'
+import {structure} from './src/sanity/structure'
 
 export default defineConfig({
-  name: "default",
-  title: "FreeGo Travel Agency",
-
-  projectId: process.env.NEXT_PUBLIC_SANITY_PROJECT_ID || "",
-  dataset: process.env.NEXT_PUBLIC_SANITY_DATASET || "production",
-
-  basePath: "/studio",
-
+  basePath: '/studio',
+  projectId,
+  dataset,
+  // Add and edit the content schema in the './sanity/schemaTypes' folder
+  schema,
   plugins: [
-    structureTool({
-      structure: (S: StructureBuilder) =>
-        S.list()
-          .title("Content")
-          .items([
-            // Singletons
-            S.listItem()
-              .title("Site Settings")
-              .id("siteSettings")
-              .child(
-                S.document()
-                  .schemaType("siteSettings")
-                  .documentId("siteSettings")
-              ),
-            S.listItem()
-              .title("Hero Section")
-              .id("heroSection")
-              .child(
-                S.document()
-                  .schemaType("heroSection")
-                  .documentId("heroSection")
-              ),
-            S.listItem()
-              .title("About Us")
-              .id("aboutUs")
-              .child(
-                S.document().schemaType("aboutUs").documentId("aboutUs")
-              ),
-            S.divider(),
-            // Match landing page section order
-            S.documentTypeListItem("partner").title("Partners"),
-            S.documentTypeListItem("destination").title("Destinations"),
-            S.documentTypeListItem("category").title("Categories"),
-            S.documentTypeListItem("package").title("Packages"),
-            S.documentTypeListItem("insiderPick").title("Insider Picks"),
-            S.documentTypeListItem("discoverItem").title("Discover Items"),
-            S.documentTypeListItem("testimonial").title("Customer Reviews"),
-            S.divider(),
-            S.documentTypeListItem("post").title("Blog Posts"),
-          ]),
-    }),
-    visionTool(),
+    structureTool({structure}),
+    // Vision is for querying with GROQ from inside the Studio
+    // https://www.sanity.io/docs/the-vision-plugin
+    visionTool({defaultApiVersion: apiVersion}),
   ],
-
-  schema: {
-    types: schemaTypes,
-  },
-
-  document: {
-    // Keep singletons out of the global "create new" menu
-    newDocumentOptions: (prev) =>
-      prev.filter((item) => !singletonTypes.has(item.templateId)),
-    // Singletons can be edited and published, but not duplicated or deleted
-    actions: (prev, { schemaType }) =>
-      singletonTypes.has(schemaType)
-        ? prev.filter(
-            ({ action }) =>
-              action && ["publish", "discardChanges", "restore"].includes(action)
-          )
-        : prev,
-  },
-});
+})
