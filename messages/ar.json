@@ -29,9 +29,21 @@
     "destinations": "الوجهات",
     "insiderPicks": "اختيارات مميزة",
     "blog": "المدونة",
+    "contact": "اتصل بنا",
     "weather": "الطقس",
     "openMenu": "فتح القائمة",
     "navigationMenu": "قائمة التنقل"
+  },
+  "contact": {
+    "title": "اتصل بنا",
+    "subtitle": "نحن هنا لمساعدتك في التخطيط لرحلتك إلى مصر.",
+    "phone": "الهاتف",
+    "whatsapp": "واتساب",
+    "chatNow": "تواصل معنا الآن",
+    "email": "البريد الإلكتروني",
+    "address": "مقرنا",
+    "hours": "مواعيد العمل",
+    "followUs": "تابعنا"
   },
   "hero": {
     "eyebrow": "رحلتك تبدأ من هنا",
@@ -103,7 +115,9 @@
     "phone": "الهاتف",
     "whatsApp": "واتساب",
     "copyright": "© {year} فريجو. جميع الحقوق محفوظة.",
-    "poweredBy": "بدعم من Alef"
+    "poweredBy": "بدعم من Free Go Tours",
+    "social": "تابعنا على وسائل التواصل الاجتماعي",
+    "newsletterError": "يرجى إدخال بريد إلكتروني صحيح."
   },
   "booking": {
     "stepOf": "الخطوة {current} من {total}",
@@ -292,7 +306,7 @@
     "required": "هذا الحقل مطلوب",
     "emailInvalid": "يرجى إدخال بريد إلكتروني صحيح",
     "selectNationality": "اختر جنسيتك",
-    "code": "الرمز",
+    "code": " رمز الدولة",
     "mobile": "رقم الجوال",
     "from": "من",
     "to": "إلى",

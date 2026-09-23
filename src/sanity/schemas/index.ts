@@ -1,3 +1,4 @@
+import contactPage from "./contactPage";
 import destination from "./destination";
 import testimonial from "./testimonial";
 import insiderPick from "./insiderPick";
@@ -14,6 +15,7 @@ export const schemaTypes = [
   siteSettings,
   heroSection,
   aboutUs,
+  contactPage,
   partner,
   destination,
   category,

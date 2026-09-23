@@ -29,9 +29,21 @@
     "destinations": "Destinations",
     "insiderPicks": "Insider Picks",
     "blog": "Blog",
+    "contact": "Call Us",
     "weather": "Weather",
     "openMenu": "Open menu",
     "navigationMenu": "Navigation Menu"
+  },
+  "contact": {
+    "title": "Call Us",
+    "subtitle": "We are here to help you plan your trip to Egypt.",
+    "phone": "Phone",
+    "whatsapp": "WhatsApp",
+    "chatNow": "Chat with us now",
+    "email": "Email",
+    "address": "Our Office",
+    "hours": "Working Hours",
+    "followUs": "Follow us"
   },
   "hero": {
     "eyebrow": "Your Journey Begins Here",
@@ -103,7 +115,9 @@
     "phone": "Phone",
     "whatsApp": "WhatsApp",
     "copyright": "© {year} FreeGo. All rights reserved.",
-    "poweredBy": "Powered by Alef"
+    "poweredBy": "Powered by Free Go Tours",
+    "social": "Follow us on social media",
+    "newsletterError": "Please enter a valid email address."
   },
   "booking": {
     "stepOf": "Step {current} of {total}",

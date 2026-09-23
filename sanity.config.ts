@@ -42,6 +42,14 @@ export default defineConfig({
                 S.document().schemaType("aboutUs").documentId("aboutUs")
               ),
             S.divider(),
+            S.listItem()
+              .title("Contact Page")
+              .id("contactPage")
+              .child(
+                S.document()
+                  .schemaType("contactPage")
+                  .documentId("contactPage")
+              ),
             S.documentTypeListItem("partner").title("Partners"),
             S.documentTypeListItem("destination").title("Destinations"),
             S.documentTypeListItem("category").title("Categories"),
