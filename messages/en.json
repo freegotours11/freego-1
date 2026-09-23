@@ -43,7 +43,8 @@
     "email": "Email",
     "address": "Our Office",
     "hours": "Working Hours",
-    "followUs": "Follow us"
+    "followUs": "Follow us",
+    "backToHome": "Back to home"
   },
   "hero": {
     "eyebrow": "Your Journey Begins Here",
