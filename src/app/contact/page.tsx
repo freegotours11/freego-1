@@ -201,7 +201,7 @@ export default async function ContactPage() {
               <div className="flex flex-col items-center justify-center gap-3 rounded-2xl border border-brand-peach/40 bg-white/80 p-6 backdrop-blur-sm">
                 <div className="rounded-xl border-2 border-brand-orange/30 p-3">
                   <Image
-                    src={urlFor(s.qrCode).width(400).height(400).url()}
+                    src={urlFor(s.qrCode).url()}
                     alt={qrLabel || "QR code"}
                     width={140}
                     height={140}
