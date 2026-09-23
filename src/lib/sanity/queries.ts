@@ -12,6 +12,7 @@ export const siteSettingsQuery = groq`*[_type == "siteSettings" && _id == "siteS
   qrCodeLink,
   facebookUrl,
   instagramUrl,
+  tiktokUrl,
   adImage,
   adTitle,
   adTitle_ar,
