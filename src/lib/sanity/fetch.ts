@@ -34,6 +34,7 @@ export interface SiteSettings {
   qrCodeLink?: string;
   facebookUrl?: string;
   instagramUrl?: string;
+  tiktokUrl?: string;
   adImage?: any;
   adTitle?: string;
   adTitle_ar?: string;
