@@ -10,6 +10,25 @@ export default defineType({
     { name: "general", title: "General" },
   ],
   fields: [
+defineField({
+      name: "videoMobile",
+      title: "Background Video (Mobile)",
+      type: "file",
+      group: "general",
+      options: { accept: "video/mp4,video/webm" },
+      description:
+        "Portrait video for phones. Recommended: 1080x1920 (9:16), H.264 MP4, under 2MB.",
+    }),
+    defineField({
+      name: "posterImageMobile",
+      title: "Video Poster Image (Mobile)",
+      type: "image",
+      group: "general",
+      options: { hotspot: true },
+      description:
+        "Optional portrait poster for phones. Falls back to the main poster when empty.",
+    }),
+
     defineField({
       name: "video",
       title: "Background Video",

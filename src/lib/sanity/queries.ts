@@ -36,7 +36,11 @@ export const heroSectionQuery = groq`*[_type == "heroSection" && _id == "heroSec
   _id,
   images,
   posterImage,
+  posterImageMobile,
   video {
+    asset->{ url }
+  },
+  videoMobile {
     asset->{ url }
   },
   eyebrow,

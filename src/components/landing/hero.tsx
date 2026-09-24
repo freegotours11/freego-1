@@ -12,7 +12,9 @@ export interface HeroData {
   _id?: string
   images?: any[]
   video?: any
+  videoMobile?: any
   posterImage?: any
+  posterImageMobile?: any
   eyebrow?: string
   eyebrow_ar?: string
   heading?: string
@@ -46,25 +48,48 @@ export default function Hero({
 }) {
   const t = useTranslations("hero")
 
-  // الفيديو على الشاشات الكبيرة فقط، ومع احترام تفضيل تقليل الحركة
-  const [canPlayVideo, setCanPlayVideo] = useState(false)
+  // أي فيديو نعرض: حسب مقاس الشاشة، مع احترام تفضيل تقليل الحركة
+  const [videoMode, setVideoMode] = useState<"none" | "mobile" | "desktop">(
+    "none",
+  )
 
   useEffect(() => {
-    const mq = window.matchMedia(
-      "(min-width: 768px) and (prefers-reduced-motion: no-preference)",
-    )
-    const update = () => setCanPlayVideo(mq.matches)
+    const isDesktop = window.matchMedia("(min-width: 768px)")
+    const motionOk = window.matchMedia("(prefers-reduced-motion: no-preference)")
+
+    const update = () => {
+      if (!motionOk.matches) {
+        setVideoMode("none")
+        return
+      }
+      setVideoMode(isDesktop.matches ? "desktop" : "mobile")
+    }
+
     update()
-    mq.addEventListener("change", update)
-    return () => mq.removeEventListener("change", update)
+    isDesktop.addEventListener("change", update)
+    motionOk.addEventListener("change", update)
+
+    return () => {
+      isDesktop.removeEventListener("change", update)
+      motionOk.removeEventListener("change", update)
+    }
   }, [])
 
-  const videoUrl: string | undefined = heroData?.video?.asset?.url || undefined
+  const desktopVideo: string | undefined =
+    heroData?.video?.asset?.url || undefined
+  const mobileVideo: string | undefined =
+    heroData?.videoMobile?.asset?.url || undefined
 
-  const posterUrl =
+  const desktopPoster =
     getSanityImageUrl(heroData?.posterImage) ||
     getSanityImageUrl(heroData?.images?.[0]) ||
     "/hero1.jpg"
+  const mobilePoster =
+    getSanityImageUrl(heroData?.posterImageMobile) || desktopPoster
+
+  const isMobile = videoMode === "mobile"
+  const activeVideo = isMobile ? mobileVideo : desktopVideo
+  const posterUrl = isMobile ? mobilePoster : desktopPoster
 
   const eyebrow = heroData
     ? localizedField(heroData, "eyebrow", locale) || t("eyebrow")
@@ -72,7 +97,7 @@ export default function Hero({
   const heading = heroData
     ? localizedField(heroData, "heading", locale) || t("heading")
     : t("heading")
-  // الوصف يظهر فقط لو مكتوب في الاستوديو، عشان الكتلة ما تطلعش لفوق
+  // الوصف يظهر فقط لو مكتوب في الاستوديو
   const description = heroData
     ? localizedField(heroData, "description", locale) || ""
     : ""
@@ -102,10 +127,11 @@ export default function Hero({
         className="object-cover object-center"
       />
 
-      {/* الفيديو: يغطي الصورة لما يجهز */}
-      {videoUrl && canPlayVideo && (
+      {/* الفيديو: نسخة للديسكتوب ونسخة بورتريه للموبايل */}
+      {activeVideo && videoMode !== "none" && (
         <video
-          src={videoUrl}
+          key={activeVideo}
+          src={activeVideo}
           poster={posterUrl}
           autoPlay
           muted
