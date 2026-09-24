@@ -72,9 +72,10 @@ export default function Hero({
   const heading = heroData
     ? localizedField(heroData, "heading", locale) || t("heading")
     : t("heading")
+  // الوصف يظهر فقط لو مكتوب في الاستوديو، عشان الكتلة ما تطلعش لفوق
   const description = heroData
-    ? localizedField(heroData, "description", locale) || t("description")
-    : t("description")
+    ? localizedField(heroData, "description", locale) || ""
+    : ""
   const tagline = heroData
     ? localizedField(heroData, "tagline", locale) || t("tagline")
     : t("tagline")
@@ -123,17 +124,21 @@ export default function Hero({
           <p className="font-tagline text-sm md:text-base text-brand-peach drop-shadow-lg">
             {eyebrow}
           </p>
+
           <h1 className="font-display text-white text-4xl md:text-6xl lg:text-7xl tracking-wider drop-shadow-2xl max-w-4xl">
             {heading}
           </h1>
+
           {description && (
             <p className="text-white/95 text-base md:text-lg drop-shadow-lg max-w-2xl">
               {description}
             </p>
           )}
+
           <p className="font-tagline text-sm md:text-base text-white/90 drop-shadow-lg max-w-2xl">
             {tagline}
           </p>
+
           <div className="flex flex-wrap gap-3 mt-6">
             <Button
               variant="ghost"
@@ -143,6 +148,7 @@ export default function Hero({
             >
               <a href={cta1Link}>{cta1Label}</a>
             </Button>
+
             <Button
               variant="default"
               className="p-6 rounded-md font-semibold text-sm md:text-lg bg-[#7a5c28] text-white hover:bg-[#7a5c28]/90"
