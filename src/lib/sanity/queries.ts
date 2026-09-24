@@ -35,6 +35,10 @@ export const siteSettingsQuery = groq`*[_type == "siteSettings" && _id == "siteS
 export const heroSectionQuery = groq`*[_type == "heroSection" && _id == "heroSection"][0] {
   _id,
   images,
+  posterImage,
+  video {
+    asset->{ url }
+  },
   eyebrow,
   eyebrow_ar,
   heading,

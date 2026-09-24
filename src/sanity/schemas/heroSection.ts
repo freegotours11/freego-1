@@ -11,6 +11,25 @@ export default defineType({
   ],
   fields: [
     defineField({
+      name: "video",
+      title: "Background Video",
+      type: "file",
+      group: "general",
+      options: { accept: "video/mp4,video/webm" },
+      description:
+        "Silent looping background video. Recommended: 1920x1080, H.264 MP4, under 5MB.",
+    }),
+    defineField({
+      name: "posterImage",
+      title: "Video Poster Image",
+      type: "image",
+      group: "general",
+      options: { hotspot: true },
+      description:
+        "Shown while the video loads, and used on mobile instead of the video.",
+    }),
+    
+    defineField({
       name: "images",
       title: "Hero Images",
       description: "Recommended: 1920x1080px, landscape orientation (16:9 ratio)",
