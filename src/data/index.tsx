@@ -27,6 +27,7 @@ export const landingNavItems = [
   { key: "packages", href: "#discover" },
   { key: "destinations", href: "#where-to-go" },
   { key: "insiderPicks", href: "#insider-picks" },
+  { key: "customerReviews", href: "/reviews" },
   { key: "blog", href: "/blog" },
   { key: "contact", href: "/contact" },
 ]

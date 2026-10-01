@@ -22,18 +22,18 @@ type SortKey =
   | "durationLong"
 
 const DURATION_BUCKETS = [
-  { id: "1", min: 0, max: 1 },
-  { id: "2-5", min: 2, max: 5 },
-  { id: "5-10", min: 5, max: 10 },
-  { id: "10-15", min: 10, max: 15 },
-  { id: "15+", min: 15, max: Infinity },
+  { id: "1", min: 1, maxExclusive: 2 },
+  { id: "2-5", min: 2, maxExclusive: 6 },
+  { id: "6-10", min: 6, maxExclusive: 11 },
+  { id: "11-14", min: 11, maxExclusive: 15 },
+  { id: "15+", min: 15 },
 ] as const
 
 const PRICE_BUCKETS = [
-  { id: "<500", min: 0, max: 500 },
-  { id: "500-1000", min: 500, max: 1000 },
-  { id: "1000-2000", min: 1000, max: 2000 },
-  { id: "2000+", min: 2000, max: Infinity },
+  { id: "<500", min: 0, maxExclusive: 500 },
+  { id: "500-1000", min: 500, maxExclusive: 1000 },
+  { id: "1000-2000", min: 1000, maxExclusive: 2000 },
+  { id: "2000+", min: 2000 },
 ] as const
 
 const TOUR_TYPE_LABEL_KEYS: Record<string, string> = {
@@ -81,7 +81,8 @@ function CheckRow({
     <button
       type="button"
       onClick={onChange}
-      className="flex items-center gap-2.5 w-full text-start text-sm py-1 group"
+      aria-pressed={checked}
+      className="group flex min-h-11 w-full items-center gap-2.5 rounded-md py-1 text-start text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-green"
     >
       <span
         className={cn(
@@ -174,12 +175,18 @@ export default function PackageExplorer({
       if (durationBucket) {
         const b = DURATION_BUCKETS.find((x) => x.id === durationBucket)
         if (!b || typeof p.durationDays !== "number") return false
-        if (p.durationDays < b.min || p.durationDays > b.max) return false
+        if (
+          p.durationDays < b.min ||
+          ("maxExclusive" in b && p.durationDays >= b.maxExclusive)
+        ) return false
       }
       if (priceBucket) {
         const b = PRICE_BUCKETS.find((x) => x.id === priceBucket)
         if (!b || typeof p.priceFrom !== "number") return false
-        if (p.priceFrom < b.min || p.priceFrom > b.max) return false
+        if (
+          p.priceFrom < b.min ||
+          ("maxExclusive" in b && p.priceFrom >= b.maxExclusive)
+        ) return false
       }
       return true
     })

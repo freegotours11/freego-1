@@ -206,7 +206,7 @@ export default async function RootLayout({
   const messages = await getMessages()
 
   return (
-    <html lang={locale} dir={locale === "ar" ? "rtl" : "ltr"}>
+    <html lang={locale} dir={locale === "ar" ? "rtl" : "ltr"} data-scroll-behavior="smooth">
       <body className={`${argentCF.variable} ${mcqueen.variable} ${zarid.variable} antialiased`}>
         <script
           type="application/ld+json"

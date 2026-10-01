@@ -57,6 +57,7 @@ export default defineConfig({
             S.documentTypeListItem("insiderPick").title("Insider Picks"),
             S.documentTypeListItem("discoverItem").title("Discover Items"),
             S.documentTypeListItem("testimonial").title("Customer Reviews"),
+            S.documentTypeListItem("reviewSubmission").title("Review Submissions"),
             S.divider(),
             S.documentTypeListItem("post").title("Blog Posts"),
           ]),

@@ -34,11 +34,11 @@ export function PackageCard({ pkg, locale = "en" }: { pkg: Package; locale?: str
     : null
 
   return (
-    <div className="group flex flex-col sm:flex-row overflow-hidden rounded-xl border border-border bg-card shadow-sm hover:shadow-md transition-shadow">
+    <div className="group flex flex-col overflow-hidden rounded-lg border border-border bg-card shadow-sm transition-shadow hover:shadow-md sm:flex-row">
       {/* Image */}
       <Link
         href={`/packages/${pkg.slug.current}`}
-        className="relative shrink-0 h-52 sm:h-auto sm:w-64 overflow-hidden"
+          className="relative h-52 shrink-0 overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-orange sm:h-auto sm:w-64"
       >
         {imageUrl ? (
           <Image
@@ -61,19 +61,19 @@ export function PackageCard({ pkg, locale = "en" }: { pkg: Package; locale?: str
       {/* Content */}
       <div className="flex flex-col gap-2 p-5 flex-1 min-w-0">
         {pkg.isBestSeller && (
-          <span className="inline-flex items-center gap-1 self-start bg-yellow-100 text-yellow-700 text-xs font-semibold px-2.5 py-1 rounded-full">
+          <span className="inline-flex items-center gap-1 self-start rounded-full bg-brand-peach/25 px-2.5 py-1 text-xs font-semibold text-accent-foreground">
             <StarFilledIcon className="w-3.5 h-3.5" /> {tCommon("bestSeller")}
           </span>
         )}
         <div className="flex items-start justify-between gap-3">
           <h3 className="font-card-title text-lg leading-tight">
-            <Link href={`/packages/${pkg.slug.current}`} className="hover:text-primary transition-colors">
+            <Link href={`/packages/${pkg.slug.current}`} className="rounded-sm transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-green">
               {title}
             </Link>
           </h3>
           {typeof pkg.rating === "number" && pkg.rating > 0 && (
             <span className="flex items-center gap-1 text-sm shrink-0">
-              <StarFilledIcon className="w-4 h-4 text-yellow-500" />
+              <StarFilledIcon className="w-4 h-4 text-brand-orange" />
               <span className="font-semibold">{pkg.rating.toFixed(1)}</span>
               {pkg.reviewsCount ? (
                 <span className="text-muted-foreground">({pkg.reviewsCount})</span>
@@ -123,7 +123,7 @@ export function PackageCard({ pkg, locale = "en" }: { pkg: Package; locale?: str
           </div>
           <Link
             href={`/packages/${pkg.slug.current}`}
-            className="inline-flex items-center justify-center rounded-md bg-brand-orange text-white text-sm font-semibold px-4 py-2 hover:bg-brand-orange/90 transition-colors"
+              className="inline-flex min-h-11 items-center justify-center rounded-full bg-brand-orange px-5 text-sm font-semibold text-white transition-colors hover:bg-brand-orange/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-green focus-visible:ring-offset-2"
           >
             {tCommon("viewDetails")}
           </Link>

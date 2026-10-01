@@ -1,6 +1,6 @@
 "use client"
 import React, { useState, useEffect } from "react"
-import { useScroll, useMotionValueEvent } from "motion/react"
+import { motion, useReducedMotion } from "motion/react"
 import { cn } from "@/lib/utils"
 import { landingNavItems } from "@/data"
 import Image from "next/image"
@@ -86,9 +86,11 @@ function TemperatureWidget({
           className={cn(
             "flex items-center justify-center w-10 h-10 rounded-lg transition-all duration-300 hover:scale-105",
             dark
-              ? "bg-white/10 backdrop-blur-sm border border-white/20 hover:bg-white/15 text-white/80 hover:text-white"
+              ? scrolled
+                ? "bg-white/10 backdrop-blur-sm border border-transparent hover:bg-white/15 text-white/80 hover:text-white"
+                : "bg-white/10 backdrop-blur-sm border border-white/20 hover:bg-white/15 text-white/80 hover:text-white"
               : scrolled
-                ? "bg-gray-50/80 backdrop-blur-sm border border-gray-200/50 shadow-sm hover:bg-gray-100/80 text-gray-700 hover:text-gray-900"
+                ? "bg-gray-50/80 backdrop-blur-sm border border-transparent shadow-sm hover:bg-gray-100/80 text-gray-700 hover:text-gray-900"
                 : "bg-white/10 backdrop-blur-sm border border-white/20 hover:bg-white/15 text-white/80 hover:text-white",
           )}
           aria-label={weatherLabel}
@@ -168,7 +170,7 @@ export default function FloatingNav({
   className?: string
   variant?: "default" | "dark"
 }) {
-  const { scrollY } = useScroll()
+  const shouldReduceMotion = useReducedMotion()
   const dark = variant === "dark"
   const t = useTranslations("navbar")
   const tCommon = useTranslations("common")
@@ -183,6 +185,9 @@ export default function FloatingNav({
     return href
   }
 
+  const isCurrentPage = (href: string) =>
+    !href.startsWith("#") && (pathname === href || pathname.startsWith(`${href}/`))
+
   const [scrolled, setScrolled] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
   const [cityTemperatures, setCityTemperatures] = useState<CityWeather[]>([
@@ -191,11 +196,12 @@ export default function FloatingNav({
     { name: "Luxor", temp: 35, condition: "sunny" },
   ])
 
-  useMotionValueEvent(scrollY, "change", (latest) => {
-    if (typeof latest === "number") {
-      setScrolled(latest > 0)
-    }
-  })
+  useEffect(() => {
+    const updateScrolled = () => setScrolled(window.scrollY > 24)
+    updateScrolled()
+    window.addEventListener("scroll", updateScrolled, { passive: true })
+    return () => window.removeEventListener("scroll", updateScrolled)
+  }, [])
 
   useEffect(() => {
     async function fetchWeather() {
@@ -230,24 +236,34 @@ export default function FloatingNav({
   }, [])
 
   const langToggleClass = cn(
-    "flex items-center justify-center w-10 h-10 rounded-lg transition-all duration-300 hover:scale-105 text-sm font-semibold",
+    "flex size-11 items-center justify-center rounded-xl transition-colors duration-200 text-sm font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-peach",
     dark
-      ? "bg-white/10 backdrop-blur-sm border border-white/20 hover:bg-white/15 text-white/80 hover:text-white"
+      ? scrolled
+        ? "bg-white/10 backdrop-blur-sm border border-transparent hover:bg-white/15 text-white/80 hover:text-white"
+        : "bg-white/10 backdrop-blur-sm border border-white/20 hover:bg-white/15 text-white/80 hover:text-white"
       : scrolled
-        ? "bg-gray-50/80 backdrop-blur-sm border border-gray-200/50 shadow-sm hover:bg-gray-100/80 text-gray-700 hover:text-gray-900"
+        ? "bg-gray-50/80 backdrop-blur-sm border border-transparent shadow-sm hover:bg-gray-100/80 text-gray-700 hover:text-gray-900"
         : "bg-white/10 backdrop-blur-sm border border-white/20 hover:bg-white/15 text-white/80 hover:text-white",
   )
 
   return (
-    <div
+    <motion.div
+      animate={{
+        y: scrolled && !shouldReduceMotion ? 6 : 0,
+        scale: scrolled && !shouldReduceMotion ? 0.98 : 1,
+      }}
+      transition={{ type: "spring", stiffness: 280, damping: 32 }}
+      style={{ transformOrigin: "top center" }}
       className={cn(
-        "fixed top-0 start-0 end-0 w-full transition-colors duration-300 py-2 overflow-x-hidden",
+        "fixed z-5000 py-2 overflow-x-hidden transition-all duration-300 motion-reduce:transition-none",
         dark
-          ? "md:bg-neutral-800/60 backdrop-blur-xl border-b border-white/5"
+          ? scrolled
+            ? "top-2 start-3 end-3 mx-auto w-auto max-w-7xl rounded-2xl border border-transparent bg-neutral-900/90 px-1 shadow-xl shadow-black/15 backdrop-blur-xl sm:start-5 sm:end-5 md:px-3"
+            : "top-0 start-0 end-0 w-full border-b border-white/5 bg-transparent md:bg-neutral-800/60 backdrop-blur-xl"
           : scrolled
-            ? "md:bg-brand-cream/80 backdrop-blur-xl border-b border-brand-peach/30"
-            : "bg-transparent",
-        mobileOpen ? "z-50" : "z-5000",
+            ? "top-2 start-3 end-3 mx-auto w-auto max-w-7xl rounded-2xl border border-transparent bg-brand-cream/95 px-1 shadow-xl shadow-black/15 backdrop-blur-xl sm:start-5 sm:end-5 md:px-3"
+            : "top-0 start-0 end-0 w-full border-b border-transparent bg-transparent",
+        mobileOpen && "pointer-events-none opacity-0",
         className,
       )}
     >
@@ -264,16 +280,21 @@ export default function FloatingNav({
             className="h-14 lg:h-18 w-auto"
           />
         </Link>
-        <Menu className="flex py-2 flex-1 items-center justify-center min-w-0">
-          <div className="flex items-center justify-center gap-2 lg:gap-4 text-sm lg:text-lg flex-wrap">
+        <Menu className="flex min-w-0 flex-1 items-center justify-center py-1">
+          <div className="flex flex-wrap items-center justify-center gap-1 text-sm xl:gap-2 xl:text-base">
             {landingNavItems.map((navItem) => (
               <Link
                 key={navItem.href}
                 href={resolveHref(navItem.href)}
                 className={cn(
-                  "font-nav cursor-pointer transition-colors hover:opacity-90",
-                  dark ? "text-white" : scrolled ? "text-black" : "text-white",
+                  "font-nav inline-flex min-h-10 items-center rounded-full px-3 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-peach",
+                  dark
+                    ? cn("text-white", isCurrentPage(navItem.href) && "bg-white/15", "hover:bg-white/10")
+                    : scrolled
+                      ? cn("text-neutral-900", isCurrentPage(navItem.href) && "bg-brand-blue/12", "hover:bg-black/5")
+                      : cn("text-white", isCurrentPage(navItem.href) && "bg-white/15", "hover:bg-white/10"),
                 )}
+                aria-current={isCurrentPage(navItem.href) ? "page" : undefined}
               >
                 {t(navItem.key)}
               </Link>
@@ -285,7 +306,7 @@ export default function FloatingNav({
           {SHOW_PLAN_TRIP_BUTTON && (
             <Button
               asChild
-              className="bg-brand-orange text-white hover:bg-brand-orange/90 rounded-md text-sm px-4 py-2"
+              className="min-h-11 rounded-full bg-brand-orange px-5 text-sm font-semibold text-white hover:bg-brand-orange/90"
             >
               <Link href="/plan-your-trip" aria-label={tCommon("planYourTrip")}>{tCommon("planYourTrip")}</Link>
             </Button>
@@ -322,7 +343,7 @@ export default function FloatingNav({
         <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
           <SheetTrigger asChild>
             <button
-              className="p-2 rounded-xl transition-colors"
+              className="flex size-11 items-center justify-center rounded-xl transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-peach"
               aria-label={t("openMenu")}
             >
               <MenuIcon
@@ -371,7 +392,11 @@ export default function FloatingNav({
                       key={navItem.href}
                       href={resolveHref(navItem.href)}
                       onClick={() => setMobileOpen(false)}
-                      className="font-nav px-3 py-4 text-base text-white hover:bg-white/10 rounded-lg transition-colors"
+                      className={cn(
+                        "font-nav flex min-h-12 items-center rounded-xl px-4 text-base text-white transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-peach",
+                        isCurrentPage(navItem.href) && "bg-white/10 font-semibold",
+                      )}
+                      aria-current={isCurrentPage(navItem.href) ? "page" : undefined}
                     >
                       {t(navItem.key)}
                     </Link>
@@ -382,7 +407,7 @@ export default function FloatingNav({
                     <Link
                       href="/plan-your-trip"
                       onClick={() => setMobileOpen(false)}
-                      className="block w-full py-3 text-base font-medium text-white bg-brand-orange hover:bg-brand-orange/90 transition-colors text-center rounded-md"
+                      className="flex min-h-12 w-full items-center justify-center rounded-xl bg-brand-orange py-3 text-base font-semibold text-white transition-colors hover:bg-brand-orange/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
                     >
                       {tCommon("planYourTrip")}
                     </Link>
@@ -393,6 +418,6 @@ export default function FloatingNav({
           </SheetContent>
         </Sheet>
       </div>
-    </div>
+    </motion.div>
   )
 }

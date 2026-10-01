@@ -15,6 +15,7 @@ import { PortableText } from "@portabletext/react"
 import { ArrowLeftIcon, SewingPinFilledIcon } from "@radix-ui/react-icons"
 import { getLocale, getTranslations } from "next-intl/server"
 import { localizedField, localizedBlockField } from "@/lib/i18n/localized-field"
+import { serializeJsonLd } from "@/lib/utils"
 
 export const dynamic = "force-dynamic"
 
@@ -113,7 +114,7 @@ export default async function BlogPostPage({
     <div className="min-h-screen flex flex-col">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(articleJsonLd) }}
       />
       <Navbar variant="dark" />
 

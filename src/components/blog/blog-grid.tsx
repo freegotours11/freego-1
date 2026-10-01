@@ -48,6 +48,7 @@ export default function BlogGrid({ posts }: { posts: Post[] }) {
             value={inputValue}
             onChange={(e) => setInputValue(e.target.value)}
             placeholder={t("searchPlaceholder")}
+            aria-label={t("searchPlaceholder")}
             className="w-full rounded-md border border-border bg-background ps-9 pe-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-red/40"
           />
         </div>
@@ -98,6 +99,7 @@ function TagChip({
   return (
     <button
       type="button"
+      aria-pressed={active}
       onClick={onClick}
       className={cn(
         "rounded-full border px-3.5 py-1.5 text-sm transition-colors",

@@ -57,6 +57,7 @@ Embedded at `/studio` route via `src/app/studio/[[...index]]/page.tsx`. Config i
 - `NEXT_PUBLIC_SANITY_PROJECT_ID` — Sanity project ID (required for CMS)
 - `NEXT_PUBLIC_SANITY_DATASET` — Sanity dataset (defaults to "production")
 - `SANITY_API_READ_TOKEN` — server-side Sanity read token
+- `SANITY_API_WRITE_TOKEN` — server-only token for customer review submissions; grant only document creation access
 
 ## Key Patterns
 

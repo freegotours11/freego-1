@@ -1,6 +1,9 @@
 import { getLocale, getTranslations } from "next-intl/server"
 import { client } from "@/lib/sanity/client"
 import { urlFor } from "@/lib/sanity/image"
+import Navbar from "@/components/general/navbar"
+import Footer from "@/components/landing/footer"
+import { getDestinations } from "@/lib/sanity/fetch"
 import Image from "next/image"
 import Link from "next/link"
 import {
@@ -27,7 +30,7 @@ const QUERY = `{
   "settings": *[_id == "siteSettings"][0]{
     email, phone, whatsappNumber,
     facebookUrl, instagramUrl, tiktokUrl,
-    qrCode, qrCodeLabel, qrCodeLabel_ar
+    qrCode, qrCodeLabel, qrCodeLabel_ar, qrCodeLink
   }
 }`
 
@@ -40,7 +43,7 @@ function TikTokIcon({ className }: { className?: string }) {
 }
 
 export async function generateMetadata() {
-  const data = client ? await client.fetch(QUERY) : null
+  const data = client ? await client.fetch(QUERY).catch(() => null) : null
   const page = data?.page
   const locale = await getLocale()
   const isAr = locale === "ar"
@@ -55,7 +58,10 @@ export default async function ContactPage() {
   const locale = await getLocale()
   const isAr = locale === "ar"
 
-  const data = client ? await client.fetch(QUERY) : null
+  const [data, destinations] = await Promise.all([
+    client ? client.fetch(QUERY).catch(() => null) : Promise.resolve(null),
+    getDestinations(),
+  ])
   const page = data?.page
   const s = data?.settings
 
@@ -97,10 +103,13 @@ export default async function ContactPage() {
   const hasMap = Boolean(page?.mapEmbedUrl)
 
   return (
-    <main className="relative isolate overflow-hidden">
-      <ScatteredCirclePatterns count={5} side="both" opacity={0.3} />
+    <div className="flex min-h-screen flex-col">
+      <Navbar variant="dark" className="bg-neutral-900/90" />
 
-      <div className="relative z-10 mx-auto max-w-5xl px-4 pt-32 pb-20 sm:px-6">
+      <main className="relative isolate flex-1 overflow-hidden">
+        <ScatteredCirclePatterns count={5} side="both" opacity={0.3} />
+
+        <div className="relative z-10 mx-auto max-w-5xl px-4 pt-32 pb-20 sm:px-6">
         <Link
           href="/"
           className="mb-8 inline-flex items-center gap-2 rounded-full border border-brand-peach/40 bg-white/80 px-5 py-2.5 text-sm font-medium text-gray-700 backdrop-blur-sm transition-all hover:border-brand-orange hover:text-brand-orange"
@@ -215,7 +224,10 @@ export default async function ContactPage() {
             )}
           </div>
         )}
-      </div>
-    </main>
+        </div>
+      </main>
+
+      <Footer destinations={destinations} siteSettings={s} locale={locale} />
+    </div>
   )
 }

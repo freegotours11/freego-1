@@ -151,7 +151,7 @@ export default function Hero({
             {eyebrow}
           </p>
 
-          <h1 className="font-display text-white text-4xl md:text-6xl lg:text-7xl tracking-wider drop-shadow-2xl max-w-4xl">
+          <h1 className="font-display text-white text-4xl md:text-6xl lg:text-7xl drop-shadow-2xl max-w-4xl">
             {heading}
           </h1>
 
@@ -168,7 +168,7 @@ export default function Hero({
           <div className="flex flex-wrap gap-3 mt-6">
             <Button
               variant="ghost"
-              className="p-6 rounded-md text-white font-semibold text-sm md:text-lg border border-brand-peach/60 hover:bg-transparent hover:text-white"
+              className="min-h-12 rounded-full border border-white/70 px-6 text-sm font-semibold text-white hover:bg-white/10 hover:text-white md:text-base"
               aria-label={cta1Label}
               asChild
             >
@@ -177,7 +177,7 @@ export default function Hero({
 
             <Button
               variant="default"
-              className="p-6 rounded-md font-semibold text-sm md:text-lg bg-[#7a5c28] text-white hover:bg-[#7a5c28]/90"
+              className="min-h-12 rounded-full bg-brand-orange px-7 text-sm font-semibold text-white shadow-lg shadow-black/15 hover:bg-brand-orange/90 md:text-base"
               aria-label={cta2Label}
               asChild
             >

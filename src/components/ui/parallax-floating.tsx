@@ -118,13 +118,15 @@ export const FloatingElement = ({
   const context = useContext(FloatingContext)
 
   useEffect(() => {
-    if (!elementRef.current || !context) return
+    const element = elementRef.current
+    if (!element || !context) return
 
     const nonNullDepth = depth ?? 0.01
+    const id = idRef.current
 
-    context.registerElement(idRef.current, elementRef.current, nonNullDepth)
-    return () => context.unregisterElement(idRef.current)
-  }, [depth])
+    context.registerElement(id, element, nonNullDepth)
+    return () => context.unregisterElement(id)
+  }, [context, depth])
 
   return (
     <div

@@ -60,21 +60,24 @@ export default function DestinationsExplorer({
         <div className="relative w-full sm:max-w-xs">
           <MagnifyingGlassIcon className="absolute start-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
           <input
+            id="destination-search"
             type="text"
             value={inputValue}
             onChange={(e) => setInputValue(e.target.value)}
             placeholder={t("searchPlaceholder")}
-            className="w-full rounded-md border border-border bg-background ps-9 pe-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-red/40"
+            aria-label={t("searchPlaceholder")}
+            className="min-h-11 w-full rounded-lg border border-border bg-background ps-9 pe-3 text-sm outline-none transition focus-visible:ring-2 focus-visible:ring-brand-green/50"
           />
         </div>
         <div className="flex items-center gap-2 shrink-0">
-          <p className="text-sm text-muted-foreground hidden sm:block">
+          <p className="text-sm text-muted-foreground">
             {t("resultsCount", { count: items.length })}
           </p>
           <select
             value={sort}
             onChange={(e) => setSort(e.target.value as SortKey)}
-            className="rounded-md border border-border bg-background px-3 py-2 text-sm"
+            aria-label={t("sortLabel")}
+            className="min-h-11 rounded-lg border border-border bg-background px-3 text-sm outline-none focus-visible:ring-2 focus-visible:ring-brand-green/50"
           >
             <option value="featured">{t("sortFeatured")}</option>
             <option value="az">{t("sortAZ")}</option>
@@ -111,7 +114,7 @@ function DestinationCard({
   return (
     <Link
       href={`/destinations/${item.slug}`}
-      className="relative block group cursor-pointer overflow-hidden w-full h-72 md:h-80"
+      className="relative block group cursor-pointer overflow-hidden w-full h-72 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:ring-offset-2 md:h-80"
     >
       <Image
         src={item.image}

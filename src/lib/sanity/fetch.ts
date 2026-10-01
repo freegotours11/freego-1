@@ -5,6 +5,7 @@ import {
   heroSectionQuery,
   destinationsQuery,
   testimonialsQuery,
+  approvedReviewsQuery,
   insiderPicksQuery,
   discoverItemsQuery,
   aboutUsQuery,
@@ -257,6 +258,15 @@ export async function getTestimonials(): Promise<Testimonial[]> {
     return await safeFetch<Testimonial[]>(testimonialsQuery);
   } catch (error) {
     console.warn("Failed to fetch testimonials from Sanity:", error);
+    return [];
+  }
+}
+
+export async function getApprovedReviews(): Promise<Testimonial[]> {
+  try {
+    return await safeFetch<Testimonial[]>(approvedReviewsQuery);
+  } catch (error) {
+    console.warn("Failed to fetch approved reviews from Sanity:", error);
     return [];
   }
 }

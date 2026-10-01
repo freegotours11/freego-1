@@ -84,6 +84,15 @@ export const testimonialsQuery = groq`*[_type == "testimonial"] | order(order as
   order
 }`;
 
+export const approvedReviewsQuery = groq`*[_type == "testimonial" || (_type == "reviewSubmission" && status == "approved")] | order(_createdAt desc) {
+  _id,
+  name,
+  name_ar,
+  content,
+  content_ar,
+  rating
+}`;
+
 // Insider Pick queries
 export const insiderPicksQuery = groq`*[_type == "insiderPick"] | order(order asc) {
   _id,

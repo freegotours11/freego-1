@@ -95,12 +95,12 @@ export default function Footer({
               </h4>
               <ul className="flex flex-col gap-3">
                 <li>
-                  <a
-                    href="#booking"
+                  <Link
+                    href="/plan-your-trip"
                     className="text-sm text-white/70 hover:text-white transition-colors font-medium"
                   >
                     {tCommon("planYourTrip")}
-                  </a>
+                  </Link>
                 </li>
                 <li className="text-sm text-white/70">
                   <a

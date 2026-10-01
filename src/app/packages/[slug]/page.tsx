@@ -28,6 +28,7 @@ import {
 } from "@radix-ui/react-icons"
 import { getLocale, getTranslations } from "next-intl/server"
 import { localizedField, localizedBlockField, localizedArray } from "@/lib/i18n/localized-field"
+import { serializeJsonLd } from "@/lib/utils"
 
 export const dynamic = "force-dynamic"
 
@@ -41,7 +42,7 @@ export async function generateMetadata({
   const pkg = await getPackageBySlug(slug)
   if (!pkg) return { title: "Tour Package" }
   const title = localizedField(pkg, "title", locale)
-  const description = pkg.excerpt || undefined
+  const description = localizedField(pkg, "excerpt", locale) || undefined
   const imageUrl = pkg.image ? urlForOg(pkg.image) : undefined
   return {
     title,
@@ -156,7 +157,7 @@ export default async function PackagePage({
     <div className="min-h-screen flex flex-col">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(packageJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(packageJsonLd) }}
       />
       <Navbar variant="dark" />
 

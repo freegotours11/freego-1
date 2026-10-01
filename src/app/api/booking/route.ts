@@ -1,8 +1,52 @@
 import { NextResponse } from "next/server"
 import nodemailer from "nodemailer"
 
+const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000
+const RATE_LIMIT_MAX_REQUESTS = 5
+const MAX_RATE_LIMIT_ENTRIES = 5000
+const bookingRequests = new Map<string, { count: number; resetAt: number }>()
+const HTML_ESCAPE_ENTITIES: Record<string, string> = {
+  "&": "&amp;",
+  "<": "&lt;",
+  ">": "&gt;",
+  '"': "&quot;",
+  "'": "&#39;",
+}
+
+function escapeHtml(value: unknown): string {
+  return String(value ?? "").replace(/[&<>"']/g, (character) => HTML_ESCAPE_ENTITIES[character])
+}
+
+function isRateLimited(clientIp: string, now = Date.now()) {
+  const current = bookingRequests.get(clientIp)
+  if (current && current.resetAt > now) {
+    if (current.count >= RATE_LIMIT_MAX_REQUESTS) return true
+    current.count += 1
+    return false
+  }
+
+  if (bookingRequests.size >= MAX_RATE_LIMIT_ENTRIES) {
+    for (const [ip, entry] of bookingRequests) {
+      if (entry.resetAt <= now) bookingRequests.delete(ip)
+    }
+    if (bookingRequests.size >= MAX_RATE_LIMIT_ENTRIES) return true
+  }
+
+  bookingRequests.set(clientIp, { count: 1, resetAt: now + RATE_LIMIT_WINDOW_MS })
+  return false
+}
+
 export async function POST(request: Request) {
   try {
+    const forwardedIp = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim()
+    const clientIp = (request.headers.get("x-real-ip") || forwardedIp || "unknown").slice(0, 128)
+    if (isRateLimited(clientIp)) {
+      return NextResponse.json(
+        { error: "Too many booking requests. Please try again later." },
+        { status: 429, headers: { "Retry-After": String(RATE_LIMIT_WINDOW_MS / 1000) } },
+      )
+    }
+
     const body = await request.json()
 
     const {
@@ -19,6 +63,7 @@ export async function POST(request: Request) {
       infants,
       requirements,
     } = body
+    const safeRequirements = typeof requirements === "string" ? requirements : ""
 
     // Validate required fields
     if (!name || !email || !from) {
@@ -64,44 +109,44 @@ export async function POST(request: Request) {
           <table style="width: 100%; border-collapse: collapse; font-size: 15px; color: #374151;">
             <tr>
               <td style="padding: 10px 0; border-bottom: 1px solid #f3f4f6; font-weight: 600; width: 140px; vertical-align: top;">Name</td>
-              <td style="padding: 10px 0; border-bottom: 1px solid #f3f4f6;">${name}</td>
+              <td style="padding: 10px 0; border-bottom: 1px solid #f3f4f6;">${escapeHtml(name)}</td>
             </tr>
             <tr>
               <td style="padding: 10px 0; border-bottom: 1px solid #f3f4f6; font-weight: 600; vertical-align: top;">Email</td>
               <td style="padding: 10px 0; border-bottom: 1px solid #f3f4f6;">
-                <a href="mailto:${email}" style="color: #2563eb; text-decoration: none;">${email}</a>
+                <a href="mailto:${escapeHtml(email)}" style="color: #2563eb; text-decoration: none;">${escapeHtml(email)}</a>
               </td>
             </tr>
             ${nationality
         ? `<tr>
               <td style="padding: 10px 0; border-bottom: 1px solid #f3f4f6; font-weight: 600; vertical-align: top;">Nationality</td>
-              <td style="padding: 10px 0; border-bottom: 1px solid #f3f4f6;">${nationality}</td>
+              <td style="padding: 10px 0; border-bottom: 1px solid #f3f4f6;">${escapeHtml(nationality)}</td>
             </tr>`
         : ""
       }
             <tr>
               <td style="padding: 10px 0; border-bottom: 1px solid #f3f4f6; font-weight: 600; vertical-align: top;">Phone</td>
-              <td style="padding: 10px 0; border-bottom: 1px solid #f3f4f6;">${phone}</td>
+              <td style="padding: 10px 0; border-bottom: 1px solid #f3f4f6;">${escapeHtml(phone)}</td>
             </tr>
             ${destinations
         ? `<tr>
               <td style="padding: 10px 0; border-bottom: 1px solid #f3f4f6; font-weight: 600; vertical-align: top;">Destinations</td>
-              <td style="padding: 10px 0; border-bottom: 1px solid #f3f4f6;">${destinations}</td>
+              <td style="padding: 10px 0; border-bottom: 1px solid #f3f4f6;">${escapeHtml(destinations)}</td>
             </tr>`
         : ""
       }
             <tr>
               <td style="padding: 10px 0; border-bottom: 1px solid #f3f4f6; font-weight: 600; vertical-align: top;">Dates</td>
-              <td style="padding: 10px 0; border-bottom: 1px solid #f3f4f6;">${dateRange}</td>
+              <td style="padding: 10px 0; border-bottom: 1px solid #f3f4f6;">${escapeHtml(dateRange)}</td>
             </tr>
             <tr>
               <td style="padding: 10px 0; border-bottom: 1px solid #f3f4f6; font-weight: 600; vertical-align: top;">Travellers</td>
-              <td style="padding: 10px 0; border-bottom: 1px solid #f3f4f6;">${pax}</td>
+              <td style="padding: 10px 0; border-bottom: 1px solid #f3f4f6;">${escapeHtml(pax)}</td>
             </tr>
-            ${requirements
+            ${safeRequirements
         ? `<tr>
               <td style="padding: 10px 0; font-weight: 600; vertical-align: top;">Requirements</td>
-              <td style="padding: 10px 0;">${requirements.replace(/\n/g, "<br/>")}</td>
+              <td style="padding: 10px 0;">${escapeHtml(safeRequirements).replace(/\r?\n/g, "<br/>")}</td>
             </tr>`
         : ""
       }
@@ -124,7 +169,7 @@ export async function POST(request: Request) {
       destinations ? `Destinations: ${destinations}` : null,
       `Dates: ${dateRange}`,
       `Travellers: ${pax}`,
-      requirements ? `Requirements: ${requirements}` : null,
+      safeRequirements ? `Requirements: ${safeRequirements}` : null,
     ]
       .filter(Boolean)
       .join("\n")
@@ -152,7 +197,7 @@ export async function POST(request: Request) {
     })
 
     return NextResponse.json({ success: true })
-  } catch (error) {
+  } catch {
     return NextResponse.json(
       { error: "Failed to send booking email. Please try again." },
       { status: 500 },
