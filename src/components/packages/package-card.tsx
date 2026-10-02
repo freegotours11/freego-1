@@ -6,6 +6,7 @@ import { TimerIcon, SewingPinFilledIcon, StarFilledIcon, PersonIcon } from "@rad
 import { urlFor } from "@/lib/sanity/image"
 import { localizedField } from "@/lib/i18n/localized-field"
 import type { Package } from "@/lib/sanity/fetch"
+import { cn } from "@/lib/utils"
 
 const TOUR_TYPE_LABEL_KEYS: Record<string, string> = {
   package: "ttPackage",
@@ -18,7 +19,15 @@ const GROUP_SIZE_LABEL_KEYS: Record<string, string> = {
   smallGroup: "gsSmallGroup",
 }
 
-export function PackageCard({ pkg, locale = "en" }: { pkg: Package; locale?: string }) {
+export function PackageCard({
+  pkg,
+  locale = "en",
+  layout = "list",
+}: {
+  pkg: Package
+  locale?: string
+  layout?: "list" | "grid"
+}) {
   const t = useTranslations("explore")
   const tCommon = useTranslations("common")
 
@@ -34,11 +43,21 @@ export function PackageCard({ pkg, locale = "en" }: { pkg: Package; locale?: str
     : null
 
   return (
-    <div className="group flex flex-col overflow-hidden rounded-lg border border-border bg-card shadow-sm transition-shadow hover:shadow-md sm:flex-row">
+    <article
+      className={cn(
+        "group flex min-w-0 flex-col overflow-hidden rounded-lg border border-border bg-card shadow-sm transition-shadow hover:shadow-md",
+        layout === "grid" ? "h-full" : "sm:flex-row",
+      )}
+    >
       {/* Image */}
       <Link
         href={`/packages/${pkg.slug.current}`}
-          className="relative h-52 shrink-0 overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-orange sm:h-auto sm:w-64"
+        className={cn(
+          "relative block shrink-0 overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-green",
+          layout === "grid"
+            ? "aspect-[16/10] w-full"
+            : "h-52 sm:h-auto sm:w-64",
+        )}
       >
         {imageUrl ? (
           <Image
@@ -52,16 +71,16 @@ export function PackageCard({ pkg, locale = "en" }: { pkg: Package; locale?: str
           <div className="absolute inset-0 bg-muted" />
         )}
         {categoryTitle && (
-          <span className="absolute top-3 start-3 bg-brand-red text-white text-xs font-semibold px-2.5 py-1 rounded-full">
+          <span className="absolute start-3 top-3 rounded-sm bg-brand-green px-2.5 py-1 text-xs font-semibold text-white">
             {categoryTitle}
           </span>
         )}
       </Link>
 
       {/* Content */}
-      <div className="flex flex-col gap-2 p-5 flex-1 min-w-0">
+      <div className="flex min-w-0 flex-1 flex-col gap-3 p-4 sm:p-5">
         {pkg.isBestSeller && (
-          <span className="inline-flex items-center gap-1 self-start rounded-full bg-brand-peach/25 px-2.5 py-1 text-xs font-semibold text-accent-foreground">
+          <span className="inline-flex items-center gap-1 self-start rounded-sm bg-brand-peach/25 px-2.5 py-1 text-xs font-semibold text-accent-foreground">
             <StarFilledIcon className="w-3.5 h-3.5" /> {tCommon("bestSeller")}
           </span>
         )}
@@ -82,7 +101,7 @@ export function PackageCard({ pkg, locale = "en" }: { pkg: Package; locale?: str
           )}
         </div>
 
-        <div className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted-foreground">
+        <div className="flex flex-wrap gap-x-4 gap-y-2 text-sm text-muted-foreground">
           {pkg.duration && (
             <span className="flex items-center gap-1">
               <TimerIcon className="w-4 h-4" /> {pkg.duration}
@@ -101,34 +120,34 @@ export function PackageCard({ pkg, locale = "en" }: { pkg: Package; locale?: str
         </div>
 
         {excerpt && (
-          <p className="text-sm text-muted-foreground line-clamp-2">{excerpt}</p>
+          <p className="line-clamp-3 text-sm leading-6 text-muted-foreground">{excerpt}</p>
         )}
 
         <div className="flex flex-wrap gap-2 mt-1">
           {tourTypeLabel && (
-            <span className="bg-accent/60 text-accent-foreground text-xs px-2.5 py-1 rounded-full">
+            <span className="rounded-sm bg-accent/60 px-2.5 py-1 text-xs text-accent-foreground">
               {tourTypeLabel}
             </span>
           )}
         </div>
 
-        <div className="flex items-end justify-between gap-3 mt-auto pt-3">
+        <div className="mt-auto flex items-end justify-between gap-3 border-t border-border pt-4">
           <div className="flex flex-col">
             {pkg.price && (
               <>
                 <span className="text-xs text-muted-foreground">{t("from")}</span>
-                <span className="font-semibold text-brand-red text-lg leading-none">{pkg.price}</span>
+                <span className="text-lg font-semibold leading-none text-brand-green">{pkg.price}</span>
               </>
             )}
           </div>
           <Link
             href={`/packages/${pkg.slug.current}`}
-              className="inline-flex min-h-11 items-center justify-center rounded-full bg-brand-orange px-5 text-sm font-semibold text-white transition-colors hover:bg-brand-orange/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-green focus-visible:ring-offset-2"
+              className="inline-flex min-h-11 items-center justify-center rounded-md bg-brand-blue px-4 text-sm font-semibold text-white transition-colors hover:bg-brand-blue/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-green focus-visible:ring-offset-2"
           >
             {tCommon("viewDetails")}
           </Link>
         </div>
       </div>
-    </div>
+    </article>
   )
 }

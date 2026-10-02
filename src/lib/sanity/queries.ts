@@ -67,6 +67,7 @@ export const destinationsQuery = groq`*[_type == "destination"] | order(heroOrde
   description,
   description_ar,
   image,
+  hoverVideo { asset->{ url } },
   order,
   slug,
   showInHero,
@@ -101,6 +102,7 @@ export const insiderPicksQuery = groq`*[_type == "insiderPick"] | order(order as
   description,
   description_ar,
   image,
+  hoverVideo { asset->{ url } },
   order
 }`;
 

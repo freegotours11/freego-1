@@ -1,6 +1,7 @@
 "use client"
 
-import { Facebook, Instagram } from "lucide-react"
+import { Facebook, Instagram, Star } from "lucide-react"
+import { IconBrandTiktok } from "@tabler/icons-react"
 import Image from "next/image"
 import Link from "next/link"
 import type { Destination, SiteSettings } from "@/lib/sanity/fetch"
@@ -40,7 +41,7 @@ export default function Footer({
   return (
     <footer className="bg-black text-white pt-16">
       <div className="container mx-auto px-4 md:px-6">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24">
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-[minmax(15rem,1fr)_minmax(0,2fr)] lg:gap-16">
           {/* Left Side - Logo and description */}
           <div className="flex flex-col gap-8">
             {/* Logo */}
@@ -64,19 +65,40 @@ export default function Footer({
           </div>
 
           {/* Right Side - Destinations & Contact */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12 pb-6">
-            {/* Destinations */}
+          <div className="grid grid-cols-1 gap-10 pb-6 sm:grid-cols-2 xl:grid-cols-3 xl:gap-8">
+            {/* Quick links */}
+            <div className="flex flex-col gap-4">
+              <h4 className="text-sm font-semibold uppercase tracking-wider text-white">
+                {t("explore")}
+              </h4>
+              <nav aria-label={t("explore")} className="flex flex-col items-start gap-3 text-sm">
+                <Link
+                  href="/plan-your-trip"
+                  className="text-white/70 transition-colors hover:text-white"
+                >
+                  {tCommon("planYourTrip")}
+                </Link>
+                <Link
+                  href="/reviews"
+                  className="inline-flex items-center gap-2 rounded-sm text-white transition-colors hover:text-brand-orange focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:ring-offset-4 focus-visible:ring-offset-black"
+                >
+                  <Star aria-hidden="true" className="size-4 text-brand-orange" />
+                  {t("reviews")}
+                </Link>
+              </nav>
+            </div>
+
             <div className="flex flex-col gap-4">
               <h4 className="text-sm font-semibold uppercase tracking-wider text-white">
                 {t("destinations")}
               </h4>
-              <div className="text-sm text-white/70 flex flex-col gap-y-1">
+              <div className="flex flex-col gap-y-2 text-sm text-white/70">
                 {destinations.slice(0, 5).map((dest) => (
                   <div key={dest._id}>
                     {dest.slug?.current ? (
                       <Link
                         href={`/destinations/${dest.slug.current}`}
-                        className="hover:text-white transition-colors inline-block"
+                        className="inline-block transition-colors hover:text-white"
                       >
                         {localizedField(dest, "title", locale)}
                       </Link>
@@ -88,38 +110,24 @@ export default function Footer({
               </div>
             </div>
 
-            {/* Contact */}
             <div className="flex flex-col gap-4">
               <h4 className="text-sm font-semibold uppercase tracking-wider text-white">
                 {t("contact")}
               </h4>
-              <ul className="flex flex-col gap-3">
+              <ul className="flex flex-col items-start gap-3 text-sm text-white/70">
                 <li>
-                  <Link
-                    href="/plan-your-trip"
-                    className="text-sm text-white/70 hover:text-white transition-colors font-medium"
-                  >
-                    {tCommon("planYourTrip")}
-                  </Link>
-                </li>
-                <li className="text-sm text-white/70">
-                  <a
-                    href={`mailto:${email}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
+                  <a className="transition-colors hover:text-white" href={`mailto:${email}`}>
                     {t("email")}
-                  </a>{" "}
-                  |{" "}
-                  <a
-                    href={`tel:${phone}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
+                  </a>
+                </li>
+                <li>
+                  <a className="transition-colors hover:text-white" href={`tel:${phone}`}>
                     {t("phone")}
-                  </a>{" "}
-                  |{" "}
+                  </a>
+                </li>
+                <li>
                   <a
+                    className="transition-colors hover:text-white"
                     href={`https://wa.me/${whatsappNumber}`}
                     target="_blank"
                     rel="noopener noreferrer"
@@ -148,8 +156,7 @@ export default function Footer({
                     </a>
                   </li>
                 )}
-                {/* تم تعديل الحجم إلى h-8 w-8 */}
-                <li className="flex items-center gap-6 pt-1">
+                <li className="flex items-center gap-4 pt-1">
                   <a
                     href={facebookUrl}
                     target="_blank"
@@ -157,7 +164,7 @@ export default function Footer({
                     className="text-white/70 hover:text-white transition-colors"
                     aria-label="Facebook"
                   >
-                    <Facebook className="h-8 w-8" />
+                    <Facebook className="size-6" />
                   </a>
                   <a
                     href={instagramUrl}
@@ -166,7 +173,7 @@ export default function Footer({
                     className="text-white/70 hover:text-white transition-colors"
                     aria-label="Instagram"
                   >
-                    <Instagram className="h-8 w-8" />
+                    <Instagram className="size-6" />
                   </a>
                   <a
                     href={tiktokUrl}
@@ -175,9 +182,7 @@ export default function Footer({
                     className="text-white/70 hover:text-white transition-colors"
                     aria-label="TikTok"
                   >
-                    <svg className="h-8 w-8 fill-current" viewBox="0 0 24 24">
-                      <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 3 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
-                    </svg>
+                    <IconBrandTiktok aria-hidden="true" className="size-6" />
                   </a>
                 </li>
               </ul>

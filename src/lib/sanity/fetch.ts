@@ -81,6 +81,7 @@ export interface Destination {
   description: string;
   description_ar?: string;
   image: any;
+  hoverVideo?: { asset?: { url?: string } };
   order?: number;
   showInHero?: boolean;
   heroOrder?: number;

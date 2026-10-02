@@ -16,6 +16,7 @@ import { ScatteredCirclePatterns } from "@/components/general/scattered-circle-p
 import { ChevronLeft, ChevronRight } from "lucide-react"
 import { useTranslations } from "next-intl"
 import { localizedField } from "@/lib/i18n/localized-field"
+import { useDestinationHoverVideo } from "@/components/destinations/use-destination-hover-video"
 
 interface Destination {
   _id: string
@@ -24,6 +25,7 @@ interface Destination {
   description: string
   description_ar?: string
   image: any
+  hoverVideo?: { asset?: { url?: string } }
   slug?: { current: string }
 }
 
@@ -125,6 +127,7 @@ export default function WhereToGo({
           title: localizedField(dest, "title", locale),
           description: localizedField(dest, "description", locale),
           image: dest.image ? urlFor(dest.image).url() : "/insider1.png",
+          video: dest.hoverVideo?.asset?.url,
           slug: dest.slug?.current,
         }))
       : fallbackLocations
@@ -355,11 +358,20 @@ function LocationCard({
     title: string
     description: string
     image: string | any
+    video?: string
     slug?: string
   }
   isLarge?: boolean
 }) {
   const sizeClassName = isLarge ? "h-80 md:h-96" : "h-72 md:h-80"
+  const {
+    videoRef,
+    isPlaying,
+    play,
+    pause,
+    onVideoPlay,
+    onVideoPause,
+  } = useDestinationHoverVideo()
 
   const content = (
     <>
@@ -369,22 +381,36 @@ function LocationCard({
         alt={location.title}
         fill
         loading="lazy"
-        className="object-cover transition-transform duration-500 group-hover:scale-105"
+        className={`object-cover transition-all duration-500 group-hover:scale-105 ${isPlaying ? "opacity-0" : "opacity-100"}`}
         sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
       />
+      {location.video && (
+        <video
+          ref={videoRef}
+          src={location.video}
+          poster={location.image}
+          muted
+          loop
+          playsInline
+          preload="none"
+          aria-hidden="true"
+          tabIndex={-1}
+          onPlay={onVideoPlay}
+          onPause={onVideoPause}
+          className={`absolute inset-0 size-full object-cover transition-opacity duration-500 ${isPlaying ? "opacity-100" : "opacity-0"}`}
+        />
+      )}
 
       {/* Dark Overlay */}
       <div className="absolute inset-0 bg-linear-to-t from-black/70 via-black/20 to-black/30" />
 
       {/* Content */}
-      <div className="absolute inset-0 flex flex-col justify-between p-6 md:p-8">
-        {/* Title at Top */}
-        <h3 className="font-card-title text-xl md:text-2xl lg:text-3xl text-white text-center">
+      <div className="absolute inset-0 flex flex-col justify-end gap-3 p-6 md:p-8">
+        <h3 className="font-card-title text-start text-xl text-white md:text-2xl lg:text-3xl">
           {location.title}
         </h3>
 
-        {/* Description at Bottom */}
-        <p className="text-sm md:text-base text-white/90 text-center leading-relaxed">
+        <p className="text-start text-sm leading-relaxed text-white/90 md:text-base">
           {location.description}
         </p>
       </div>
@@ -396,6 +422,8 @@ function LocationCard({
     return (
       <div
         className={`relative block group overflow-hidden w-full h-full ${sizeClassName}`}
+        onMouseEnter={play}
+        onMouseLeave={pause}
       >
         {content}
       </div>
@@ -406,6 +434,10 @@ function LocationCard({
     <Link
       href={`/destinations/${location.slug}`}
       className={`relative block group cursor-pointer overflow-hidden w-full h-full ${sizeClassName}`}
+      onMouseEnter={play}
+      onMouseLeave={pause}
+      onFocus={play}
+      onBlur={pause}
     >
       {content}
     </Link>

@@ -1,7 +1,15 @@
 "use client"
 
-import { Star } from "lucide-react"
+import { useEffect, useState } from "react"
+import { ArrowUpRight, ChevronLeft, ChevronRight, Quote, Star } from "lucide-react"
+import Link from "next/link"
 import { Button } from "@/components/ui/button"
+import {
+  Carousel,
+  CarouselApi,
+  CarouselContent,
+  CarouselItem,
+} from "@/components/ui/carousel"
 import { useTranslations } from "next-intl"
 import { localizedField } from "@/lib/i18n/localized-field"
 
@@ -49,6 +57,10 @@ const fallbackTestimonials = [
 
 export function CustomerReviews({ testimonials, locale = "en" }: CustomerReviewsProps) {
   const t = useTranslations("reviews")
+  const [carouselApi, setCarouselApi] = useState<CarouselApi>()
+  const [currentSlide, setCurrentSlide] = useState(0)
+  const [canScrollPrev, setCanScrollPrev] = useState(false)
+  const [canScrollNext, setCanScrollNext] = useState(false)
 
   // Use Sanity data if available, otherwise fallback to static data
   const testimonialsData =
@@ -59,6 +71,25 @@ export function CustomerReviews({ testimonials, locale = "en" }: CustomerReviews
           rating: testimonial.rating || 5,
         }))
       : fallbackTestimonials
+
+  useEffect(() => {
+    if (!carouselApi) return
+
+    const updateSelection = () => {
+      setCurrentSlide(carouselApi.selectedScrollSnap())
+      setCanScrollPrev(carouselApi.canScrollPrev())
+      setCanScrollNext(carouselApi.canScrollNext())
+    }
+
+    updateSelection()
+    carouselApi.on("select", updateSelection)
+    carouselApi.on("reInit", updateSelection)
+    return () => {
+      carouselApi.off("select", updateSelection)
+      carouselApi.off("reInit", updateSelection)
+    }
+  }, [carouselApi])
+
   return (
     <section id="customer-reviews" className="relative">
       {/* Background Image */}
@@ -73,60 +104,131 @@ export function CustomerReviews({ testimonials, locale = "en" }: CustomerReviews
       </div>
 
       {/* Content */}
-      <div className="relative z-10 px-4 md:px-8 py-16 md:py-24">
+      <div className="relative z-10 px-4 py-14 md:px-8 md:py-20">
         <div className="max-w-7xl mx-auto">
           {/* Section Header */}
-          <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-6 mb-16 md:mb-20">
-            <div className="flex flex-col gap-4">
-              <span className="font-tagline text-sm text-white/70">
+          <div className="mb-8 flex flex-col gap-6 sm:mb-10 sm:flex-row sm:items-end sm:justify-between">
+            <div className="flex max-w-2xl flex-col gap-3">
+              <span className="font-tagline text-sm text-brand-peach">
                 {t("label")}
               </span>
-              <h2 className="font-display text-3xl md:text-4xl lg:text-5xl text-white">
+              <h2 className="font-display text-3xl leading-tight text-white md:text-4xl lg:text-5xl">
                 {t("heading")}
               </h2>
-              <p className="text-sm md:text-base text-white/80 leading-relaxed">
+              <p className="max-w-xl text-sm leading-relaxed text-white/80 md:text-base">
                 {t("description")}
               </p>
             </div>
-            <div className="md:pt-8">
+            <div className="shrink-0">
               <Button
                 asChild
-                variant="outline"
-                className="border-white text-white bg-transparent hover:bg-white hover:text-black transition-colors uppercase tracking-wider font-semibold px-8 py-6"
+                className="min-h-11 rounded-md border border-white/30 bg-white/10 px-4 text-sm font-semibold text-white backdrop-blur-sm transition-colors hover:border-white hover:bg-white hover:text-foreground"
               >
-                <a href="#about-us">{t("readOurStory")}</a>
+                <Link href="/reviews">
+                  {t("viewAllReviews")}
+                  <ArrowUpRight aria-hidden="true" className="ms-2 size-4 rtl:rotate-[-90deg]" />
+                </Link>
               </Button>
             </div>
           </div>
 
-          {/* Testimonials Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-6">
-            {testimonialsData.map((testimonial, index) => (
-              <div key={index} className="flex flex-col gap-4">
-                <h3 className="text-sm font-semibold uppercase tracking-wider text-white">
-                  {testimonial.name}
-                </h3>
-                <p className="text-sm md:text-base text-white/80 leading-relaxed">
-                  {testimonial.content}
-                </p>
-                {/* Star Rating */}
-                <div className="flex gap-1 mt-2">
-                  {Array.from({ length: 5 }).map((_, i) => (
-                    <Star
-                      key={i}
-                      className={`h-4 w-4 ${
-                        i < testimonial.rating
-                          ? "fill-brand-peach text-brand-peach"
-                          : "fill-transparent text-white/30"
-                      }`}
-                    />
-                  ))}
-                </div>
+          <div className="md:hidden">
+            <Carousel
+              setApi={setCarouselApi}
+              opts={{ align: "start", dragFree: true }}
+            >
+              <CarouselContent className="ms-0">
+                {testimonialsData.map((testimonial, index) => (
+                  <CarouselItem
+                    key={`${testimonial.name}-${index}`}
+                    className="basis-[92%] pe-4 sm:basis-[78%]"
+                  >
+                    <ReviewCard testimonial={testimonial} />
+                  </CarouselItem>
+                ))}
+              </CarouselContent>
+            </Carousel>
+            {testimonialsData.length > 1 && (
+              <div className="mt-4 flex items-center justify-center gap-3 text-sm text-white/75">
+                <button
+                  type="button"
+                  onClick={() => carouselApi?.scrollPrev()}
+                  disabled={!canScrollPrev}
+                  aria-label={t("previousReview")}
+                  className="inline-flex size-10 items-center justify-center rounded-md border border-white/25 bg-black/20 transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-peach disabled:cursor-not-allowed disabled:opacity-40"
+                >
+                  <ChevronLeft aria-hidden="true" className="size-4 rtl:rotate-180" />
+                </button>
+                <span className="min-w-20 text-center tabular-nums" aria-live="polite">
+                  {t("reviewPosition", {
+                    current: currentSlide + 1,
+                    total: testimonialsData.length,
+                  })}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => carouselApi?.scrollNext()}
+                  disabled={!canScrollNext}
+                  aria-label={t("nextReview")}
+                  className="inline-flex size-10 items-center justify-center rounded-md border border-white/25 bg-black/20 transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-peach disabled:cursor-not-allowed disabled:opacity-40"
+                >
+                  <ChevronRight aria-hidden="true" className="size-4 rtl:rotate-180" />
+                </button>
               </div>
+            )}
+          </div>
+
+          <div className="hidden gap-5 md:grid md:grid-cols-2 xl:grid-cols-3">
+            {testimonialsData.map((testimonial, index) => (
+              <ReviewCard
+                key={`${testimonial.name}-${index}`}
+                testimonial={testimonial}
+              />
             ))}
           </div>
         </div>
       </div>
     </section>
+  )
+}
+
+function ReviewCard({
+  testimonial,
+}: {
+  testimonial: { name: string; content: string; rating: number }
+}) {
+  const t = useTranslations("reviews")
+  const rating = Math.min(5, Math.max(0, Math.round(testimonial.rating)))
+
+  return (
+    <article className="flex h-full min-h-72 flex-col rounded-lg border border-white/15 bg-black/35 p-5 shadow-lg shadow-black/10 backdrop-blur-sm sm:p-6">
+      <div className="mb-4 flex items-center justify-between gap-3">
+        <Quote aria-hidden="true" className="size-6 text-brand-peach" />
+        <div
+          className="flex gap-1"
+          aria-label={t("ratingLabel", { rating })}
+        >
+          {Array.from({ length: 5 }, (_, index) => (
+            <Star
+              key={index}
+              aria-hidden="true"
+              className={`size-4 ${
+                index < rating
+                  ? "fill-brand-peach text-brand-peach"
+                  : "fill-transparent text-white/30"
+              }`}
+            />
+          ))}
+        </div>
+      </div>
+      <blockquote className="line-clamp-6 text-sm leading-6 text-white/85 md:text-base md:leading-7">
+        {testimonial.content}
+      </blockquote>
+      <footer className="mt-auto pt-5">
+        <p className="border-t border-white/15 pt-4 text-sm font-semibold text-white">
+          {testimonial.name}
+        </p>
+      </footer>
+    </article>
   )
 }

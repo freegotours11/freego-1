@@ -48,7 +48,7 @@ export default function Banner({ siteSettings, locale = "en" }: BannerProps) {
   const isExternal = ctaLink.startsWith("http")
 
   return (
-    <ContainerScroll className="h-[350vh]">
+    <ContainerScroll className="h-[170vh]">
       <div className="sticky start-0 top-0 z-0 h-screen w-full px-4 md:px-8 py-20 overflow-hidden">
         <div className="max-w-7xl mx-auto h-full">
           <BentoGrid className="h-full gap-2 overflow-hidden">

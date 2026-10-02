@@ -13,7 +13,7 @@ import {
 } from "@/components/ui/carousel"
 import { urlFor } from "@/lib/sanity/image"
 import { ScatteredCirclePatterns } from "@/components/general/scattered-circle-patterns"
-import { ChevronLeft, ChevronRight } from "lucide-react"
+import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react"
 import type { Package } from "@/lib/sanity/fetch"
 import { useTranslations } from "next-intl"
 import { localizedField } from "@/lib/i18n/localized-field"
@@ -136,7 +136,7 @@ export default function InsiderPicks({
         </div>
 
         {/* Mobile Carousel */}
-        <div className="block md:hidden">
+        <div className="block md:hidden" role="region" aria-label={t("heading")}>
           <Carousel
             setApi={setCarouselApi}
             opts={{
@@ -144,8 +144,11 @@ export default function InsiderPicks({
             }}
           >
             <CarouselContent className="ms-0">
-              {items.map((item, i) => (
-                <CarouselItem key={i} className="pe-4">
+              {items.map((item) => (
+                <CarouselItem
+                  key={item.href || item.title}
+                  className="basis-[88%] pe-4 sm:basis-[65%]"
+                >
                   <WobbleCard
                     containerClassName="h-72 rounded-lg"
                     className="h-full"
@@ -156,33 +159,37 @@ export default function InsiderPicks({
               ))}
             </CarouselContent>
           </Carousel>
-          <div className="mt-4 flex items-center justify-center gap-4 text-sm text-muted-foreground">
-            <button
-              onClick={() => carouselApi?.scrollPrev()}
-              disabled={!canScrollPrev}
-              className="hover:text-foreground transition-colors disabled:opacity-30"
-              aria-label={tCommon("back")}
-            >
-              <ChevronLeft className="w-4 h-4 rtl:rotate-180" />
-            </button>
-            <span className="tabular-nums font-medium">
-              {currentSlide + 1} <span className="mx-1">—</span> {items.length}
-            </span>
-            <button
-              onClick={() => carouselApi?.scrollNext()}
-              disabled={!canScrollNext}
-              className="hover:text-foreground transition-colors disabled:opacity-30"
-              aria-label={tCommon("continue")}
-            >
-              <ChevronRight className="w-4 h-4 rtl:rotate-180" />
-            </button>
-          </div>
+          {items.length > 1 && (
+            <div className="mt-4 flex items-center justify-center gap-3 text-sm text-muted-foreground">
+              <button
+                type="button"
+                onClick={() => carouselApi?.scrollPrev()}
+                disabled={!canScrollPrev}
+                className="inline-flex size-10 items-center justify-center rounded-md border border-border bg-card transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-green focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-40"
+                aria-label={t("previousPick")}
+              >
+                <ChevronLeft aria-hidden="true" className="size-4 rtl:rotate-180" />
+              </button>
+              <span className="min-w-16 text-center font-medium tabular-nums" aria-live="polite">
+                {currentSlide + 1} <span className="mx-1">/</span> {items.length}
+              </span>
+              <button
+                type="button"
+                onClick={() => carouselApi?.scrollNext()}
+                disabled={!canScrollNext}
+                className="inline-flex size-10 items-center justify-center rounded-md border border-border bg-card transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-green focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-40"
+                aria-label={t("nextPick")}
+              >
+                <ChevronRight aria-hidden="true" className="size-4 rtl:rotate-180" />
+              </button>
+            </div>
+          )}
         </div>
 
         {/* Desktop Bento Grid */}
         <div className="hidden md:grid grid-cols-1 md:grid-cols-3 gap-4 md:px-8">
           {desktopItems.map((item, i) => (
-            <div key={i} className={i === 3 || i === 6 ? "md:col-span-2" : ""}>
+            <div key={item.href || item.title} className={i === 3 || i === 6 ? "md:col-span-2" : ""}>
               <WobbleCard containerClassName="rounded-lg" className="h-full">
                 <InsiderCard item={item} />
               </WobbleCard>
@@ -216,8 +223,11 @@ function InsiderCard({
     href?: string
   }
 }) {
+  const tCommon = useTranslations("common")
   const content = (
-    <div className="relative group overflow-hidden cursor-pointer w-full">
+    <div
+      className={`group relative w-full overflow-hidden ${item.href ? "cursor-pointer" : ""}`}
+    >
       <div className="relative h-72 md:h-80 w-full">
         <Image
           src={item.image}
@@ -236,6 +246,12 @@ function InsiderCard({
           <p className="text-sm text-white/80 line-clamp-2">
             {item.description}
           </p>
+          {item.href && (
+            <span className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-white transition-colors group-hover:text-brand-peach">
+              {tCommon("readMore")}
+              <ArrowRight aria-hidden="true" className="size-4 rtl:rotate-180" />
+            </span>
+          )}
         </div>
       </div>
     </div>

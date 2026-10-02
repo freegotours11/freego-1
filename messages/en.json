@@ -33,7 +33,9 @@
     "contact": "Call Us",
     "weather": "Weather",
     "openMenu": "Open menu",
-    "navigationMenu": "Navigation Menu"
+    "navigationMenu": "Navigation Menu",
+    "quickLinks": "Quick links",
+    "experiences": "Experiences"
   },
   "contact": {
     "title": "Call Us",
@@ -85,13 +87,19 @@
     "label": "ENJOY",
     "heading": "INSIDER PICKS",
     "description": "Our team's personal recommendations — must-see landmarks and meaningful experiences across Upper Egypt and beyond.",
+    "previousPick": "Previous pick",
+    "nextPick": "Next pick",
     "showAllPicks": "Show all {count} picks"
   },
   "reviews": {
     "label": "LIFE, WELL-TRAVELLED SINCE 2010",
     "heading": "What Our Travelers Say",
     "description": "Trusted by travelers and partners for authentic experiences and dependable service across Egypt.",
-    "readOurStory": "Read Our Story"
+    "viewAllReviews": "See all reviews",
+    "previousReview": "Previous review",
+    "nextReview": "Next review",
+    "reviewPosition": "Review {current} of {total}",
+    "ratingLabel": "{rating} out of 5 stars"
   },
   "reviewsPage": {
     "label": "TRAVELER REVIEWS",
@@ -136,6 +144,8 @@
   "footer": {
     "findAdventure": "Find your next adventure",
     "companyDescription": "FreeGo Tours creates curated travel experiences across Egypt, operating in Cairo, Alexandria, Luxor, Aswan, the Red Sea, and Marsa Alam — with a focus on authenticity, flexibility, and professional service.",
+    "explore": "Explore",
+    "reviews": "Guest reviews",
     "destinations": "Destinations",
     "contact": "Contact",
     "email": "Email",
@@ -315,7 +325,10 @@
     "heading": "Travel Blog",
     "description": "Stories, guides, and insider tips for exploring Egypt — from ancient wonders to hidden gems along the Nile.",
     "searchPlaceholder": "Search articles...",
+    "articleCount": "Articles: {count}",
     "allTopics": "All Topics",
+    "clearFilters": "Clear search and filters",
+    "latestArticle": "Latest story",
     "readArticle": "Read article",
     "by": "By",
     "publishedOn": "Published on",

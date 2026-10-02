@@ -11,6 +11,10 @@ import {
   Sun,
   Cloud,
   CloudRain,
+  BookOpenText,
+  Compass,
+  MapPin,
+  Star,
 } from "lucide-react"
 import {
   Sheet,
@@ -42,6 +46,13 @@ const CITY_COORDS = [
   { name: "Aswan", lat: 24.09, lon: 32.9 },
   { name: "Cairo", lat: 30.04, lon: 31.24 },
   { name: "Luxor", lat: 25.69, lon: 32.64 },
+]
+
+const MOBILE_QUICK_LINKS = [
+  { href: "/experiences", key: "experiences", icon: Compass },
+  { href: "/destinations", key: "destinations", icon: MapPin },
+  { href: "/reviews", key: "customerReviews", icon: Star },
+  { href: "/blog", key: "blog", icon: BookOpenText },
 ]
 
 function weatherCodeToCondition(code: number): CityWeather["condition"] {
@@ -79,6 +90,8 @@ function TemperatureWidget({
   dark: boolean
   weatherLabel: string
 }) {
+  const onDarkSurface = dark || !scrolled
+
   return (
     <Popover>
       <PopoverTrigger asChild>
@@ -99,14 +112,24 @@ function TemperatureWidget({
         </button>
       </PopoverTrigger>
       <PopoverContent
-        className="z-5010 w-72 p-0 bg-white/95 backdrop-blur-xl border border-gray-200/50 shadow-xl rounded-xl"
+        className={cn(
+          "z-5010 w-72 rounded-xl border p-0 shadow-xl backdrop-blur-xl",
+          onDarkSurface
+            ? "border-white/15 bg-transparent text-white"
+            : "border-foreground/10 bg-transparent text-foreground",
+        )}
         align="end"
         sideOffset={8}
       >
         <div className="p-4">
-          <div className="flex items-center gap-2 mb-4 pb-3 border-b border-gray-200">
+          <div
+            className={cn(
+              "mb-4 flex items-center gap-2 border-b pb-3",
+              onDarkSurface ? "border-white/15" : "border-foreground/15",
+            )}
+          >
             <Thermometer className="w-5 h-5 text-amber-500" />
-            <h3 className="font-semibold text-base text-gray-900">
+            <h3 className="text-base font-semibold">
               {weatherLabel}
             </h3>
           </div>
@@ -114,26 +137,48 @@ function TemperatureWidget({
             {cities.map((city) => (
               <div
                 key={city.name}
-                className="flex items-center justify-between p-3 rounded-lg bg-gray-50/50 hover:bg-gray-100/50 transition-colors"
+                className={cn(
+                  "flex items-center justify-between rounded-lg p-3 transition-colors",
+                  onDarkSurface
+                    ? "bg-white/5 hover:bg-white/10"
+                    : "bg-foreground/5 hover:bg-foreground/10",
+                )}
               >
                 <div className="flex items-center gap-3">
-                  <div className="flex items-center justify-center w-9 h-9 rounded-lg bg-white shadow-sm">
+                  <div
+                    className={cn(
+                      "flex size-9 items-center justify-center rounded-lg",
+                      onDarkSurface ? "bg-white/10" : "bg-foreground/5",
+                    )}
+                  >
                     {getWeatherIcon(city.condition, "w-4 h-4")}
                   </div>
                   <div className="flex flex-col">
-                    <span className="font-medium text-sm text-gray-900">
+                    <span className="text-sm font-medium">
                       {city.name}
                     </span>
-                    <span className="text-xs text-gray-500 capitalize">
+                    <span
+                      className={cn(
+                        "text-xs capitalize",
+                        onDarkSurface ? "text-white/60" : "text-muted-foreground",
+                      )}
+                    >
                       {city.condition}
                     </span>
                   </div>
                 </div>
                 <div className="flex items-baseline gap-0.5">
-                  <span className="text-xl font-bold text-gray-900">
+                  <span className="text-xl font-bold">
                     {Math.round(city.temp)}
                   </span>
-                  <span className="text-xs text-gray-500">°C</span>
+                  <span
+                    className={cn(
+                      "text-xs",
+                      onDarkSurface ? "text-white/60" : "text-muted-foreground",
+                    )}
+                  >
+                    °C
+                  </span>
                 </div>
               </div>
             ))}
@@ -261,7 +306,7 @@ export default function FloatingNav({
             ? "top-2 start-3 end-3 mx-auto w-auto max-w-7xl rounded-2xl border border-transparent bg-neutral-900/90 px-1 shadow-xl shadow-black/15 backdrop-blur-xl sm:start-5 sm:end-5 md:px-3"
             : "top-0 start-0 end-0 w-full border-b border-white/5 bg-transparent md:bg-neutral-800/60 backdrop-blur-xl"
           : scrolled
-            ? "top-2 start-3 end-3 mx-auto w-auto max-w-7xl rounded-2xl border border-transparent bg-brand-cream/95 px-1 shadow-xl shadow-black/15 backdrop-blur-xl sm:start-5 sm:end-5 md:px-3"
+            ? "top-2 start-3 end-3 mx-auto w-auto max-w-7xl rounded-2xl border border-transparent bg-transparent px-1 shadow-xl shadow-black/15 backdrop-blur-xl sm:start-5 sm:end-5 md:px-3"
             : "top-0 start-0 end-0 w-full border-b border-transparent bg-transparent",
         mobileOpen && "pointer-events-none opacity-0",
         className,
@@ -324,20 +369,72 @@ export default function FloatingNav({
       {/* Mobile Navigation */}
       <div
         className={cn(
-          "md:hidden flex items-center justify-between mx-2 sm:mx-4 px-2 sm:px-4 py-2 transition-colors",
+          "md:hidden flex items-center gap-1 py-1 transition-colors",
+          scrolled
+            ? "mx-0 justify-between px-1"
+            : "mx-2 justify-between px-2 py-2 sm:mx-4 sm:px-4",
         )}
       >
         {/* Logo */}
-        <Link href="/" className="shrink-0">
+        <Link
+          href="/"
+          className={cn("flex shrink-0 items-center gap-2", scrolled && "max-[380px]:hidden")}
+        >
           <Image
             src="/logo.png"
             alt="Freego"
             width={128}
             height={128}
             priority
-            className="h-12 w-auto"
+            className={cn("w-auto", scrolled ? "h-9" : "h-12")}
           />
+          <span
+            className={cn(
+              "hidden whitespace-nowrap font-display text-sm min-[520px]:inline",
+              dark || !scrolled ? "text-white" : "text-foreground",
+            )}
+          >
+            Free Go Tours
+          </span>
         </Link>
+
+        {scrolled && !mobileOpen && (
+          <nav
+            aria-label={t("quickLinks")}
+            className="flex min-w-0 flex-1 items-center justify-end gap-0.5"
+          >
+            {MOBILE_QUICK_LINKS.map(({ href, key, icon: Icon }) => {
+              const active = isCurrentPage(href)
+              return (
+                <Link
+                  key={href}
+                  href={href}
+                  aria-current={active ? "page" : undefined}
+                  aria-label={t(key)}
+                  title={t(key)}
+                  className={cn(
+                    "inline-flex size-8 shrink-0 items-center justify-center rounded-lg border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-peach",
+                    dark
+                      ? active
+                        ? "border-brand-peach/60 bg-white/15 text-white"
+                        : "border-white/10 bg-white/5 text-white/80 hover:bg-white/10"
+                      : active
+                        ? "border-brand-green/20 bg-brand-green/10 text-brand-green"
+                        : "border-border bg-white/70 text-foreground hover:bg-white",
+                  )}
+                >
+                  <Icon aria-hidden="true" className="size-4" />
+                </Link>
+              )
+            })}
+            <Link
+              href="/plan-your-trip"
+              className="inline-flex min-h-8 shrink-0 items-center whitespace-nowrap rounded-lg bg-brand-orange px-2 text-[11px] font-semibold text-white transition-colors hover:bg-brand-orange/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-peach"
+            >
+              {tCommon("planYourTrip")}
+            </Link>
+          </nav>
+        )}
 
         {/* Mobile Menu Trigger */}
         <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
@@ -418,6 +515,7 @@ export default function FloatingNav({
           </SheetContent>
         </Sheet>
       </div>
+
     </motion.div>
   )
 }

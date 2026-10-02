@@ -112,9 +112,11 @@ function CheckRow({
 export default function PackageExplorer({
   packages,
   locale = "en",
+  layout = "list",
 }: {
   packages: Package[]
   locale?: string
+  layout?: "list" | "grid"
 }) {
   const t = useTranslations("explore")
   const isRtl = locale === "ar"
@@ -237,6 +239,12 @@ export default function PackageExplorer({
     categories.length > 0 ||
     !!durationBucket ||
     !!priceBucket
+  const activeFilterCount =
+    tourTypes.length +
+    groupSizes.length +
+    categories.length +
+    Number(!!durationBucket) +
+    Number(!!priceBucket)
 
   function clearAll() {
     setTourTypes([])
@@ -355,10 +363,16 @@ export default function PackageExplorer({
           </p>
           <div className="flex items-center gap-2">
             <button
+              type="button"
               onClick={() => setMobileOpen(true)}
-              className="lg:hidden inline-flex items-center gap-1.5 rounded-md border border-border px-3 py-2 text-sm"
+              className="inline-flex min-h-11 items-center gap-2 rounded-md border border-border bg-card px-3 py-2 text-sm transition-colors hover:border-brand-green/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-green lg:hidden"
             >
               <MixerHorizontalIcon className="w-4 h-4" /> {t("filters")}
+              {activeFilterCount > 0 && (
+                <span className="inline-flex size-5 items-center justify-center rounded-full bg-brand-green text-xs font-semibold text-white">
+                  {activeFilterCount}
+                </span>
+              )}
             </button>
             <label className="text-sm text-muted-foreground hidden sm:inline">
               {t("sortBy")}
@@ -366,7 +380,8 @@ export default function PackageExplorer({
             <select
               value={sort}
               onChange={(e) => setSort(e.target.value as SortKey)}
-              className="rounded-md border border-border bg-background px-3 py-2 text-sm"
+              aria-label={t("sortBy")}
+              className="min-h-11 rounded-md border border-border bg-card px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-green"
             >
               <option value="recommended">{t("sortRecommended")}</option>
               <option value="priceLow">{t("sortPriceLow")}</option>
@@ -390,9 +405,20 @@ export default function PackageExplorer({
             )}
           </div>
         ) : (
-          <div className="flex flex-col gap-5">
+          <div
+            className={cn(
+              layout === "grid"
+                ? "grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3"
+                : "flex flex-col gap-5",
+            )}
+          >
             {filtered.map((pkg) => (
-              <PackageCard key={pkg._id} pkg={pkg} locale={locale} />
+              <PackageCard
+                key={pkg._id}
+                pkg={pkg}
+                locale={locale}
+                layout={layout}
+              />
             ))}
           </div>
         )}

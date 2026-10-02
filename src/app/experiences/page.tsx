@@ -68,7 +68,7 @@ export default async function ExperiencesPage() {
           }}
         />
         <main className="relative z-10 max-w-7xl mx-auto w-full px-4 md:px-8 py-12 md:py-16">
-          <PackageExplorer packages={packages} locale={locale} />
+          <PackageExplorer packages={packages} locale={locale} layout="grid" />
         </main>
       </div>
 

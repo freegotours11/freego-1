@@ -2,10 +2,12 @@
 
 import Image from "next/image"
 import Link from "next/link"
-import { useLocale } from "next-intl"
+import { ArrowUpLeft, ArrowUpRight } from "lucide-react"
+import { useLocale, useTranslations } from "next-intl"
 import { urlFor } from "@/lib/sanity/image"
 import { localizedField } from "@/lib/i18n/localized-field"
 import type { Post } from "@/lib/sanity/fetch"
+import { cn } from "@/lib/utils"
 
 const PLACEHOLDER = "/insider3.png"
 
@@ -22,8 +24,15 @@ export function formatDate(value: string | undefined, locale: string) {
   }
 }
 
-export default function BlogCard({ post }: { post: Post }) {
+export default function BlogCard({
+  post,
+  featured = false,
+}: {
+  post: Post
+  featured?: boolean
+}) {
   const locale = useLocale()
+  const t = useTranslations("blog")
   const title = localizedField(post, "title", locale)
   const excerpt = localizedField(post, "excerpt", locale)
   const image = post.coverImage ? urlFor(post.coverImage).url() : PLACEHOLDER
@@ -32,9 +41,17 @@ export default function BlogCard({ post }: { post: Post }) {
   return (
     <Link
       href={`/blog/${post.slug.current}`}
-      className="group flex flex-col overflow-hidden rounded-lg border border-border bg-card transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-black/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-green focus-visible:ring-offset-2"
+      className={cn(
+        "group flex flex-col overflow-hidden rounded-lg border border-border bg-card transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-black/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-green focus-visible:ring-offset-2",
+        featured && "md:grid md:grid-cols-[1.05fr_0.95fr]",
+      )}
     >
-      <div className="relative aspect-[16/10] overflow-hidden">
+      <div
+        className={cn(
+          "relative aspect-[16/10] overflow-hidden",
+          featured && "md:aspect-auto md:min-h-[22rem]",
+        )}
+      >
         <Image
           src={image}
           alt={title}
@@ -43,20 +60,37 @@ export default function BlogCard({ post }: { post: Post }) {
           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
         />
         {post.tags && post.tags.length > 0 && (
-          <span className="absolute top-3 start-3 inline-flex items-center rounded-full bg-brand-red text-white text-[11px] font-medium px-2.5 py-1">
+          <span className="absolute start-4 top-4 inline-flex items-center rounded-sm bg-brand-green px-2.5 py-1 text-[11px] font-medium text-white">
             {post.tags[0]}
           </span>
         )}
-      </div>
-      <div className="flex flex-col flex-1 p-5">
-        {date && (
-          <span className="text-xs text-muted-foreground mb-2">{date}</span>
+        {featured && (
+          <span className="absolute end-4 top-4 rounded-sm bg-black/70 px-2.5 py-1 text-[11px] font-medium text-white backdrop-blur-sm">
+            {t("latestArticle")}
+          </span>
         )}
-        <h3 className="font-card-title text-lg md:text-xl text-card-foreground leading-snug mb-2 line-clamp-2">
+      </div>
+      <div className={cn("flex flex-1 flex-col p-5", featured && "md:justify-center md:p-8 lg:p-10")}>
+        {date && (
+          <span className="mb-2 text-xs text-muted-foreground">{date}</span>
+        )}
+        <h3 className={cn("mb-2 line-clamp-2 font-card-title text-lg leading-snug text-card-foreground md:text-xl", featured && "md:text-3xl")}>
           {title}
         </h3>
         {excerpt && (
-          <p className="text-sm text-muted-foreground line-clamp-3">{excerpt}</p>
+          <p className={cn("line-clamp-3 text-sm leading-6 text-muted-foreground", featured && "md:line-clamp-4 md:text-base md:leading-7")}>
+            {excerpt}
+          </p>
+        )}
+        {featured && (
+          <span className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-brand-green transition-colors group-hover:text-brand-orange">
+            {t("readArticle")}
+            {locale === "ar" ? (
+              <ArrowUpLeft aria-hidden="true" className="size-4" />
+            ) : (
+              <ArrowUpRight aria-hidden="true" className="size-4" />
+            )}
+          </span>
         )}
       </div>
     </Link>

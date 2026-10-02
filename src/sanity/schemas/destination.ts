@@ -7,6 +7,7 @@ export default defineType({
   groups: [
     { name: "english", title: "English", default: true },
     { name: "arabic", title: "Arabic (عربي)" },
+    { name: "general", title: "General" },
   ],
   fields: [
     defineField({
@@ -51,6 +52,15 @@ export default defineType({
         hotspot: true,
       },
       validation: (Rule) => Rule.required(),
+    }),
+    defineField({
+      name: "hoverVideo",
+      title: "Hover Video",
+      type: "file",
+      group: "general",
+      options: { accept: "video/mp4,video/webm" },
+      description:
+        "Optional muted looping video shown on hover or keyboard focus. Recommended: landscape MP4/WebM, under 5MB.",
     }),
     defineField({
       name: "order",

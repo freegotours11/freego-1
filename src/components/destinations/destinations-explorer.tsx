@@ -10,6 +10,8 @@ import { urlFor } from "@/lib/sanity/image"
 import { localizedField } from "@/lib/i18n/localized-field"
 import { useDebounce } from "@/lib/hooks/use-debounce"
 import type { Destination } from "@/lib/sanity/fetch"
+import { useDestinationHoverVideo } from "./use-destination-hover-video"
+import { cn } from "@/lib/utils"
 
 type SortKey = "featured" | "az"
 
@@ -35,6 +37,7 @@ export default function DestinationsExplorer({
         title: localizedField(d, "title", locale),
         description: localizedField(d, "description", locale),
         image: d.image ? urlFor(d.image).url() : "/insider1.png",
+        video: d.hoverVideo?.asset?.url,
         slug: d.slug!.current,
         order: typeof d.order === "number" ? d.order : Infinity,
       }))
@@ -90,7 +93,7 @@ export default function DestinationsExplorer({
           <p>{t("noResults")}</p>
         </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
           {items.map((item) => (
             <WobbleCard
               key={item._id}
@@ -109,26 +112,67 @@ export default function DestinationsExplorer({
 function DestinationCard({
   item,
 }: {
-  item: { title: string; description: string; image: string; slug: string }
+  item: {
+    title: string
+    description: string
+    image: string
+    video?: string
+    slug: string
+  }
 }) {
+  const {
+    videoRef,
+    isPlaying,
+    play,
+    pause,
+    onVideoPlay,
+    onVideoPause,
+  } = useDestinationHoverVideo()
+
   return (
     <Link
       href={`/destinations/${item.slug}`}
-      className="relative block group cursor-pointer overflow-hidden w-full h-72 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:ring-offset-2 md:h-80"
+      className="group relative block h-80 w-full cursor-pointer overflow-hidden rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-green focus-visible:ring-offset-2 md:h-96"
+      onMouseEnter={play}
+      onMouseLeave={pause}
+      onFocus={play}
+      onBlur={pause}
     >
       <Image
         src={item.image}
         alt={item.title}
         fill
-        className="object-cover transition-transform duration-500 group-hover:scale-105"
+        className={cn(
+          "object-cover transition-all duration-500 group-hover:scale-105",
+          isPlaying ? "opacity-0" : "opacity-100",
+        )}
         sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
       />
+      {item.video && (
+        <video
+          ref={videoRef}
+          src={item.video}
+          poster={item.image}
+          muted
+          loop
+          playsInline
+          preload="none"
+          aria-hidden="true"
+          tabIndex={-1}
+          onPlay={onVideoPlay}
+          onPause={onVideoPause}
+          className={cn(
+            "absolute inset-0 size-full object-cover transition-opacity duration-500",
+            isPlaying ? "opacity-100" : "opacity-0",
+          )}
+        />
+      )}
       <div className="absolute inset-0 bg-linear-to-t from-black/70 via-black/20 to-black/30" />
-      <div className="absolute inset-0 flex flex-col justify-between p-6 md:p-8">
-        <h3 className="font-card-title text-xl md:text-2xl lg:text-3xl text-white text-center">
+      <div className="absolute inset-0 flex flex-col justify-end gap-3 p-6 md:p-8">
+        <h3 className="font-card-title text-start text-xl text-white md:text-2xl lg:text-3xl">
           {item.title}
         </h3>
-        <p className="text-sm md:text-base text-white/90 text-center leading-relaxed line-clamp-3">
+        <p className="line-clamp-3 text-start text-sm leading-relaxed text-white/90 md:text-base">
           {item.description}
         </p>
       </div>
