@@ -11,17 +11,23 @@ import {
 } from "@/components/ui/dialog"
 import { useTranslations } from "next-intl"
 import PlanTripForm, { type PlanTripDestinationOption } from "./plan-trip-form"
+import {
+  trackAnalyticsEvent,
+  type AnalyticsEventParams,
+} from "@/lib/analytics"
 
 export default function BookingForm({
   trigger,
   destinations,
   preselectedSlug,
   defaultRequirements,
+  analyticsContext,
 }: {
   trigger?: React.ReactNode
   destinations?: PlanTripDestinationOption[]
   preselectedSlug?: string
   defaultRequirements?: string
+  analyticsContext?: AnalyticsEventParams
 }) {
   const tCommon = useTranslations("common")
   const [open, setOpen] = useState(false)
@@ -29,6 +35,9 @@ export default function BookingForm({
 
   function handleOpenChange(isOpen: boolean) {
     setOpen(isOpen)
+    if (isOpen && !open && analyticsContext) {
+      trackAnalyticsEvent("booking_form_open", analyticsContext)
+    }
     if (!isOpen) setTimeout(() => setInstanceKey((k) => k + 1), 200)
   }
 
@@ -53,9 +62,9 @@ export default function BookingForm({
           destinations={destinations}
           preselectedSlug={preselectedSlug}
           defaultRequirements={defaultRequirements}
+          analyticsContext={analyticsContext}
         />
       </DialogContent>
     </Dialog>
   )
 }
-

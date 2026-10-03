@@ -7,14 +7,16 @@ import { Cross2Icon, ImageIcon } from "@radix-ui/react-icons"
 export default function PackageGallery({
   images,
   alt,
+  videoUrl,
 }: {
   images: string[]
   alt: string
+  videoUrl?: string
 }) {
   const t = useTranslations("packageDetail")
   const [lightbox, setLightbox] = useState<number | null>(null)
 
-  if (images.length === 0) return null
+  if (images.length === 0 && !videoUrl) return null
 
   const main = images[0]
   const thumbs = images.slice(1, 5)
@@ -23,13 +25,31 @@ export default function PackageGallery({
     <>
       <div className="grid grid-cols-1 md:grid-cols-3 gap-2 rounded-xl overflow-hidden">
         {/* Main */}
-        <button
-          type="button"
-          onClick={() => setLightbox(0)}
-          className="relative md:col-span-2 h-72 md:h-[26rem] group"
-        >
-          <Image src={main} alt={alt} fill sizes="(min-width: 768px) 66vw, 100vw" className="object-cover" priority />
-        </button>
+        <div className="relative md:col-span-2 h-72 md:h-[26rem] group">
+          {videoUrl ? (
+            <video
+              src={videoUrl}
+              poster={main}
+              controls
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="metadata"
+              aria-label={alt}
+              className="absolute inset-0 h-full w-full object-cover"
+            />
+          ) : main ? (
+            <button
+              type="button"
+              onClick={() => setLightbox(0)}
+              className="absolute inset-0"
+              aria-label={alt}
+            >
+              <Image src={main} alt={alt} fill sizes="(min-width: 768px) 66vw, 100vw" className="object-cover" priority />
+            </button>
+          ) : null}
+        </div>
 
         {/* Thumbnails */}
         {thumbs.length > 0 && (

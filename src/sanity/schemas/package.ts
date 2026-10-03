@@ -68,6 +68,15 @@ export default defineType({
       group: "general",
     }),
     defineField({
+      name: "video",
+      title: "Package Video",
+      type: "file",
+      description:
+        "Optional video shown instead of the main package image. Recommended: landscape MP4/WebM, H.264 MP4, under 20MB.",
+      options: { accept: "video/mp4,video/webm" },
+      group: "general",
+    }),
+    defineField({
       name: "price",
       title: "Price",
       type: "string",

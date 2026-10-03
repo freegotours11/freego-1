@@ -346,15 +346,7 @@ export default function PackageExplorer({
   )
 
   return (
-    <div className="flex flex-col lg:flex-row gap-4">
-      {/* Desktop sidebar */}
-      <aside className="hidden lg:block w-64 shrink-0">
-        <div className="lg:sticky lg:top-24 bg-card border border-border rounded-xl p-5">
-          {sidebar}
-        </div>
-      </aside>
-
-      {/* Main */}
+    <div className="flex flex-col gap-4">
       <div className="flex-1 min-w-0">
         {/* Toolbar */}
         <div className="flex items-center justify-between gap-3 mb-6 flex-wrap">
@@ -365,7 +357,7 @@ export default function PackageExplorer({
             <button
               type="button"
               onClick={() => setMobileOpen(true)}
-              className="inline-flex min-h-11 items-center gap-2 rounded-md border border-border bg-card px-3 py-2 text-sm transition-colors hover:border-brand-green/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-green lg:hidden"
+              className="inline-flex min-h-11 items-center gap-2 rounded-md border border-border bg-card px-3 py-2 text-sm transition-colors hover:border-brand-green/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-green"
             >
               <MixerHorizontalIcon className="w-4 h-4" /> {t("filters")}
               {activeFilterCount > 0 && (

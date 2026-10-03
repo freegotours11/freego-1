@@ -245,6 +245,7 @@ export const packageBySlugQuery = groq`*[_type == "package" && slug.current == $
   description,
   description_ar,
   image,
+  video { asset->{ url } },
   gallery,
   price,
   priceFrom,

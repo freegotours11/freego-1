@@ -118,6 +118,7 @@ export interface Package {
   description?: any[];
   description_ar?: any[];
   image: any;
+  video?: { asset?: { url?: string } };
   gallery?: any[];
   price?: string;
   priceFrom?: number;

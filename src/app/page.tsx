@@ -48,12 +48,13 @@ export async function generateMetadata() {
     openGraph: {
       title: t("title"),
       description: t("description"),
-      images: [{ url: "/hero3.jpg", width: 1200, height: 630, alt: "FreeGo Tours — Egypt Travel Experiences" }],
+      images: [{ url: "/social-share.jpg", width: 1200, height: 630, alt: "FreeGo Tours — Egypt Travel Experiences" }],
     },
     twitter: {
+      card: "summary_large_image",
       title: t("title"),
       description: t("description"),
-      images: ["/hero3.jpg"],
+      images: ["/social-share.jpg"],
     },
   }
 }

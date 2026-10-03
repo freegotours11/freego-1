@@ -56,7 +56,7 @@ export function PackageCard({
           "relative block shrink-0 overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-green",
           layout === "grid"
             ? "aspect-[16/10] w-full"
-            : "h-52 sm:h-auto sm:w-64",
+            : "h-64 sm:h-auto sm:w-88",
         )}
       >
         {imageUrl ? (
@@ -64,7 +64,7 @@ export function PackageCard({
             src={imageUrl}
             alt={title}
             fill
-            sizes="(min-width: 640px) 256px, 100vw"
+            sizes="(min-width: 640px) 352px, 100vw"
             className="object-cover transition-transform duration-500 group-hover:scale-105"
           />
         ) : (

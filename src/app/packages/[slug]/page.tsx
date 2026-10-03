@@ -8,6 +8,7 @@ import {
   getPackageBySlug,
   getPackagesByDestination,
   getDestinations,
+  getSiteSettings,
 } from "@/lib/sanity/fetch"
 import type { Package, ItineraryDay } from "@/lib/sanity/fetch"
 import { urlFor, urlForOg } from "@/lib/sanity/image"
@@ -82,9 +83,10 @@ export default async function PackagePage({
   const tDetail = await getTranslations("packageDetail")
   const tExplore = await getTranslations("explore")
 
-  const [pkg, destinations] = await Promise.all([
+  const [pkg, destinations, siteSettings] = await Promise.all([
     getPackageBySlug(slug),
     getDestinations().catch(() => []),
+    getSiteSettings(),
   ])
 
   if (!pkg) {
@@ -105,6 +107,7 @@ export default async function PackagePage({
     pkg.image ? urlFor(pkg.image).url() : null,
     ...(pkg.gallery || []).map((img: any) => urlFor(img).url()),
   ].filter(Boolean) as string[]
+  const videoUrl = pkg.video?.asset?.url
 
   // Related tours (same destination, excluding current)
   let related: Package[] = []
@@ -208,9 +211,9 @@ export default async function PackagePage({
           </div>
 
           {/* Gallery */}
-          {galleryUrls.length > 0 && (
+          {(galleryUrls.length > 0 || videoUrl) && (
             <div className="mb-6">
-              <PackageGallery images={galleryUrls} alt={title} />
+              <PackageGallery images={galleryUrls} alt={title} videoUrl={videoUrl} />
             </div>
           )}
 
@@ -353,8 +356,10 @@ export default async function PackagePage({
               <EnquiryWidget
                 price={pkg.price}
                 packageTitle={title}
+                packageSlug={pkg.slug.current}
                 destinations={destinationOptions}
                 preselectedSlug={pkg.destination?.slug?.current}
+                whatsappNumber={siteSettings?.whatsappNumber}
               />
             </aside>
           </div>
@@ -377,4 +382,3 @@ function Fact({ icon, label, value }: { icon: React.ReactNode; label: string; va
     </div>
   )
 }
-

@@ -5,6 +5,10 @@ import { Minus, Plus, Check, Loader2 } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { COUNTRIES } from "@/data/countries"
 import { toast } from "sonner"
+import {
+  trackAnalyticsEvent,
+  type AnalyticsEventParams,
+} from "@/lib/analytics"
 
 export interface PlanTripDestinationOption {
   slug: string
@@ -16,6 +20,7 @@ interface PlanTripFormProps {
   destinations?: PlanTripDestinationOption[]
   preselectedSlug?: string
   defaultRequirements?: string
+  analyticsContext?: AnalyticsEventParams
   /** Hide the navy header (e.g. when the dialog already shows one). */
   hideHeader?: boolean
 }
@@ -69,6 +74,7 @@ export default function PlanTripForm({
   preselectedSlug,
   defaultRequirements = "",
   hideHeader = false,
+  analyticsContext,
 }: PlanTripFormProps) {
   const t = useTranslations("planTrip")
 
@@ -135,6 +141,9 @@ export default function PlanTripForm({
       }
 
       setSubmitted(true)
+      if (analyticsContext) {
+        trackAnalyticsEvent("generate_lead", analyticsContext)
+      }
       toast.success(t("successMessage"))
     } catch (err) {
       toast.error(
