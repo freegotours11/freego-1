@@ -1,9 +1,9 @@
 import { GoogleAnalytics as GA } from "@next/third-parties/google"
 
-export default function GoogleAnalytics() {
-  const gaId = process.env.NEXT_PUBLIC_GA_ID
+const DEFAULT_GA_ID = "G-MG54Q20BHP"
 
-  if (!gaId) return null
+export default function GoogleAnalytics() {
+  const gaId = process.env.NEXT_PUBLIC_GA_ID ?? DEFAULT_GA_ID
 
   return <GA gaId={gaId} />
 }

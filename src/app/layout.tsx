@@ -216,8 +216,8 @@ export default async function RootLayout({
           {children}
           <Toaster position="top-center" richColors />
         </NextIntlClientProvider>
+        <GoogleAnalytics />
       </body>
-      <GoogleAnalytics />
     </html>
   )
 }
