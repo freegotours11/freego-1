@@ -62,6 +62,7 @@ export const heroSectionQuery = groq`*[_type == "heroSection" && _id == "heroSec
 // Destination queries
 export const destinationsQuery = groq`*[_type == "destination"] | order(heroOrder asc) {
   _id,
+  _updatedAt,
   title,
   title_ar,
   description,
@@ -143,6 +144,7 @@ export const partnersQuery = groq`*[_type == "partner"] | order(order asc) {
 // Category queries
 export const categoriesQuery = groq`*[_type == "category"] | order(heroOrder asc) {
   _id,
+  _updatedAt,
   title,
   title_ar,
   slug,
@@ -168,6 +170,7 @@ export const categoryBySlugQuery = groq`*[_type == "category" && slug.current ==
 // Package queries
 export const packagesQuery = groq`*[_type == "package"] | order(order asc) {
   _id,
+  _updatedAt,
   title,
   title_ar,
   slug,
@@ -318,6 +321,7 @@ export const destinationBySlugQuery = groq`*[_type == "destination" && slug.curr
 // Blog post queries
 export const postsQuery = groq`*[_type == "post"] | order(publishedAt desc, order asc) {
   _id,
+  _updatedAt,
   title,
   title_ar,
   slug,

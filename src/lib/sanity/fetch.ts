@@ -75,6 +75,7 @@ export interface HeroSectionData {
 
 export interface Destination {
   _id: string;
+  _updatedAt?: string;
   title: string;
   title_ar?: string;
   slug?: { current: string };
@@ -89,6 +90,7 @@ export interface Destination {
 
 export interface Category {
   _id: string;
+  _updatedAt?: string;
   title: string;
   title_ar?: string;
   slug: { current: string };
@@ -110,6 +112,7 @@ export interface ItineraryDay {
 
 export interface Package {
   _id: string;
+  _updatedAt?: string;
   title: string;
   title_ar?: string;
   slug: { current: string };
@@ -198,6 +201,7 @@ export interface Partner {
 
 export interface Post {
   _id: string;
+  _updatedAt?: string;
   title: string;
   title_ar?: string;
   slug: { current: string };

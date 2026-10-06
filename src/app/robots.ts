@@ -1,6 +1,9 @@
 import type { MetadataRoute } from "next"
 
-const BASE = process.env.NEXT_PUBLIC_SITE_URL ?? "https://freego.tours"
+const BASE = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://freego.tours").replace(
+  /\/+$/,
+  "",
+)
 
 export default function robots(): MetadataRoute.Robots {
   return {
@@ -8,7 +11,7 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
-        disallow: ["/studio/", "/api/"],
+        disallow: ["/studio", "/api/"],
       },
     ],
     sitemap: `${BASE}/sitemap.xml`,
