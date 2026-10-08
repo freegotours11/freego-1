@@ -2,6 +2,8 @@ import localFont from "next/font/local"
 import { NextIntlClientProvider } from "next-intl"
 import { getLocale, getMessages, getTranslations } from "next-intl/server"
 import GoogleAnalytics from "@/components/general/google-analytics"
+import GoogleTagManager from "@/components/general/google-tag-manager"
+import TikTokPixel from "@/components/general/tiktok-pixel"
 import { Toaster } from "@/components/ui/sonner"
 import "./globals.css"
 
@@ -212,6 +214,8 @@ export default async function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }}
         />
+        <GoogleTagManager />
+        <TikTokPixel />
         <NextIntlClientProvider messages={messages}>
           {children}
           <Toaster position="top-center" richColors />

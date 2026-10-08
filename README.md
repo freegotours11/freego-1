@@ -17,6 +17,8 @@ bun dev
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
+Google Tag Manager is configured with container `GTM-M6L357FG`, and the TikTok Pixel is configured with ID `TT-DB3MRM3C77UDJITAIJHG`. Override these with `NEXT_PUBLIC_GTM_ID` and `NEXT_PUBLIC_TIKTOK_PIXEL_ID` in `.env.local`, respectively.
+
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
