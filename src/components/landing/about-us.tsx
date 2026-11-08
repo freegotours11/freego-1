@@ -1,10 +1,12 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 "use client"
 
+import { useEffect, useState } from "react"
 import Image from "next/image"
 import { Button } from "@/components/ui/button"
 import {
   Carousel,
+  type CarouselApi,
   CarouselContent,
   CarouselItem,
   CarouselPrevious,
@@ -88,6 +90,20 @@ export function AboutUs({ data, locale = "en" }: AboutUsProps) {
       ? data.insiderImages.map((img) => urlFor(img).url())
       : fallbackInsiderImages
 
+  const [carouselApi, setCarouselApi] = useState<CarouselApi>()
+
+  useEffect(() => {
+    if (!carouselApi || insiderImages.length < 2) {
+      return
+    }
+
+    const interval = setInterval(() => {
+      carouselApi.scrollNext()
+    }, 3000)
+
+    return () => clearInterval(interval)
+  }, [carouselApi, insiderImages.length])
+
   const contactPhone = data?.contactPhone || "+201066109968"
   return (
     <section
@@ -142,6 +158,7 @@ export function AboutUs({ data, locale = "en" }: AboutUsProps) {
               loop: true,
               align: "start",
             }}
+            setApi={setCarouselApi}
             className="absolute inset-0 h-full w-full flex"
           >
             <CarouselContent className="h-full ms-0 flex-1">
