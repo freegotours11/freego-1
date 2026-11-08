@@ -1,16 +1,20 @@
 "use client"
 
 import { useLocale } from "next-intl"
-import { useRouter } from "next/navigation"
 
 export default function LanguageToggle({ className }: { className?: string }) {
   const locale = useLocale()
-  const router = useRouter()
 
   function switchLocale() {
     const next = locale === "ar" ? "en" : "ar"
-    document.cookie = `locale=${next};path=/;max-age=31536000`
-    router.refresh()
+    const pathname =
+      window.location.pathname.replace(/^\/(?:en|ar)(?=\/|$)/, "") || "/"
+    const localizedPath =
+      pathname === "/" ? `/${next}` : `/${next}${pathname}`
+
+    window.location.assign(
+      `${localizedPath}${window.location.search}${window.location.hash}`,
+    )
   }
 
   return (

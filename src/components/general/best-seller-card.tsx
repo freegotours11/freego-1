@@ -1,5 +1,5 @@
 import Image from "next/image"
-import Link from "next/link"
+import { Link } from "@/i18n/navigation"
 import { urlFor } from "@/lib/sanity/image"
 import type { Package } from "@/lib/sanity/fetch"
 import { localizedField } from "@/lib/i18n/localized-field"

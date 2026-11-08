@@ -3,7 +3,7 @@
 
 import { useState, useEffect } from "react"
 import Image from "next/image"
-import Link from "next/link"
+import { Link } from "@/i18n/navigation"
 import { WobbleCard } from "@/components/ui/wobble-card"
 import {
   Carousel,

@@ -20,7 +20,7 @@ import {
   CarouselItem,
 } from "@/components/ui/carousel"
 import Image from "next/image"
-import Link from "next/link"
+import { Link } from "@/i18n/navigation"
 
 export interface Gallery4Item {
   _id: string

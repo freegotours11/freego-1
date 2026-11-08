@@ -6,12 +6,17 @@ import { getApprovedReviews, getDestinations, getSiteSettings } from "@/lib/sani
 import { localizedField } from "@/lib/i18n/localized-field"
 import { getLocale, getTranslations } from "next-intl/server"
 import { Star } from "lucide-react"
+import { localizedAlternates } from "@/lib/i18n/metadata"
 
 export const dynamic = "force-dynamic"
 
 export async function generateMetadata() {
-  const t = await getTranslations("reviewsPage")
+  const [t, locale] = await Promise.all([
+    getTranslations("reviewsPage"),
+    getLocale(),
+  ])
   return {
+    alternates: localizedAlternates(locale, "/reviews"),
     title: t("heading"),
     description: t("description"),
     openGraph: {

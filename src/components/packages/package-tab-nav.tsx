@@ -45,6 +45,7 @@ export default function PackageTabNav({
               active === tab.id
                 ? "border-brand-red text-brand-red"
                 : "border-transparent text-muted-foreground hover:text-foreground",
+              "rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red focus-visible:ring-offset-2",
             )}
           >
             {tab.label}

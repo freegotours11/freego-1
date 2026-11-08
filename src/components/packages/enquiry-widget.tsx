@@ -34,13 +34,13 @@ export default function EnquiryWidget({
   }
 
   return (
-    <div className="bg-card border border-border rounded-xl p-6 shadow-sm">
+    <div className="rounded-xl border border-border border-t-4 border-t-brand-orange bg-card p-5 shadow-md sm:p-6">
       {price && (
-        <div className="mb-4">
+        <div className="mb-5 rounded-lg bg-accent/50 p-4">
           <span className="block text-xs text-muted-foreground uppercase tracking-wider">
             {t("from")}
           </span>
-          <span className="text-2xl font-display text-brand-red">{price}</span>
+          <span className="text-3xl font-display text-brand-red">{price}</span>
           <span className="text-sm text-muted-foreground ms-1">{t("perPerson")}</span>
         </div>
       )}

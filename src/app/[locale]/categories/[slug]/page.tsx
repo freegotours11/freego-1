@@ -1,21 +1,19 @@
 import { notFound } from "next/navigation"
 import Image from "next/image"
-import Link from "next/link"
+import { Link } from "@/i18n/navigation"
 import Navbar from "@/components/general/navbar"
 import DeferredBg from "@/components/general/deferred-bg"
 import Footer from "@/components/landing/footer"
 import {
-  getDestinationBySlug,
-  getPackagesByDestination,
+  getCategoryBySlug,
+  getPackagesByCategory,
   getDestinations,
 } from "@/lib/sanity/fetch"
 import { urlFor, urlForOg } from "@/lib/sanity/image"
 import PackageExplorer from "@/components/packages/package-explorer"
-import PlanTripForm, {
-  type PlanTripDestinationOption,
-} from "@/components/general/plan-trip-form"
 import { getLocale, getTranslations } from "next-intl/server"
 import { localizedField } from "@/lib/i18n/localized-field"
+import { localizedAlternates } from "@/lib/i18n/metadata"
 
 export const dynamic = "force-dynamic"
 
@@ -26,12 +24,13 @@ export async function generateMetadata({
 }) {
   const { slug } = await params
   const locale = await getLocale()
-  const destination = await getDestinationBySlug(slug)
-  if (!destination) return { title: "Destination" }
-  const title = localizedField(destination, "title", locale)
-  const description = localizedField(destination, "description", locale)
-  const imageUrl = destination.image ? urlForOg(destination.image) : undefined
+  const category = await getCategoryBySlug(slug)
+  if (!category) return { title: "Tour Category" }
+  const title = localizedField(category, "title", locale)
+  const description = localizedField(category, "description", locale)
+  const imageUrl = category.image ? urlForOg(category.image) : undefined
   return {
+    alternates: localizedAlternates(locale, `/categories/${slug}`),
     title,
     description: description || undefined,
     openGraph: {
@@ -39,14 +38,10 @@ export async function generateMetadata({
       description: description || undefined,
       ...(imageUrl ? { images: [{ url: imageUrl, width: 1200, height: 630, alt: title }] } : {}),
     },
-    twitter: {
-      title,
-      ...(imageUrl ? { images: [imageUrl] } : {}),
-    },
   }
 }
 
-export default async function DestinationPage({
+export default async function CategoryPage({
   params,
 }: {
   params: Promise<{ slug: string }>
@@ -55,32 +50,23 @@ export default async function DestinationPage({
   const locale = await getLocale()
   const t = await getTranslations("common")
 
-  const [destination, packages, destinations] = await Promise.all(
-    [
-      getDestinationBySlug(slug),
-      getPackagesByDestination(slug),
-      getDestinations().catch(() => []),
-    ],
-  )
+  const [category, packages, destinations] = await Promise.all([
+    getCategoryBySlug(slug),
+    getPackagesByCategory(slug),
+    getDestinations().catch(() => []),
+  ])
 
-  if (!destination) {
+  if (!category) {
     notFound()
   }
 
-  const heroImage = destination.image ? urlFor(destination.image).url() : null
-  const title = localizedField(destination, "title", locale)
-  const description = localizedField(destination, "description", locale)
-
-  const destinationOptions: PlanTripDestinationOption[] = destinations
-    .filter((d) => d.slug?.current)
-    .map((d) => ({
-      slug: d.slug!.current,
-      label: localizedField(d, "title", locale),
-    }))
+  const heroImage = category.image ? urlFor(category.image).url() : null
+  const title = localizedField(category, "title", locale)
+  const description = localizedField(category, "description", locale)
 
   return (
     <div className="min-h-screen flex flex-col">
-      <Navbar />
+      <Navbar variant="dark" />
 
       {/* Hero Section */}
       <div className="relative w-full h-[50vh] md:h-[70vh] overflow-hidden">
@@ -98,7 +84,9 @@ export default async function DestinationPage({
         <div className="absolute inset-0 bg-linear-to-b from-black/50 to-transparent" />
         <div className="absolute inset-0 bg-linear-to-t from-black/30 to-transparent" />
         <div className="absolute inset-0 flex flex-col items-center justify-center text-white text-center px-4">
-          <h1 className="font-display text-4xl md:text-6xl mb-4">{title}</h1>
+          <h1 className="font-display text-4xl md:text-6xl mb-4">
+            {title}
+          </h1>
           {description && (
             <p className="max-w-2xl text-white/90 text-base md:text-lg leading-relaxed">
               {description}
@@ -107,43 +95,36 @@ export default async function DestinationPage({
         </div>
       </div>
 
-      {/* Packages + Sidebar */}
+      {/* Packages */}
       <div className="flex-1 relative">
         <DeferredBg src="/pattern-bg2.png" />
         <main className="relative z-10 max-w-7xl mx-auto w-full px-4 md:px-8 py-12 md:py-16">
-          {/* Intro + Plan CTA */}
+          {/* Breadcrumb */}
+          <div className="flex items-center gap-2 text-sm text-muted-foreground mb-6 flex-wrap">
+            <Link href="/" className="hover:text-foreground transition-colors">
+              {t("home")}
+            </Link>
+            <span>/</span>
+            <span className="text-foreground">{title}</span>
+          </div>
+
           <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-8">
             <h2 className="text-2xl md:text-3xl font-medium">
-              {t("packagesIn", { name: title })}
+              {t("categoryPackages", { name: title })}
             </h2>
             <Link
-              href={`/plan-your-trip?destination=${slug}`}
+              href="/plan-your-trip"
               className="inline-flex items-center justify-center rounded-md bg-brand-orange text-white text-sm font-semibold px-5 py-2.5 hover:bg-brand-orange/90 transition-colors shrink-0"
             >
               {t("helpMePlan")}
             </Link>
           </div>
 
-          <div className="flex flex-col xl:flex-row gap-4">
-            <div className="flex-1 min-w-0">
-              {packages.length === 0 ? (
-                <p className="text-muted-foreground">{t("noPackages")}</p>
-              ) : (
-                <PackageExplorer packages={packages} locale={locale} />
-              )}
-            </div>
-
-            {/* Plan Your Trip form */}
-            <aside className="xl:w-[340px] shrink-0">
-              <div className="xl:sticky xl:top-24">
-                <PlanTripForm
-                  variant="compact"
-                  destinations={destinationOptions}
-                  preselectedSlug={slug}
-                />
-              </div>
-            </aside>
-          </div>
+          {packages.length === 0 ? (
+            <p className="text-muted-foreground">{t("noPackagesCategory")}</p>
+          ) : (
+            <PackageExplorer packages={packages} locale={locale} />
+          )}
         </main>
       </div>
 

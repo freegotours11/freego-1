@@ -56,17 +56,13 @@ export default function Hero({
   useEffect(() => {
     const isDesktop = window.matchMedia("(min-width: 768px)")
     const motionOk = window.matchMedia("(prefers-reduced-motion: no-preference)")
-    let videoStartTimeout: ReturnType<typeof setTimeout> | undefined
 
     const update = () => {
-      clearTimeout(videoStartTimeout)
       if (!motionOk.matches) {
         setVideoMode("none")
         return
       }
-      videoStartTimeout = setTimeout(() => {
-        setVideoMode(isDesktop.matches ? "desktop" : "mobile")
-      }, 2000)
+      setVideoMode(isDesktop.matches ? "desktop" : "mobile")
     }
 
     update()
@@ -74,7 +70,6 @@ export default function Hero({
     motionOk.addEventListener("change", update)
 
     return () => {
-      clearTimeout(videoStartTimeout)
       isDesktop.removeEventListener("change", update)
       motionOk.removeEventListener("change", update)
     }

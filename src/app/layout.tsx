@@ -145,7 +145,10 @@ const zarid = localFont({
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://freego.tours"
 
 export async function generateMetadata() {
-  const t = await getTranslations("metadata")
+  const [t, locale] = await Promise.all([
+    getTranslations("metadata"),
+    getLocale(),
+  ])
   const gscVerification = process.env.NEXT_PUBLIC_GSC_VERIFICATION
   return {
     metadataBase: new URL(SITE_URL),
@@ -161,9 +164,8 @@ export async function generateMetadata() {
     ],
     openGraph: {
       siteName: "FreeGo Tours",
-      locale: "en_US",
+      locale: locale === "ar" ? "ar_EG" : "en_US",
       type: "website",
-      url: SITE_URL,
       title: t("title"),
       description: t("description"),
       images: [{ url: "/social-share.jpg", width: 1200, height: 630, alt: "FreeGo Tours — Egypt Travel Experiences" }],

@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react"
 import { ArrowUpRight, ChevronLeft, ChevronRight, Quote, Star } from "lucide-react"
-import Link from "next/link"
+import { Link } from "@/i18n/navigation"
 import { Button } from "@/components/ui/button"
 import {
   Carousel,

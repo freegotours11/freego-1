@@ -4,12 +4,17 @@ import PlanTripForm, { type PlanTripDestinationOption } from "@/components/gener
 import { getDestinations } from "@/lib/sanity/fetch"
 import { getLocale, getTranslations } from "next-intl/server"
 import { localizedField } from "@/lib/i18n/localized-field"
+import { localizedAlternates } from "@/lib/i18n/metadata"
 
 export const dynamic = "force-dynamic"
 
 export async function generateMetadata() {
-  const t = await getTranslations("planTrip")
+  const [t, locale] = await Promise.all([
+    getTranslations("planTrip"),
+    getLocale(),
+  ])
   return {
+    alternates: localizedAlternates(locale, "/plan-your-trip"),
     title: t("heading"),
     description: t("description"),
     openGraph: {

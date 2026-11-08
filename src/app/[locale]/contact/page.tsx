@@ -5,7 +5,7 @@ import Navbar from "@/components/general/navbar"
 import Footer from "@/components/landing/footer"
 import { getDestinations } from "@/lib/sanity/fetch"
 import Image from "next/image"
-import Link from "next/link"
+import { Link } from "@/i18n/navigation"
 import {
   Phone,
   MessageCircle,
@@ -18,6 +18,7 @@ import {
   ArrowRight,
 } from "lucide-react"
 import { ScatteredCirclePatterns } from "@/components/general/scattered-circle-patterns"
+import { localizedAlternates } from "@/lib/i18n/metadata"
 
 export const revalidate = 60
 
@@ -48,6 +49,7 @@ export async function generateMetadata() {
   const locale = await getLocale()
   const isAr = locale === "ar"
   return {
+    alternates: localizedAlternates(locale, "/contact"),
     title: (isAr && page?.heading_ar) || page?.heading || "Call Us",
     description: (isAr && page?.subheading_ar) || page?.subheading || undefined,
   }

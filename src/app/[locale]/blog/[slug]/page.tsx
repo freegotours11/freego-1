@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation"
-import Link from "next/link"
+import { Link } from "@/i18n/navigation"
 import Image from "next/image"
 import Navbar from "@/components/general/navbar"
 import DeferredBg from "@/components/general/deferred-bg"
@@ -16,6 +16,7 @@ import { ArrowLeftIcon, SewingPinFilledIcon } from "@radix-ui/react-icons"
 import { getLocale, getTranslations } from "next-intl/server"
 import { localizedField, localizedBlockField } from "@/lib/i18n/localized-field"
 import { serializeJsonLd } from "@/lib/utils"
+import { localizedAlternates } from "@/lib/i18n/metadata"
 
 export const dynamic = "force-dynamic"
 
@@ -44,6 +45,7 @@ export async function generateMetadata({
   const description = localizedField(post, "excerpt", locale) || undefined
   const imageUrl = post.coverImage ? urlForOg(post.coverImage) : undefined
   return {
+    alternates: localizedAlternates(locale, `/blog/${slug}`),
     title,
     description,
     openGraph: {

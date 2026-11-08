@@ -1,45 +1,50 @@
 import Navbar from "@/components/general/navbar"
 import Footer from "@/components/landing/footer"
 import PageHeader from "@/components/general/page-header"
-import PackageExplorer from "@/components/packages/package-explorer"
+import BlogGrid from "@/components/blog/blog-grid"
 import {
-  getPackages,
+  getPosts,
   getDestinations,
   getSiteSettings,
-  type Package,
+  type Post,
   type Destination,
   type SiteSettings,
 } from "@/lib/sanity/fetch"
 import { getLocale, getTranslations } from "next-intl/server"
+import { localizedAlternates } from "@/lib/i18n/metadata"
 
 export const dynamic = "force-dynamic"
 
 export async function generateMetadata() {
-  const t = await getTranslations("experiencesPage")
+  const [t, locale] = await Promise.all([
+    getTranslations("blog"),
+    getLocale(),
+  ])
   return {
+    alternates: localizedAlternates(locale, "/blog"),
     title: t("heading"),
     description: t("description"),
     openGraph: {
       title: t("heading"),
       description: t("description"),
-      images: [{ url: "/hero5.jpg", width: 1200, height: 630, alt: "Egypt Tour Experiences — FreeGo Tours" }],
+      images: [{ url: "/hero7.jpg", width: 1200, height: 630, alt: "FreeGo Tours Travel Blog" }],
     },
     twitter: {
       title: t("heading"),
       description: t("description"),
-      images: ["/hero5.jpg"],
+      images: ["/hero7.jpg"],
     },
   }
 }
 
-export default async function ExperiencesPage() {
-  const [packages, destinations, siteSettings, locale, t, tCommon] =
+export default async function BlogPage() {
+  const [posts, destinations, siteSettings, locale, t, tCommon] =
     await Promise.all([
-      getPackages().catch((): Package[] => []),
+      getPosts().catch((): Post[] => []),
       getDestinations().catch((): Destination[] => []),
       getSiteSettings().catch((): SiteSettings | null => null),
       getLocale(),
-      getTranslations("experiencesPage"),
+      getTranslations("blog"),
       getTranslations("common"),
     ])
 
@@ -51,7 +56,7 @@ export default async function ExperiencesPage() {
         eyebrow={t("label")}
         heading={t("heading")}
         description={t("description")}
-        image="/hero5.jpg"
+        image="/hero7.jpg"
         breadcrumbs={[{ label: tCommon("home"), href: "/" }, { label: t("heading") }]}
       />
 
@@ -68,7 +73,7 @@ export default async function ExperiencesPage() {
           }}
         />
         <main className="relative z-10 max-w-7xl mx-auto w-full px-4 md:px-8 py-12 md:py-16">
-          <PackageExplorer packages={packages} locale={locale} layout="grid" />
+          <BlogGrid posts={posts} />
         </main>
       </div>
 

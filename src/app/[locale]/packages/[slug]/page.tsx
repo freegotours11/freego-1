@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { notFound } from "next/navigation"
-import Link from "next/link"
+import { Link } from "@/i18n/navigation"
 import Navbar from "@/components/general/navbar"
 import DeferredBg from "@/components/general/deferred-bg"
 import Footer from "@/components/landing/footer"
@@ -30,6 +30,7 @@ import {
 import { getLocale, getTranslations } from "next-intl/server"
 import { localizedField, localizedBlockField, localizedArray } from "@/lib/i18n/localized-field"
 import { serializeJsonLd } from "@/lib/utils"
+import { localizedAlternates } from "@/lib/i18n/metadata"
 
 export const dynamic = "force-dynamic"
 
@@ -46,6 +47,7 @@ export async function generateMetadata({
   const description = localizedField(pkg, "excerpt", locale) || undefined
   const imageUrl = pkg.image ? urlForOg(pkg.image) : undefined
   return {
+    alternates: localizedAlternates(locale, `/packages/${slug}`),
     title,
     description,
     openGraph: {
@@ -129,6 +131,9 @@ export default async function PackagePage({
     : null
 
   const hasOverview = (descriptionBlocks && descriptionBlocks.length > 0) || highlights.length > 0
+  const hasFacts = Boolean(
+    pkg.duration || pkg.durationDays || tourTypeLabel || groupSizeLabel || destTitle || categoryTitle,
+  )
   const hasItinerary = itinerary.length > 0
   const hasIncluded = included.length > 0 || excluded.length > 0
   const hasReviews = typeof pkg.rating === "number" && pkg.rating > 0
@@ -218,31 +223,33 @@ export default async function PackagePage({
           )}
 
           {/* Facts bar */}
-          <div className="flex flex-wrap gap-x-8 gap-y-3 border-y border-border py-4 mb-8">
-            {(pkg.duration || pkg.durationDays) && (
-              <Fact icon={<TimerIcon className="w-5 h-5" />} label={tDetail("factDuration")} value={pkg.duration || `${pkg.durationDays} ${tDetail("days")}`} />
-            )}
-            {tourTypeLabel && (
-              <Fact icon={<HomeIcon className="w-5 h-5" />} label={tDetail("factType")} value={tourTypeLabel} />
-            )}
-            {groupSizeLabel && (
-              <Fact icon={<PersonIcon className="w-5 h-5" />} label={tDetail("factGroup")} value={groupSizeLabel} />
-            )}
-            {destTitle && (
-              <Fact
-                icon={<SewingPinFilledIcon className="w-5 h-5" />}
-                label={tDetail("factDestination")}
-                value={pkg.citiesCount ? `${destTitle} · ${tDetail("citiesCount", { count: pkg.citiesCount })}` : destTitle}
-              />
-            )}
-            {categoryTitle && (
-              <Fact icon={<StarFilledIcon className="w-5 h-5" />} label={tDetail("factTheme")} value={categoryTitle} />
-            )}
-          </div>
+          {hasFacts && (
+            <div className="mb-8 grid grid-cols-2 gap-3 border-y border-border py-4 sm:grid-cols-3">
+              {(pkg.duration || pkg.durationDays) && (
+                <Fact icon={<TimerIcon className="w-5 h-5" />} label={tDetail("factDuration")} value={pkg.duration || `${pkg.durationDays} ${tDetail("days")}`} />
+              )}
+              {tourTypeLabel && (
+                <Fact icon={<HomeIcon className="w-5 h-5" />} label={tDetail("factType")} value={tourTypeLabel} />
+              )}
+              {groupSizeLabel && (
+                <Fact icon={<PersonIcon className="w-5 h-5" />} label={tDetail("factGroup")} value={groupSizeLabel} />
+              )}
+              {destTitle && (
+                <Fact
+                  icon={<SewingPinFilledIcon className="w-5 h-5" />}
+                  label={tDetail("factDestination")}
+                  value={pkg.citiesCount ? `${destTitle} · ${tDetail("citiesCount", { count: pkg.citiesCount })}` : destTitle}
+                />
+              )}
+              {categoryTitle && (
+                <Fact icon={<StarFilledIcon className="w-5 h-5" />} label={tDetail("factTheme")} value={categoryTitle} />
+              )}
+            </div>
+          )}
 
           {/* Two-column layout */}
           <div className="flex flex-col lg:flex-row gap-10">
-            <div className="flex-1 min-w-0">
+            <div className="order-last min-w-0 flex-1 lg:order-first">
               {tabs.length > 1 && <PackageTabNav tabs={tabs} />}
 
               {/* Overview */}
@@ -352,7 +359,7 @@ export default async function PackagePage({
             </div>
 
             {/* Sticky enquiry sidebar */}
-            <aside className="w-full lg:w-80 shrink-0 lg:sticky lg:top-24 lg:self-start">
+            <aside className="order-first w-full shrink-0 lg:sticky lg:top-24 lg:order-last lg:w-80 lg:self-start">
               <EnquiryWidget
                 price={pkg.price}
                 packageTitle={title}
@@ -373,7 +380,7 @@ export default async function PackagePage({
 
 function Fact({ icon, label, value }: { icon: React.ReactNode; label: string; value: string }) {
   return (
-    <div className="flex items-center gap-2.5">
+    <div className="flex min-h-16 items-center gap-2.5 rounded-lg border border-border bg-card/80 p-3">
       <span className="text-brand-red shrink-0">{icon}</span>
       <div className="leading-tight">
         <p className="text-xs text-muted-foreground uppercase tracking-wider">{label}</p>

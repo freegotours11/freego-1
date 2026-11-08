@@ -1,9 +1,10 @@
 "use client"
 
+import { useEffect, useRef } from "react"
 import { Facebook, Instagram, Star } from "lucide-react"
 import { IconBrandTiktok } from "@tabler/icons-react"
 import Image from "next/image"
-import Link from "next/link"
+import { Link } from "@/i18n/navigation"
 import type { Destination, SiteSettings } from "@/lib/sanity/fetch"
 import { useTranslations } from "next-intl"
 import { localizedField } from "@/lib/i18n/localized-field"
@@ -22,6 +23,8 @@ export default function Footer({
 }: FooterProps) {
   const t = useTranslations("footer")
   const tCommon = useTranslations("common")
+  const reviewsWidgetRef = useRef<HTMLDivElement>(null)
+  const tripAdvisorWidgetRef = useRef<HTMLDivElement>(null)
 
   const email = siteSettings?.email || "info@freegotours.com"
   const phone = siteSettings?.phone || "+201066109968"
@@ -38,168 +41,257 @@ export default function Footer({
     locale === "ar" ? siteSettings?.qrCodeLabel_ar : siteSettings?.qrCodeLabel
   const qrLink = siteSettings?.qrCodeLink || `https://wa.me/${whatsappNumber}`
 
+  useEffect(() => {
+    const container = reviewsWidgetRef.current
+    if (!container || container.querySelector("#wetravel_review_widget")) return
+
+    const script = document.createElement("script")
+    script.id = "wetravel_review_widget"
+    script.src = "https://cdn.wetravel.com/widgets/embed_reviews.js"
+    script.async = true
+    script.setAttribute("data-env", "https://www.wetravel.com")
+    script.setAttribute("data-version", "v0.3")
+    script.setAttribute("data-userslug", "free-go-tours")
+    script.setAttribute("data-uid", "2881194")
+    script.setAttribute("data-showstars", "true")
+    script.setAttribute("data-showcount", "true")
+    script.setAttribute("data-name", "WeTravel Review Widget")
+    script.onerror = () => {
+      console.error("Failed to load the WeTravel review widget.")
+    }
+
+    container.appendChild(script)
+  }, [])
+
+  useEffect(() => {
+    const container = tripAdvisorWidgetRef.current
+    if (!container || container.querySelector("#tripadvisor_rated_widget_script")) {
+      return
+    }
+
+    const script = document.createElement("script")
+    script.id = "tripadvisor_rated_widget_script"
+    script.src =
+      "https://www.jscache.com/wejs?wtype=rated&uniq=671&locationId=34734666&lang=en_US&display_version=2"
+    script.async = true
+    script.setAttribute("data-loadtrk", "")
+    script.onload = () => Object.assign(script, { loadtrk: true })
+    script.onerror = () => {
+      console.error("Failed to load the TripAdvisor review widget.")
+    }
+
+    container.appendChild(script)
+  }, [])
+
   return (
-    <footer className="bg-black text-white pt-16">
+    <footer className="bg-black pt-32 text-white">
       <div className="container mx-auto px-4 md:px-6">
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-[minmax(15rem,1fr)_minmax(0,2fr)] lg:gap-16">
+        <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-[1.35fr_0.8fr_0.9fr_0.9fr] lg:gap-10">
           {/* Left Side - Logo and description */}
-          <div className="flex flex-col gap-8">
+          <div className="flex flex-col gap-6">
             {/* Logo */}
-            <div className="flex items-start flex-col sm:flex-row gap-6">
+            <div className="flex flex-col items-start gap-4">
               <Image
                 src="/logo-full.png"
                 alt="Free Go Travel & Tourism"
                 width={200}
                 height={120}
-                className="h-24 w-auto max-w-[220px]"
+                className="h-20 w-auto max-w-[200px]"
               />
               <div className="flex flex-col gap-2">
                 <h3 className="font-display text-2xl md:text-3xl">
                   {t("findAdventure")}
                 </h3>
-                <p className="text-sm text-white/70">
+                <p className="text-sm text-white/80">
                   {t("companyDescription")}
                 </p>
               </div>
             </div>
           </div>
-
-          {/* Right Side - Destinations & Contact */}
-          <div className="grid grid-cols-1 gap-10 pb-6 sm:grid-cols-2 xl:grid-cols-3 xl:gap-8">
-            {/* Quick links */}
-            <div className="flex flex-col gap-4">
-              <h4 className="text-sm font-semibold uppercase tracking-wider text-white">
-                {t("explore")}
-              </h4>
-              <nav aria-label={t("explore")} className="flex flex-col items-start gap-3 text-sm">
-                <Link
-                  href="/plan-your-trip"
-                  className="text-white/70 transition-colors hover:text-white"
-                >
-                  {tCommon("planYourTrip")}
-                </Link>
-                <Link
-                  href="/reviews"
-                  className="inline-flex items-center gap-2 rounded-sm text-white transition-colors hover:text-brand-orange focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:ring-offset-4 focus-visible:ring-offset-black"
-                >
-                  <Star aria-hidden="true" className="size-4 text-brand-orange" />
-                  {t("reviews")}
-                </Link>
-              </nav>
-            </div>
-
-            <div className="flex flex-col gap-4">
-              <h4 className="text-sm font-semibold uppercase tracking-wider text-white">
-                {t("destinations")}
-              </h4>
-              <div className="flex flex-col gap-y-2 text-sm text-white/70">
-                {destinations.slice(0, 5).map((dest) => (
-                  <div key={dest._id}>
-                    {dest.slug?.current ? (
-                      <Link
-                        href={`/destinations/${dest.slug.current}`}
-                        className="inline-block transition-colors hover:text-white"
-                      >
-                        {localizedField(dest, "title", locale)}
-                      </Link>
-                    ) : (
-                      <span>{localizedField(dest, "title", locale)}</span>
-                    )}
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div className="flex flex-col gap-4">
-              <h4 className="text-sm font-semibold uppercase tracking-wider text-white">
-                {t("contact")}
-              </h4>
-              <ul className="flex flex-col items-start gap-3 text-sm text-white/70">
-                <li>
-                  <a className="transition-colors hover:text-white" href={`mailto:${email}`}>
-                    {t("email")}
-                  </a>
-                </li>
-                <li>
-                  <a className="transition-colors hover:text-white" href={`tel:${phone}`}>
-                    {t("phone")}
-                  </a>
-                </li>
-                <li>
-                  <a
-                    className="transition-colors hover:text-white"
-                    href={`https://wa.me/${whatsappNumber}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
+          <>
+              <div className="flex flex-col gap-4">
+                <h4 className="text-sm font-semibold uppercase tracking-wider text-white">
+                  {t("explore")}
+                </h4>
+                <nav aria-label={t("explore")} className="flex flex-col items-start gap-3 text-sm">
+                  <Link
+                    href="/plan-your-trip"
+                    className="rounded-sm text-white/80 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:ring-offset-4 focus-visible:ring-offset-black"
                   >
-                    {t("whatsApp")}
-                  </a>
-                </li>
-                {siteSettings?.qrCode && (
-                  <li className="pt-4">
-                    <a
-                      href={qrLink}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex flex-col items-start gap-2"
-                    >
-                      <Image
-                        src={urlForSized(siteSettings.qrCode, 256, 256)}
-                        alt={qrLabel || "QR code"}
-                        width={120}
-                        height={120}
-                        className="rounded-lg bg-white p-2"
-                      />
-                      {qrLabel && (
-                        <span className="text-sm text-white/70">{qrLabel}</span>
+                    {tCommon("planYourTrip")}
+                  </Link>
+                  <Link
+                    href="/reviews"
+                    className="inline-flex items-center gap-2 rounded-sm text-white transition-colors hover:text-brand-orange focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:ring-offset-4 focus-visible:ring-offset-black"
+                  >
+                    <Star aria-hidden="true" className="size-4 text-brand-orange" />
+                    {t("reviews")}
+                  </Link>
+                </nav>
+              </div>
+
+              <div className="flex flex-col gap-4">
+                <h4 className="text-sm font-semibold uppercase tracking-wider text-white">
+                  {t("destinations")}
+                </h4>
+                <div className="flex flex-col gap-y-2 text-sm text-white/80">
+                  {destinations.slice(0, 5).map((dest) => (
+                    <div key={dest._id}>
+                      {dest.slug?.current ? (
+                        <Link
+                          href={`/destinations/${dest.slug.current}`}
+                          className="rounded-sm transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:ring-offset-4 focus-visible:ring-offset-black"
+                        >
+                          {localizedField(dest, "title", locale)}
+                        </Link>
+                      ) : (
+                        <span>{localizedField(dest, "title", locale)}</span>
                       )}
+                    </div>
+                  ))}
+                </div>
+                <div className="flex w-full flex-col items-start gap-1">
+                  <div
+                    ref={reviewsWidgetRef}
+                    className="flex h-[75px] w-full justify-start overflow-hidden [&_iframe]:!h-[69px] [&_iframe]:!max-w-full"
+                  />
+                  <div
+                    ref={tripAdvisorWidgetRef}
+                    className="flex w-full justify-start"
+                  >
+                    <div
+                      id="TA_rated671"
+                      className="TA_rated h-[69px] w-[202px] max-w-full overflow-hidden rounded-lg bg-[#34e0a1]"
+                    >
+                      <ul
+                        id="3V2ygor9Ff"
+                        className="TA_links iyubWj9 !m-0 !flex !h-full !list-none !items-center !justify-center !p-0"
+                      >
+                        <li id="u5zau4" className="df8N5nnThEiL !list-none">
+                          <a
+                            className="flex h-full flex-col items-center justify-center gap-1 px-4 text-center text-[#15352f]"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            href="https://www.tripadvisor.com/Attraction_Review-g294204-d34734666-Reviews-Free_Go_Tours-Aswan_Aswan_Governorate_Nile_River_Valley.html"
+                          >
+                            <span className="text-xs font-medium">
+                              Recommended on
+                            </span>
+                            <span className="flex items-center gap-2 text-lg font-bold">
+                              <Image
+                                src="https://www.tripadvisor.com/img/cdsi/img2/badges/ollie-11424-2.gif"
+                                alt="TripAdvisor"
+                                width={46}
+                                height={30}
+                                className="!h-[30px] !w-[46px]"
+                                unoptimized
+                              />
+                              Tripadvisor
+                            </span>
+                          </a>
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div className="flex flex-col gap-4">
+                <h4 className="text-sm font-semibold uppercase tracking-wider text-white">
+                  {t("contact")}
+                </h4>
+                <ul className="flex flex-col items-start gap-3 text-sm text-white/80">
+                  <li>
+                    <a
+                      className="rounded-sm transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:ring-offset-4 focus-visible:ring-offset-black"
+                      href={`mailto:${email}`}
+                    >
+                      {t("email")}
                     </a>
                   </li>
-                )}
-                <li className="flex items-center gap-4 pt-1">
-                  <a
-                    href={facebookUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-white/70 hover:text-white transition-colors"
-                    aria-label="Facebook"
-                  >
-                    <Facebook className="size-6" />
-                  </a>
-                  <a
-                    href={instagramUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-white/70 hover:text-white transition-colors"
-                    aria-label="Instagram"
-                  >
-                    <Instagram className="size-6" />
-                  </a>
-                  <a
-                    href={tiktokUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-white/70 hover:text-white transition-colors"
-                    aria-label="TikTok"
-                  >
-                    <IconBrandTiktok aria-hidden="true" className="size-6" />
-                  </a>
-                </li>
-              </ul>
-            </div>
-          </div>
+                  <li>
+                    <a
+                      className="rounded-sm transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:ring-offset-4 focus-visible:ring-offset-black"
+                      href={`tel:${phone}`}
+                    >
+                      {t("phone")}
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      className="rounded-sm transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:ring-offset-4 focus-visible:ring-offset-black"
+                      href={`https://wa.me/${whatsappNumber}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {t("whatsApp")}
+                    </a>
+                  </li>
+                  {siteSettings?.qrCode && (
+                    <li className="pt-4">
+                      <a
+                        href={qrLink}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex flex-col items-start gap-2 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:ring-offset-4 focus-visible:ring-offset-black"
+                      >
+                        <Image
+                          src={urlForSized(siteSettings.qrCode, 256, 256)}
+                          alt={qrLabel || "QR code"}
+                          width={120}
+                          height={120}
+                          className="rounded-lg bg-white p-2"
+                        />
+                        {qrLabel && (
+                          <span className="text-sm text-white/80">{qrLabel}</span>
+                        )}
+                      </a>
+                    </li>
+                  )}
+                  <li className="flex items-center gap-4 pt-1">
+                    <a
+                      href={facebookUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="rounded-sm text-white/80 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:ring-offset-4 focus-visible:ring-offset-black"
+                      aria-label="Facebook"
+                    >
+                      <Facebook className="size-6" />
+                    </a>
+                    <a
+                      href={instagramUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="rounded-sm text-white/80 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:ring-offset-4 focus-visible:ring-offset-black"
+                      aria-label="Instagram"
+                    >
+                      <Instagram className="size-6" />
+                    </a>
+                    <a
+                      href={tiktokUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="rounded-sm text-white/80 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:ring-offset-4 focus-visible:ring-offset-black"
+                      aria-label="TikTok"
+                    >
+                      <IconBrandTiktok aria-hidden="true" className="size-6" />
+                    </a>
+                  </li>
+                </ul>
+              </div>
+          </>
         </div>
 
         {/* Copyright */}
         <div className="py-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-4">
-          <p className="text-sm text-white/50 text-center">
+          <p className="text-sm text-white/70 text-center">
             {t("copyright", { year: new Date().getFullYear() })}
           </p>
           <a
             href="https://alefegy.com"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-sm text-white/50 hover:text-white transition-colors text-center"
+            className="rounded-sm text-sm text-white/70 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:ring-offset-4 focus-visible:ring-offset-black text-center"
           >
             {t("poweredBy")}
           </a>

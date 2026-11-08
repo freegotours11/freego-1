@@ -4,7 +4,7 @@ import { motion, useReducedMotion } from "motion/react"
 import { cn } from "@/lib/utils"
 import { landingNavItems } from "@/data"
 import Image from "next/image"
-import Link from "next/link"
+import { Link, usePathname } from "@/i18n/navigation"
 import {
   Menu as MenuIcon,
   Thermometer,
@@ -31,7 +31,6 @@ import {
 import { Button } from "@/components/ui/button"
 import LanguageToggle from "@/components/general/language-toggle"
 import { useTranslations, useLocale } from "next-intl"
-import { usePathname } from "next/navigation"
 
 /** Set to true when the Plan Your Trip CTA should be shown again. */
 const SHOW_PLAN_TRIP_BUTTON = true

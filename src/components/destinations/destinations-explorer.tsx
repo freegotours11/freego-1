@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react"
 import Image from "next/image"
-import Link from "next/link"
+import { Link } from "@/i18n/navigation"
 import { useTranslations } from "next-intl"
 import { MagnifyingGlassIcon } from "@radix-ui/react-icons"
 import { WobbleCard } from "@/components/ui/wobble-card"

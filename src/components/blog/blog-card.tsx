@@ -1,7 +1,7 @@
 "use client"
 
 import Image from "next/image"
-import Link from "next/link"
+import { Link } from "@/i18n/navigation"
 import { ArrowUpLeft, ArrowUpRight } from "lucide-react"
 import { useLocale, useTranslations } from "next-intl"
 import { urlFor } from "@/lib/sanity/image"

@@ -1,6 +1,6 @@
 "use client"
 import Image from "next/image"
-import Link from "next/link"
+import { Link } from "@/i18n/navigation"
 import { useTranslations } from "next-intl"
 import { TimerIcon, SewingPinFilledIcon, StarFilledIcon, PersonIcon } from "@radix-ui/react-icons"
 import { urlFor } from "@/lib/sanity/image"

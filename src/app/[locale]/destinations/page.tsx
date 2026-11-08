@@ -1,47 +1,48 @@
 import Navbar from "@/components/general/navbar"
 import Footer from "@/components/landing/footer"
 import PageHeader from "@/components/general/page-header"
-import BlogGrid from "@/components/blog/blog-grid"
+import DestinationsExplorer from "@/components/destinations/destinations-explorer"
 import {
-  getPosts,
   getDestinations,
   getSiteSettings,
-  type Post,
   type Destination,
   type SiteSettings,
 } from "@/lib/sanity/fetch"
 import { getLocale, getTranslations } from "next-intl/server"
+import { localizedAlternates } from "@/lib/i18n/metadata"
 
 export const dynamic = "force-dynamic"
 
 export async function generateMetadata() {
-  const t = await getTranslations("blog")
+  const [t, locale] = await Promise.all([
+    getTranslations("destinationsPage"),
+    getLocale(),
+  ])
   return {
+    alternates: localizedAlternates(locale, "/destinations"),
     title: t("heading"),
     description: t("description"),
     openGraph: {
       title: t("heading"),
       description: t("description"),
-      images: [{ url: "/hero7.jpg", width: 1200, height: 630, alt: "FreeGo Tours Travel Blog" }],
+      images: [{ url: "/aswan.png", width: 1200, height: 630, alt: "Egypt Destinations — FreeGo Tours" }],
     },
     twitter: {
       title: t("heading"),
       description: t("description"),
-      images: ["/hero7.jpg"],
+      images: ["/aswan.png"],
     },
   }
 }
 
-export default async function BlogPage() {
-  const [posts, destinations, siteSettings, locale, t, tCommon] =
-    await Promise.all([
-      getPosts().catch((): Post[] => []),
-      getDestinations().catch((): Destination[] => []),
-      getSiteSettings().catch((): SiteSettings | null => null),
-      getLocale(),
-      getTranslations("blog"),
-      getTranslations("common"),
-    ])
+export default async function DestinationsPage() {
+  const [destinations, siteSettings, locale, t, tCommon] = await Promise.all([
+    getDestinations().catch((): Destination[] => []),
+    getSiteSettings().catch((): SiteSettings | null => null),
+    getLocale(),
+    getTranslations("destinationsPage"),
+    getTranslations("common"),
+  ])
 
   return (
     <div className="min-h-screen flex flex-col">
@@ -51,7 +52,7 @@ export default async function BlogPage() {
         eyebrow={t("label")}
         heading={t("heading")}
         description={t("description")}
-        image="/hero7.jpg"
+        image="/aswan.png"
         breadcrumbs={[{ label: tCommon("home"), href: "/" }, { label: t("heading") }]}
       />
 
@@ -68,7 +69,7 @@ export default async function BlogPage() {
           }}
         />
         <main className="relative z-10 max-w-7xl mx-auto w-full px-4 md:px-8 py-12 md:py-16">
-          <BlogGrid posts={posts} />
+          <DestinationsExplorer destinations={destinations} locale={locale} />
         </main>
       </div>
 

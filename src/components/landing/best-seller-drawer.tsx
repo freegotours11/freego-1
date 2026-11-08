@@ -2,7 +2,7 @@
 
 import { useState } from "react"
 import { Flame } from "lucide-react"
-import { motion } from "motion/react"
+import { motion, useReducedMotion } from "motion/react"
 import {
   Sheet,
   SheetContent,
@@ -27,6 +27,7 @@ export default function BestSellerDrawer({
   const t = useTranslations("bestSellersDrawer")
   const locale = useLocale()
   const isRtl = locale === "ar"
+  const shouldReduceMotion = useReducedMotion()
 
   if (bestSellers.length === 0) return null
 
@@ -34,15 +35,15 @@ export default function BestSellerDrawer({
     <>
       {/* Fixed floating button */}
       <motion.div
-        className="fixed bottom-6 end-6 z-50"
-        initial={{ opacity: 0, scale: 0.8 }}
+        className="fixed bottom-[calc(env(safe-area-inset-bottom)+1rem)] end-4 z-50 sm:bottom-6 sm:end-6"
+        initial={{ opacity: 0, scale: shouldReduceMotion ? 1 : 0.8 }}
         animate={{
           opacity: 1,
-          scale: open ? 1 : [1, 1.05, 1],
+          scale: open || shouldReduceMotion ? 1 : [1, 1.05, 1],
         }}
         transition={{
           opacity: { duration: 0.3 },
-          scale: open
+          scale: open || shouldReduceMotion
             ? { duration: 0.2 }
             : {
                 duration: 0.5,
@@ -54,8 +55,10 @@ export default function BestSellerDrawer({
       >
         <button
           onClick={() => setOpen(true)}
-          className="relative flex items-center gap-2 bg-[#7a5c28] hover:bg-[#7a5c28]/90 text-white font-semibold ps-3 pe-4 py-2.5 sm:ps-4 sm:pe-5 sm:py-3 rounded-full shadow-[0_0_20px_rgba(197,160,89,0.45)] transition-all hover:scale-105 hover:shadow-[0_0_28px_rgba(197,160,89,0.55)] min-h-14 justify-center"
+          className="relative flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#7a5c28] px-3 py-2.5 font-semibold text-white shadow-[0_0_20px_rgba(197,160,89,0.45)] transition-all hover:bg-[#7a5c28]/90 hover:shadow-[0_0_28px_rgba(197,160,89,0.55)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#7a5c28] sm:min-h-14 sm:px-5 sm:py-3"
           aria-label={t("heading")}
+          aria-haspopup="dialog"
+          aria-expanded={open}
         >
           <AnimatedFireIcon size={28} />
           <span className="text-sm whitespace-nowrap">{t("heading")}</span>

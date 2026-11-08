@@ -37,12 +37,17 @@ import {
 } from "@/lib/sanity/fetch"
 // Banner is dynamically imported above
 import { getLocale, getTranslations } from "next-intl/server"
+import { localizedAlternates } from "@/lib/i18n/metadata"
 
 export const dynamic = "force-dynamic"
 
 export async function generateMetadata() {
-  const t = await getTranslations("metadata")
+  const [t, locale] = await Promise.all([
+    getTranslations("metadata"),
+    getLocale(),
+  ])
   return {
+    alternates: localizedAlternates(locale, "/"),
     title: { absolute: t("title") },
     description: t("description"),
     openGraph: {

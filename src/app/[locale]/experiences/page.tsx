@@ -1,43 +1,52 @@
 import Navbar from "@/components/general/navbar"
 import Footer from "@/components/landing/footer"
 import PageHeader from "@/components/general/page-header"
-import DestinationsExplorer from "@/components/destinations/destinations-explorer"
+import PackageExplorer from "@/components/packages/package-explorer"
 import {
+  getPackages,
   getDestinations,
   getSiteSettings,
+  type Package,
   type Destination,
   type SiteSettings,
 } from "@/lib/sanity/fetch"
 import { getLocale, getTranslations } from "next-intl/server"
+import { localizedAlternates } from "@/lib/i18n/metadata"
 
 export const dynamic = "force-dynamic"
 
 export async function generateMetadata() {
-  const t = await getTranslations("destinationsPage")
+  const [t, locale] = await Promise.all([
+    getTranslations("experiencesPage"),
+    getLocale(),
+  ])
   return {
+    alternates: localizedAlternates(locale, "/experiences"),
     title: t("heading"),
     description: t("description"),
     openGraph: {
       title: t("heading"),
       description: t("description"),
-      images: [{ url: "/aswan.png", width: 1200, height: 630, alt: "Egypt Destinations — FreeGo Tours" }],
+      images: [{ url: "/hero5.jpg", width: 1200, height: 630, alt: "Egypt Tour Experiences — FreeGo Tours" }],
     },
     twitter: {
       title: t("heading"),
       description: t("description"),
-      images: ["/aswan.png"],
+      images: ["/hero5.jpg"],
     },
   }
 }
 
-export default async function DestinationsPage() {
-  const [destinations, siteSettings, locale, t, tCommon] = await Promise.all([
-    getDestinations().catch((): Destination[] => []),
-    getSiteSettings().catch((): SiteSettings | null => null),
-    getLocale(),
-    getTranslations("destinationsPage"),
-    getTranslations("common"),
-  ])
+export default async function ExperiencesPage() {
+  const [packages, destinations, siteSettings, locale, t, tCommon] =
+    await Promise.all([
+      getPackages().catch((): Package[] => []),
+      getDestinations().catch((): Destination[] => []),
+      getSiteSettings().catch((): SiteSettings | null => null),
+      getLocale(),
+      getTranslations("experiencesPage"),
+      getTranslations("common"),
+    ])
 
   return (
     <div className="min-h-screen flex flex-col">
@@ -47,7 +56,7 @@ export default async function DestinationsPage() {
         eyebrow={t("label")}
         heading={t("heading")}
         description={t("description")}
-        image="/aswan.png"
+        image="/hero5.jpg"
         breadcrumbs={[{ label: tCommon("home"), href: "/" }, { label: t("heading") }]}
       />
 
@@ -64,7 +73,7 @@ export default async function DestinationsPage() {
           }}
         />
         <main className="relative z-10 max-w-7xl mx-auto w-full px-4 md:px-8 py-12 md:py-16">
-          <DestinationsExplorer destinations={destinations} locale={locale} />
+          <PackageExplorer packages={packages} locale={locale} layout="grid" />
         </main>
       </div>
 
