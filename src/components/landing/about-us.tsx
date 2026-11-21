@@ -171,9 +171,10 @@ export function AboutUs({ data, locale = "en" }: AboutUsProps) {
                     <Image
                       src={image}
                       alt={`FreeGo travel experience ${index + 1}`}
-                      fill
-                      sizes="(min-width: 1024px) 50vw, 100vw"
-                      className="object-cover"
+                      width={0}
+                      height={0}
+                      sizes="100vw"
+                      className="object-cover w-full h-full"
                       priority={index === 0}
                     />
                   </div>

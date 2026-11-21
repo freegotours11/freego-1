@@ -11,7 +11,7 @@ import {
   CarouselContent,
   CarouselItem,
 } from "@/components/ui/carousel"
-import { urlForOptimized } from "@/lib/sanity/image"
+import { urlFor } from "@/lib/sanity/image"
 import { ScatteredCirclePatterns } from "@/components/general/scattered-circle-patterns"
 import { ChevronLeft, ChevronRight } from "lucide-react"
 import { useTranslations } from "next-intl"
@@ -126,9 +126,7 @@ export default function WhereToGo({
       ? destinations.map((dest) => ({
           title: localizedField(dest, "title", locale),
           description: localizedField(dest, "description", locale),
-          image: dest.image
-            ? urlForOptimized(dest.image, 960)
-            : "/insider1.png",
+          image: dest.image ? urlFor(dest.image).url() : "/insider1.png",
           video: dest.hoverVideo?.asset?.url,
           slug: dest.slug?.current,
         }))

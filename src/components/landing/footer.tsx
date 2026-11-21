@@ -5,7 +5,6 @@ import { Facebook, Instagram, Star } from "lucide-react"
 import { IconBrandTiktok } from "@tabler/icons-react"
 import Image from "next/image"
 import { Link } from "@/i18n/navigation"
-import WeTravelReviewsWidget from "@/components/general/wetravel-reviews-widget"
 import type { Destination, SiteSettings } from "@/lib/sanity/fetch"
 import { useTranslations } from "next-intl"
 import { localizedField } from "@/lib/i18n/localized-field"
@@ -24,6 +23,7 @@ export default function Footer({
 }: FooterProps) {
   const t = useTranslations("footer")
   const tCommon = useTranslations("common")
+  const reviewsWidgetRef = useRef<HTMLDivElement>(null)
   const tripAdvisorWidgetRef = useRef<HTMLDivElement>(null)
 
   const email = siteSettings?.email || "info@freegotours.com"
@@ -40,6 +40,28 @@ export default function Footer({
   const qrLabel =
     locale === "ar" ? siteSettings?.qrCodeLabel_ar : siteSettings?.qrCodeLabel
   const qrLink = siteSettings?.qrCodeLink || `https://wa.me/${whatsappNumber}`
+
+  useEffect(() => {
+    const container = reviewsWidgetRef.current
+    if (!container || container.querySelector("#wetravel_review_widget")) return
+
+    const script = document.createElement("script")
+    script.id = "wetravel_review_widget"
+    script.src = "https://cdn.wetravel.com/widgets/embed_reviews.js"
+    script.async = true
+    script.setAttribute("data-env", "https://www.wetravel.com")
+    script.setAttribute("data-version", "v0.3")
+    script.setAttribute("data-userslug", "free-go-tours")
+    script.setAttribute("data-uid", "2881194")
+    script.setAttribute("data-showstars", "true")
+    script.setAttribute("data-showcount", "true")
+    script.setAttribute("data-name", "WeTravel Review Widget")
+    script.onerror = () => {
+      console.error("Failed to load the WeTravel review widget.")
+    }
+
+    container.appendChild(script)
+  }, [])
 
   useEffect(() => {
     const container = tripAdvisorWidgetRef.current
@@ -129,7 +151,10 @@ export default function Footer({
                   ))}
                 </div>
                 <div className="flex w-full flex-col items-start gap-1">
-                  <WeTravelReviewsWidget />
+                  <div
+                    ref={reviewsWidgetRef}
+                    className="flex h-[75px] w-full justify-start overflow-hidden [&_iframe]:!h-[69px] [&_iframe]:!max-w-full"
+                  />
                   <div
                     ref={tripAdvisorWidgetRef}
                     className="flex w-full justify-start"

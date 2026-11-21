@@ -14,7 +14,6 @@ const nextConfig: NextConfig = {
     ],
   },
   images: {
-    formats: ["image/avif", "image/webp"],
     // Offload optimization to the source CDNs (Sanity / Unsplash) instead of
     // Vercel's metered optimizer, which was returning HTTP 402 once its quota
     // was exhausted. See src/lib/image-loader.ts.

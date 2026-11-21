@@ -57,9 +57,10 @@ const ExpandOnHover = ({ items }: ExpandCardsProps) => {
               onMouseEnter={() => setExpandedImage(idx)}
             >
               <Image
-                fill
-                sizes="(min-width: 1024px) 640px, 100vw"
-                className="object-cover"
+                width={0}
+                height={0}
+                sizes="100vw"
+                className="w-full h-full object-cover"
                 src={item.image}
                 alt={item.title}
               />
@@ -119,9 +120,10 @@ const ExpandOnHover = ({ items }: ExpandCardsProps) => {
                   onMouseEnter={() => setExpandedImage(idx)}
                 >
                   <Image
-                    fill
-                    sizes="(min-width: 1024px) 640px, 100vw"
-                    className="object-cover"
+                    width={0}
+                    height={0}
+                    sizes="100vw"
+                    className="w-full h-full object-cover"
                     src={item.image}
                     alt={item.title}
                   />

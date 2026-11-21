@@ -6,7 +6,7 @@ import { Link } from "@/i18n/navigation"
 import { useTranslations } from "next-intl"
 import { MagnifyingGlassIcon } from "@radix-ui/react-icons"
 import { WobbleCard } from "@/components/ui/wobble-card"
-import { urlForOptimized } from "@/lib/sanity/image"
+import { urlFor } from "@/lib/sanity/image"
 import { localizedField } from "@/lib/i18n/localized-field"
 import { useDebounce } from "@/lib/hooks/use-debounce"
 import type { Destination } from "@/lib/sanity/fetch"
@@ -36,7 +36,7 @@ export default function DestinationsExplorer({
         _id: d._id,
         title: localizedField(d, "title", locale),
         description: localizedField(d, "description", locale),
-        image: d.image ? urlForOptimized(d.image, 960) : "/insider1.png",
+        image: d.image ? urlFor(d.image).url() : "/insider1.png",
         video: d.hoverVideo?.asset?.url,
         slug: d.slug!.current,
         order: typeof d.order === "number" ? d.order : Infinity,
