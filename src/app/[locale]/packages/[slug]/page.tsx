@@ -11,7 +11,7 @@ import {
   getSiteSettings,
 } from "@/lib/sanity/fetch"
 import type { Package, ItineraryDay } from "@/lib/sanity/fetch"
-import { urlFor, urlForOg } from "@/lib/sanity/image"
+import { urlFor, urlForOg, urlForOptimized } from "@/lib/sanity/image"
 import { PackageCard } from "@/components/packages/package-card"
 import PackageGallery from "@/components/packages/package-gallery"
 import PackageTabNav from "@/components/packages/package-tab-nav"
@@ -51,6 +51,7 @@ export async function generateMetadata({
     title,
     description,
     openGraph: {
+      url: `/${locale}/packages/${slug}`,
       title,
       description,
       type: "website",
@@ -110,6 +111,10 @@ export default async function PackagePage({
     ...(pkg.gallery || []).map((img: any) => urlFor(img).url()),
   ].filter(Boolean) as string[]
   const videoUrl = pkg.video?.asset?.url
+  const videoPosterImage = pkg.image || pkg.gallery?.[0]
+  const videoPoster = videoPosterImage
+    ? urlForOptimized(videoPosterImage, 1600)
+    : galleryUrls[0]
 
   // Related tours (same destination, excluding current)
   let related: Package[] = []
@@ -147,7 +152,7 @@ export default async function PackagePage({
   if (hasReviews) tabs.push({ id: "reviews", label: tDetail("tabReviews") })
   if (hasRelated) tabs.push({ id: "related", label: tDetail("tabRelated") })
 
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://freego.tours"
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://freegotours.com"
   const packageJsonLd = {
     "@context": "https://schema.org",
     "@type": "TouristTrip",
@@ -170,7 +175,7 @@ export default async function PackagePage({
       <Navbar variant="dark" />
 
       <div className="flex-1 relative">
-        <DeferredBg src="/pattern-bg2.png" />
+        <DeferredBg src="/pattern-bg2.webp" />
         <main className="relative z-10 max-w-7xl mx-auto w-full px-4 md:px-8 pt-28 pb-16">
           {/* Breadcrumb */}
           <div className="flex items-center gap-2 text-sm text-muted-foreground mb-4 flex-wrap">
@@ -218,7 +223,12 @@ export default async function PackagePage({
           {/* Gallery */}
           {(galleryUrls.length > 0 || videoUrl) && (
             <div className="mb-6">
-              <PackageGallery images={galleryUrls} alt={title} videoUrl={videoUrl} />
+              <PackageGallery
+                images={galleryUrls}
+                alt={title}
+                videoUrl={videoUrl}
+                videoPoster={videoPoster}
+              />
             </div>
           )}
 

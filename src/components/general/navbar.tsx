@@ -316,7 +316,7 @@ export default function FloatingNav({
         {/* Logo */}
         <Link href="/" className="shrink-0 me-2 lg:me-4">
           <Image
-            src="/logo.png"
+            src="/logo.webp"
             alt="Freego"
             width={160}
             height={160}
@@ -380,7 +380,7 @@ export default function FloatingNav({
           className={cn("flex shrink-0 items-center gap-2", scrolled && "max-[380px]:hidden")}
         >
           <Image
-            src="/logo.png"
+            src="/logo.webp"
             alt="Freego"
             width={128}
             height={128}
@@ -465,7 +465,7 @@ export default function FloatingNav({
               <div className="flex items-center justify-between">
                 <Link href="/" onClick={() => setMobileOpen(false)}>
                   <Image
-                    src="/logo.png"
+                    src="/logo.webp"
                     alt="Freego"
                     width={80}
                     height={26}

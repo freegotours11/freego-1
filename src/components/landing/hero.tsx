@@ -34,7 +34,9 @@ export interface HeroData {
 function getSanityImageUrl(image: any) {
   if (!image) return ""
   const builder = urlFor(image)
-  return "width" in builder ? builder.width(1920).url() : builder.url()
+  return "width" in builder
+    ? builder.width(1920).quality(75).auto("format").url()
+    : builder.url()
 }
 
 export default function Hero({

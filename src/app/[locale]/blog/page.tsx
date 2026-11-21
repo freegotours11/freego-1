@@ -25,6 +25,7 @@ export async function generateMetadata() {
     title: t("heading"),
     description: t("description"),
     openGraph: {
+      url: `/${locale}/blog`,
       title: t("heading"),
       description: t("description"),
       images: [{ url: "/hero7.jpg", width: 1200, height: 630, alt: "FreeGo Tours Travel Blog" }],
@@ -65,7 +66,7 @@ export default async function BlogPage() {
           className="absolute inset-0 pointer-events-none"
           aria-hidden="true"
           style={{
-            background: "url('/pattern-bg2.png')",
+            background: "url('/pattern-bg2.webp')",
             backgroundSize: "200px",
             backgroundRepeat: "repeat",
             opacity: 0.03,

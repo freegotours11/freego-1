@@ -51,6 +51,7 @@ export async function generateMetadata() {
     title: { absolute: t("title") },
     description: t("description"),
     openGraph: {
+      url: `/${locale}`,
       title: t("title"),
       description: t("description"),
       images: [{ url: "/social-share.jpg", width: 1200, height: 630, alt: "FreeGo Tours — Egypt Travel Experiences" }],
@@ -99,14 +100,14 @@ export default async function Home() {
       <Hero heroData={heroData} categories={categories} destinations={destinations} locale={locale} />
       {/* <Pattern rotate={false} /> */}
       <div className="bg-background relative">
-        <DeferredBg src="/pattern-bg2.png" />
+        <DeferredBg src="/pattern-bg2.webp" />
         <div className="relative z-10">
           <WhereToGo destinations={destinations} locale={locale} />
           <Discover packages={packages} locale={locale} />
         </div>
       </div>
       <div className="bg-brand-cream relative">
-        <DeferredBg src="/pattern-bg.png" />
+        <DeferredBg src="/pattern-bg.webp" />
         <div className="relative z-10">
           <InsiderPicks packages={insiderPickPackages} locale={locale} />
           <AboutUs data={aboutUs} locale={locale} />

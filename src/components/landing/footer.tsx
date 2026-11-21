@@ -43,24 +43,88 @@ export default function Footer({
 
   useEffect(() => {
     const container = reviewsWidgetRef.current
-    if (!container || container.querySelector("#wetravel_review_widget")) return
+    if (!container) return
 
-    const script = document.createElement("script")
-    script.id = "wetravel_review_widget"
-    script.src = "https://cdn.wetravel.com/widgets/embed_reviews.js"
-    script.async = true
-    script.setAttribute("data-env", "https://www.wetravel.com")
-    script.setAttribute("data-version", "v0.3")
-    script.setAttribute("data-userslug", "free-go-tours")
-    script.setAttribute("data-uid", "2881194")
-    script.setAttribute("data-showstars", "true")
-    script.setAttribute("data-showcount", "true")
-    script.setAttribute("data-name", "WeTravel Review Widget")
-    script.onerror = () => {
-      console.error("Failed to load the WeTravel review widget.")
+    let cancelled = false
+    let loadHandler: (() => void) | undefined
+    let idleHandle: number | undefined
+    let usingIdleCallback = false
+
+    const appendScript = () => {
+      if (
+        cancelled ||
+        !container.isConnected ||
+        container.querySelector("#wetravel_review_widget")
+      ) {
+        return
+      }
+
+      const script = document.createElement("script")
+      script.id = "wetravel_review_widget"
+      script.src = "https://cdn.wetravel.com/widgets/embed_reviews.js"
+      script.async = true
+      script.setAttribute("data-env", "https://www.wetravel.com")
+      script.setAttribute("data-version", "v0.3")
+      script.setAttribute("data-userslug", "free-go-tours")
+      script.setAttribute("data-uid", "2881194")
+      script.setAttribute("data-showstars", "true")
+      script.setAttribute("data-showcount", "true")
+      script.setAttribute("data-name", "WeTravel Review Widget")
+      script.onerror = () => {
+        console.error("Failed to load the WeTravel review widget.")
+      }
+
+      container.appendChild(script)
     }
 
-    container.appendChild(script)
+    const scheduleScript = () => {
+      if (cancelled) return
+
+      if (typeof window.requestIdleCallback === "function") {
+        usingIdleCallback = true
+        idleHandle = window.requestIdleCallback(appendScript)
+      } else {
+        idleHandle = window.setTimeout(appendScript, 0)
+      }
+    }
+
+    const waitForPageLoad = () => {
+      if (document.readyState === "complete") {
+        scheduleScript()
+        return
+      }
+
+      loadHandler = scheduleScript
+      window.addEventListener("load", scheduleScript, { once: true })
+    }
+
+    let observer: IntersectionObserver | undefined
+    if (typeof IntersectionObserver === "undefined") {
+      waitForPageLoad()
+    } else {
+      observer = new IntersectionObserver(
+        (entries) => {
+          if (!entries.some((entry) => entry.isIntersecting)) return
+          observer?.disconnect()
+          waitForPageLoad()
+        },
+        { rootMargin: "300px" },
+      )
+      observer.observe(container)
+    }
+
+    return () => {
+      cancelled = true
+      observer?.disconnect()
+      if (loadHandler) window.removeEventListener("load", loadHandler)
+      if (idleHandle !== undefined) {
+        if (usingIdleCallback) {
+          window.cancelIdleCallback?.(idleHandle)
+        } else {
+          window.clearTimeout(idleHandle)
+        }
+      }
+    }
   }, [])
 
   useEffect(() => {

@@ -7,7 +7,7 @@ import {
 } from "@/lib/sanity/fetch"
 import { routing } from "@/i18n/routing"
 
-const BASE = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://freego.tours").replace(
+const BASE = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://freegotours.com").replace(
   /\/+$/,
   "",
 )

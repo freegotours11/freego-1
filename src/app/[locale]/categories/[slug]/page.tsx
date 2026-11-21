@@ -34,6 +34,7 @@ export async function generateMetadata({
     title,
     description: description || undefined,
     openGraph: {
+      url: `/${locale}/categories/${slug}`,
       title,
       description: description || undefined,
       ...(imageUrl ? { images: [{ url: imageUrl, width: 1200, height: 630, alt: title }] } : {}),
@@ -97,7 +98,7 @@ export default async function CategoryPage({
 
       {/* Packages */}
       <div className="flex-1 relative">
-        <DeferredBg src="/pattern-bg2.png" />
+        <DeferredBg src="/pattern-bg2.webp" />
         <main className="relative z-10 max-w-7xl mx-auto w-full px-4 md:px-8 py-12 md:py-16">
           {/* Breadcrumb */}
           <div className="flex items-center gap-2 text-sm text-muted-foreground mb-6 flex-wrap">

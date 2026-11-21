@@ -18,6 +18,7 @@ export async function generateMetadata() {
     title: t("heading"),
     description: t("description"),
     openGraph: {
+      url: `/${locale}/plan-your-trip`,
       title: t("heading"),
       description: t("description"),
       images: [{ url: "/hero3.jpg", width: 1200, height: 630, alt: "Plan Your Egypt Trip — FreeGo Tours" }],
@@ -51,7 +52,7 @@ export default async function PlanYourTripPage({
           className="absolute inset-0 pointer-events-none"
           aria-hidden="true"
           style={{
-            background: "url('/pattern-bg2.png')",
+            background: "url('/pattern-bg2.webp')",
             backgroundSize: "200px",
             backgroundRepeat: "repeat",
             opacity: 0.03,

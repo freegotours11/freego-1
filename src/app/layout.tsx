@@ -142,7 +142,7 @@ const zarid = localFont({
   display: "swap",
 })
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://freego.tours"
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://freegotours.com"
 
 export async function generateMetadata() {
   const [t, locale] = await Promise.all([
@@ -166,6 +166,7 @@ export async function generateMetadata() {
       siteName: "FreeGo Tours",
       locale: locale === "ar" ? "ar_EG" : "en_US",
       type: "website",
+      url: `${SITE_URL}/${locale}`,
       title: t("title"),
       description: t("description"),
       images: [{ url: "/social-share.jpg", width: 1200, height: 630, alt: "FreeGo Tours — Egypt Travel Experiences" }],
@@ -190,7 +191,7 @@ const orgJsonLd = {
   "@type": "TravelAgency",
   name: "FreeGo Tours",
   url: SITE_URL,
-  logo: `${SITE_URL}/logo.png`,
+  logo: `${SITE_URL}/logo.webp`,
   description:
     "FreeGo Tours creates curated travel experiences across Egypt — Aswan, Luxor, Cairo, Alexandria, Red Sea, and Marsa Alam.",
   areaServed: { "@type": "Country", name: "Egypt" },

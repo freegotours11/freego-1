@@ -13,7 +13,7 @@ import {
   CarouselNext,
 } from "@/components/ui/carousel"
 import { MessageCircle } from "lucide-react"
-import { urlFor } from "@/lib/sanity/image"
+import { urlForOptimized } from "@/lib/sanity/image"
 import { ScatteredCirclePatterns } from "@/components/general/scattered-circle-patterns"
 import { useTranslations } from "next-intl"
 
@@ -87,7 +87,7 @@ export function AboutUs({ data, locale = "en" }: AboutUsProps) {
 
   const insiderImages =
     data?.insiderImages && data.insiderImages.length > 0
-      ? data.insiderImages.map((img) => urlFor(img).url())
+      ? data.insiderImages.map((img) => urlForOptimized(img, 1200))
       : fallbackInsiderImages
 
   const [carouselApi, setCarouselApi] = useState<CarouselApi>()
@@ -171,9 +171,8 @@ export function AboutUs({ data, locale = "en" }: AboutUsProps) {
                     <Image
                       src={image}
                       alt={`FreeGo travel experience ${index + 1}`}
-                      width={0}
-                      height={0}
-                      sizes="100vw"
+                      fill
+                      sizes="(min-width: 1280px) 640px, (min-width: 1024px) 50vw, calc(100vw - 2rem)"
                       className="object-cover w-full h-full"
                       priority={index === 0}
                     />

@@ -48,10 +48,20 @@ export async function generateMetadata() {
   const page = data?.page
   const locale = await getLocale()
   const isAr = locale === "ar"
+  const t = await getTranslations("metadata")
   return {
     alternates: localizedAlternates(locale, "/contact"),
     title: (isAr && page?.heading_ar) || page?.heading || "Call Us",
     description: (isAr && page?.subheading_ar) || page?.subheading || undefined,
+    openGraph: {
+      siteName: "FreeGo Tours",
+      locale: locale === "ar" ? "ar_EG" : "en_US",
+      type: "website",
+      url: `/${locale}/contact`,
+      title: t("title"),
+      description: t("description"),
+      images: [{ url: "/social-share.jpg", width: 1200, height: 630, alt: "FreeGo Tours — Egypt Travel Experiences" }],
+    },
   }
 }
 
@@ -121,7 +131,7 @@ export default async function ContactPage() {
         </Link>
 
         <Image
-          src="/logo.png"
+          src="/logo.webp"
           alt="FreeGo Tours"
           width={200}
           height={200}

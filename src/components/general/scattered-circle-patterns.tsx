@@ -4,7 +4,7 @@ import { useMemo } from "react"
 import Image from "next/image"
 
 const PATTERN_IMAGES = [
-  "/pattern2.png",
+  "/pattern2.webp",
   // "/pattern3.png",
   // "/pattern4.png",
   // "/pattern5.png",

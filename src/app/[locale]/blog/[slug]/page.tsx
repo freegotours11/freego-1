@@ -49,6 +49,7 @@ export async function generateMetadata({
     title,
     description,
     openGraph: {
+      url: `/${locale}/blog/${slug}`,
       title,
       description,
       type: "article",
@@ -95,7 +96,7 @@ export default async function BlogPostPage({
     .filter((p) => p._id !== post._id)
     .slice(0, 3)
 
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://freego.tours"
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://freegotours.com"
   const articleJsonLd = {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
@@ -106,10 +107,10 @@ export default async function BlogPostPage({
     publisher: {
       "@type": "Organization",
       name: "FreeGo Tours",
-      logo: { "@type": "ImageObject", url: `${siteUrl}/logo.png` },
+      logo: { "@type": "ImageObject", url: `${siteUrl}/logo.webp` },
     },
     ...(post.publishedAt ? { datePublished: post.publishedAt } : {}),
-    mainEntityOfPage: `${siteUrl}/blog/${post.slug.current}`,
+    mainEntityOfPage: `${siteUrl}/${locale}/blog/${post.slug.current}`,
   }
 
   return (
@@ -179,7 +180,7 @@ export default async function BlogPostPage({
       </section>
 
       <div className="flex-1 relative bg-background">
-        <DeferredBg src="/pattern-bg2.png" />
+        <DeferredBg src="/pattern-bg2.webp" />
         <main className="relative z-10 max-w-3xl mx-auto w-full px-4 md:px-8 py-12 md:py-16">
           {bodyBlocks && bodyBlocks.length > 0 ? (
             <article className="prose prose-neutral max-w-none prose-headings:font-display prose-headings:text-card-foreground prose-a:text-brand-red">

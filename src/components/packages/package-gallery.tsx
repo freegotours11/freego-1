@@ -8,10 +8,12 @@ export default function PackageGallery({
   images,
   alt,
   videoUrl,
+  videoPoster,
 }: {
   images: string[]
   alt: string
   videoUrl?: string
+  videoPoster?: string
 }) {
   const t = useTranslations("packageDetail")
   const [lightbox, setLightbox] = useState<number | null>(null)
@@ -29,7 +31,7 @@ export default function PackageGallery({
           {videoUrl ? (
             <video
               src={videoUrl}
-              poster={main}
+              poster={videoPoster || main}
               controls
               autoPlay
               muted

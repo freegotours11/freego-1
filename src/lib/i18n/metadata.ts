@@ -8,6 +8,7 @@ export function localizedAlternates(locale: string, pathname: string): Metadata[
     languages: {
       en: `/en${path}`,
       ar: `/ar${path}`,
+      "x-default": `/en${path}`,
     },
   }
 }

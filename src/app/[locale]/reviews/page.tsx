@@ -20,6 +20,7 @@ export async function generateMetadata() {
     title: t("heading"),
     description: t("description"),
     openGraph: {
+      url: `/${locale}/reviews`,
       title: t("heading"),
       description: t("description"),
       images: [{ url: "/hero7.jpg", width: 1200, height: 630, alt: t("heading") }],

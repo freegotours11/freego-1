@@ -25,6 +25,7 @@ export async function generateMetadata() {
     title: t("heading"),
     description: t("description"),
     openGraph: {
+      url: `/${locale}/experiences`,
       title: t("heading"),
       description: t("description"),
       images: [{ url: "/hero5.jpg", width: 1200, height: 630, alt: "Egypt Tour Experiences — FreeGo Tours" }],
@@ -65,7 +66,7 @@ export default async function ExperiencesPage() {
           className="absolute inset-0 pointer-events-none"
           aria-hidden="true"
           style={{
-            background: "url('/pattern-bg2.png')",
+            background: "url('/pattern-bg2.webp')",
             backgroundSize: "200px",
             backgroundRepeat: "repeat",
             opacity: 0.03,

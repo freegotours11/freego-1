@@ -16,6 +16,11 @@ export function urlFor(source: any) {
   return builder.image(source);
 }
 
+export function urlForOptimized(source: any, width: number): string {
+  if (!source) return ""
+  return builder.image(source).width(width).quality(75).auto("format").url()
+}
+
 export function urlForSized(source: any, width: number, height: number): string {
   if (!source) return ""
   return builder.image(source).width(width).height(height).url()
