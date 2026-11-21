@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react"
 import Image from "next/image"
 import { Button } from "../ui/button"
-import { urlFor } from "@/lib/sanity/image"
+import { urlForOptimized } from "@/lib/sanity/image"
 import { useTranslations } from "next-intl"
 import { localizedField } from "@/lib/i18n/localized-field"
 
@@ -32,9 +32,7 @@ export interface HeroData {
 }
 
 function getSanityImageUrl(image: any) {
-  if (!image) return ""
-  const builder = urlFor(image)
-  return "width" in builder ? builder.width(1920).url() : builder.url()
+  return urlForOptimized(image, 1920)
 }
 
 export default function Hero({

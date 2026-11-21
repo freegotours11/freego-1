@@ -11,7 +11,7 @@ import {
   getSiteSettings,
 } from "@/lib/sanity/fetch"
 import type { Package, ItineraryDay } from "@/lib/sanity/fetch"
-import { urlFor, urlForOg } from "@/lib/sanity/image"
+import { urlForOptimized, urlForOg } from "@/lib/sanity/image"
 import { PackageCard } from "@/components/packages/package-card"
 import PackageGallery from "@/components/packages/package-gallery"
 import PackageTabNav from "@/components/packages/package-tab-nav"
@@ -106,8 +106,10 @@ export default async function PackagePage({
 
   // Gallery: main image first, then any gallery images
   const galleryUrls = [
-    pkg.image ? urlFor(pkg.image).url() : null,
-    ...(pkg.gallery || []).map((img: any) => urlFor(img).url()),
+    pkg.image ? urlForOptimized(pkg.image, 1920) : null,
+    ...(pkg.gallery || []).map((img: any) =>
+      urlForOptimized(img, 1920),
+    ),
   ].filter(Boolean) as string[]
   const videoUrl = pkg.video?.asset?.url
 

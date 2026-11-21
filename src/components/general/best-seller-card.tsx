@@ -16,6 +16,7 @@ export function BestSellerCard({ item, locale = "en" }: { item: Package; locale?
             src={imageUrl}
             alt={title}
             fill
+            sizes="80px"
             className="object-cover transition-transform duration-300 group-hover:scale-105"
           />
         ) : (

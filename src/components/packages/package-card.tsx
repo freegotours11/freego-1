@@ -32,6 +32,10 @@ export function PackageCard({
   const tCommon = useTranslations("common")
 
   const imageUrl = pkg.image ? urlFor(pkg.image).url() : null
+  const imageSizes =
+    layout === "grid"
+      ? "(min-width: 1280px) 400px, (min-width: 768px) 33vw, 100vw"
+      : "(min-width: 640px) 352px, 100vw"
   const title = localizedField(pkg, "title", locale)
   const excerpt = localizedField(pkg, "excerpt", locale)
   const categoryTitle = pkg.category ? localizedField(pkg.category, "title", locale) : null
@@ -64,7 +68,7 @@ export function PackageCard({
             src={imageUrl}
             alt={title}
             fill
-            sizes="(min-width: 640px) 352px, 100vw"
+            sizes={imageSizes}
             className="object-cover transition-transform duration-500 group-hover:scale-105"
           />
         ) : (
