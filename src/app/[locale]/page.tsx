@@ -97,6 +97,7 @@ export default async function Home() {
       <Navbar />
       <FixedAd siteSettings={siteSettings} locale={locale} />
       <BestSellerDrawer bestSellers={bestSellers} locale={locale} />
+      <main>
       <Hero heroData={heroData} categories={categories} destinations={destinations} locale={locale} />
       {/* <Pattern rotate={false} /> */}
       <div className="bg-background relative">
@@ -119,6 +120,7 @@ export default async function Home() {
 
       <CustomerReviews testimonials={testimonials} locale={locale} />
       <Banner siteSettings={siteSettings} locale={locale} />
+      </main>
       <Footer
         destinations={destinations}
         siteSettings={siteSettings}

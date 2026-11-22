@@ -4,6 +4,7 @@ import { getLocale, getMessages, getTranslations } from "next-intl/server"
 import GoogleAnalytics from "@/components/general/google-analytics"
 import GoogleTagManager from "@/components/general/google-tag-manager"
 import TikTokPixel from "@/components/general/tiktok-pixel"
+import WebMcp from "@/components/general/web-mcp"
 import { Toaster } from "@/components/ui/sonner"
 import "./globals.css"
 
@@ -213,6 +214,10 @@ export default async function RootLayout({
   return (
     <html lang={locale} dir={locale === "ar" ? "rtl" : "ltr"} data-scroll-behavior="smooth">
       <body className={`${argentCF.variable} ${mcqueen.variable} ${zarid.variable} antialiased`}>
+        {/* Agent discovery (React hoists these into <head>). */}
+        <link rel="ai-catalog" href="/.well-known/ai-catalog.json" type="application/json" />
+        <link rel="api-catalog" href="/.well-known/api-catalog" />
+        <link rel="alternate" type="text/markdown" href="/llms.txt" title="llms.txt" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }}
@@ -224,6 +229,7 @@ export default async function RootLayout({
           <Toaster position="top-center" richColors />
         </NextIntlClientProvider>
         <GoogleAnalytics />
+        <WebMcp />
       </body>
     </html>
   )

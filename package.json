@@ -61,6 +61,7 @@
     "sonner": "^2.0.7",
     "styled-components": "^6.5.3",
     "tailwind-merge": "^3.4.0",
+    "turndown": "7.2.0",
     "vaul": "^1.1.2",
     "zod": "^4.1.13"
   },
@@ -71,6 +72,7 @@
     "@types/nodemailer": "^8.0.1",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "@types/turndown": "5.0.5",
     "baseline-browser-mapping": "latest",
     "eslint": "^9",
     "eslint-config-next": "16.0.8",
