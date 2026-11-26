@@ -13,7 +13,8 @@ import { urlFor, urlForOg } from "@/lib/sanity/image"
 import PackageExplorer from "@/components/packages/package-explorer"
 import { getLocale, getTranslations } from "next-intl/server"
 import { localizedField } from "@/lib/i18n/localized-field"
-import { localizedAlternates } from "@/lib/i18n/metadata"
+import { serializeJsonLd } from "@/lib/utils"
+import { breadcrumbJsonLd, pageMetadata } from "@/lib/i18n/metadata"
 
 export const dynamic = "force-dynamic"
 
@@ -29,17 +30,13 @@ export async function generateMetadata({
   const title = localizedField(category, "title", locale)
   const description = localizedField(category, "description", locale)
   const imageUrl = category.image ? urlForOg(category.image) : undefined
-  return {
-    alternates: localizedAlternates(locale, `/categories/${slug}`),
+  return pageMetadata({
+    locale,
+    path: `/categories/${slug}`,
     title,
-    description: description || undefined,
-    openGraph: {
-      url: `/${locale}/categories/${slug}`,
-      title,
-      description: description || undefined,
-      ...(imageUrl ? { images: [{ url: imageUrl, width: 1200, height: 630, alt: title }] } : {}),
-    },
-  }
+    description,
+    image: imageUrl,
+  })
 }
 
 export default async function CategoryPage({
@@ -67,6 +64,17 @@ export default async function CategoryPage({
 
   return (
     <div className="min-h-screen flex flex-col">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: serializeJsonLd(
+            breadcrumbJsonLd(locale, [
+              { name: t("home"), path: "/" },
+              { name: title, path: `/categories/${slug}` },
+            ]),
+          ),
+        }}
+      />
       <Navbar variant="dark" />
 
       {/* Hero Section */}

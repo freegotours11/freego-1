@@ -18,6 +18,22 @@ function sitemapDate(value?: string): Date | undefined {
   return Number.isNaN(date.getTime()) ? undefined : date
 }
 
+export const revalidate = 3600
+
+/** Adds hreflang alternates so search engines pair the English and Arabic URLs. */
+function withAlternates(entry: MetadataRoute.Sitemap[number]): MetadataRoute.Sitemap[number] {
+  const path = entry.url.slice(BASE.length).replace(/^\/[^/]+/, "")
+  return {
+    ...entry,
+    alternates: {
+      languages: {
+        ...Object.fromEntries(routing.locales.map((l) => [l, `${BASE}/${l}${path}`])),
+        "x-default": `${BASE}/${routing.defaultLocale}${path}`,
+      },
+    },
+  }
+}
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [destinations, categories, packages, posts] = await Promise.all([
     getDestinations().catch(() => []),
@@ -83,5 +99,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.6,
     })))
 
-  return [...statics, ...destPages, ...categoryPages, ...pkgPages, ...blogPages]
+  return [...statics, ...destPages, ...categoryPages, ...pkgPages, ...blogPages].map(withAlternates)
 }

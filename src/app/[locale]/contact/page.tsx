@@ -18,7 +18,7 @@ import {
   ArrowRight,
 } from "lucide-react"
 import { ScatteredCirclePatterns } from "@/components/general/scattered-circle-patterns"
-import { localizedAlternates } from "@/lib/i18n/metadata"
+import { pageMetadata } from "@/lib/i18n/metadata"
 
 export const revalidate = 60
 
@@ -48,21 +48,16 @@ export async function generateMetadata() {
   const page = data?.page
   const locale = await getLocale()
   const isAr = locale === "ar"
-  const t = await getTranslations("metadata")
-  return {
-    alternates: localizedAlternates(locale, "/contact"),
-    title: (isAr && page?.heading_ar) || page?.heading || "Call Us",
-    description: (isAr && page?.subheading_ar) || page?.subheading || undefined,
-    openGraph: {
-      siteName: "FreeGo Tours",
-      locale: locale === "ar" ? "ar_EG" : "en_US",
-      type: "website",
-      url: `/${locale}/contact`,
-      title: t("title"),
-      description: t("description"),
-      images: [{ url: "/social-share.jpg", width: 1200, height: 630, alt: "FreeGo Tours — Egypt Travel Experiences" }],
-    },
-  }
+  const [t, tMeta] = await Promise.all([
+    getTranslations("contact"),
+    getTranslations("metadata"),
+  ])
+  return pageMetadata({
+    locale,
+    path: "/contact",
+    title: (isAr && page?.heading_ar) || page?.heading || t("title"),
+    description: (isAr && page?.subheading_ar) || page?.subheading || tMeta("description"),
+  })
 }
 
 export default async function ContactPage() {

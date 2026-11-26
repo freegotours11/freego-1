@@ -4,7 +4,7 @@ import PlanTripForm, { type PlanTripDestinationOption } from "@/components/gener
 import { getDestinations } from "@/lib/sanity/fetch"
 import { getLocale, getTranslations } from "next-intl/server"
 import { localizedField } from "@/lib/i18n/localized-field"
-import { localizedAlternates } from "@/lib/i18n/metadata"
+import { pageMetadata } from "@/lib/i18n/metadata"
 
 export const dynamic = "force-dynamic"
 
@@ -13,17 +13,13 @@ export async function generateMetadata() {
     getTranslations("planTrip"),
     getLocale(),
   ])
-  return {
-    alternates: localizedAlternates(locale, "/plan-your-trip"),
+  return pageMetadata({
+    locale,
+    path: "/plan-your-trip",
     title: t("heading"),
     description: t("description"),
-    openGraph: {
-      url: `/${locale}/plan-your-trip`,
-      title: t("heading"),
-      description: t("description"),
-      images: [{ url: "/hero3.jpg", width: 1200, height: 630, alt: "Plan Your Egypt Trip — FreeGo Tours" }],
-    },
-  }
+    image: "/hero3.jpg",
+  })
 }
 
 export default async function PlanYourTripPage({

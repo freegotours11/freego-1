@@ -6,7 +6,7 @@ import { getApprovedReviews, getDestinations, getSiteSettings } from "@/lib/sani
 import { localizedField } from "@/lib/i18n/localized-field"
 import { getLocale, getTranslations } from "next-intl/server"
 import { Star } from "lucide-react"
-import { localizedAlternates } from "@/lib/i18n/metadata"
+import { pageMetadata } from "@/lib/i18n/metadata"
 
 export const dynamic = "force-dynamic"
 
@@ -15,17 +15,13 @@ export async function generateMetadata() {
     getTranslations("reviewsPage"),
     getLocale(),
   ])
-  return {
-    alternates: localizedAlternates(locale, "/reviews"),
+  return pageMetadata({
+    locale,
+    path: "/reviews",
     title: t("heading"),
     description: t("description"),
-    openGraph: {
-      url: `/${locale}/reviews`,
-      title: t("heading"),
-      description: t("description"),
-      images: [{ url: "/hero7.jpg", width: 1200, height: 630, alt: t("heading") }],
-    },
-  }
+    image: "/hero7.jpg",
+  })
 }
 
 export default async function ReviewsPage() {
