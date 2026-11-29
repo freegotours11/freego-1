@@ -37,7 +37,7 @@ import {
 } from "@/lib/sanity/fetch"
 // Banner is dynamically imported above
 import { getLocale, getTranslations } from "next-intl/server"
-import { localizedAlternates } from "@/lib/i18n/metadata"
+import { pageMetadata } from "@/lib/i18n/metadata"
 
 export const dynamic = "force-dynamic"
 
@@ -47,21 +47,14 @@ export async function generateMetadata() {
     getLocale(),
   ])
   return {
-    alternates: localizedAlternates(locale, "/"),
+    ...pageMetadata({
+      locale,
+      path: "/",
+      title: t("title"),
+      description: t("description"),
+      imageAlt: "FreeGo Tours — Egypt Travel Experiences",
+    }),
     title: { absolute: t("title") },
-    description: t("description"),
-    openGraph: {
-      url: `/${locale}`,
-      title: t("title"),
-      description: t("description"),
-      images: [{ url: "/social-share.jpg", width: 1200, height: 630, alt: "FreeGo Tours — Egypt Travel Experiences" }],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: t("title"),
-      description: t("description"),
-      images: ["/social-share.jpg"],
-    },
   }
 }
 

@@ -16,7 +16,8 @@ import PlanTripForm, {
 } from "@/components/general/plan-trip-form"
 import { getLocale, getTranslations } from "next-intl/server"
 import { localizedField } from "@/lib/i18n/localized-field"
-import { localizedAlternates } from "@/lib/i18n/metadata"
+import { serializeJsonLd } from "@/lib/utils"
+import { breadcrumbJsonLd, pageMetadata } from "@/lib/i18n/metadata"
 
 export const dynamic = "force-dynamic"
 
@@ -32,21 +33,13 @@ export async function generateMetadata({
   const title = localizedField(destination, "title", locale)
   const description = localizedField(destination, "description", locale)
   const imageUrl = destination.image ? urlForOg(destination.image) : undefined
-  return {
-    alternates: localizedAlternates(locale, `/destinations/${slug}`),
+  return pageMetadata({
+    locale,
+    path: `/destinations/${slug}`,
     title,
-    description: description || undefined,
-    openGraph: {
-      url: `/${locale}/destinations/${slug}`,
-      title,
-      description: description || undefined,
-      ...(imageUrl ? { images: [{ url: imageUrl, width: 1200, height: 630, alt: title }] } : {}),
-    },
-    twitter: {
-      title,
-      ...(imageUrl ? { images: [imageUrl] } : {}),
-    },
-  }
+    description,
+    image: imageUrl,
+  })
 }
 
 export default async function DestinationPage({
@@ -83,6 +76,17 @@ export default async function DestinationPage({
 
   return (
     <div className="min-h-screen flex flex-col">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: serializeJsonLd(
+            breadcrumbJsonLd(locale, [
+              { name: t("home"), path: "/" },
+              { name: title, path: `/destinations/${slug}` },
+            ]),
+          ),
+        }}
+      />
       <Navbar />
 
       {/* Hero Section */}

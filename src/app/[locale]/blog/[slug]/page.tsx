@@ -16,7 +16,7 @@ import { ArrowLeftIcon, SewingPinFilledIcon } from "@radix-ui/react-icons"
 import { getLocale, getTranslations } from "next-intl/server"
 import { localizedField, localizedBlockField } from "@/lib/i18n/localized-field"
 import { serializeJsonLd } from "@/lib/utils"
-import { localizedAlternates } from "@/lib/i18n/metadata"
+import { breadcrumbJsonLd, pageMetadata } from "@/lib/i18n/metadata"
 
 export const dynamic = "force-dynamic"
 
@@ -44,23 +44,20 @@ export async function generateMetadata({
   const title = localizedField(post, "title", locale)
   const description = localizedField(post, "excerpt", locale) || undefined
   const imageUrl = post.coverImage ? urlForOg(post.coverImage) : undefined
-  return {
-    alternates: localizedAlternates(locale, `/blog/${slug}`),
+  const metadata = pageMetadata({
+    locale,
+    path: `/blog/${slug}`,
     title,
     description,
+    image: imageUrl,
+  })
+  return {
+    ...metadata,
     openGraph: {
-      url: `/${locale}/blog/${slug}`,
-      title,
-      description,
+      ...metadata.openGraph,
       type: "article",
       ...(post.publishedAt ? { publishedTime: post.publishedAt } : {}),
       authors: [post.author || "FreeGo Team"],
-      ...(imageUrl ? { images: [{ url: imageUrl, width: 1200, height: 630, alt: title }] } : {}),
-    },
-    twitter: {
-      title,
-      description,
-      ...(imageUrl ? { images: [imageUrl] } : {}),
     },
   }
 }
@@ -118,6 +115,18 @@ export default async function BlogPostPage({
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(articleJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: serializeJsonLd(
+            breadcrumbJsonLd(locale, [
+              { name: tCommon("home"), path: "/" },
+              { name: t("heading"), path: "/blog" },
+              { name: title, path: `/blog/${slug}` },
+            ]),
+          ),
+        }}
       />
       <Navbar variant="dark" />
 

@@ -11,7 +11,7 @@ import {
   type SiteSettings,
 } from "@/lib/sanity/fetch"
 import { getLocale, getTranslations } from "next-intl/server"
-import { localizedAlternates } from "@/lib/i18n/metadata"
+import { pageMetadata } from "@/lib/i18n/metadata"
 
 export const dynamic = "force-dynamic"
 
@@ -20,22 +20,13 @@ export async function generateMetadata() {
     getTranslations("experiencesPage"),
     getLocale(),
   ])
-  return {
-    alternates: localizedAlternates(locale, "/experiences"),
+  return pageMetadata({
+    locale,
+    path: "/experiences",
     title: t("heading"),
     description: t("description"),
-    openGraph: {
-      url: `/${locale}/experiences`,
-      title: t("heading"),
-      description: t("description"),
-      images: [{ url: "/hero5.jpg", width: 1200, height: 630, alt: "Egypt Tour Experiences — FreeGo Tours" }],
-    },
-    twitter: {
-      title: t("heading"),
-      description: t("description"),
-      images: ["/hero5.jpg"],
-    },
-  }
+    image: "/hero5.jpg",
+  })
 }
 
 export default async function ExperiencesPage() {

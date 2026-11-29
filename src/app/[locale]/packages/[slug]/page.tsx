@@ -30,7 +30,7 @@ import {
 import { getLocale, getTranslations } from "next-intl/server"
 import { localizedField, localizedBlockField, localizedArray } from "@/lib/i18n/localized-field"
 import { serializeJsonLd } from "@/lib/utils"
-import { localizedAlternates } from "@/lib/i18n/metadata"
+import { breadcrumbJsonLd, pageMetadata } from "@/lib/i18n/metadata"
 
 export const dynamic = "force-dynamic"
 
@@ -46,22 +46,13 @@ export async function generateMetadata({
   const title = localizedField(pkg, "title", locale)
   const description = localizedField(pkg, "excerpt", locale) || undefined
   const imageUrl = pkg.image ? urlForOg(pkg.image) : undefined
-  return {
-    alternates: localizedAlternates(locale, `/packages/${slug}`),
+  return pageMetadata({
+    locale,
+    path: `/packages/${slug}`,
     title,
     description,
-    openGraph: {
-      url: `/${locale}/packages/${slug}`,
-      title,
-      description,
-      type: "website",
-      ...(imageUrl ? { images: [{ url: imageUrl, width: 1200, height: 630, alt: title }] } : {}),
-    },
-    twitter: {
-      title,
-      ...(imageUrl ? { images: [imageUrl] } : {}),
-    },
-  }
+    image: imageUrl,
+  })
 }
 
 const TOUR_TYPE_LABEL_KEYS: Record<string, string> = {
@@ -157,7 +148,9 @@ export default async function PackagePage({
     "@context": "https://schema.org",
     "@type": "TouristTrip",
     name: title,
-    ...(pkg.excerpt ? { description: pkg.excerpt } : {}),
+    ...(localizedField(pkg, "excerpt", locale) ? { description: localizedField(pkg, "excerpt", locale) } : {}),
+    url: `${siteUrl}/${locale}/packages/${slug}`,
+    inLanguage: locale,
     ...(galleryUrls[0] ? { image: galleryUrls[0] } : {}),
     ...(pkg.duration ? { duration: pkg.duration } : {}),
     provider: { "@type": "TravelAgency", name: "FreeGo Tours", url: siteUrl },
@@ -166,8 +159,20 @@ export default async function PackagePage({
       : {}),
   }
 
+  const breadcrumbs = breadcrumbJsonLd(locale, [
+    { name: t("home"), path: "/" },
+    ...(pkg.destination?.slug?.current && destTitle
+      ? [{ name: destTitle, path: `/destinations/${pkg.destination.slug.current}` }]
+      : []),
+    { name: title, path: `/packages/${slug}` },
+  ])
+
   return (
     <div className="min-h-screen flex flex-col">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbs) }}
+      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(packageJsonLd) }}
