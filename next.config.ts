@@ -4,6 +4,17 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   allowedDevOrigins: ["127.0.0.1"],
   poweredByHeader: false,
+  async redirects() {
+    // Old package URLs contained dots, which the locale proxy skips.
+    return [
+      ["the.conscious.nile", "the-conscious-nile"],
+      ["the.conscious.nile.2", "the-conscious-nile-2"],
+    ].map(([from, to]) => ({
+      source: `/:locale(en|ar)/packages/${from}`,
+      destination: `/:locale/packages/${to}`,
+      permanent: true,
+    }))
+  },
   async headers() {
     const securityHeaders = [
       { key: "X-Content-Type-Options", value: "nosniff" },
