@@ -90,6 +90,7 @@ export default function Hero({
     // poster, CSS and JS get the bandwidth first (improves Speed Index / LCP).
     let cancelled = false
     let idleHandle: number | undefined
+    let usedIdle = false
     const start = () => {
       if (cancelled) return
       update()
@@ -97,8 +98,12 @@ export default function Hero({
       motionOk.addEventListener("change", update)
     }
     const schedule = () => {
-      if ("requestIdleCallback" in window) {
-        idleHandle = window.requestIdleCallback(start, { timeout: 2500 })
+      const w = window as Window & {
+        requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number
+      }
+      if (typeof w.requestIdleCallback === "function") {
+        idleHandle = w.requestIdleCallback(start, { timeout: 2500 })
+        usedIdle = true
       } else {
         idleHandle = window.setTimeout(start, 1500)
       }
@@ -113,8 +118,12 @@ export default function Hero({
       cancelled = true
       window.removeEventListener("load", schedule)
       if (idleHandle !== undefined) {
-        if ("cancelIdleCallback" in window) window.cancelIdleCallback(idleHandle)
-        else window.clearTimeout(idleHandle)
+        const w = window as Window & { cancelIdleCallback?: (h: number) => void }
+        if (usedIdle && typeof w.cancelIdleCallback === "function") {
+          w.cancelIdleCallback(idleHandle)
+        } else {
+          window.clearTimeout(idleHandle)
+        }
       }
       isDesktop.removeEventListener("change", update)
       motionOk.removeEventListener("change", update)
