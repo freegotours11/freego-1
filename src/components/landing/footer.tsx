@@ -10,6 +10,7 @@ import type { Destination, SiteSettings } from "@/lib/sanity/fetch"
 import { useTranslations } from "next-intl"
 import { localizedField } from "@/lib/i18n/localized-field"
 import { urlForSized } from "@/lib/sanity/image"
+import NewsletterForm from "@/components/general/newsletter-form"
 
 interface FooterProps {
   destinations?: Destination[]
@@ -170,6 +171,7 @@ export default function Footer({
                 <p className="text-sm text-white/80">
                   {t("companyDescription")}
                 </p>
+                <NewsletterForm />
               </div>
             </div>
           </div>

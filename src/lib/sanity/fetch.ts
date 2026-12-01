@@ -150,12 +150,27 @@ export interface Package {
   excluded_ar?: string[];
   itinerary?: ItineraryDay[];
   itinerary_ar?: ItineraryDay[];
+  pickupInfo?: string;
+  pickupInfo_ar?: string;
+  languages?: string[];
+  languages_ar?: string[];
+  cancellationPolicy?: string;
+  cancellationPolicy_ar?: string;
+  whatToBring?: string[];
+  whatToBring_ar?: string[];
+  faqs?: FaqItem[];
+  faqs_ar?: FaqItem[];
   isBestSeller?: boolean;
   isInsiderPick?: boolean;
   isFeatured?: boolean;
   order?: number;
   destination?: { _id: string; title: string; title_ar?: string; slug: { current: string } };
   category?: { _id: string; title: string; title_ar?: string; slug: { current: string } };
+}
+
+export interface FaqItem {
+  question?: string;
+  answer?: string;
 }
 
 export interface Testimonial {
