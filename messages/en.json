@@ -379,8 +379,8 @@
     "errorMessage": "Something went wrong. Please try again."
   },
   "cookies": {
-    "title": "Cookies",
-    "message": "We use cookies to measure visits and improve our ads and website. You can accept or decline.",
+    "title": "We value your privacy",
+    "message": "We use cookies to measure visits and improve our website and ads. You can accept or decline at any time.",
     "accept": "Accept",
     "decline": "Decline"
   }
