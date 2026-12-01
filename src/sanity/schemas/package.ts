@@ -285,6 +285,14 @@ export default defineType({
       group: "general",
     }),
     defineField({
+      name: "isFeatured",
+      title: "Featured on homepage",
+      description: "Shows in the homepage Discover carousel. Keep it to 8-12 tours.",
+      type: "boolean",
+      initialValue: false,
+      group: "general",
+    }),
+    defineField({
       name: "isInsiderPick",
       title: "Insider Pick",
       type: "boolean",

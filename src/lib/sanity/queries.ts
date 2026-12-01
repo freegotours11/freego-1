@@ -293,6 +293,20 @@ export const insiderPickPackagesQuery = groq`*[_type == "package" && isInsiderPi
   category->{ _id, title, title_ar, slug }
 }`;
 
+// Slim projection for the homepage Discover carousel (no rich text, keeps the HTML small).
+export const featuredPackagesQuery = groq`*[_type == "package" && isFeatured == true] | order(order asc, _createdAt asc) {
+  _id,
+  title,
+  title_ar,
+  slug,
+  excerpt,
+  excerpt_ar,
+  image,
+  duration,
+  category->{ title, title_ar, slug },
+  destination->{ title, title_ar, slug }
+}`;
+
 export const bestSellerPackagesQuery = groq`*[_type == "package" && isBestSeller == true] | order(order asc) {
   _id,
   title,

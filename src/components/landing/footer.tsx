@@ -352,14 +352,6 @@ export default function Footer({
           <p className="text-sm text-white/70 text-center">
             {t("copyright", { year: new Date().getFullYear() })}
           </p>
-          <a
-            href="https://alefegy.com"
-            target="_blank"
-            rel="nofollow noopener noreferrer"
-            className="rounded-sm text-sm text-white/70 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:ring-offset-4 focus-visible:ring-offset-black text-center"
-          >
-            {t("poweredBy")}
-          </a>
         </div>
       </div>
     </footer>
