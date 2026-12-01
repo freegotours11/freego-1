@@ -19,7 +19,7 @@ import {
   getDestinations,
   getTestimonials,
   getInsiderPickPackages,
-  getPackages,
+  getFeaturedPackages,
   getAboutUs,
   getPartners,
   getBestSellerPackages,
@@ -65,7 +65,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
     destinations,
     testimonials,
     insiderPickPackages,
-    packages,
+    featured,
     aboutUs,
     partners,
     bestSellers,
@@ -77,7 +77,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
     getDestinations().catch((): Destination[] => []),
     getTestimonials().catch((): Testimonial[] => []),
     getInsiderPickPackages().catch((): Package[] => []),
-    getPackages().catch((): Package[] => []),
+    getFeaturedPackages().catch((): Package[] => []),
     getAboutUs().catch((): AboutUsData | null => null),
     getPartners().catch((): Partner[] => []),
     getBestSellerPackages().catch((): Package[] => []),
@@ -99,7 +99,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         <DeferredBg src="/pattern-bg2.webp" />
         <div className="relative z-10">
           <WhereToGo destinations={destinations} locale={locale} />
-          <Discover packages={packages} locale={locale} />
+          <Discover packages={featured.length > 0 ? featured : bestSellers} locale={locale} />
         </div>
       </div>
       <div className="bg-brand-cream relative">

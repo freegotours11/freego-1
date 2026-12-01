@@ -18,6 +18,7 @@ import {
   packageBySlugQuery,
   bestSellerPackagesQuery,
   insiderPickPackagesQuery,
+  featuredPackagesQuery,
   destinationBySlugQuery,
   postsQuery,
   postBySlugQuery,
@@ -75,6 +76,10 @@ export interface HeroSectionData {
 
 export interface Destination {
   _id: string;
+  seoTitle?: string;
+  seoTitle_ar?: string;
+  seoDescription?: string;
+  seoDescription_ar?: string;
   _updatedAt?: string;
   title: string;
   title_ar?: string;
@@ -112,6 +117,10 @@ export interface ItineraryDay {
 
 export interface Package {
   _id: string;
+  seoTitle?: string;
+  seoTitle_ar?: string;
+  seoDescription?: string;
+  seoDescription_ar?: string;
   _updatedAt?: string;
   title: string;
   title_ar?: string;
@@ -143,6 +152,7 @@ export interface Package {
   itinerary_ar?: ItineraryDay[];
   isBestSeller?: boolean;
   isInsiderPick?: boolean;
+  isFeatured?: boolean;
   order?: number;
   destination?: { _id: string; title: string; title_ar?: string; slug: { current: string } };
   category?: { _id: string; title: string; title_ar?: string; slug: { current: string } };
@@ -376,6 +386,15 @@ export async function getBestSellerPackages(): Promise<Package[]> {
     return await safeFetch<Package[]>(bestSellerPackagesQuery);
   } catch (error) {
     console.warn("Failed to fetch best seller packages from Sanity:", error);
+    return [];
+  }
+}
+
+export async function getFeaturedPackages(): Promise<Package[]> {
+  try {
+    return await safeFetch<Package[]>(featuredPackagesQuery);
+  } catch (error) {
+    console.warn("Failed to fetch featured packages from Sanity:", error);
     return [];
   }
 }

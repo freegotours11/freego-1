@@ -168,7 +168,7 @@ const Gallery4 = ({
                 key={item._id}
                 className="max-w-[320px] ps-[20px] lg:max-w-[272px] xl:max-w-[260px]"
               >
-                <a href={item.href} className="group">
+                <Link href={item.href} className="group">
                   <div className="group relative h-full min-h-108 lg:min-h-96 max-w-full overflow-hidden md:aspect-5/4 lg:aspect-3/4 rounded-lg">
                     <Image
                       fill
@@ -214,7 +214,7 @@ const Gallery4 = ({
                       </div>
                     </div>
                   </div>
-                </a>
+                </Link>
               </CarouselItem>
             ))}
           </CarouselContent>

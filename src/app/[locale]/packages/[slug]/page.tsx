@@ -49,8 +49,9 @@ export async function generateMetadata({
   const locale = await getLocale()
   const pkg = await getPackageBySlug(slug)
   if (!pkg) return { title: "Tour Package" }
-  const title = localizedField(pkg, "title", locale)
-  const description = localizedField(pkg, "excerpt", locale) || undefined
+  const title = localizedField(pkg, "seoTitle", locale) || localizedField(pkg, "title", locale)
+  const description =
+    localizedField(pkg, "seoDescription", locale) || localizedField(pkg, "excerpt", locale) || undefined
   const imageUrl = pkg.image ? urlForOg(pkg.image) : undefined
   return pageMetadata({
     locale,
