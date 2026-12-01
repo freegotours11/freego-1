@@ -199,10 +199,27 @@ const orgJsonLd = {
   image: `${SITE_URL}/social-share.jpg`,
   knowsLanguage: ["en", "ar"],
   description:
-    "FreeGo Tours creates curated travel experiences across Egypt — Aswan, Luxor, Cairo, Alexandria, Red Sea, and Marsa Alam.",
+    "FreeGo Tours is an Aswan-based travel agency offering private tours, Nile cruises and tailor-made trips across Egypt, including Aswan, Luxor, Cairo, Alexandria, the Red Sea and Marsa Alam.",
   areaServed: { "@type": "Country", name: "Egypt" },
   email: "info@freegotours.com",
   telephone: "+201070731122",
+  // Matches the verified Google Business Profile (address and opening hours).
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "Shiakha Oula, Awal Aswan",
+    addressLocality: "Aswan",
+    addressRegion: "Aswan Governorate",
+    postalCode: "81111",
+    addressCountry: "EG",
+  },
+  openingHoursSpecification: [
+    {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: ["Saturday", "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday"],
+      opens: "09:00",
+      closes: "21:00",
+    },
+  ],
   // Mirrors the social links in Sanity siteSettings; kept static so the root layout stays cacheable.
   sameAs: [
     "https://www.facebook.com/free.go.tours/",
