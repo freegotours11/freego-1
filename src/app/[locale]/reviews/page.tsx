@@ -4,13 +4,14 @@ import PageHeader from "@/components/general/page-header"
 import ReviewForm from "@/components/reviews/review-form"
 import { getApprovedReviews, getDestinations, getSiteSettings } from "@/lib/sanity/fetch"
 import { localizedField } from "@/lib/i18n/localized-field"
-import { getLocale, getTranslations } from "next-intl/server"
+import { getLocale, getTranslations, setRequestLocale } from "next-intl/server"
 import { Star } from "lucide-react"
 import { pageMetadata } from "@/lib/i18n/metadata"
 
-export const dynamic = "force-dynamic"
+export const revalidate = 300
 
-export async function generateMetadata() {
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+  setRequestLocale((await params).locale)
   const [t, locale] = await Promise.all([
     getTranslations("reviewsPage"),
     getLocale(),
@@ -24,7 +25,8 @@ export async function generateMetadata() {
   })
 }
 
-export default async function ReviewsPage() {
+export default async function ReviewsPage({ params }: { params: Promise<{ locale: string }> }) {
+  setRequestLocale((await params).locale)
   const [reviews, destinations, siteSettings, locale, t, tCommon] = await Promise.all([
     getApprovedReviews(),
     getDestinations(),

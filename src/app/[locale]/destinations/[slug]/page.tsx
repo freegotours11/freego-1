@@ -14,19 +14,25 @@ import PackageExplorer from "@/components/packages/package-explorer"
 import PlanTripForm, {
   type PlanTripDestinationOption,
 } from "@/components/general/plan-trip-form"
-import { getLocale, getTranslations } from "next-intl/server"
+import { getLocale, getTranslations, setRequestLocale } from "next-intl/server"
 import { localizedField } from "@/lib/i18n/localized-field"
 import { serializeJsonLd } from "@/lib/utils"
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/i18n/metadata"
 
-export const dynamic = "force-dynamic"
+export const revalidate = 300
+
+// Render on first visit, then serve from the cache and refresh in the background.
+export async function generateStaticParams() {
+  return []
+}
 
 export async function generateMetadata({
   params,
 }: {
-  params: Promise<{ slug: string }>
+  params: Promise<{ locale: string; slug: string }>
 }) {
-  const { slug } = await params
+  const { locale: routeLocale, slug } = await params
+  setRequestLocale(routeLocale)
   const locale = await getLocale()
   const destination = await getDestinationBySlug(slug)
   if (!destination) return { title: "Destination" }
@@ -45,9 +51,10 @@ export async function generateMetadata({
 export default async function DestinationPage({
   params,
 }: {
-  params: Promise<{ slug: string }>
+  params: Promise<{ locale: string; slug: string }>
 }) {
-  const { slug } = await params
+  const { locale: routeLocale, slug } = await params
+  setRequestLocale(routeLocale)
   const locale = await getLocale()
   const t = await getTranslations("common")
 

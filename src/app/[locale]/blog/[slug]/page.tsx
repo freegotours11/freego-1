@@ -13,12 +13,17 @@ import {
 import { urlFor, urlForOg } from "@/lib/sanity/image"
 import { PortableText } from "@portabletext/react"
 import { ArrowLeftIcon, SewingPinFilledIcon } from "@radix-ui/react-icons"
-import { getLocale, getTranslations } from "next-intl/server"
+import { getLocale, getTranslations, setRequestLocale } from "next-intl/server"
 import { localizedField, localizedBlockField } from "@/lib/i18n/localized-field"
 import { serializeJsonLd } from "@/lib/utils"
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/i18n/metadata"
 
-export const dynamic = "force-dynamic"
+export const revalidate = 300
+
+// Render on first visit, then serve from the cache and refresh in the background.
+export async function generateStaticParams() {
+  return []
+}
 
 function formatDate(value: string | undefined, locale: string) {
   if (!value) return ""
@@ -35,9 +40,10 @@ function formatDate(value: string | undefined, locale: string) {
 export async function generateMetadata({
   params,
 }: {
-  params: Promise<{ slug: string }>
+  params: Promise<{ locale: string; slug: string }>
 }) {
-  const { slug } = await params
+  const { locale: routeLocale, slug } = await params
+  setRequestLocale(routeLocale)
   const locale = await getLocale()
   const post = await getPostBySlug(slug)
   if (!post) return { title: "Blog" }
@@ -65,9 +71,10 @@ export async function generateMetadata({
 export default async function BlogPostPage({
   params,
 }: {
-  params: Promise<{ slug: string }>
+  params: Promise<{ locale: string; slug: string }>
 }) {
-  const { slug } = await params
+  const { locale: routeLocale, slug } = await params
+  setRequestLocale(routeLocale)
   const locale = await getLocale()
   const t = await getTranslations("blog")
   const tCommon = await getTranslations("common")

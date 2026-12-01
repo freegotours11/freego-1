@@ -1,20 +1,264 @@
+import localFont from "next/font/local"
+import { NextIntlClientProvider } from "next-intl"
 import { notFound } from "next/navigation"
-import { setRequestLocale } from "next-intl/server"
+import { getMessages, getTranslations, setRequestLocale } from "next-intl/server"
+import GoogleAnalytics from "@/components/general/google-analytics"
+import GoogleTagManager from "@/components/general/google-tag-manager"
+import WebMcp from "@/components/general/web-mcp"
+import { Toaster } from "@/components/ui/sonner"
 import { routing } from "@/i18n/routing"
+import "../globals.css"
+
+const argentCF = localFont({
+  src: [
+    {
+      path: "../../../public/fonts/argent-cf/Fontspring-DEMO-argentcf-thin.otf",
+      weight: "100",
+      style: "normal",
+    },
+    {
+      path: "../../../public/fonts/argent-cf/Fontspring-DEMO-argentcf-thinitalic.otf",
+      weight: "100",
+      style: "italic",
+    },
+    {
+      path: "../../../public/fonts/argent-cf/Fontspring-DEMO-argentcf-light.otf",
+      weight: "300",
+      style: "normal",
+    },
+    {
+      path: "../../../public/fonts/argent-cf/Fontspring-DEMO-argentcf-lightitalic.otf",
+      weight: "300",
+      style: "italic",
+    },
+    {
+      path: "../../../public/fonts/argent-cf/Fontspring-DEMO-argentcf-regular.otf",
+      weight: "400",
+      style: "normal",
+    },
+    {
+      path: "../../../public/fonts/argent-cf/Fontspring-DEMO-argentcf-regularitalic.otf",
+      weight: "400",
+      style: "italic",
+    },
+    {
+      path: "../../../public/fonts/argent-cf/Fontspring-DEMO-argentcf-demibold.otf",
+      weight: "600",
+      style: "normal",
+    },
+    {
+      path: "../../../public/fonts/argent-cf/Fontspring-DEMO-argentcf-demibolditalic.otf",
+      weight: "600",
+      style: "italic",
+    },
+    {
+      path: "../../../public/fonts/argent-cf/Fontspring-DEMO-argentcf-bold.otf",
+      weight: "700",
+      style: "normal",
+    },
+    {
+      path: "../../../public/fonts/argent-cf/Fontspring-DEMO-argentcf-bolditalic.otf",
+      weight: "700",
+      style: "italic",
+    },
+    {
+      path: "../../../public/fonts/argent-cf/Fontspring-DEMO-argentcf-extrabold.otf",
+      weight: "800",
+      style: "normal",
+    },
+    {
+      path: "../../../public/fonts/argent-cf/Fontspring-DEMO-argentcf-extrabolditalic.otf",
+      weight: "800",
+      style: "italic",
+    },
+    {
+      path: "../../../public/fonts/argent-cf/Fontspring-DEMO-argentcf-super.otf",
+      weight: "900",
+      style: "normal",
+    },
+  ],
+  variable: "--font-argent-cf",
+  display: "swap",
+})
+
+const mcqueen = localFont({
+  src: [
+    {
+      path: "../../../public/fonts/mcqueen/McQueenDisplayTrial-Light.otf",
+      weight: "300",
+      style: "normal",
+    },
+    {
+      path: "../../../public/fonts/mcqueen/McQueenDisplayTrial-LightItalic.otf",
+      weight: "300",
+      style: "italic",
+    },
+    {
+      path: "../../../public/fonts/mcqueen/McQueenDisplayTrial-Regular.otf",
+      weight: "400",
+      style: "normal",
+    },
+    {
+      path: "../../../public/fonts/mcqueen/McQueenDisplayTrial-Italic.otf",
+      weight: "400",
+      style: "italic",
+    },
+    {
+      path: "../../../public/fonts/mcqueen/McQueenDisplayTrial-Medium.otf",
+      weight: "500",
+      style: "normal",
+    },
+    {
+      path: "../../../public/fonts/mcqueen/McQueenDisplayTrial-MediumItalic.otf",
+      weight: "500",
+      style: "italic",
+    },
+    {
+      path: "../../../public/fonts/mcqueen/McQueenDisplayTrial-Bold.otf",
+      weight: "700",
+      style: "normal",
+    },
+    {
+      path: "../../../public/fonts/mcqueen/McQueenDisplayTrial-BoldItalic.otf",
+      weight: "700",
+      style: "italic",
+    },
+    {
+      path: "../../../public/fonts/mcqueen/McQueenDisplayTrial-Black.otf",
+      weight: "900",
+      style: "normal",
+    },
+    {
+      path: "../../../public/fonts/mcqueen/McQueenDisplayTrial-BlackItalic.otf",
+      weight: "900",
+      style: "italic",
+    },
+  ],
+  variable: "--font-mcqueen",
+  display: "swap",
+})
+
+const zarid = localFont({
+  src: "../../../public/fonts/zarid.woff",
+  variable: "--font-zarid",
+  display: "swap",
+})
+
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://freegotours.com"
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }))
 }
 
-export default async function LocaleLayout({
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params
+  setRequestLocale(locale)
+  const t = await getTranslations("metadata")
+  const gscVerification = process.env.NEXT_PUBLIC_GSC_VERIFICATION
+  return {
+    metadataBase: new URL(SITE_URL),
+    title: {
+      default: t("title"),
+      template: "%s | FreeGo Tours",
+    },
+    description: t("description"),
+    openGraph: {
+      siteName: "FreeGo Tours",
+      locale: locale === "ar" ? "ar_EG" : "en_US",
+      type: "website",
+      url: `${SITE_URL}/${locale}`,
+      title: t("title"),
+      description: t("description"),
+      images: [{ url: "/social-share.jpg", width: 1200, height: 630, alt: "FreeGo Tours — Egypt Travel Experiences" }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: t("title"),
+      description: t("description"),
+      images: ["/social-share.jpg"],
+    },
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
+    },
+    ...(gscVerification ? { verification: { google: gscVerification } } : {}),
+  }
+}
+
+const orgJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "TravelAgency",
+  "@id": `${SITE_URL}/#organization`,
+  name: "FreeGo Tours",
+  alternateName: ["FreeGo", "فريجو تورز"],
+  url: SITE_URL,
+  logo: `${SITE_URL}/logo.webp`,
+  image: `${SITE_URL}/social-share.jpg`,
+  knowsLanguage: ["en", "ar"],
+  description:
+    "FreeGo Tours creates curated travel experiences across Egypt — Aswan, Luxor, Cairo, Alexandria, Red Sea, and Marsa Alam.",
+  areaServed: { "@type": "Country", name: "Egypt" },
+  email: "info@freegotours.com",
+  telephone: "+201070731122",
+  // Mirrors the social links in Sanity siteSettings; kept static so the root layout stays cacheable.
+  sameAs: [
+    "https://www.facebook.com/free.go.tours/",
+    "https://www.instagram.com/free_go_tours/",
+    "https://www.tiktok.com/@freegotours",
+  ],
+  contactPoint: {
+    "@type": "ContactPoint",
+    contactType: "customer support",
+    email: "info@freegotours.com",
+    telephone: "+201070731122",
+    availableLanguage: ["English", "Arabic"],
+  },
+}
+
+const websiteJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": `${SITE_URL}/#website`,
+  name: "FreeGo Tours",
+  url: SITE_URL,
+  inLanguage: ["en", "ar"],
+  publisher: { "@id": `${SITE_URL}/#organization` },
+}
+
+export default async function RootLayout({
   children,
   params,
-}: LayoutProps<"/[locale]">) {
+}: Readonly<{
+  children: React.ReactNode
+  params: Promise<{ locale: string }>
+}>) {
   const { locale } = await params
   if (!routing.locales.includes(locale as (typeof routing.locales)[number])) {
     notFound()
   }
-
   setRequestLocale(locale)
-  return children
+  const messages = await getMessages()
+
+  return (
+    <html lang={locale} dir={locale === "ar" ? "rtl" : "ltr"} data-scroll-behavior="smooth">
+      <body className={`${argentCF.variable} ${mcqueen.variable} ${zarid.variable} antialiased`}>
+        {/* Agent discovery (React hoists these into <head>). */}
+        <link rel="ai-catalog" href="/.well-known/ai-catalog.json" type="application/json" />
+        <link rel="api-catalog" href="/.well-known/api-catalog" />
+        <link rel="alternate" type="text/markdown" href="/llms.txt" title="llms.txt" />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify([orgJsonLd, websiteJsonLd]) }}
+        />
+        <GoogleTagManager />
+        <NextIntlClientProvider messages={messages}>
+          {children}
+          <Toaster position="top-center" richColors />
+        </NextIntlClientProvider>
+        <GoogleAnalytics />
+        <WebMcp />
+      </body>
+    </html>
+  )
 }
