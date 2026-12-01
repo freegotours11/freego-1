@@ -6,14 +6,39 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   async redirects() {
     // Old package URLs contained dots, which the locale proxy skips.
-    return [
+    const dottedSlugs = [
       ["the.conscious.nile", "the-conscious-nile"],
       ["the.conscious.nile.2", "the-conscious-nile-2"],
-    ].map(([from, to]) => ({
-      source: `/:locale(en|ar)/packages/${from}`,
-      destination: `/:locale/packages/${to}`,
-      permanent: true,
-    }))
+    ]
+
+    // Google still has the pre-locale URLs indexed (e.g. /packages/le-fayan-nile-cruise).
+    // The locale middleware answers those with a temporary 307; a permanent 308 passes
+    // their ranking to the /en pages sooner. Those pages were English-only.
+    const legacySections = ["packages", "destinations", "categories", "blog"]
+    const legacyPages = ["experiences", "plan-your-trip", "reviews", "contact"]
+
+    return [
+      ...dottedSlugs.map(([from, to]) => ({
+        source: `/:locale(en|ar)/packages/${from}`,
+        destination: `/:locale/packages/${to}`,
+        permanent: true,
+      })),
+      ...dottedSlugs.map(([from, to]) => ({
+        source: `/packages/${from}`,
+        destination: `/en/packages/${to}`,
+        permanent: true,
+      })),
+      ...legacySections.map((section) => ({
+        source: `/${section}/:slug`,
+        destination: `/en/${section}/:slug`,
+        permanent: true,
+      })),
+      ...[...legacyPages, "blog", "destinations"].map((page) => ({
+        source: `/${page}`,
+        destination: `/en/${page}`,
+        permanent: true,
+      })),
+    ]
   },
   async headers() {
     const securityHeaders = [
