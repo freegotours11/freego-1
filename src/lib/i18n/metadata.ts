@@ -1,10 +1,8 @@
 import type { Metadata } from "next"
 import { SITE_NAME, SITE_URL } from "@/lib/agent/site"
 
-/** Duplicate listings that should defer to a primary page (slug -> primary slug). */
-export const CANONICAL_PACKAGE_SLUG: Record<string, string> = {
-  "the-conscious-nile-2": "the-conscious-nile",
-}
+/** Duplicate listings that should defer to a primary page (slug -> primary slug). Empty: every package is its own program. */
+export const CANONICAL_PACKAGE_SLUG: Record<string, string> = {}
 
 export function localizedAlternates(locale: string, pathname: string): Metadata["alternates"] {
   const path = pathname === "/" ? "" : pathname
