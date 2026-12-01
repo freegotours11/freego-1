@@ -7,6 +7,25 @@ import { urlFor } from "@/lib/sanity/image"
 import { useTranslations } from "next-intl"
 import { localizedField } from "@/lib/i18n/localized-field"
 
+/**
+ * CMS links are free text: "destinations", "/experiences" or a full
+ * https://www.freegotours.com/... URL. Normalise internal ones to a locale-
+ * prefixed path so they never hit a redirect hop; keep external ones external.
+ */
+function resolveHref(raw: string, locale: string): { href: string; external: boolean } {
+  let value = raw.trim()
+  if (value.startsWith("#")) return { href: value, external: false }
+  try {
+    const url = new URL(value)
+    if (!/^(www\.)?freegotours\.com$/.test(url.hostname)) return { href: value, external: true }
+    value = url.pathname + url.search + url.hash
+  } catch {
+    // relative link
+  }
+  const path = value.startsWith("/") ? value : `/${value}`
+  return { href: /^\/(en|ar)(\/|$)/.test(path) ? path : `/${locale}${path}`, external: false }
+}
+
 /* eslint-disable @typescript-eslint/no-explicit-any */
 export interface HeroData {
   _id?: string
@@ -109,19 +128,18 @@ export default function Hero({
   const cta1Label = heroData
     ? localizedField(heroData, "cta1Label", locale) || t("cta1")
     : t("cta1")
-  const cta1Link = heroData?.cta1Link || "#where-to-go"
+  const cta1 = resolveHref(heroData?.cta1Link || "#where-to-go", locale)
   const cta2Label = heroData
     ? localizedField(heroData, "cta2Label", locale) || t("cta2")
     : t("cta2")
-  const cta2Link = heroData?.cta2Link || "/plan-your-trip"
-  const isCta2External = cta2Link.startsWith("http")
+  const cta2 = resolveHref(heroData?.cta2Link || "/plan-your-trip", locale)
 
   return (
     <div id="hero" className="relative w-full h-screen overflow-hidden">
       {/* الصورة: تظهر فوراً وتفضل تحت الفيديو */}
       <Image
         src={posterUrl}
-        alt="FreeGo Tours"
+        alt={heading}
         fill
         priority
         sizes="100vw"
@@ -174,7 +192,7 @@ export default function Hero({
               aria-label={cta1Label}
               asChild
             >
-              <a href={cta1Link}>{cta1Label}</a>
+              <a href={cta1.href}>{cta1Label}</a>
             </Button>
 
             <Button
@@ -184,8 +202,8 @@ export default function Hero({
               asChild
             >
               <a
-                href={cta2Link}
-                {...(isCta2External
+                href={cta2.href}
+                {...(cta2.external
                   ? { target: "_blank", rel: "noopener noreferrer" }
                   : {})}
               >

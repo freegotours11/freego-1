@@ -6,6 +6,7 @@ import {
   getPosts,
 } from "@/lib/sanity/fetch"
 import { routing } from "@/i18n/routing"
+import { CANONICAL_PACKAGE_SLUG } from "@/lib/i18n/metadata"
 
 const BASE = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://freegotours.com").replace(
   /\/+$/,
@@ -78,7 +79,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })))
 
   const pkgPages: MetadataRoute.Sitemap = packages
-    .filter((p) => p.slug?.current)
+    .filter((p) => p.slug?.current && !CANONICAL_PACKAGE_SLUG[p.slug.current])
     .flatMap((p) => routing.locales.map((locale) => ({
       url: `${BASE}/${locale}/packages/${p.slug.current}`,
       ...(sitemapDate(p._updatedAt)

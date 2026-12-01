@@ -27,34 +27,6 @@ interface CustomerReviewsProps {
   locale?: string
 }
 
-// Fallback data if Sanity is not configured
-const fallbackTestimonials = [
-  {
-    name: "EXCEPTIONAL SERVICE",
-    content:
-      "For six decades we have been refining the art of travel. Today we are the world's leading luxury travel company, crafting ever-more experiential journeys and taking guests to the earth's wildest frontiers on all seven continents.",
-    rating: 5,
-  },
-  {
-    name: "ALWAYS SUPPORTED",
-    content:
-      'Behind every FreeGo journey is an international support system of more than 3,000 staff, in over 65 offices and 40 countries. Our on-the-ground "guardian angels" provide 24/7 support, and are there to hold your hand whenever you need it, so you can travel with confidence.',
-    rating: 5,
-  },
-  {
-    name: "AMAZING GUIDES",
-    content:
-      "For all the world's infinite wonders, it is our people that guests remember most. Our experts, from polar explorers to well-connected local guides, will open doors to reveal hidden treasures and bring their spark, knowledge, and care to make every FreeGo journey remarkable.",
-    rating: 5,
-  },
-  {
-    name: "MAKING AN IMPACT",
-    content:
-      "We are committed to making travel a force for good. Every trip you book with us supports FreeGo Philanthropy initiatives, positively impacting communities and conservation efforts in the places where we travel.",
-    rating: 5,
-  },
-]
-
 export function CustomerReviews({ testimonials, locale = "en" }: CustomerReviewsProps) {
   const t = useTranslations("reviews")
   const [carouselApi, setCarouselApi] = useState<CarouselApi>()
@@ -62,15 +34,12 @@ export function CustomerReviews({ testimonials, locale = "en" }: CustomerReviews
   const [canScrollPrev, setCanScrollPrev] = useState(false)
   const [canScrollNext, setCanScrollNext] = useState(false)
 
-  // Use Sanity data if available, otherwise fallback to static data
-  const testimonialsData =
-    testimonials && testimonials.length > 0
-      ? testimonials.map((testimonial) => ({
-          name: localizedField(testimonial, "name", locale),
-          content: localizedField(testimonial, "content", locale),
-          rating: testimonial.rating || 5,
-        }))
-      : fallbackTestimonials
+  // Only real reviews from Sanity are shown; there is no placeholder fallback.
+  const testimonialsData = (testimonials ?? []).map((testimonial) => ({
+    name: localizedField(testimonial, "name", locale),
+    content: localizedField(testimonial, "content", locale),
+    rating: testimonial.rating || 5,
+  }))
 
   useEffect(() => {
     if (!carouselApi) return
@@ -89,6 +58,8 @@ export function CustomerReviews({ testimonials, locale = "en" }: CustomerReviews
       carouselApi.off("reInit", updateSelection)
     }
   }, [carouselApi])
+
+  if (testimonialsData.length === 0) return null
 
   return (
     <section id="customer-reviews" className="relative">

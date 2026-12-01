@@ -3,7 +3,6 @@ import { NextIntlClientProvider } from "next-intl"
 import { getLocale, getMessages, getTranslations } from "next-intl/server"
 import GoogleAnalytics from "@/components/general/google-analytics"
 import GoogleTagManager from "@/components/general/google-tag-manager"
-import TikTokPixel from "@/components/general/tiktok-pixel"
 import WebMcp from "@/components/general/web-mcp"
 import { Toaster } from "@/components/ui/sonner"
 import "./globals.css"
@@ -158,11 +157,6 @@ export async function generateMetadata() {
       template: "%s | FreeGo Tours",
     },
     description: t("description"),
-    keywords: [
-      "Egypt tours", "Aswan tours", "Luxor tours", "Nile cruise",
-      "Egypt travel packages", "Egypt travel agency", "FreeGo Tours",
-      "Upper Egypt tours", "ancient Egypt tours",
-    ],
     openGraph: {
       siteName: "FreeGo Tours",
       locale: locale === "ar" ? "ar_EG" : "en_US",
@@ -190,17 +184,41 @@ export async function generateMetadata() {
 const orgJsonLd = {
   "@context": "https://schema.org",
   "@type": "TravelAgency",
+  "@id": `${SITE_URL}/#organization`,
   name: "FreeGo Tours",
+  alternateName: ["FreeGo", "فريجو تورز"],
   url: SITE_URL,
   logo: `${SITE_URL}/logo.webp`,
+  image: `${SITE_URL}/social-share.jpg`,
+  knowsLanguage: ["en", "ar"],
   description:
     "FreeGo Tours creates curated travel experiences across Egypt — Aswan, Luxor, Cairo, Alexandria, Red Sea, and Marsa Alam.",
   areaServed: { "@type": "Country", name: "Egypt" },
+  email: "info@freegotours.com",
+  telephone: "+201070731122",
+  // Mirrors the social links in Sanity siteSettings; kept static so the root layout stays cacheable.
+  sameAs: [
+    "https://www.facebook.com/free.go.tours/",
+    "https://www.instagram.com/free_go_tours/",
+    "https://www.tiktok.com/@freegotours",
+  ],
   contactPoint: {
     "@type": "ContactPoint",
     contactType: "customer support",
+    email: "info@freegotours.com",
+    telephone: "+201070731122",
     availableLanguage: ["English", "Arabic"],
   },
+}
+
+const websiteJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": `${SITE_URL}/#website`,
+  name: "FreeGo Tours",
+  url: SITE_URL,
+  inLanguage: ["en", "ar"],
+  publisher: { "@id": `${SITE_URL}/#organization` },
 }
 
 export default async function RootLayout({
@@ -220,10 +238,9 @@ export default async function RootLayout({
         <link rel="alternate" type="text/markdown" href="/llms.txt" title="llms.txt" />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify([orgJsonLd, websiteJsonLd]) }}
         />
         <GoogleTagManager />
-        <TikTokPixel />
         <NextIntlClientProvider messages={messages}>
           {children}
           <Toaster position="top-center" richColors />
