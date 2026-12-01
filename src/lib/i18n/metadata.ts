@@ -1,6 +1,11 @@
 import type { Metadata } from "next"
 import { SITE_NAME, SITE_URL } from "@/lib/agent/site"
 
+/** Duplicate listings that should defer to a primary page (slug -> primary slug). */
+export const CANONICAL_PACKAGE_SLUG: Record<string, string> = {
+  "the-conscious-nile-2": "the-conscious-nile",
+}
+
 export function localizedAlternates(locale: string, pathname: string): Metadata["alternates"] {
   const path = pathname === "/" ? "" : pathname
 
@@ -35,6 +40,7 @@ export function pageMetadata({
   description,
   image,
   imageAlt,
+  canonicalPath,
 }: {
   locale: string
   path: string
@@ -42,11 +48,15 @@ export function pageMetadata({
   description?: string
   image?: string
   imageAlt?: string
+  /** Path the canonical/hreflang should point at when this page duplicates another. */
+  canonicalPath?: string
 }): Metadata {
   const summary = metaDescription(description)
   const src = image || "/social-share.jpg"
+  // The default share image is 1200x630; declaring it lets crawlers render the card without probing.
+  const size = image ? {} : { width: 1200, height: 630 }
   return {
-    alternates: localizedAlternates(locale, path),
+    alternates: localizedAlternates(locale, canonicalPath ?? path),
     title,
     ...(summary ? { description: summary } : {}),
     openGraph: {
@@ -56,7 +66,7 @@ export function pageMetadata({
       url: `/${locale}${path === "/" ? "" : path}`,
       title,
       ...(summary ? { description: summary } : {}),
-      images: [{ url: src, alt: imageAlt || title }],
+      images: [{ url: src, ...size, alt: imageAlt || title }],
     },
     twitter: {
       card: "summary_large_image",

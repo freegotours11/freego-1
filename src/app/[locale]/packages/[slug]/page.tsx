@@ -30,7 +30,7 @@ import {
 import { getLocale, getTranslations } from "next-intl/server"
 import { localizedField, localizedBlockField, localizedArray } from "@/lib/i18n/localized-field"
 import { serializeJsonLd } from "@/lib/utils"
-import { breadcrumbJsonLd, pageMetadata } from "@/lib/i18n/metadata"
+import { breadcrumbJsonLd, CANONICAL_PACKAGE_SLUG, pageMetadata } from "@/lib/i18n/metadata"
 
 export const dynamic = "force-dynamic"
 
@@ -49,6 +49,9 @@ export async function generateMetadata({
   return pageMetadata({
     locale,
     path: `/packages/${slug}`,
+    ...(CANONICAL_PACKAGE_SLUG[slug]
+      ? { canonicalPath: `/packages/${CANONICAL_PACKAGE_SLUG[slug]}` }
+      : {}),
     title,
     description,
     image: imageUrl,
