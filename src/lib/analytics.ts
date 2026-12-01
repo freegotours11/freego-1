@@ -19,8 +19,13 @@ export function trackAnalyticsEvent(
   params?: AnalyticsEventParams,
 ) {
   if (typeof window !== "undefined") {
-    window.gtag?.("event", eventName, params)
-    // Also expose the event to Google Tag Manager so Meta/TikTok tags can trigger on it.
+    if (window.gtag) {
+      // GTM already treats this gtag("event") push as a custom event, so Meta/TikTok
+      // tags can trigger on it. A second explicit push would fire them twice.
+      window.gtag("event", eventName, params)
+      return
+    }
+    // Fallback when gtag is not loaded yet: push the event object for GTM directly.
     window.dataLayer = window.dataLayer || []
     window.dataLayer.push({ event: eventName, ...params })
   }
