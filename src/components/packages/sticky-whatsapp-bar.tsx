@@ -15,7 +15,7 @@ export default function StickyWhatsAppBar({
 }) {
   const t = useTranslations("packageDetail")
   return (
-    <div className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-background/95 p-3 backdrop-blur lg:hidden">
+    <div data-sticky-wa className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-background/95 p-3 backdrop-blur lg:hidden">
       <a
         href={href}
         target="_blank"
