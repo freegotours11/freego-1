@@ -1,4 +1,4 @@
-import { getLocale, getTranslations } from "next-intl/server"
+import { getLocale, getTranslations, setRequestLocale } from "next-intl/server"
 import { client } from "@/lib/sanity/client"
 import { urlFor } from "@/lib/sanity/image"
 import Navbar from "@/components/general/navbar"
@@ -43,7 +43,8 @@ function TikTokIcon({ className }: { className?: string }) {
   )
 }
 
-export async function generateMetadata() {
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+  setRequestLocale((await params).locale)
   const data = client ? await client.fetch(QUERY).catch(() => null) : null
   const page = data?.page
   const locale = await getLocale()
@@ -60,7 +61,8 @@ export async function generateMetadata() {
   })
 }
 
-export default async function ContactPage() {
+export default async function ContactPage({ params }: { params: Promise<{ locale: string }> }) {
+  setRequestLocale((await params).locale)
   const t = await getTranslations("contact")
   const locale = await getLocale()
   const isAr = locale === "ar"

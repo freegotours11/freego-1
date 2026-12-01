@@ -36,12 +36,13 @@ import {
   type Category,
 } from "@/lib/sanity/fetch"
 // Banner is dynamically imported above
-import { getLocale, getTranslations } from "next-intl/server"
+import { getLocale, getTranslations, setRequestLocale } from "next-intl/server"
 import { pageMetadata } from "@/lib/i18n/metadata"
 
-export const dynamic = "force-dynamic"
+export const revalidate = 300
 
-export async function generateMetadata() {
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+  setRequestLocale((await params).locale)
   const [t, locale] = await Promise.all([
     getTranslations("metadata"),
     getLocale(),
@@ -58,7 +59,8 @@ export async function generateMetadata() {
   }
 }
 
-export default async function Home() {
+export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
+  setRequestLocale((await params).locale)
   const [
     destinations,
     testimonials,

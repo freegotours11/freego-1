@@ -27,19 +27,25 @@ import {
   CheckCircledIcon,
   CrossCircledIcon,
 } from "@radix-ui/react-icons"
-import { getLocale, getTranslations } from "next-intl/server"
+import { getLocale, getTranslations, setRequestLocale } from "next-intl/server"
 import { localizedField, localizedBlockField, localizedArray } from "@/lib/i18n/localized-field"
 import { serializeJsonLd } from "@/lib/utils"
 import { breadcrumbJsonLd, CANONICAL_PACKAGE_SLUG, pageMetadata } from "@/lib/i18n/metadata"
 
-export const dynamic = "force-dynamic"
+export const revalidate = 300
+
+// Render on first visit, then serve from the cache and refresh in the background.
+export async function generateStaticParams() {
+  return []
+}
 
 export async function generateMetadata({
   params,
 }: {
-  params: Promise<{ slug: string }>
+  params: Promise<{ locale: string; slug: string }>
 }) {
-  const { slug } = await params
+  const { locale: routeLocale, slug } = await params
+  setRequestLocale(routeLocale)
   const locale = await getLocale()
   const pkg = await getPackageBySlug(slug)
   if (!pkg) return { title: "Tour Package" }
@@ -72,9 +78,10 @@ const GROUP_SIZE_LABEL_KEYS: Record<string, string> = {
 export default async function PackagePage({
   params,
 }: {
-  params: Promise<{ slug: string }>
+  params: Promise<{ locale: string; slug: string }>
 }) {
-  const { slug } = await params
+  const { locale: routeLocale, slug } = await params
+  setRequestLocale(routeLocale)
   const locale = await getLocale()
   const t = await getTranslations("common")
   const tDetail = await getTranslations("packageDetail")

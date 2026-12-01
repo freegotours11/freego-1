@@ -10,12 +10,13 @@ import {
   type Destination,
   type SiteSettings,
 } from "@/lib/sanity/fetch"
-import { getLocale, getTranslations } from "next-intl/server"
+import { getLocale, getTranslations, setRequestLocale } from "next-intl/server"
 import { pageMetadata } from "@/lib/i18n/metadata"
 
-export const dynamic = "force-dynamic"
+export const revalidate = 300
 
-export async function generateMetadata() {
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+  setRequestLocale((await params).locale)
   const [t, locale] = await Promise.all([
     getTranslations("experiencesPage"),
     getLocale(),
@@ -29,7 +30,8 @@ export async function generateMetadata() {
   })
 }
 
-export default async function ExperiencesPage() {
+export default async function ExperiencesPage({ params }: { params: Promise<{ locale: string }> }) {
+  setRequestLocale((await params).locale)
   const [packages, destinations, siteSettings, locale, t, tCommon] =
     await Promise.all([
       getPackages().catch((): Package[] => []),
