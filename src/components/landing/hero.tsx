@@ -86,11 +86,45 @@ export default function Hero({
       setVideoMode(isDesktop.matches ? "desktop" : "mobile")
     }
 
-    update()
-    isDesktop.addEventListener("change", update)
-    motionOk.addEventListener("change", update)
+    // Start the video only after the page has loaded and the browser is idle, so the
+    // poster, CSS and JS get the bandwidth first (improves Speed Index / LCP).
+    let cancelled = false
+    let idleHandle: number | undefined
+    let usedIdle = false
+    const start = () => {
+      if (cancelled) return
+      update()
+      isDesktop.addEventListener("change", update)
+      motionOk.addEventListener("change", update)
+    }
+    const schedule = () => {
+      const w = window as Window & {
+        requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number
+      }
+      if (typeof w.requestIdleCallback === "function") {
+        idleHandle = w.requestIdleCallback(start, { timeout: 2500 })
+        usedIdle = true
+      } else {
+        idleHandle = window.setTimeout(start, 1500)
+      }
+    }
+    if (document.readyState === "complete") {
+      schedule()
+    } else {
+      window.addEventListener("load", schedule, { once: true })
+    }
 
     return () => {
+      cancelled = true
+      window.removeEventListener("load", schedule)
+      if (idleHandle !== undefined) {
+        const w = window as Window & { cancelIdleCallback?: (h: number) => void }
+        if (usedIdle && typeof w.cancelIdleCallback === "function") {
+          w.cancelIdleCallback(idleHandle)
+        } else {
+          window.clearTimeout(idleHandle)
+        }
+      }
       isDesktop.removeEventListener("change", update)
       motionOk.removeEventListener("change", update)
     }
@@ -157,7 +191,7 @@ export default function Hero({
           muted
           loop
           playsInline
-          preload="auto"
+          preload="metadata"
           aria-hidden="true"
           className="absolute inset-0 h-full w-full object-cover object-center"
         />

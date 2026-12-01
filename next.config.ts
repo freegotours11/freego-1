@@ -76,6 +76,10 @@ const nextConfig: NextConfig = {
     loader: "custom",
     loaderFile: "./src/lib/image-loader.js",
     minimumCacheTTL: 31536000,
+    // Fewer candidate widths keeps every <img srcset> short (the homepage HTML was
+    // carrying ~70KB of srcset text). Must stay below the smallest deviceSize.
+    deviceSizes: [640, 1080, 1920],
+    imageSizes: [128, 256, 384],
     remotePatterns: [
       {
         protocol: "https",

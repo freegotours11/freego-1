@@ -154,7 +154,12 @@
     "copyright": "© {year} FreeGo. All rights reserved.",
     "poweredBy": "Powered by Free Go Tours",
     "social": "Follow us on social media",
-    "newsletterError": "Please enter a valid email address."
+    "newsletterError": "Please enter a valid email address.",
+    "newsletterTitle": "Get travel tips and offers",
+    "newsletterPlaceholder": "Your email",
+    "newsletterButton": "Subscribe",
+    "newsletterSuccess": "Thanks! You are subscribed.",
+    "newsletterFailed": "Could not subscribe right now. Please try again later."
   },
   "booking": {
     "stepOf": "Step {current} of {total}",
@@ -268,7 +273,15 @@
     "factTheme": "Theme",
     "citiesCount": "{count} cities",
     "basedOnReviews": "Based on {count} traveller reviews",
-    "travellerRated": "Traveller rated"
+    "travellerRated": "Traveller rated",
+    "tabGoodToKnow": "Good to know",
+    "tabFaq": "FAQ",
+    "pickup": "Pickup",
+    "languages": "Languages",
+    "cancellation": "Cancellation policy",
+    "whatToBring": "What to bring",
+    "faqTitle": "Frequently asked questions",
+    "chatOnWhatsApp": "Chat on WhatsApp"
   },
   "explore": {
     "filters": "Filters",
@@ -364,5 +377,11 @@
     "successTitle": "Booking Sent!",
     "successMessage": "Thank you! Your booking request has been sent. We'll get back to you within 24 hours.",
     "errorMessage": "Something went wrong. Please try again."
+  },
+  "cookies": {
+    "title": "Cookies",
+    "message": "We use cookies to measure visits and improve our ads and website. You can accept or decline.",
+    "accept": "Accept",
+    "decline": "Decline"
   }
 }

@@ -67,7 +67,7 @@ export function CustomerReviews({ testimonials, locale = "en" }: CustomerReviews
       <div
         className="absolute inset-0 bg-cover bg-center bg-no-repeat"
         style={{
-          backgroundImage: "url('/aswan.png')",
+          backgroundImage: "url('/aswan.webp')",
         }}
       >
         {/* Dark Overlay */}

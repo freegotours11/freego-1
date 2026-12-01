@@ -26,7 +26,7 @@ export default function FixedAd({ siteSettings, locale = "en" }: FixedAdProps) {
 
   const adImage = siteSettings?.adImage
     ? urlFor(siteSettings.adImage).url()
-    : "/aswan.png"
+    : "/aswan.webp"
   const adTitle = siteSettings
     ? localizedField(siteSettings, "adTitle", locale) || t("title")
     : t("title")

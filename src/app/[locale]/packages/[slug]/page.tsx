@@ -10,13 +10,16 @@ import {
   getDestinations,
   getSiteSettings,
 } from "@/lib/sanity/fetch"
-import type { Package, ItineraryDay } from "@/lib/sanity/fetch"
+import type { Package, ItineraryDay, FaqItem } from "@/lib/sanity/fetch"
 import { urlFor, urlForOg, urlForOptimized } from "@/lib/sanity/image"
 import { PackageCard } from "@/components/packages/package-card"
 import PackageGallery from "@/components/packages/package-gallery"
 import PackageTabNav from "@/components/packages/package-tab-nav"
 import ItineraryAccordion from "@/components/packages/itinerary-accordion"
 import EnquiryWidget from "@/components/packages/enquiry-widget"
+import StickyWhatsAppBar from "@/components/packages/sticky-whatsapp-bar"
+import FaqAccordion from "@/components/packages/faq-accordion"
+import { whatsappUrl } from "@/lib/contact"
 import { PortableText } from "@portabletext/react"
 import {
   TimerIcon,
@@ -106,6 +109,13 @@ export default async function PackagePage({
   const included = localizedArray<Package, string>(pkg, "included", locale)
   const excluded = localizedArray<Package, string>(pkg, "excluded", locale)
   const itinerary = localizedArray<Package, ItineraryDay>(pkg, "itinerary", locale)
+  const faqs = localizedArray<Package, FaqItem>(pkg, "faqs", locale).filter(
+    (f) => f.question?.trim() && f.answer?.trim(),
+  )
+  const languages = localizedArray<Package, string>(pkg, "languages", locale)
+  const whatToBring = localizedArray<Package, string>(pkg, "whatToBring", locale)
+  const pickupInfo = localizedField(pkg, "pickupInfo", locale)
+  const cancellationPolicy = localizedField(pkg, "cancellationPolicy", locale)
 
   // Gallery: main image first, then any gallery images
   const galleryUrls = [
@@ -143,6 +153,10 @@ export default async function PackagePage({
   )
   const hasItinerary = itinerary.length > 0
   const hasIncluded = included.length > 0 || excluded.length > 0
+  const hasGoodToKnow = Boolean(
+    pickupInfo || cancellationPolicy || languages.length > 0 || whatToBring.length > 0,
+  )
+  const hasFaq = faqs.length > 0
   const hasReviews = typeof pkg.rating === "number" && pkg.rating > 0
   const hasRelated = related.length > 0
 
@@ -151,6 +165,8 @@ export default async function PackagePage({
   if (hasOverview) tabs.push({ id: "overview", label: tDetail("tabOverview") })
   if (hasItinerary) tabs.push({ id: "itinerary", label: tDetail("tabItinerary") })
   if (hasIncluded) tabs.push({ id: "included", label: tDetail("tabIncluded") })
+  if (hasGoodToKnow) tabs.push({ id: "good-to-know", label: tDetail("tabGoodToKnow") })
+  if (hasFaq) tabs.push({ id: "faq", label: tDetail("tabFaq") })
   if (hasReviews) tabs.push({ id: "reviews", label: tDetail("tabReviews") })
   if (hasRelated) tabs.push({ id: "related", label: tDetail("tabRelated") })
 
@@ -170,6 +186,23 @@ export default async function PackagePage({
       : {}),
   }
 
+  const faqJsonLd = hasFaq
+    ? {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        mainEntity: faqs.map((f) => ({
+          "@type": "Question",
+          name: f.question,
+          acceptedAnswer: { "@type": "Answer", text: f.answer },
+        })),
+      }
+    : null
+
+  const stickyWhatsappHref = whatsappUrl(
+    siteSettings?.whatsappNumber,
+    `Hi, I'm interested in ${title}`,
+  )
+
   const breadcrumbs = breadcrumbJsonLd(locale, [
     { name: t("home"), path: "/" },
     ...(pkg.destination?.slug?.current && destTitle
@@ -179,7 +212,7 @@ export default async function PackagePage({
   ])
 
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="min-h-screen flex flex-col pb-20 lg:pb-0">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbs) }}
@@ -188,6 +221,12 @@ export default async function PackagePage({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(packageJsonLd) }}
       />
+      {faqJsonLd && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(faqJsonLd) }}
+        />
+      )}
       <Navbar variant="dark" />
 
       <div className="flex-1 relative">
@@ -346,6 +385,53 @@ export default async function PackagePage({
                 </section>
               )}
 
+              {/* Good to know: pickup, languages, cancellation, what to bring */}
+              {hasGoodToKnow && (
+                <section id="good-to-know" className="scroll-mt-28 mb-12">
+                  <h2 className="font-display text-2xl mb-4">{tDetail("tabGoodToKnow")}</h2>
+                  <dl className="space-y-4 text-sm">
+                    {pickupInfo && (
+                      <div>
+                        <dt className="font-tagline mb-1">{tDetail("pickup")}</dt>
+                        <dd className="text-muted-foreground whitespace-pre-line">{pickupInfo}</dd>
+                      </div>
+                    )}
+                    {languages.length > 0 && (
+                      <div>
+                        <dt className="font-tagline mb-1">{tDetail("languages")}</dt>
+                        <dd className="text-muted-foreground">{languages.join(", ")}</dd>
+                      </div>
+                    )}
+                    {cancellationPolicy && (
+                      <div>
+                        <dt className="font-tagline mb-1">{tDetail("cancellation")}</dt>
+                        <dd className="text-muted-foreground whitespace-pre-line">{cancellationPolicy}</dd>
+                      </div>
+                    )}
+                    {whatToBring.length > 0 && (
+                      <div>
+                        <dt className="font-tagline mb-1">{tDetail("whatToBring")}</dt>
+                        <dd>
+                          <ul className="list-disc ps-5 space-y-1 text-muted-foreground">
+                            {whatToBring.map((item, i) => (
+                              <li key={i}>{item}</li>
+                            ))}
+                          </ul>
+                        </dd>
+                      </div>
+                    )}
+                  </dl>
+                </section>
+              )}
+
+              {/* FAQ */}
+              {hasFaq && (
+                <section id="faq" className="scroll-mt-28 mb-12">
+                  <h2 className="font-display text-2xl mb-4">{tDetail("faqTitle")}</h2>
+                  <FaqAccordion items={faqs} />
+                </section>
+              )}
+
               {/* Reviews */}
               {hasReviews && (
                 <section id="reviews" className="scroll-mt-28 mb-12">
@@ -400,6 +486,11 @@ export default async function PackagePage({
       </div>
 
       <Footer destinations={destinations} locale={locale} />
+      <StickyWhatsAppBar
+        href={stickyWhatsappHref}
+        packageTitle={title}
+        packageSlug={pkg.slug.current}
+      />
     </div>
   )
 }

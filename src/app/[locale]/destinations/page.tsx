@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     path: "/destinations",
     title: t("heading"),
     description: t("description"),
-    image: "/aswan.png",
+    image: "/aswan.webp",
   })
 }
 
@@ -46,7 +46,7 @@ export default async function DestinationsPage({ params }: { params: Promise<{ l
         eyebrow={t("label")}
         heading={t("heading")}
         description={t("description")}
-        image="/aswan.png"
+        image="/aswan.webp"
         breadcrumbs={[{ label: tCommon("home"), href: "/" }, { label: t("heading") }]}
       />
 
