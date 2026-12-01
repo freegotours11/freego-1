@@ -240,6 +240,10 @@ export const packagesByCategoryQuery = groq`*[_type == "package" && category->sl
 
 export const packageBySlugQuery = groq`*[_type == "package" && slug.current == $slug][0] {
   _id,
+  seoTitle,
+  seoTitle_ar,
+  seoDescription,
+  seoDescription_ar,
   title,
   title_ar,
   slug,
@@ -323,6 +327,10 @@ export const bestSellerPackagesQuery = groq`*[_type == "package" && isBestSeller
 
 export const destinationBySlugQuery = groq`*[_type == "destination" && slug.current == $slug][0] {
   _id,
+  seoTitle,
+  seoTitle_ar,
+  seoDescription,
+  seoDescription_ar,
   title,
   title_ar,
   slug,

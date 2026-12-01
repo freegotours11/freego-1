@@ -76,6 +76,10 @@ export interface HeroSectionData {
 
 export interface Destination {
   _id: string;
+  seoTitle?: string;
+  seoTitle_ar?: string;
+  seoDescription?: string;
+  seoDescription_ar?: string;
   _updatedAt?: string;
   title: string;
   title_ar?: string;
@@ -113,6 +117,10 @@ export interface ItineraryDay {
 
 export interface Package {
   _id: string;
+  seoTitle?: string;
+  seoTitle_ar?: string;
+  seoDescription?: string;
+  seoDescription_ar?: string;
   _updatedAt?: string;
   title: string;
   title_ar?: string;

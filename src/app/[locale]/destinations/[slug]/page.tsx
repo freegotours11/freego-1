@@ -36,8 +36,10 @@ export async function generateMetadata({
   const locale = await getLocale()
   const destination = await getDestinationBySlug(slug)
   if (!destination) return { title: "Destination" }
-  const title = localizedField(destination, "title", locale)
-  const description = localizedField(destination, "description", locale)
+  const title =
+    localizedField(destination, "seoTitle", locale) || localizedField(destination, "title", locale)
+  const description =
+    localizedField(destination, "seoDescription", locale) || localizedField(destination, "description", locale)
   const imageUrl = destination.image ? urlForOg(destination.image) : undefined
   return pageMetadata({
     locale,
