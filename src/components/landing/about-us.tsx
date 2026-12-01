@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 "use client"
 
+import { DEFAULT_PHONE, whatsappUrl } from "@/lib/contact"
 import { useEffect, useState } from "react"
 import Image from "next/image"
 import { Button } from "@/components/ui/button"
@@ -104,7 +105,7 @@ export function AboutUs({ data, locale = "en" }: AboutUsProps) {
     return () => clearInterval(interval)
   }, [carouselApi, insiderImages.length])
 
-  const contactPhone = data?.contactPhone || "+201066109968"
+  const contactPhone = data?.contactPhone || DEFAULT_PHONE
   return (
     <section
       id="about-us"
@@ -139,7 +140,7 @@ export function AboutUs({ data, locale = "en" }: AboutUsProps) {
               asChild
             >
               <a
-                href={`https://wa.me/${contactPhone}`}
+                href={whatsappUrl(contactPhone)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center"

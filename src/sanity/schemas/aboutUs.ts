@@ -81,7 +81,7 @@ export default defineType({
       name: "contactPhone",
       title: "Contact Phone",
       type: "string",
-      description: "WhatsApp number the button links to, e.g. +201066109968",
+      description: "WhatsApp number the button links to, e.g. +201070731122",
       validation: (Rule) => Rule.required(),
       group: "general",
     }),

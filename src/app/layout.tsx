@@ -158,11 +158,6 @@ export async function generateMetadata() {
       template: "%s | FreeGo Tours",
     },
     description: t("description"),
-    keywords: [
-      "Egypt tours", "Aswan tours", "Luxor tours", "Nile cruise",
-      "Egypt travel packages", "Egypt travel agency", "FreeGo Tours",
-      "Upper Egypt tours", "ancient Egypt tours",
-    ],
     openGraph: {
       siteName: "FreeGo Tours",
       locale: locale === "ar" ? "ar_EG" : "en_US",

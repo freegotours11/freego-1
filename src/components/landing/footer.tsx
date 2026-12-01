@@ -1,5 +1,6 @@
 "use client"
 
+import { DEFAULT_PHONE, whatsappDigits } from "@/lib/contact"
 import { useEffect, useRef } from "react"
 import { Facebook, Instagram, Star } from "lucide-react"
 import { IconBrandTiktok } from "@tabler/icons-react"
@@ -27,15 +28,15 @@ export default function Footer({
   const tripAdvisorWidgetRef = useRef<HTMLDivElement>(null)
 
   const email = siteSettings?.email || "info@freegotours.com"
-  const phone = siteSettings?.phone || "+201066109968"
-  const whatsappNumber = siteSettings?.whatsappNumber || "201066109968"
+  const phone = siteSettings?.phone || DEFAULT_PHONE
+  const whatsappNumber = whatsappDigits(siteSettings?.whatsappNumber)
   const facebookUrl =
     siteSettings?.facebookUrl ||
-    "https://www.facebook.com/profile.php?id=61572213110121"
+    "https://www.facebook.com/free.go.tours/"
   const instagramUrl =
     siteSettings?.instagramUrl || "https://www.instagram.com/free_go_tours/"
   
-  const tiktokUrl = siteSettings?.tiktokUrl || "https://www.tiktok.com"
+  const tiktokUrl = siteSettings?.tiktokUrl || "https://www.tiktok.com/@freegotours"
 
   const qrLabel =
     locale === "ar" ? siteSettings?.qrCodeLabel_ar : siteSettings?.qrCodeLabel
@@ -354,7 +355,7 @@ export default function Footer({
           <a
             href="https://alefegy.com"
             target="_blank"
-            rel="noopener noreferrer"
+            rel="nofollow noopener noreferrer"
             className="rounded-sm text-sm text-white/70 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:ring-offset-4 focus-visible:ring-offset-black text-center"
           >
             {t("poweredBy")}

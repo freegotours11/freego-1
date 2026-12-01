@@ -1,5 +1,6 @@
 "use client"
 
+import { whatsappUrl } from "@/lib/contact"
 import Image from "next/image"
 import { LinkIcon } from "lucide-react"
 import {
@@ -44,7 +45,7 @@ export default function Banner({ siteSettings, locale = "en" }: BannerProps) {
   const ctaText = siteSettings
     ? localizedField(siteSettings, "bannerCtaText", locale) || t("cta")
     : t("cta")
-  const ctaLink = siteSettings?.bannerCtaLink || "https://wa.me/201066109968"
+  const ctaLink = siteSettings?.bannerCtaLink || whatsappUrl(siteSettings?.whatsappNumber)
   const isExternal = ctaLink.startsWith("http")
 
   return (

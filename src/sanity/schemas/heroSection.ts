@@ -152,7 +152,7 @@ defineField({
       name: "cta2Link",
       title: "CTA Button 2 Link",
       type: "string",
-      description: 'e.g. "https://wa.me/201066109968"',
+      description: 'e.g. "https://wa.me/201070731122"',
       group: "general",
     }),
   ],

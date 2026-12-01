@@ -4,6 +4,7 @@ import { Link } from "@/i18n/navigation"
 import { useTranslations } from "next-intl"
 import { TimerIcon, SewingPinFilledIcon, StarFilledIcon, PersonIcon } from "@radix-ui/react-icons"
 import { urlFor } from "@/lib/sanity/image"
+import { stripFromPrefix } from "@/lib/contact"
 import { localizedField } from "@/lib/i18n/localized-field"
 import type { Package } from "@/lib/sanity/fetch"
 import { cn } from "@/lib/utils"
@@ -136,7 +137,7 @@ export function PackageCard({
             {pkg.price && (
               <>
                 <span className="text-xs text-muted-foreground">{t("from")}</span>
-                <span className="text-lg font-semibold leading-none text-brand-green">{pkg.price}</span>
+                <span className="text-lg font-semibold leading-none text-brand-green">{stripFromPrefix(pkg.price)}</span>
               </>
             )}
           </div>
