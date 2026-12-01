@@ -4,6 +4,8 @@ import { notFound } from "next/navigation"
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server"
 import GoogleAnalytics from "@/components/general/google-analytics"
 import GoogleTagManager from "@/components/general/google-tag-manager"
+import ConsentDefaults from "@/components/general/consent-defaults"
+import CookieBanner from "@/components/general/cookie-banner"
 import WebMcp from "@/components/general/web-mcp"
 import { Toaster } from "@/components/ui/sonner"
 import { routing } from "@/i18n/routing"
@@ -251,10 +253,12 @@ export default async function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify([orgJsonLd, websiteJsonLd]) }}
         />
+        <ConsentDefaults />
         <GoogleTagManager />
         <NextIntlClientProvider messages={messages}>
           {children}
           <Toaster position="top-center" richColors />
+          <CookieBanner />
         </NextIntlClientProvider>
         <GoogleAnalytics />
         <WebMcp />

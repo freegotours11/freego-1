@@ -154,7 +154,12 @@
     "copyright": "© {year} فريجو. جميع الحقوق محفوظة.",
     "poweredBy": "بدعم من Free Go Tours",
     "social": "تابعنا على وسائل التواصل الاجتماعي",
-    "newsletterError": "يرجى إدخال بريد إلكتروني صحيح."
+    "newsletterError": "يرجى إدخال بريد إلكتروني صحيح.",
+    "newsletterTitle": "احصل على نصائح السفر والعروض",
+    "newsletterPlaceholder": "بريدك الإلكتروني",
+    "newsletterButton": "اشترك",
+    "newsletterSuccess": "شكرًا! تم اشتراكك.",
+    "newsletterFailed": "تعذر الاشتراك الآن. حاول مرة أخرى لاحقًا."
   },
   "booking": {
     "stepOf": "الخطوة {current} من {total}",
@@ -268,7 +273,15 @@
     "factTheme": "النمط",
     "citiesCount": "{count} مدن",
     "basedOnReviews": "بناءً على {count} تقييم من المسافرين",
-    "travellerRated": "تقييم المسافرين"
+    "travellerRated": "تقييم المسافرين",
+    "tabGoodToKnow": "معلومات مهمة",
+    "tabFaq": "الأسئلة الشائعة",
+    "pickup": "الاستلام",
+    "languages": "اللغات",
+    "cancellation": "سياسة الإلغاء",
+    "whatToBring": "ماذا تحضر معك",
+    "faqTitle": "الأسئلة الشائعة",
+    "chatOnWhatsApp": "تحدث معنا على واتساب"
   },
   "explore": {
     "filters": "التصفية",
@@ -364,5 +377,11 @@
     "successTitle": "تم إرسال الحجز!",
     "successMessage": "شكراً لك! تم إرسال طلب الحجز الخاص بك. سنتواصل معك خلال 24 ساعة.",
     "errorMessage": "حدث خطأ ما. يرجى المحاولة مرة أخرى."
+  },
+  "cookies": {
+    "title": "ملفات الكوكيز",
+    "message": "نستخدم ملفات الكوكيز لقياس الزيارات وتحسين إعلاناتنا وموقعنا. يمكنك القبول أو الرفض.",
+    "accept": "قبول",
+    "decline": "رفض"
   }
 }
