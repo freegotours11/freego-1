@@ -160,9 +160,10 @@ export function AboutUs({ data, locale = "en" }: AboutUsProps) {
               align: "start",
             }}
             setApi={setCarouselApi}
-            className="absolute inset-0 h-full w-full flex"
+            // The viewport div (direct child) must fill the frame; as a flex item it collapsed to 0px width.
+            className="absolute inset-0 h-full w-full [&>div]:h-full"
           >
-            <CarouselContent className="h-full ms-0 flex-1">
+            <CarouselContent className="h-full ms-0">
               {insiderImages.map((image, index) => (
                 <CarouselItem
                   key={index}
