@@ -27,6 +27,19 @@ const nextConfig: NextConfig = {
     return [
       { source: "/:path*", headers: securityHeaders },
       {
+        // Public pages render per request (locale comes from headers), so let the
+        // Vercel edge cache serve them for 5 min and refresh in the background.
+        // Content edits in Sanity show up within that window. Responses already
+        // vary on Accept (see proxy.ts), so HTML and Markdown never mix.
+        source: "/:locale(en|ar)/:path*",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, s-maxage=300, stale-while-revalidate=86400",
+          },
+        ],
+      },
+      {
         // Agent discovery documents are public and meant to be fetched cross-origin.
         source: "/.well-known/:path*",
         headers: [{ key: "Access-Control-Allow-Origin", value: "*" }],
