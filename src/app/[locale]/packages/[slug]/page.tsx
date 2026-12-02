@@ -180,7 +180,8 @@ export default async function PackagePage({
     inLanguage: locale,
     ...(galleryUrls[0] ? { image: galleryUrls[0] } : {}),
     ...(pkg.duration ? { duration: pkg.duration } : {}),
-    provider: { "@type": "TravelAgency", name: "FreeGo Tours", url: siteUrl },
+    // Reference the site-wide TravelAgency node (layout) instead of a second, incomplete one
+    provider: { "@id": `${siteUrl}/#organization` },
     ...(pkg.priceFrom
       ? { offers: { "@type": "Offer", price: pkg.priceFrom, priceCurrency: "USD", availability: "https://schema.org/InStock" } }
       : {}),

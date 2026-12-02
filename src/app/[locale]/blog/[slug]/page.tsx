@@ -107,13 +107,10 @@ export default async function BlogPostPage({
     headline: title,
     ...(localizedField(post, "excerpt", locale) ? { description: localizedField(post, "excerpt", locale) } : {}),
     ...(coverUrl ? { image: coverUrl } : {}),
-    author: { "@type": "Organization", name: author },
-    publisher: {
-      "@type": "Organization",
-      name: "FreeGo Tours",
-      logo: { "@type": "ImageObject", url: `${siteUrl}/logo.webp` },
-    },
+    author: { "@type": "Organization", name: author, url: siteUrl },
+    publisher: { "@id": `${siteUrl}/#organization` },
     ...(post.publishedAt ? { datePublished: post.publishedAt } : {}),
+    ...(post._updatedAt ? { dateModified: post._updatedAt } : {}),
     mainEntityOfPage: `${siteUrl}/${locale}/blog/${post.slug.current}`,
   }
 
