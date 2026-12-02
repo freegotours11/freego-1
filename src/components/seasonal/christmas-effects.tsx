@@ -180,10 +180,17 @@ function Greeting({
   const t = useTranslations("seasonal.christmas")
   const [open, setOpen] = useState(false)
 
+  // Wait until the visitor scrolls past the hero, so the card never covers its buttons.
   useEffect(() => {
     if (readStorage(seasonKey())) return
-    const timer = window.setTimeout(() => setOpen(true), 2500)
-    return () => window.clearTimeout(timer)
+    const onScroll = () => {
+      if (window.scrollY < window.innerHeight * 0.6) return
+      setOpen(true)
+      window.removeEventListener("scroll", onScroll)
+    }
+    window.addEventListener("scroll", onScroll, { passive: true })
+    onScroll()
+    return () => window.removeEventListener("scroll", onScroll)
   }, [])
 
   const close = () => {
@@ -197,7 +204,7 @@ function Greeting({
     <aside
       aria-label={t("title")}
       className={cn(
-        "fixed bottom-4 start-4 z-40 w-[min(22rem,calc(100vw-2rem))] animate-in fade-in slide-in-from-bottom-4 duration-500",
+        "fixed bottom-4 start-4 z-40 w-[min(20rem,calc(100vw-2rem))] animate-in fade-in slide-in-from-bottom-4 duration-500",
         // Never stack on top of the cookie banner or the mobile WhatsApp bar.
         "[body:has([data-cookie-banner])_&]:hidden max-lg:[body:has([data-sticky-wa])_&]:bottom-24",
       )}
@@ -205,7 +212,7 @@ function Greeting({
       <div className="relative overflow-hidden rounded-2xl border border-white/15 bg-[#7a1018] p-4 pe-10 text-white shadow-2xl shadow-black/30">
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute -end-3 -top-3 size-16 bg-[url('/seasonal/holly.svg')] bg-contain bg-no-repeat opacity-90"
+          className="pointer-events-none absolute -bottom-3 -end-3 size-20 rotate-[-12deg] bg-[url('/seasonal/holly.svg')] bg-contain bg-no-repeat opacity-80"
         />
         <button
           type="button"
@@ -215,7 +222,7 @@ function Greeting({
         >
           <X className="size-4" aria-hidden="true" />
         </button>
-        <p className="font-display text-xl leading-tight">{t("title")}</p>
+        <p className="font-display text-lg leading-tight">{t("title")}</p>
         <p className="mt-1.5 text-sm leading-relaxed text-white/90">{t("message")}</p>
         <div className="mt-4 flex flex-wrap items-center gap-2">
           <Link
