@@ -368,6 +368,7 @@ export const postsQuery = groq`*[_type == "post"] | order(publishedAt desc, orde
 
 export const postBySlugQuery = groq`*[_type == "post" && slug.current == $slug][0] {
   _id,
+  _updatedAt,
   title,
   title_ar,
   slug,
