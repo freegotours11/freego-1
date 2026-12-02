@@ -132,7 +132,7 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
           alt="FreeGo Tours"
           width={200}
           height={200}
-          priority
+          loading="eager"
           className="mb-8 h-20 w-auto"
         />
 

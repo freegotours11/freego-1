@@ -92,7 +92,7 @@ export default async function CategoryPage({
             alt={title}
             fill
             className="object-cover"
-            priority
+            fetchPriority="high" loading="eager"
           />
         ) : (
           <div className="absolute inset-0 bg-brand-red/30" />

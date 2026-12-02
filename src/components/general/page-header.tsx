@@ -32,7 +32,7 @@ export default function PageHeader({
         src={image}
         alt={heading}
         fill
-        priority
+        fetchPriority="high" loading="eager"
         className="object-cover"
         sizes="100vw"
       />

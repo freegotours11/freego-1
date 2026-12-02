@@ -320,7 +320,7 @@ export default function FloatingNav({
             alt="Freego"
             width={160}
             height={160}
-            priority
+            loading="eager"
             className="h-14 lg:h-18 w-auto"
           />
         </Link>
@@ -384,7 +384,7 @@ export default function FloatingNav({
             alt="Freego"
             width={128}
             height={128}
-            priority
+            loading="eager"
             className={cn("w-auto", scrolled ? "h-9" : "h-12")}
           />
           <span
