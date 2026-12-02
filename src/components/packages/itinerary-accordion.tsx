@@ -18,13 +18,14 @@ export default function ItineraryAccordion({ days }: { days: ItineraryDay[] }) {
         <AccordionItem key={i} value={`day-${i}`}>
           <AccordionTrigger className="text-base">
             <span>
-              <span className="text-brand-red font-semibold me-2">
+              <span className="text-brand-red font-semibold me-1">
                 {t("day")} {d.day ?? i + 1}
-              </span>
+              </span>{" "}
               {d.title}
             </span>
           </AccordionTrigger>
-          <AccordionContent className="text-muted-foreground space-y-3">
+          {/* forceMount keeps each day's details in the server-rendered HTML so search engines can read them */}
+          <AccordionContent forceMount className="text-muted-foreground space-y-3">
             {d.description && <p className="whitespace-pre-line leading-relaxed">{d.description}</p>}
             <div className="flex flex-wrap gap-x-6 gap-y-1 text-sm">
               {d.overnight && (

@@ -136,7 +136,7 @@ export function PackageCard({
           <div className="flex flex-col">
             {pkg.price && (
               <>
-                <span className="text-xs text-muted-foreground">{t("from")}</span>
+                <span className="text-xs text-muted-foreground">{t("from")}</span>{" "}
                 <span className="text-lg font-semibold leading-none text-brand-green">{stripFromPrefix(pkg.price)}</span>
               </>
             )}
