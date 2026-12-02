@@ -175,7 +175,7 @@ export default function Hero({
         src={posterUrl}
         alt={heading}
         fill
-        priority
+        fetchPriority="high" loading="eager"
         sizes="100vw"
         quality={75}
         className="object-cover object-center"

@@ -48,7 +48,7 @@ export default function PackageGallery({
               className="absolute inset-0"
               aria-label={alt}
             >
-              <Image src={main} alt={alt} fill sizes="(min-width: 768px) 66vw, 100vw" className="object-cover" priority />
+              <Image src={main} alt={alt} fill sizes="(min-width: 768px) 66vw, 100vw" className="object-cover" fetchPriority="high" loading="eager" />
             </button>
           ) : null}
         </div>

@@ -141,7 +141,7 @@ export default async function BlogPostPage({
             src={coverUrl}
             alt={title}
             fill
-            priority
+            fetchPriority="high" loading="eager"
             className="object-cover"
             sizes="100vw"
           />
@@ -150,7 +150,7 @@ export default async function BlogPostPage({
             src="/hero7.jpg"
             alt={title}
             fill
-            priority
+            fetchPriority="high" loading="eager"
             className="object-cover"
             sizes="100vw"
           />
