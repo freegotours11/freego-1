@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 100">
+  <defs>
+    <linearGradient id="r" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e2363a"/>
+      <stop offset="1" stop-color="#a3141b"/>
+    </linearGradient>
+    <linearGradient id="w" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#e6e9ef"/>
+    </linearGradient>
+  </defs>
+  <!-- hat body -->
+  <path d="M14 74 C 20 46, 40 22, 72 14 C 92 9, 108 16, 112 34 C 104 26, 94 25, 88 32 C 84 46, 88 60, 94 70 Z" fill="url(#r)"/>
+  <!-- shading fold -->
+  <path d="M60 22 C 74 18, 90 18, 100 24 C 92 24, 86 28, 84 36 C 80 30, 70 26, 60 22 Z" fill="#000" opacity=".12"/>
+  <!-- fur band -->
+  <path d="M8 72 C 34 62, 70 60, 100 68 C 104 69, 106 74, 104 80 C 102 86, 98 88, 94 87 C 66 80, 36 82, 14 90 C 9 92, 4 88, 4 82 C 4 77, 5 74, 8 72 Z" fill="url(#w)"/>
+  <!-- pompom -->
+  <circle cx="110" cy="40" r="9.5" fill="url(#w)"/>
+  <circle cx="107" cy="37" r="3" fill="#fff"/>
+</svg>

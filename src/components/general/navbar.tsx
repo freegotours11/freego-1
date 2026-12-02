@@ -315,14 +315,16 @@ export default function FloatingNav({
       <div className="hidden md:flex w-full max-w-7xl mx-auto items-center justify-between px-4 lg:px-6">
         {/* Logo */}
         <Link href="/" className="shrink-0 me-2 lg:me-4">
-          <Image
-            src="/logo.webp"
-            alt="Freego"
-            width={160}
-            height={160}
-            loading="eager"
-            className="h-14 lg:h-18 w-auto"
-          />
+          <span className="seasonal-logo">
+            <Image
+              src="/logo.webp"
+              alt="FreeGo Tours"
+              width={160}
+              height={160}
+              loading="eager"
+              className="h-14 lg:h-18 w-auto"
+            />
+          </span>
         </Link>
         <Menu className="flex min-w-0 flex-1 items-center justify-center py-1">
           <div className="flex flex-wrap items-center justify-center gap-1 text-sm xl:gap-2 xl:text-base">
@@ -379,14 +381,16 @@ export default function FloatingNav({
           href="/"
           className={cn("flex shrink-0 items-center gap-2", scrolled && "max-[380px]:hidden")}
         >
-          <Image
-            src="/logo.webp"
-            alt="Freego"
-            width={128}
-            height={128}
-            loading="eager"
-            className={cn("w-auto", scrolled ? "h-9" : "h-12")}
-          />
+          <span className="seasonal-logo">
+            <Image
+              src="/logo.webp"
+              alt="FreeGo Tours"
+              width={128}
+              height={128}
+              loading="eager"
+              className={cn("w-auto", scrolled ? "h-9" : "h-12")}
+            />
+          </span>
           <span
             className={cn(
               "hidden whitespace-nowrap font-display text-sm min-[520px]:inline",
@@ -464,13 +468,15 @@ export default function FloatingNav({
             <SheetHeader className="p-4 border-b border-white/10">
               <div className="flex items-center justify-between">
                 <Link href="/" onClick={() => setMobileOpen(false)}>
-                  <Image
-                    src="/logo.webp"
-                    alt="Freego"
-                    width={80}
-                    height={26}
-                    className="h-12 w-auto"
-                  />
+                  <span className="seasonal-logo">
+                    <Image
+                      src="/logo.webp"
+                      alt="FreeGo Tours"
+                      width={80}
+                      height={26}
+                      className="h-12 w-auto"
+                    />
+                  </span>
                 </Link>
                 <LanguageToggle className="text-white/80 hover:text-white text-sm font-semibold px-3 py-1.5 bg-white/10 rounded-lg" />
                 <SheetTitle className="sr-only">

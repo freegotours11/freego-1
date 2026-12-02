@@ -52,7 +52,7 @@
   "hero": {
     "eyebrow": "Your Journey Begins Here",
     "heading": "Experience Egypt Like Never Before",
-    "description": "Welcome to Free Go, where your dream Egyptian adventure takes flight. We don't just book tours; we craft lifelong memories through the heart of the Nile and the sands of time. Whether you are wandering through the majestic temples of Philae or exploring the vibrant Nubian Village, we are here to ensure every moment is seamless and extraordinary.",
+    "description": "Private tours, Nile cruises and tailor-made trips across Egypt, planned by our own local team in Aswan since 2010.",
     "tagline": "Explore Egypt with the freedom to go further.",
     "cta1": "Discover Egypt",
     "cta2": "Plan Your Trip",
@@ -68,25 +68,25 @@
   },
   "aboutUs": {
     "heading": "Why FreeGo?",
-    "cta": "Plan Your Trip"
+    "cta": "Chat with us on WhatsApp"
   },
   "whereToGo": {
-    "label": "PICK",
+    "label": "DESTINATIONS",
     "heading": "WHERE TO GO",
-    "description": "Pick your destination and start your Egypt experience now",
+    "description": "Pick a destination to see the trips we run there.",
     "showAllDestinations": "Show all {count} destinations",
     "viewAll": "View all destinations"
   },
   "discover": {
-    "label": "Discover",
+    "label": "TOP TRIPS",
     "heading": "POPULAR TRIPS & EXPERIENCES",
-    "description": "Discover the most captivating trips and experiences across Egypt. From ancient temples to modern adventures, explore the timeless wonders of Aswan and Luxor.",
+    "description": "Our most-booked tours, Nile cruises and day trips, run by our own team in Aswan and Luxor since 2010.",
     "viewAll": "View all packages"
   },
   "insiderPicks": {
-    "label": "ENJOY",
+    "label": "HANDPICKED",
     "heading": "INSIDER PICKS",
-    "description": "Our team's personal recommendations — must-see landmarks and meaningful experiences across Upper Egypt and beyond.",
+    "description": "The places and moments our local guides recommend to their own friends, from famous temples to quiet Nubian corners.",
     "previousPick": "Previous pick",
     "nextPick": "Next pick",
     "showAllPicks": "Show all {count} picks"
@@ -129,7 +129,7 @@
   "banner": {
     "heading": "Ready to Plan Your Egypt Trip?",
     "description": "Custom itineraries for private travelers, families, and groups — designed by local experts.",
-    "cta": "Book Your Trip"
+    "cta": "Chat with us on WhatsApp"
   },
   "fixedAd": {
     "title": "Aswan: Where History Flows",
@@ -151,7 +151,7 @@
     "email": "Email",
     "phone": "Phone",
     "whatsApp": "WhatsApp",
-    "copyright": "© {year} FreeGo. All rights reserved.",
+    "copyright": "© {year} FreeGo Tours. All rights reserved.",
     "poweredBy": "Powered by Free Go Tours",
     "social": "Follow us on social media",
     "newsletterError": "Please enter a valid email address.",
@@ -353,11 +353,11 @@
   "planTrip": {
     "eyebrow": "TAILOR-MADE",
     "heading": "Plan Your Trip",
-    "description": "Tell us a few details and our Egypt experts will craft a personalised itinerary just for you.",
-    "headerTitle": "Plan Your Trip!",
+    "description": "Tell us where and when. A local Egypt expert will send you a tailor-made itinerary and price within 24 hours. Free, with no obligation.",
+    "headerTitle": "Plan Your Trip",
     "whereToGo": "Where would you like to go?",
     "namePlaceholder": "Name *",
-    "emailPlaceholder": "E-mail *",
+    "emailPlaceholder": "Email *",
     "required": "This field is required",
     "emailInvalid": "Please enter a valid e-mail",
     "selectNationality": "Select your Nationality",
@@ -366,16 +366,16 @@
     "from": "From",
     "to": "To",
     "adults": "No. of Adults",
-    "adultsAge": "( + 12 years )",
+    "adultsAge": "(12+ years)",
     "children": "No. of Children",
-    "childrenAge": "( 2 to 11 years )",
+    "childrenAge": "(2–11 years)",
     "infants": "No. of Infants",
-    "infantsAge": "( 0 to 2 years )",
+    "infantsAge": "(under 2)",
     "requirementsPlaceholder": "Please advise your tour requirements",
     "submit": "Submit",
-    "note": "We'll respond to your email within 24 hours.",
-    "successTitle": "Booking Sent!",
-    "successMessage": "Thank you! Your booking request has been sent. We'll get back to you within 24 hours.",
+    "note": "We reply within 24 hours by email or WhatsApp.",
+    "successTitle": "Request received!",
+    "successMessage": "Thank you! One of our Egypt experts will send you a tailor-made proposal within 24 hours.",
     "errorMessage": "Something went wrong. Please try again."
   },
   "cookies": {
@@ -383,5 +383,15 @@
     "message": "We use cookies to measure visits and improve our website and ads. You can accept or decline at any time.",
     "accept": "Accept",
     "decline": "Decline"
+  },
+  "seasonal": {
+    "christmas": {
+      "title": "Season's greetings from the Nile",
+      "message": "Spend Christmas and New Year in Egypt: warm sunshine, Nile sunsets and the temples of Luxor and Aswan.",
+      "cta": "See the Christmas tour",
+      "snowOff": "Stop the snow",
+      "snowOn": "Let it snow",
+      "close": "Close"
+    }
   }
 }
