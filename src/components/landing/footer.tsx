@@ -157,13 +157,15 @@ export default function Footer({
           <div className="flex flex-col gap-6">
             {/* Logo */}
             <div className="flex flex-col items-start gap-4">
-              <Image
-                src="/logo-full.png"
-                alt="Free Go Travel & Tourism"
-                width={200}
-                height={120}
-                className="h-20 w-auto max-w-[200px]"
-              />
+              <span className="seasonal-logo seasonal-logo--full">
+                <Image
+                  src="/logo-full.png"
+                  alt="Free Go Travel & Tourism"
+                  width={200}
+                  height={120}
+                  className="h-20 w-auto max-w-[200px]"
+                />
+              </span>
               <div className="flex flex-col gap-2">
                 <h3 className="font-display text-2xl md:text-3xl">
                   {t("findAdventure")}

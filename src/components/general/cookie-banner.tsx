@@ -36,6 +36,7 @@ export default function CookieBanner() {
 
   return (
     <section
+      data-cookie-banner
       aria-label={t("title")}
       aria-live="polite"
       className="fixed inset-x-3 bottom-3 z-50 mx-auto max-w-3xl animate-in fade-in slide-in-from-bottom-4 duration-500 sm:inset-x-5 sm:bottom-5 max-lg:[body:has([data-sticky-wa])_&]:bottom-24"

@@ -362,3 +362,99 @@ html {
     -1px -1px,
     -1px -1px;
 }
+
+/* ------------------------------------------------------------------ */
+/* Seasonal skins. <html data-season="christmas"> is set by            */
+/* components/seasonal/season-script.tsx on the right dates.           */
+/* ------------------------------------------------------------------ */
+
+/* Wrapper around every logo image. Decorations only show in season. */
+.seasonal-logo {
+  position: relative;
+  display: inline-block;
+  line-height: 0;
+}
+
+html[data-season="christmas"] .seasonal-logo::before,
+html[data-season="christmas"] .seasonal-logo::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+}
+
+/* Santa hat resting on the top-right of the round badge. */
+html[data-season="christmas"] .seasonal-logo::before {
+  width: 54%;
+  aspect-ratio: 120 / 100;
+  top: -9%;
+  right: -13%;
+  background-image: url("/seasonal/santa-hat.svg");
+  transform: rotate(18deg);
+}
+
+/* Holly sprig on the bottom-left of the badge. */
+html[data-season="christmas"] .seasonal-logo::after {
+  width: 34%;
+  aspect-ratio: 64 / 48;
+  bottom: 0;
+  left: -6%;
+  background-image: url("/seasonal/holly.svg");
+  transform: rotate(-18deg);
+}
+
+/* Footer logo: badge on top, wordmark underneath. */
+html[data-season="christmas"] .seasonal-logo--full::before {
+  width: 46%;
+  top: -12%;
+  right: -2%;
+}
+
+html[data-season="christmas"] .seasonal-logo--full::after {
+  width: 24%;
+  top: 52%;
+  bottom: auto;
+  left: 2%;
+}
+
+/* String lights along the top of the page. */
+.seasonal-garland {
+  background: url("/seasonal/lights.svg") repeat-x left top / 160px 34px;
+}
+
+.seasonal-garland__glow {
+  position: absolute;
+  inset: 0;
+  background-repeat: repeat-x;
+  background-position: left top;
+  background-size: 160px 34px;
+  animation: seasonal-twinkle 2.4s ease-in-out infinite;
+}
+
+.seasonal-garland__glow--a {
+  background-image: url("/seasonal/lights-glow-a.svg");
+}
+
+.seasonal-garland__glow--b {
+  background-image: url("/seasonal/lights-glow-b.svg");
+  animation-delay: -1.2s;
+}
+
+@keyframes seasonal-twinkle {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .seasonal-garland__glow {
+    animation: none;
+    opacity: 0.6;
+  }
+}

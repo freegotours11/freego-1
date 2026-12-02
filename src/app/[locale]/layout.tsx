@@ -7,6 +7,8 @@ import GoogleTagManager from "@/components/general/google-tag-manager"
 import ConsentDefaults from "@/components/general/consent-defaults"
 import CookieBanner from "@/components/general/cookie-banner"
 import WebMcp from "@/components/general/web-mcp"
+import SeasonScript from "@/components/seasonal/season-script"
+import ChristmasEffects from "@/components/seasonal/christmas-effects"
 import { Toaster } from "@/components/ui/sonner"
 import { routing } from "@/i18n/routing"
 import "../globals.css"
@@ -193,7 +195,7 @@ const orgJsonLd = {
   "@type": "TravelAgency",
   "@id": `${SITE_URL}/#organization`,
   name: "FreeGo Tours",
-  alternateName: ["FreeGo", "فريجو تورز"],
+  alternateName: ["FreeGo", "Free Go Tours", "فري جو تورز", "فريجو تورز"],
   url: SITE_URL,
   logo: `${SITE_URL}/logo.webp`,
   image: `${SITE_URL}/social-share.jpg`,
@@ -259,8 +261,14 @@ export default async function RootLayout({
   setRequestLocale(locale)
   const messages = await getMessages()
 
+  // SeasonScript sets <html data-season> before paint; suppressHydrationWarning keeps React quiet about it.
   return (
-    <html lang={locale} dir={locale === "ar" ? "rtl" : "ltr"} data-scroll-behavior="smooth">
+    <html
+      lang={locale}
+      dir={locale === "ar" ? "rtl" : "ltr"}
+      data-scroll-behavior="smooth"
+      suppressHydrationWarning
+    >
       <body className={`${argentCF.variable} ${mcqueen.variable} ${zarid.variable} antialiased`}>
         {/* Agent discovery (React hoists these into <head>). */}
         <link rel="ai-catalog" href="/.well-known/ai-catalog.json" type="application/json" />
@@ -270,12 +278,14 @@ export default async function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify([orgJsonLd, websiteJsonLd]) }}
         />
+        <SeasonScript />
         <ConsentDefaults />
         <GoogleTagManager />
         <NextIntlClientProvider messages={messages}>
           {children}
           <Toaster position="top-center" richColors />
           <CookieBanner />
+          <ChristmasEffects />
         </NextIntlClientProvider>
         <GoogleAnalytics />
         <WebMcp />
