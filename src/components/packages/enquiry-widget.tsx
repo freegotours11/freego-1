@@ -5,6 +5,7 @@ import BookingForm from "@/components/general/booking-form"
 import { type PlanTripDestinationOption } from "@/components/general/plan-trip-form"
 import { MessageCircle } from "lucide-react"
 import { trackAnalyticsEvent } from "@/lib/analytics"
+import { stripFromPrefix } from "@/lib/contact"
 
 export default function EnquiryWidget({
   price,
@@ -39,8 +40,8 @@ export default function EnquiryWidget({
         <div className="mb-5 rounded-lg bg-accent/50 p-4">
           <span className="block text-xs text-muted-foreground uppercase tracking-wider">
             {t("from")}
-          </span>
-          <span className="text-3xl font-display text-brand-red">{price}</span>
+          </span>{" "}
+          <span className="text-3xl font-display text-brand-red">{stripFromPrefix(price)}</span>{" "}
           <span className="text-sm text-muted-foreground ms-1">{t("perPerson")}</span>
         </div>
       )}
