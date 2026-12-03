@@ -38,8 +38,31 @@ import {
 // Banner is dynamically imported above
 import { getLocale, getTranslations, setRequestLocale } from "next-intl/server"
 import { pageMetadata } from "@/lib/i18n/metadata"
+import { clipText } from "@/lib/utils"
 
 export const revalidate = 300
+
+const MAX_INSIDER_PICKS = 5
+
+// Cards clamp the excerpt to two lines, so only a short version is sent to the browser.
+function forCards(packages: Package[]): Package[] {
+  return packages.map((p) => ({
+    ...p,
+    excerpt: clipText(p.excerpt),
+    excerpt_ar: clipText(p.excerpt_ar),
+  }))
+}
+
+// The homepage components never read the SEO fields, and the English page never reads
+// the Arabic description (localizedField only falls back from Arabic to English), so
+// they are left out of the data sent to the browser.
+function forHomepage(destinations: Destination[], locale: string): Destination[] {
+  return destinations.map(
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
+    ({ seoTitle, seoTitle_ar, seoDescription, seoDescription_ar, _updatedAt, ...d }) =>
+      locale === "ar" ? d : { ...d, description_ar: undefined },
+  )
+}
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   setRequestLocale((await params).locale)
@@ -62,7 +85,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
   setRequestLocale((await params).locale)
   const [
-    destinations,
+    allDestinations,
     testimonials,
     insiderPickPackages,
     featured,
@@ -87,18 +110,22 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
     getLocale(),
   ])
 
+  const destinations = forHomepage(allDestinations, locale)
+
   // Don't show the same trips twice on one page: Insider Picks skips anything
   // already in the Popular Trips carousel, as long as at least 3 picks remain.
   const discoverPackages = featured.length > 0 ? featured : bestSellers
   const discoverIds = new Set(discoverPackages.map((p) => p._id))
   const uniquePicks = insiderPickPackages.filter((p) => !discoverIds.has(p._id))
-  const insiderPicks = uniquePicks.length >= 3 ? uniquePicks : insiderPickPackages
+  const insiderPicks = forCards(
+    (uniquePicks.length >= 3 ? uniquePicks : insiderPickPackages).slice(0, MAX_INSIDER_PICKS),
+  )
 
   return (
     <div className="min-h-screen w-full">
       <Navbar />
       <FixedAd siteSettings={siteSettings} locale={locale} />
-      <BestSellerDrawer bestSellers={bestSellers} locale={locale} />
+      <BestSellerDrawer bestSellers={forCards(bestSellers)} locale={locale} />
       <main>
       <Hero heroData={heroData} categories={categories} destinations={destinations} locale={locale} />
       {/* <Pattern rotate={false} /> */}

@@ -234,6 +234,14 @@ const orgJsonLd = {
     postalCode: "81111",
     addressCountry: "EG",
   },
+  // Pin of the verified Google Business Profile listing.
+  geo: {
+    "@type": "GeoCoordinates",
+    latitude: 24.0836154,
+    longitude: 32.8922344,
+  },
+  hasMap: "https://maps.google.com/?cid=18430750809923265257",
+  // Office hours stay as on the Google Business Profile; online enquiries are answered 24/7 (contactPoint).
   openingHoursSpecification: [
     {
       "@type": "OpeningHoursSpecification",
@@ -255,6 +263,13 @@ const orgJsonLd = {
     email: "info@freegotours.com",
     telephone: "+201070731122",
     availableLanguage: ["English", "Arabic"],
+    // WhatsApp and email enquiries are answered around the clock.
+    hoursAvailable: {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+      opens: "00:00",
+      closes: "23:59",
+    },
   },
 }
 
@@ -280,7 +295,16 @@ export default async function RootLayout({
     notFound()
   }
   setRequestLocale(locale)
-  const messages = await getMessages()
+  // Namespaces read only by server code (getTranslations) are not sent to the browser.
+  /* eslint-disable @typescript-eslint/no-unused-vars */
+  const {
+    metadata: _metadata,
+    contact: _contact,
+    booking: _booking,
+    experiencesPage: _experiencesPage,
+    ...messages
+  } = await getMessages()
+  /* eslint-enable @typescript-eslint/no-unused-vars */
 
   // SeasonScript sets <html data-season> before paint; suppressHydrationWarning keeps React quiet about it.
   return (

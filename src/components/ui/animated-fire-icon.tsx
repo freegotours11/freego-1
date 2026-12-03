@@ -42,6 +42,10 @@ export function AnimatedFireIcon({
   size = 28,
 }: AnimatedFireIconProps) {
   const reducedMotion = usePrefersReducedMotion()
+  // The keyframe data is ~20 KB. Adding the animation after hydration keeps it out of
+  // the server HTML of every page; the static flame shows until then.
+  const [mounted, setMounted] = useState(false)
+  useEffect(() => setMounted(true), [])
 
   return (
     <svg
@@ -61,7 +65,7 @@ export function AnimatedFireIcon({
             fillOpacity={1}
             fillRule="nonzero"
           >
-            {!reducedMotion && (
+            {mounted && !reducedMotion && (
               <animate
                 attributeName="d"
                 attributeType="XML"

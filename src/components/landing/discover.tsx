@@ -4,6 +4,7 @@ import { urlFor } from "@/lib/sanity/image"
 import { ScatteredCirclePatterns } from "@/components/general/scattered-circle-patterns"
 import { getTranslations } from "next-intl/server"
 import { localizedField } from "@/lib/i18n/localized-field"
+import { clipText } from "@/lib/utils"
 
 interface Package {
   _id: string
@@ -85,7 +86,7 @@ export default async function Discover({ packages, locale = "en" }: DiscoverProp
       ? packages.map((pkg) => ({
           _id: pkg._id,
           title: localizedField(pkg, "title", locale),
-          description: localizedField(pkg, "excerpt", locale),
+          description: clipText(localizedField(pkg, "excerpt", locale)),
           href: `/packages/${pkg.slug.current}`,
           image: pkg.image ? urlFor(pkg.image).url() : "/insider1.png",
           duration: localizedField(pkg, "duration", locale),
