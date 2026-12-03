@@ -24,10 +24,13 @@ export function PackageCard({
   pkg,
   locale = "en",
   layout = "list",
+  showBestSellerBadge,
 }: {
   pkg: Package
   locale?: string
   layout?: "list" | "grid"
+  /** Lists decide which cards get the badge; on its own a card follows the Studio flag. */
+  showBestSellerBadge?: boolean
 }) {
   const t = useTranslations("explore")
   const tCommon = useTranslations("common")
@@ -81,7 +84,7 @@ export function PackageCard({
 
       {/* Content */}
       <div className="flex min-w-0 flex-1 flex-col gap-3 p-4 sm:p-5">
-        {pkg.isBestSeller && (
+        {(showBestSellerBadge ?? pkg.isBestSeller) && (
           <span className="inline-flex items-center gap-1 self-start rounded-sm bg-brand-peach/25 px-2.5 py-1 text-xs font-semibold text-accent-foreground">
             <StarFilledIcon className="w-3.5 h-3.5" /> {tCommon("bestSeller")}
           </span>

@@ -383,7 +383,8 @@
     "emailLabel": "Email",
     "nationalityLabel": "Nationality",
     "phoneLabel": "Mobile / WhatsApp",
-    "requirementsLabel": "Anything we should know?"
+    "requirementsLabel": "Anything we should know?",
+    "pickDate": "Pick a date"
   },
   "cookies": {
     "title": "We value your privacy",

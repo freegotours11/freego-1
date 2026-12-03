@@ -109,6 +109,10 @@ function CheckRow({
   )
 }
 
+
+/** How many cards in the list may show the "Best Seller" badge. */
+const MAX_BEST_SELLER_BADGES = 4
+
 export default function PackageExplorer({
   packages,
   locale = "en",
@@ -128,6 +132,20 @@ export default function PackageExplorer({
   const [priceBucket, setPriceBucket] = useState<string>("")
   const [sort, setSort] = useState<SortKey>("recommended")
   const [mobileOpen, setMobileOpen] = useState(false)
+
+  // A "Best Seller" badge on every other card means nothing, so only the
+  // top few best sellers (by the order set in the Studio) carry it.
+  const badgedBestSellers = useMemo(
+    () =>
+      new Set(
+        packages
+          .filter((p) => p.isBestSeller)
+          .sort((a, b) => (a.order ?? Infinity) - (b.order ?? Infinity))
+          .slice(0, MAX_BEST_SELLER_BADGES)
+          .map((p) => p._id),
+      ),
+    [packages],
+  )
 
   // Derive available filter options from the data
   const availableTourTypes = useMemo(
@@ -410,6 +428,7 @@ export default function PackageExplorer({
                 pkg={pkg}
                 locale={locale}
                 layout={layout}
+                showBestSellerBadge={badgedBestSellers.has(pkg._id)}
               />
             ))}
           </div>

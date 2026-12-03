@@ -1,7 +1,10 @@
 "use client"
 import React, { useState } from "react"
 import { useLocale, useTranslations } from "next-intl"
-import { Minus, Plus, Check, Loader2 } from "lucide-react"
+import { Minus, Plus, Check, Loader2, CalendarDays } from "lucide-react"
+import { ar as arLocale, enUS } from "date-fns/locale"
+import { Calendar } from "@/components/ui/calendar"
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
 import { cn } from "@/lib/utils"
 import { COUNTRIES } from "@/data/countries"
 import { toast } from "sonner"
@@ -23,6 +26,87 @@ interface PlanTripFormProps {
   analyticsContext?: AnalyticsEventParams
   /** Hide the navy header (e.g. when the dialog already shows one). */
   hideHeader?: boolean
+}
+
+/** "2026-12-24" <-> Date, in local time (a plain date has no time zone). */
+function parseIsoDate(value: string) {
+  if (!value) return undefined
+  const [y, m, d] = value.split("-").map(Number)
+  return new Date(y, m - 1, d)
+}
+function toIsoDate(date: Date) {
+  const pad = (n: number) => String(n).padStart(2, "0")
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`
+}
+
+/**
+ * Date picker shown in the page's language (the browser's own date input
+ * always follows the visitor's browser language, e.g. mm/dd/yyyy on an Arabic page).
+ */
+function DateField({
+  id,
+  value,
+  onChange,
+  min,
+  locale,
+  placeholder,
+  invalid,
+}: {
+  id: string
+  value: string
+  onChange: (value: string) => void
+  min?: string
+  locale: string
+  placeholder: string
+  invalid?: boolean
+}) {
+  const [open, setOpen] = useState(false)
+  const selected = parseIsoDate(value)
+  const today = new Date()
+  today.setHours(0, 0, 0, 0)
+  const minDate = parseIsoDate(min ?? "") ?? today
+  const label = selected
+    ? new Intl.DateTimeFormat(locale === "ar" ? "ar-EG" : "en-GB", {
+        day: "numeric",
+        month: "short",
+        year: "numeric",
+      }).format(selected)
+    : placeholder
+
+  return (
+    <Popover open={open} onOpenChange={setOpen}>
+      <PopoverTrigger asChild>
+        <button
+          id={id}
+          type="button"
+          aria-invalid={invalid || undefined}
+          className={cn(
+            "flex w-full items-center justify-between gap-2 rounded-md border border-border bg-background px-3.5 py-2.5 text-start text-sm transition-colors hover:border-brand-orange/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange/40",
+            !selected && "text-muted-foreground",
+            invalid && "border-red-400",
+          )}
+        >
+          <span>{label}</span>
+          <CalendarDays aria-hidden="true" className="size-4 shrink-0 text-muted-foreground" />
+        </button>
+      </PopoverTrigger>
+      <PopoverContent className="z-[6000] w-auto p-0" align="start">
+        <Calendar
+          mode="single"
+          selected={selected}
+          defaultMonth={selected ?? minDate}
+          disabled={{ before: minDate }}
+          locale={locale === "ar" ? arLocale : enUS}
+          dir={locale === "ar" ? "rtl" : "ltr"}
+          onSelect={(date) => {
+            if (!date) return
+            onChange(toIsoDate(date))
+            setOpen(false)
+          }}
+        />
+      </PopoverContent>
+    </Popover>
+  )
 }
 
 function Counter({
@@ -306,25 +390,27 @@ export default function PlanTripForm({
         <div className="flex gap-3">
           <div className="flex-1">
             <label htmlFor="plan-trip-from" className="mb-1 block text-sm font-medium text-foreground">{t("from")} *</label>
-            <input
+            <DateField
               id="plan-trip-from"
-              lang={locale}
-              type="date"
-              className={cn(inputCls, touched && !fromValid && "border-red-400")}
+              locale={locale}
+              placeholder={t("pickDate")}
+              invalid={touched && !fromValid}
               value={from}
-              onChange={(e) => setFrom(e.target.value)}
+              onChange={(v) => {
+                setFrom(v)
+                if (to && v > to) setTo("")
+              }}
             />
           </div>
           <div className="flex-1">
             <label htmlFor="plan-trip-to" className="mb-1 block text-sm font-medium text-foreground">{t("to")}</label>
-            <input
+            <DateField
               id="plan-trip-to"
-              lang={locale}
-              type="date"
-              className={inputCls}
+              locale={locale}
+              placeholder={t("pickDate")}
               value={to}
               min={from || undefined}
-              onChange={(e) => setTo(e.target.value)}
+              onChange={setTo}
             />
           </div>
         </div>

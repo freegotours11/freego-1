@@ -383,7 +383,8 @@
     "emailLabel": "البريد الإلكتروني",
     "nationalityLabel": "الجنسية",
     "phoneLabel": "الموبايل / واتساب",
-    "requirementsLabel": "هل هناك ما يجب أن نعرفه؟"
+    "requirementsLabel": "هل هناك ما يجب أن نعرفه؟",
+    "pickDate": "اختر التاريخ"
   },
   "cookies": {
     "title": "خصوصيتك تهمنا",
