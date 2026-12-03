@@ -299,8 +299,10 @@ export default function FloatingNav({
         scrolled
           ? "top-2 start-3 end-3 mx-auto w-auto max-w-7xl rounded-2xl border border-black/5 bg-white/95 px-1 shadow-lg shadow-black/10 backdrop-blur-xl sm:start-5 sm:end-5 md:px-3"
           : solid
-            ? "top-0 start-0 end-0 w-full border-b border-black/5 bg-white/95 backdrop-blur-xl"
-            : "top-0 start-0 end-0 w-full border-b border-transparent bg-linear-to-b from-black/45 to-transparent",
+            ? "top-0 start-0 end-0 w-full bg-white/95 backdrop-blur-xl"
+            : // No background or border of its own over a photo: any band here shows
+              // as a hard line where the bar ends. The hero darkens its own top instead.
+              "top-0 start-0 end-0 w-full bg-transparent",
         mobileOpen && "pointer-events-none opacity-0",
         className,
       )}

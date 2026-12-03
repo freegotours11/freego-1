@@ -197,7 +197,7 @@ export default function Hero({
         />
       )}
 
-      <div className="absolute inset-0 bg-linear-to-t from-black/75 via-black/35 to-black/25" aria-hidden="true" />
+      <div className="absolute inset-0 bg-linear-to-t from-black/75 via-black/30 to-black/45" aria-hidden="true" />
 
       <div className="absolute inset-0 z-20 flex items-end justify-start md:pb-44 pb-24 px-4 pointer-events-none max-w-7xl mx-auto w-full">
         <div className="pointer-events-auto space-y-4 md:space-y-6 w-full">

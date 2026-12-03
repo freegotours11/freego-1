@@ -36,7 +36,7 @@ export default function PageHeader({
         className="object-cover"
         sizes="100vw"
       />
-      <div className="absolute inset-0 bg-linear-to-t from-black/85 via-black/50 to-black/35" />
+      <div className="absolute inset-0 bg-linear-to-t from-black/85 via-black/45 to-black/50" />
 
       <div className="absolute inset-0 flex items-end">
         <div className="w-full max-w-7xl mx-auto px-4 md:px-8 pb-10 md:pb-14">
