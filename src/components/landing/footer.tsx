@@ -129,25 +129,10 @@ export default function Footer({
     }
   }, [])
 
-  useEffect(() => {
-    const container = tripAdvisorWidgetRef.current
-    if (!container || container.querySelector("#tripadvisor_rated_widget_script")) {
-      return
-    }
-
-    const script = document.createElement("script")
-    script.id = "tripadvisor_rated_widget_script"
-    script.src =
-      "https://www.jscache.com/wejs?wtype=rated&uniq=671&locationId=34734666&lang=en_US&display_version=2"
-    script.async = true
-    script.setAttribute("data-loadtrk", "")
-    script.onload = () => Object.assign(script, { loadtrk: true })
-    script.onerror = () => {
-      console.error("Failed to load the TripAdvisor review widget.")
-    }
-
-    container.appendChild(script)
-  }, [])
+  // The TripAdvisor badge below is static markup in TripAdvisor's own colors,
+  // always reading "Recommended on Tripadvisor". TripAdvisor's "rated" widget
+  // script used to replace it a moment after load with a "Rated on" badge, so
+  // visitors saw one badge and then the other.
 
   return (
     <footer id="site-footer" className="bg-black pt-32 text-white">
