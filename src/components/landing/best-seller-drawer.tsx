@@ -45,11 +45,12 @@ export default function BestSellerDrawer({
     <>
       {/* Fixed floating button */}
       <motion.div
-        className={`fixed bottom-[calc(env(safe-area-inset-bottom)+1rem)] end-4 z-50 transition-opacity duration-300 sm:bottom-6 sm:end-6 ${footerInView ? "pointer-events-none opacity-0" : ""}`}
+        className={`fixed bottom-[calc(env(safe-area-inset-bottom)+1rem)] end-4 z-50 sm:bottom-6 sm:end-6 ${footerInView ? "pointer-events-none" : ""}`}
         aria-hidden={footerInView || undefined}
         initial={{ opacity: 0, scale: shouldReduceMotion ? 1 : 0.8 }}
         animate={{
-          opacity: 1,
+          // Motion owns the inline opacity, so hiding over the footer happens here.
+          opacity: footerInView ? 0 : 1,
           scale: open || shouldReduceMotion ? 1 : [1, 1.05, 1],
         }}
         transition={{
