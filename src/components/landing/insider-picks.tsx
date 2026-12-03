@@ -76,6 +76,18 @@ const fallbackItems = [
   },
 ]
 
+/**
+ * Column span for the 3-column bento grid: every 4th and 7th card is wide, and
+ * the last card stretches to fill its row so no row ends half empty.
+ */
+function bentoSpan(index: number, total: number) {
+  const span = (i: number) => (i % 7 === 3 || i % 7 === 6 ? 2 : 1)
+  let used = 0
+  for (let i = 0; i < index; i++) used = (used + span(i)) % 3
+  if (index === total - 1) return ["md:col-span-3", "md:col-span-2", ""][used]
+  return span(index) === 2 ? "md:col-span-2" : ""
+}
+
 export default function InsiderPicks({
   packages,
   locale = "en",
@@ -189,7 +201,7 @@ export default function InsiderPicks({
         {/* Desktop Bento Grid */}
         <div className="hidden md:grid grid-cols-1 md:grid-cols-3 gap-4">
           {desktopItems.map((item, i) => (
-            <div key={item.href || item.title} className={i === 3 || i === 6 ? "md:col-span-2" : ""}>
+            <div key={item.href || item.title} className={bentoSpan(i, desktopItems.length)}>
               <WobbleCard containerClassName="rounded-lg" className="h-full">
                 <InsiderCard item={item} />
               </WobbleCard>

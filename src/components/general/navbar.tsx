@@ -295,7 +295,7 @@ export default function FloatingNav({
       transition={{ type: "spring", stiffness: 280, damping: 32 }}
       style={{ transformOrigin: "top center" }}
       className={cn(
-        "fixed z-5000 py-2 overflow-x-hidden transition-all duration-300 motion-reduce:transition-none",
+        "fixed z-5000 py-2 overflow-x-hidden transition-[background-color,box-shadow,border-color] duration-150 motion-reduce:transition-none",
         scrolled
           ? "top-2 start-3 end-3 mx-auto w-auto max-w-7xl rounded-2xl border border-black/5 bg-white/95 px-1 shadow-lg shadow-black/10 backdrop-blur-xl sm:start-5 sm:end-5 md:px-3"
           : solid

@@ -150,7 +150,7 @@ export default function Footer({
   }, [])
 
   return (
-    <footer className="bg-black pt-32 text-white">
+    <footer id="site-footer" className="bg-black pt-32 text-white">
       <div className="container mx-auto px-4 md:px-6">
         <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-[1.35fr_0.8fr_0.9fr_0.9fr] lg:gap-10">
           {/* Left Side - Logo and description */}

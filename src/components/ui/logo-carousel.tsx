@@ -91,7 +91,7 @@ const Logos3 = ({
             {logos.map((logo) => (
               <CarouselItem
                 key={logo.id}
-                className="flex basis-1/2 justify-center ps-0 sm:basis-1/3 md:basis-1/4 lg:basis-1/5 xl:basis-1/6"
+                className="flex basis-auto justify-center ps-0"
               >
                 {/* Every logo gets the same white tile, so logos with and without
                     their own white box look alike. */}

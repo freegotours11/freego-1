@@ -28,7 +28,7 @@ export default function BestSellerDrawer({
   const [footerInView, setFooterInView] = useState(false)
 
   useEffect(() => {
-    const footer = document.querySelector("footer")
+    const footer = document.getElementById("site-footer")
     if (!footer || !("IntersectionObserver" in window)) return
     const observer = new IntersectionObserver(([entry]) => setFooterInView(entry.isIntersecting))
     observer.observe(footer)
