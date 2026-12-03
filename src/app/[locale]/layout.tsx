@@ -175,11 +175,12 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     metadataBase: new URL(SITE_URL),
     title: {
       default: t("title"),
-      template: "%s | FreeGo Tours",
+      // Arabic searchers type the brand in Arabic ("فري جو"), so Arabic titles carry the Arabic name.
+      template: locale === "ar" ? "%s | فري جو تورز" : "%s | FreeGo Tours",
     },
     description: t("description"),
     openGraph: {
-      siteName: "FreeGo Tours",
+      siteName: locale === "ar" ? "فري جو تورز" : "FreeGo Tours",
       locale: locale === "ar" ? "ar_EG" : "en_US",
       type: "website",
       url: `${SITE_URL}/${locale}`,
@@ -207,14 +208,21 @@ const orgJsonLd = {
   "@type": "TravelAgency",
   "@id": `${SITE_URL}/#organization`,
   name: "FreeGo Tours",
-  alternateName: ["FreeGo", "Free Go Tours", "فري جو تورز", "فريجو تورز"],
+  alternateName: ["FreeGo", "Free Go Tours", "FreeGo Tours Aswan", "فري جو تورز", "فريجو تورز", "فري جو تورز أسوان"],
   url: SITE_URL,
   logo: `${SITE_URL}/logo.webp`,
   image: `${SITE_URL}/social-share.jpg`,
   knowsLanguage: ["en", "ar"],
   description:
     "FreeGo Tours is an Aswan-based travel agency offering private tours, Nile cruises and tailor-made trips across Egypt, including Aswan, Luxor, Cairo, Alexandria, the Red Sea and Marsa Alam.",
-  areaServed: { "@type": "Country", name: "Egypt" },
+  // Cities named one by one so the brand is tied to each place people search with it.
+  areaServed: [
+    { "@type": "City", name: "Aswan" },
+    { "@type": "City", name: "Luxor" },
+    { "@type": "City", name: "Cairo" },
+    { "@type": "City", name: "Hurghada" },
+    { "@type": "Country", name: "Egypt" },
+  ],
   email: "info@freegotours.com",
   telephone: "+201070731122",
   // Matches the verified Google Business Profile (address and opening hours).
@@ -239,6 +247,7 @@ const orgJsonLd = {
     "https://www.facebook.com/free.go.tours/",
     "https://www.instagram.com/free_go_tours/",
     "https://www.tiktok.com/@freegotours",
+    "https://www.tripadvisor.com/Attraction_Review-g294204-d34734666-Reviews-Free_Go_Tours-Aswan_Aswan_Governorate_Nile_River_Valley.html",
   ],
   contactPoint: {
     "@type": "ContactPoint",

@@ -114,6 +114,9 @@ export default async function DestinationPage({
         <div className="absolute inset-0 bg-linear-to-b from-black/50 to-transparent" />
         <div className="absolute inset-0 bg-linear-to-t from-black/30 to-transparent" />
         <div className="absolute inset-0 flex flex-col items-center justify-center text-white text-center px-4">
+          <p className="text-xs md:text-sm font-semibold uppercase tracking-widest text-white/85 mb-3">
+            {t("brandIn", { name: title })}
+          </p>
           <h1 className="font-display text-4xl md:text-6xl mb-4">{title}</h1>
           {description && (
             <p className="max-w-2xl text-white/90 text-base md:text-lg leading-relaxed">
