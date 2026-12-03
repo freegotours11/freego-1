@@ -261,12 +261,12 @@ export default function WhereToGo({
   return (
     <section
       id="where-to-go"
-      className="relative py-8 md:py-20 overflow-visible"
+      className="relative px-4 py-8 md:px-8 md:py-20 overflow-visible"
     >
       <ScatteredCirclePatterns count={4} side="both" opacity={0.5} />
       <div className="relative z-20 max-w-7xl mx-auto">
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-16 px-4 md:px-8 min-[1344px]:px-0">
+        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-16">
           <div className="flex flex-col gap-4">
             <span className="font-tagline text-sm text-muted-foreground">
               {t("label")}
@@ -330,7 +330,7 @@ export default function WhereToGo({
         </div>
 
         {/* Desktop Grid Layout — adaptive for 3/4/5/6+ cards */}
-        <div className="hidden md:flex flex-col gap-4 md:px-8 min-[1344px]:px-0">
+        <div className="hidden md:flex flex-col gap-4">
           {buildGridRows()}
 
           {hasMore && (
