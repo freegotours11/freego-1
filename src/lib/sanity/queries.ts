@@ -86,7 +86,16 @@ export const testimonialsQuery = groq`*[_type == "testimonial"] | order(order as
   order
 }`;
 
-export const approvedReviewsQuery = groq`*[_type == "testimonial" || (_type == "reviewSubmission" && status == "approved")] | order(_createdAt desc) {
+// An approved submission that was also copied into a testimonial (same name and text)
+// is skipped, so each review is shown and counted once.
+export const approvedReviewsQuery = groq`*[
+  _type == "testimonial" ||
+  (
+    _type == "reviewSubmission" &&
+    status == "approved" &&
+    count(*[_type == "testimonial" && name == ^.name && content == ^.content]) == 0
+  )
+] | order(_createdAt desc) {
   _id,
   name,
   name_ar,
