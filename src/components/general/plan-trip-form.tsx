@@ -1,7 +1,10 @@
 "use client"
 import React, { useState } from "react"
-import { useTranslations } from "next-intl"
-import { Minus, Plus, Check, Loader2 } from "lucide-react"
+import { useLocale, useTranslations } from "next-intl"
+import { Minus, Plus, Check, Loader2, CalendarDays } from "lucide-react"
+import { ar as arLocale, enUS } from "date-fns/locale"
+import { Calendar } from "@/components/ui/calendar"
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
 import { cn } from "@/lib/utils"
 import { COUNTRIES } from "@/data/countries"
 import { toast } from "sonner"
@@ -25,6 +28,87 @@ interface PlanTripFormProps {
   hideHeader?: boolean
 }
 
+/** "2026-12-24" <-> Date, in local time (a plain date has no time zone). */
+function parseIsoDate(value: string) {
+  if (!value) return undefined
+  const [y, m, d] = value.split("-").map(Number)
+  return new Date(y, m - 1, d)
+}
+function toIsoDate(date: Date) {
+  const pad = (n: number) => String(n).padStart(2, "0")
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`
+}
+
+/**
+ * Date picker shown in the page's language (the browser's own date input
+ * always follows the visitor's browser language, e.g. mm/dd/yyyy on an Arabic page).
+ */
+function DateField({
+  id,
+  value,
+  onChange,
+  min,
+  locale,
+  placeholder,
+  invalid,
+}: {
+  id: string
+  value: string
+  onChange: (value: string) => void
+  min?: string
+  locale: string
+  placeholder: string
+  invalid?: boolean
+}) {
+  const [open, setOpen] = useState(false)
+  const selected = parseIsoDate(value)
+  const today = new Date()
+  today.setHours(0, 0, 0, 0)
+  const minDate = parseIsoDate(min ?? "") ?? today
+  const label = selected
+    ? new Intl.DateTimeFormat(locale === "ar" ? "ar-EG" : "en-GB", {
+        day: "numeric",
+        month: "short",
+        year: "numeric",
+      }).format(selected)
+    : placeholder
+
+  return (
+    <Popover open={open} onOpenChange={setOpen}>
+      <PopoverTrigger asChild>
+        <button
+          id={id}
+          type="button"
+          aria-invalid={invalid || undefined}
+          className={cn(
+            "flex w-full items-center justify-between gap-2 rounded-md border border-border bg-background px-3.5 py-2.5 text-start text-sm transition-colors hover:border-brand-orange/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange/40",
+            !selected && "text-muted-foreground",
+            invalid && "border-red-400",
+          )}
+        >
+          <span>{label}</span>
+          <CalendarDays aria-hidden="true" className="size-4 shrink-0 text-muted-foreground" />
+        </button>
+      </PopoverTrigger>
+      <PopoverContent className="z-[6000] w-auto p-0" align="start">
+        <Calendar
+          mode="single"
+          selected={selected}
+          defaultMonth={selected ?? minDate}
+          disabled={{ before: minDate }}
+          locale={locale === "ar" ? arLocale : enUS}
+          dir={locale === "ar" ? "rtl" : "ltr"}
+          onSelect={(date) => {
+            if (!date) return
+            onChange(toIsoDate(date))
+            setOpen(false)
+          }}
+        />
+      </PopoverContent>
+    </Popover>
+  )
+}
+
 function Counter({
   label,
   sub,
@@ -41,7 +125,7 @@ function Counter({
   return (
     <div className="flex items-center justify-between gap-3">
       <div className="leading-tight">
-        <p className="font-semibold text-[#16294e]">{label}</p>
+        <p className="font-semibold text-brand-green">{label}</p>
         <p className="text-xs text-muted-foreground">{sub}</p>
       </div>
       <div className="flex items-center gap-3 rounded-lg border border-border px-2 py-1.5">
@@ -77,6 +161,7 @@ export default function PlanTripForm({
   analyticsContext,
 }: PlanTripFormProps) {
   const t = useTranslations("planTrip")
+  const locale = useLocale()
 
   const [selected, setSelected] = useState<string[]>(
     preselectedSlug ? [preselectedSlug] : [],
@@ -168,7 +253,7 @@ export default function PlanTripForm({
         <div className="w-16 h-16 rounded-full bg-green-100 flex items-center justify-center">
           <Check className="w-8 h-8 text-green-600" />
         </div>
-        <h3 className="font-display text-xl md:text-2xl text-[#16294e]">
+        <h3 className="font-display text-xl md:text-2xl text-brand-green">
           {t("successTitle")}
         </h3>
         <p className="text-muted-foreground max-w-sm">
@@ -187,7 +272,7 @@ export default function PlanTripForm({
       )}
     >
       {!hideHeader && (
-        <div className="bg-[#16294e] text-white text-center py-4 px-5">
+        <div className="bg-brand-green text-white text-center py-4 px-5">
           <h3 className="font-display text-xl md:text-2xl">{t("headerTitle")}</h3>
         </div>
       )}
@@ -196,7 +281,7 @@ export default function PlanTripForm({
         {/* Dynamic destinations */}
         {destinations.length > 0 && (
           <div>
-            <label className="block text-sm font-medium text-[#16294e] mb-2">
+            <label className="block text-sm font-medium text-brand-green mb-2">
               {t("whereToGo")}
             </label>
             <div className="flex flex-wrap gap-2">
@@ -225,9 +310,11 @@ export default function PlanTripForm({
 
         {/* Name */}
         <div>
+          <label htmlFor="plan-trip-name" className="mb-1 block text-sm font-medium text-foreground">{t("nameLabel")} *</label>
           <input
+            id="plan-trip-name"
+            autoComplete="name"
             className={cn(inputCls, touched && !nameValid && "border-red-400")}
-            placeholder={t("namePlaceholder")}
             value={name}
             onChange={(e) => setName(e.target.value)}
           />
@@ -238,10 +325,12 @@ export default function PlanTripForm({
 
         {/* Email */}
         <div>
+          <label htmlFor="plan-trip-email" className="mb-1 block text-sm font-medium text-foreground">{t("emailLabel")} *</label>
           <input
+            id="plan-trip-email"
             type="email"
+            autoComplete="email"
             className={cn(inputCls, touched && !emailValid && "border-red-400")}
-            placeholder={t("emailPlaceholder")}
             value={email}
             onChange={(e) => setEmail(e.target.value)}
           />
@@ -251,7 +340,10 @@ export default function PlanTripForm({
         </div>
 
         {/* Nationality */}
+        <div>
+        <label htmlFor="plan-trip-nationality" className="mb-1 block text-sm font-medium text-foreground">{t("nationalityLabel")}</label>
         <select
+          id="plan-trip-nationality"
           className={inputCls}
           value={nationality}
           onChange={(e) => setNationality(e.target.value)}
@@ -263,10 +355,14 @@ export default function PlanTripForm({
             </option>
           ))}
         </select>
+        </div>
 
         {/* Code + Mobile */}
+        <div>
+        <label htmlFor="plan-trip-mobile" className="mb-1 block text-sm font-medium text-foreground">{t("phoneLabel")}</label>
         <div className="flex gap-3">
           <select
+            aria-label={t("code")}
             className={cn(inputCls, "w-32 shrink-0")}
             value={code}
             onChange={(e) => setCode(e.target.value)}
@@ -279,33 +375,42 @@ export default function PlanTripForm({
             ))}
           </select>
           <input
+            id="plan-trip-mobile"
             className={inputCls}
-            placeholder={t("mobile")}
+            dir="ltr"
+            autoComplete="tel-national"
             value={mobile}
             onChange={(e) => setMobile(e.target.value)}
             inputMode="tel"
           />
         </div>
+        </div>
 
         {/* Dates */}
         <div className="flex gap-3">
           <div className="flex-1">
-            <label className="block text-xs text-muted-foreground mb-1">{t("from")} *</label>
-            <input
-              type="date"
-              className={cn(inputCls, touched && !fromValid && "border-red-400")}
+            <label htmlFor="plan-trip-from" className="mb-1 block text-sm font-medium text-foreground">{t("from")} *</label>
+            <DateField
+              id="plan-trip-from"
+              locale={locale}
+              placeholder={t("pickDate")}
+              invalid={touched && !fromValid}
               value={from}
-              onChange={(e) => setFrom(e.target.value)}
+              onChange={(v) => {
+                setFrom(v)
+                if (to && v > to) setTo("")
+              }}
             />
           </div>
           <div className="flex-1">
-            <label className="block text-xs text-muted-foreground mb-1">{t("to")}</label>
-            <input
-              type="date"
-              className={inputCls}
+            <label htmlFor="plan-trip-to" className="mb-1 block text-sm font-medium text-foreground">{t("to")}</label>
+            <DateField
+              id="plan-trip-to"
+              locale={locale}
+              placeholder={t("pickDate")}
               value={to}
               min={from || undefined}
-              onChange={(e) => setTo(e.target.value)}
+              onChange={setTo}
             />
           </div>
         </div>
@@ -318,12 +423,16 @@ export default function PlanTripForm({
         </div>
 
         {/* Requirements */}
+        <div>
+        <label htmlFor="plan-trip-notes" className="mb-1 block text-sm font-medium text-foreground">{t("requirementsLabel")}</label>
         <textarea
+          id="plan-trip-notes"
           className={cn(inputCls, "resize-none min-h-[88px]")}
           placeholder={t("requirementsPlaceholder")}
           value={requirements}
           onChange={(e) => setRequirements(e.target.value)}
         />
+        </div>
 
         {/* Submit */}
         <button

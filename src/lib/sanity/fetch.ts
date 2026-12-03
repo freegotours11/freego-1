@@ -135,6 +135,7 @@ export interface Package {
   price?: string;
   priceFrom?: number;
   duration?: string;
+  duration_ar?: string;
   durationDays?: number;
   departure?: string;
   tourType?: string;

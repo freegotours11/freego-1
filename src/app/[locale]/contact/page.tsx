@@ -14,7 +14,6 @@ import {
   MapPin,
   Facebook,
   Instagram,
-  ArrowLeft,
   ArrowRight,
 } from "lucide-react"
 import { ScatteredCirclePatterns } from "@/components/general/scattered-circle-patterns"
@@ -82,10 +81,17 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
   const hours = pick(page?.workingHours, page?.workingHours_ar)
   const qrLabel = pick(s?.qrCodeLabel, s?.qrCodeLabel_ar)
 
-  const BackArrow = isAr ? ArrowRight : ArrowLeft
+  const tCommon = await getTranslations("common")
+
+  // "+201070731122" -> "+20 107 073 1122" for reading; links keep the raw number.
+  const formatPhone = (raw: string) => {
+    const digits = raw.replace(/[^\d+]/g, "")
+    const m = digits.match(/^\+20(\d{3})(\d{3})(\d{4})$/)
+    return m ? `+20 ${m[1]} ${m[2]} ${m[3]}` : raw
+  }
 
   const cards = [
-    s?.phone && { icon: Phone, label: t("phone"), value: s.phone, href: `tel:${s.phone}` },
+    s?.phone && { icon: Phone, label: t("phone"), value: formatPhone(s.phone), href: `tel:${s.phone}`, ltr: true },
     s?.whatsappNumber && {
       icon: MessageCircle,
       label: t("whatsapp"),
@@ -93,13 +99,14 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
       href: `https://wa.me/${s.whatsappNumber}`,
       external: true,
     },
-    s?.email && { icon: Mail, label: t("email"), value: s.email, href: `mailto:${s.email}` },
+    s?.email && { icon: Mail, label: t("email"), value: s.email, href: `mailto:${s.email}`, ltr: true },
   ].filter(Boolean) as {
     icon: React.ElementType
     label: string
     value: string
     href: string
     external?: boolean
+    ltr?: boolean
   }[]
 
   const socials = [
@@ -113,126 +120,138 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
 
   return (
     <div className="flex min-h-screen flex-col">
-      <Navbar variant="dark" className="bg-neutral-900/90" />
+      <Navbar variant="solid" />
 
       <main className="relative isolate flex-1 overflow-hidden">
         <ScatteredCirclePatterns count={5} side="both" opacity={0.3} />
 
-        <div className="relative z-10 mx-auto max-w-5xl px-4 pt-32 pb-20 sm:px-6">
-        <Link
-          href="/"
-          className="mb-8 inline-flex items-center gap-2 rounded-full border border-brand-peach/40 bg-white/80 px-5 py-2.5 text-sm font-medium text-gray-700 backdrop-blur-sm transition-all hover:border-brand-orange hover:text-brand-orange"
-        >
-          <BackArrow className="h-4 w-4" />
-          {t("backToHome")}
-        </Link>
-
-        <Image
-          src="/logo.webp"
-          alt="FreeGo Tours"
-          width={200}
-          height={200}
-          loading="eager"
-          className="mb-8 h-20 w-auto"
-        />
-
-        <h1 className="text-4xl font-bold sm:text-5xl">{heading}</h1>
-
-        {subheading && (
-          <p className="mt-4 max-w-2xl text-lg text-gray-600">{subheading}</p>
-        )}
-
-        {/* الصف الأول */}
-        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {cards.map((c) => (
-            <a
-              key={c.label}
-              href={c.href}
-              {...(c.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-              className="rounded-2xl border border-brand-peach/40 bg-white/80 p-6 backdrop-blur-sm transition-all hover:border-brand-orange hover:shadow-lg"
-            >
-              <c.icon className="h-6 w-6 text-brand-orange" />
-              <div className="mt-4 text-sm text-gray-500">{c.label}</div>
-              <div className="mt-1 text-lg font-medium break-words">{c.value}</div>
-            </a>
-          ))}
-        </div>
-
-        {/* الصف التاني: العنوان وساعات العمل والخريطة */}
-        {(address || hours || hasMap) && (
-          <div className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {address && (
-              <div className="rounded-2xl border border-brand-peach/40 bg-white/80 p-6 backdrop-blur-sm">
-                <MapPin className="h-6 w-6 text-brand-orange" />
-                <div className="mt-4 text-sm text-gray-500">{t("address")}</div>
-                <p className="mt-1 whitespace-pre-line text-lg font-medium">{address}</p>
-              </div>
+        <div className="relative z-10 mx-auto max-w-7xl px-4 pt-32 pb-20 md:px-8">
+          {/* Intro + the two main actions */}
+          <div className="max-w-2xl">
+            <h1 className="font-display text-4xl text-card-foreground sm:text-5xl">{heading}</h1>
+            {subheading && (
+              <p className="mt-4 text-lg leading-relaxed text-muted-foreground">{subheading}</p>
             )}
+            <div className="mt-8 flex flex-wrap gap-3">
+              {s?.whatsappNumber && (
+                <a
+                  href={`https://wa.me/${s.whatsappNumber}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-12 items-center gap-2 rounded-full bg-brand-green px-6 text-sm font-semibold text-white transition-colors hover:bg-brand-green/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-green focus-visible:ring-offset-2 md:text-base"
+                >
+                  <MessageCircle aria-hidden="true" className="size-5" />
+                  {t("chatNow")}
+                </a>
+              )}
+              <Link
+                href="/plan-your-trip"
+                className="inline-flex min-h-12 items-center gap-2 rounded-full bg-brand-orange px-6 text-sm font-semibold text-white transition-colors hover:bg-brand-orange/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:ring-offset-2 md:text-base"
+              >
+                {tCommon("planYourTrip")}
+                <ArrowRight aria-hidden="true" className="size-4 rtl:rotate-180" />
+              </Link>
+            </div>
+          </div>
 
-            {hours && (
-              <div className="rounded-2xl border border-brand-peach/40 bg-white/80 p-6 backdrop-blur-sm">
-                <Clock className="h-6 w-6 text-brand-orange" />
-                <div className="mt-4 text-sm text-gray-500">{t("hours")}</div>
-                <p className="mt-1 text-lg font-medium">{hours}</p>
-              </div>
-            )}
+          {/* Contact details beside a large map */}
+          <div className="mt-12 grid gap-5 lg:grid-cols-5">
+            <div className="divide-y divide-border rounded-2xl border border-border bg-white/90 backdrop-blur-sm lg:col-span-2">
+              {cards.map((c) => (
+                <a
+                  key={c.label}
+                  href={c.href}
+                  {...(c.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                  className="group flex items-center gap-4 p-5 transition-colors first:rounded-t-2xl hover:bg-brand-cream focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-orange"
+                >
+                  <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-brand-orange/10 text-brand-orange">
+                    <c.icon aria-hidden="true" className="size-5" />
+                  </span>
+                  <span className="min-w-0">
+                    <span className="block text-sm text-muted-foreground">{c.label}</span>
+                    <span className="block break-words text-base font-semibold text-foreground group-hover:text-brand-orange" dir={c.ltr ? "ltr" : undefined}>
+                      {c.value}
+                    </span>
+                  </span>
+                </a>
+              ))}
+              {address && (
+                <div className="flex items-start gap-4 p-5">
+                  <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-brand-orange/10 text-brand-orange">
+                    <MapPin aria-hidden="true" className="size-5" />
+                  </span>
+                  <span>
+                    <span className="block text-sm text-muted-foreground">{t("address")}</span>
+                    <span className="block whitespace-pre-line text-base font-semibold text-foreground">{address}</span>
+                  </span>
+                </div>
+              )}
+              {hours && (
+                <div className="flex items-start gap-4 p-5">
+                  <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-brand-orange/10 text-brand-orange">
+                    <Clock aria-hidden="true" className="size-5" />
+                  </span>
+                  <span>
+                    <span className="block text-sm text-muted-foreground">{t("hours")}</span>
+                    <span className="block text-base font-semibold text-foreground">{hours}</span>
+                  </span>
+                </div>
+              )}
+            </div>
 
             {hasMap && (
               <iframe
                 src={page.mapEmbedUrl}
-                title="Map"
-                className="h-full min-h-[240px] w-full rounded-2xl border border-brand-peach/40"
+                title={t("address")}
+                className="min-h-[360px] w-full rounded-2xl border border-border lg:col-span-3 lg:h-full"
                 loading="lazy"
                 allowFullScreen
               />
             )}
           </div>
-        )}
 
-        {/* الصف التالت: السوشيال والـ QR */}
-        {(hasQr || socials.length > 0) && (
-          <div className="mt-5 grid gap-5 sm:grid-cols-2">
-            {socials.length > 0 && (
-              <div className="flex flex-col justify-center rounded-2xl border border-brand-peach/40 bg-white/80 p-6 backdrop-blur-sm">
-                <h2 className="text-sm font-semibold tracking-wide text-gray-500 uppercase">
-                  {t("followUs")}
-                </h2>
-                <div className="mt-5 flex flex-wrap gap-3">
-                  {socials.map(({ label, href, Icon }) => (
-                    <a
-                      key={label}
-                      href={href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={label}
-                      title={label}
-                      className="flex h-14 w-14 items-center justify-center rounded-xl border-2 border-brand-orange/30 text-gray-600 transition-all hover:scale-105 hover:border-brand-orange hover:bg-brand-orange hover:text-white"
-                    >
-                      <Icon className="h-6 w-6" />
-                    </a>
-                  ))}
+          {/* Socials and QR code in one compact strip */}
+          {(hasQr || socials.length > 0) && (
+            <div className="mt-5 flex flex-col gap-6 rounded-2xl border border-border bg-white/90 p-6 backdrop-blur-sm sm:flex-row sm:items-center sm:justify-between">
+              {socials.length > 0 && (
+                <div>
+                  <h2 className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">
+                    {t("followUs")}
+                  </h2>
+                  <div className="mt-4 flex flex-wrap gap-3">
+                    {socials.map(({ label, href, Icon }) => (
+                      <a
+                        key={label}
+                        href={href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={label}
+                        title={label}
+                        className="flex size-12 items-center justify-center rounded-full border border-border text-foreground transition-colors hover:border-brand-orange hover:bg-brand-orange hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange"
+                      >
+                        <Icon aria-hidden="true" className="size-5" />
+                      </a>
+                    ))}
+                  </div>
                 </div>
-              </div>
-            )}
+              )}
 
-            {hasQr && (
-              <div className="flex flex-col items-center justify-center gap-3 rounded-2xl border border-brand-peach/40 bg-white/80 p-6 backdrop-blur-sm">
-                <div className="rounded-xl border-2 border-brand-orange/30 p-3">
+              {hasQr && (
+                <div className="flex items-center gap-4">
+                  {qrLabel && (
+                    <span className="text-sm text-muted-foreground">{qrLabel}</span>
+                  )}
                   <Image
                     src={urlFor(s.qrCode).url()}
                     alt={qrLabel || "QR code"}
-                    width={140}
-                    height={140}
-                    className="rounded-md"
+                    width={112}
+                    height={112}
+                    className="rounded-lg border border-border bg-white p-1.5"
                   />
                 </div>
-                {qrLabel && (
-                  <span className="text-center text-sm text-gray-600">{qrLabel}</span>
-                )}
-              </div>
-            )}
-          </div>
-        )}
+              )}
+            </div>
+          )}
         </div>
       </main>
 

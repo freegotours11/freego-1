@@ -197,11 +197,11 @@ export default function Hero({
         />
       )}
 
-      <div className="absolute inset-0 bg-black/40" aria-hidden="true" />
+      <div className="absolute inset-0 bg-linear-to-t from-black/75 via-black/30 to-black/45" aria-hidden="true" />
 
       <div className="absolute inset-0 z-20 flex items-end justify-start md:pb-44 pb-24 px-4 pointer-events-none max-w-7xl mx-auto w-full">
         <div className="pointer-events-auto space-y-4 md:space-y-6 w-full">
-          <p className="font-tagline text-sm md:text-base text-brand-peach drop-shadow-lg">
+          <p className="font-tagline text-sm text-brand-peach [text-shadow:0_1px_4px_rgba(0,0,0,0.6)] md:text-base">
             {eyebrow}
           </p>
 
@@ -215,7 +215,7 @@ export default function Hero({
             </p>
           )}
 
-          <p className="font-tagline text-sm md:text-base text-white/90 drop-shadow-lg max-w-2xl">
+          <p className="max-w-2xl text-base font-medium leading-relaxed text-white/95 drop-shadow-lg md:text-lg">
             {tagline}
           </p>
 

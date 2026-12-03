@@ -41,7 +41,7 @@ export default function EnquiryWidget({
           <span className="block text-xs text-muted-foreground uppercase tracking-wider">
             {t("from")}
           </span>{" "}
-          <span className="text-3xl font-display text-brand-red">{stripFromPrefix(price)}</span>{" "}
+          <span className="text-3xl font-display text-brand-green">{stripFromPrefix(price)}</span>{" "}
           <span className="text-sm text-muted-foreground ms-1">{t("perPerson")}</span>
         </div>
       )}
@@ -52,7 +52,7 @@ export default function EnquiryWidget({
         defaultRequirements={`Interested in: ${packageTitle}`}
         analyticsContext={analyticsContext}
         trigger={
-          <Button className="w-full bg-brand-orange text-white hover:bg-brand-orange/90 rounded-md font-semibold py-6 text-base">
+          <Button className="min-h-12 w-full rounded-full bg-brand-orange text-base font-semibold text-white hover:bg-brand-orange/90">
             {t("planThisTrip")}
           </Button>
         }
@@ -69,7 +69,7 @@ export default function EnquiryWidget({
               contact_method: "whatsapp",
             })
           }
-          className="mt-3 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-md border border-[#25D366] px-4 py-2 text-sm font-semibold text-[#128C4A] transition-colors hover:bg-[#25D366]/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#25D366]"
+          className="mt-3 hidden min-h-11 w-full items-center justify-center gap-2 rounded-full border-2 border-brand-green px-4 py-2 text-sm font-semibold text-brand-green transition-colors hover:bg-brand-green hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-green lg:inline-flex"
         >
           <MessageCircle className="h-4 w-4" />
           {t("askOnWhatsApp")}

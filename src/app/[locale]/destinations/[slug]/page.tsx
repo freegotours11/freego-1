@@ -109,7 +109,7 @@ export default async function DestinationPage({
             fetchPriority="high" loading="eager"
           />
         ) : (
-          <div className="absolute inset-0 bg-brand-red/30" />
+          <div className="absolute inset-0 bg-brand-green/30" />
         )}
         <div className="absolute inset-0 bg-linear-to-b from-black/50 to-transparent" />
         <div className="absolute inset-0 bg-linear-to-t from-black/30 to-transparent" />

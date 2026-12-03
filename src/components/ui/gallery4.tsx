@@ -79,7 +79,7 @@ const Gallery4 = ({
     <section className="lg:py-32 py-8 md:py-16">
       <div className={`${headerClassName} px-4 md:px-8`}>
         <div className="max-w-7xl mx-auto">
-          <div className="mb-8 flex items-end justify-between md:mb-14 lg:mb-16">
+          <div className="mb-8 flex flex-col gap-6 md:mb-14 md:flex-row md:items-end md:justify-between lg:mb-16">
             <div className="flex flex-col gap-4">
               <span
                 className={`font-tagline text-sm ${
@@ -104,17 +104,17 @@ const Gallery4 = ({
               >
                 {description}
               </p>
+            </div>
+            <div className="flex shrink-0 items-center gap-2">
               {ctaHref && ctaLabel && (
                 <Link
                   href={ctaHref}
-                  className="inline-flex w-fit items-center justify-center gap-2 rounded-md bg-brand-orange text-white text-sm font-medium px-5 py-2.5 hover:bg-brand-orange/90 transition-colors"
+                  className="me-2 inline-flex min-h-11 w-fit items-center justify-center gap-2 rounded-full bg-brand-orange px-5 text-sm font-semibold text-white transition-colors hover:bg-brand-orange/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:ring-offset-2"
                 >
                   {ctaLabel}
                   <ArrowRight className="w-4 h-4 rtl:rotate-180" />
                 </Link>
               )}
-            </div>
-            <div className="shrink-0 gap-0 flex rounded-lg overflow-hidden">
               <Button
                 size="icon"
                 variant="outline"
@@ -123,10 +123,10 @@ const Gallery4 = ({
                 }}
                 disabled={!canScrollPrev}
                 aria-label={tCommon("back")}
-                className={`h-10 w-10 md:h-11 md:w-11 rounded-none border-r-0 transition-all duration-200 disabled:opacity-30 ${
+                className={`size-11 rounded-full transition-colors disabled:cursor-not-allowed disabled:opacity-40 ${
                   headerTextClassName
-                    ? "bg-white/10 backdrop-blur-sm border-white/20 text-white hover:bg-white/20 hover:text-white"
-                    : "gradient-primary text-white border-transparent hover:opacity-90 hover:text-white"
+                    ? "border-white/30 bg-white/10 text-white backdrop-blur-sm hover:bg-white/20 hover:text-white"
+                    : "border-transparent bg-brand-green text-white hover:bg-brand-green/90 hover:text-white"
                 }`}
               >
                 <ArrowLeft className="size-4 md:size-5 rtl:rotate-180" />
@@ -139,10 +139,10 @@ const Gallery4 = ({
                 }}
                 disabled={!canScrollNext}
                 aria-label={tCommon("continue")}
-                className={`h-10 w-10 md:h-11 md:w-11 rounded-none transition-all duration-200 disabled:opacity-30 ${
+                className={`size-11 rounded-full transition-colors disabled:cursor-not-allowed disabled:opacity-40 ${
                   headerTextClassName
-                    ? "bg-white/10 backdrop-blur-sm border-white/20 text-white hover:bg-white/20"
-                    : "gradient-primary text-white border-transparent hover:opacity-90 hover:text-white"
+                    ? "border-white/30 bg-white/10 text-white backdrop-blur-sm hover:bg-white/20 hover:text-white"
+                    : "border-transparent bg-brand-green text-white hover:bg-brand-green/90 hover:text-white"
                 }`}
               >
                 <ArrowRight className="size-4 md:size-5 rtl:rotate-180" />
@@ -162,7 +162,8 @@ const Gallery4 = ({
             },
           }}
         >
-          <CarouselContent className="ms-0 2xl:ms-[max(8rem,calc(50vw-700px))] 2xl:me-[max(0rem,calc(50vw-700px))]">
+          {/* First card lines up with the section heading at every width. */}
+          <CarouselContent className="ms-[calc(1rem-20px)] md:ms-[calc(2rem-20px)] xl:ms-[max(calc(2rem-20px),calc((100vw-80rem)/2-20px))]">
             {items.map((item) => (
               <CarouselItem
                 key={item._id}
@@ -178,26 +179,26 @@ const Gallery4 = ({
                       sizes="(max-width: 1024px) 320px, 272px"
                       className="object-cover object-center transition-transform duration-300 group-hover:scale-105"
                     />
-                    <div className="absolute inset-0 h-full bg-linear-to-t from-black/80 via-black/40 to-transparent mix-blend-multiply" />
+                    <div className="absolute inset-0 h-full bg-linear-to-t from-black/90 via-black/45 to-transparent" />
                     <div className="absolute inset-0 h-full bg-linear-to-b from-black/30 via-transparent to-transparent" />
                     {/* Top badges */}
                     <div className="absolute inset-x-0 top-0 flex flex-wrap gap-1.5 p-3">
                       {item.category && (
-                        <span className="inline-flex items-center gap-1 rounded-sm bg-white/20 backdrop-blur-md px-2 py-0.5 text-[10px] font-medium uppercase tracking-wider text-white border border-white/10">
+                        <span className="inline-flex max-w-full items-center gap-1 rounded-sm border border-white/10 bg-black/45 px-2 py-0.5 text-[11px] font-medium text-white backdrop-blur-md">
                           <Tag className="size-2.5" />
                           {item.category}
                         </span>
                       )}
                       {item.duration && (
-                        <span className="inline-flex items-center gap-1 rounded-sm bg-white/20 backdrop-blur-md px-2 py-0.5 text-[10px] font-medium uppercase tracking-wider text-white border border-white/10">
+                        <span className="inline-flex max-w-full items-center gap-1 rounded-sm border border-white/10 bg-black/45 px-2 py-0.5 text-[11px] font-medium text-white backdrop-blur-md">
                           <Clock className="size-2.5" />
-                          {item.duration}
+                          <bdi className="truncate" title={item.duration}>{item.duration}</bdi>
                         </span>
                       )}
                     </div>
                     <div className="absolute inset-x-0 bottom-0 flex flex-col items-start p-3 lg:p-3.5 text-white">
                       {item.destination && (
-                        <div className="flex items-center gap-1 text-[11px] text-brand-peach/80 mb-1">
+                        <div className="mb-1 flex items-center gap-1 text-xs text-brand-peach">
                           <MapPin className="size-3" />
                           <span>{item.destination}</span>
                         </div>
@@ -205,10 +206,10 @@ const Gallery4 = ({
                       <div className="font-card-title text-base lg:text-[15px] leading-tight">
                         {item.title}
                       </div>
-                      <div className="mt-1.5 line-clamp-2 text-[13px] lg:text-xs leading-snug text-brand-peach/90">
+                      <div className="mt-1.5 line-clamp-2 text-[13px] leading-snug text-white/85">
                         {item.description}
                       </div>
-                      <div className="mt-3 flex items-center text-xs font-medium tracking-wide uppercase opacity-80 group-hover:opacity-100 transition-opacity">
+                      <div className="mt-3 flex items-center text-sm font-semibold opacity-90 transition-opacity group-hover:opacity-100">
                         {tCommon("readMore")}{" "}
                         <ArrowRight className="ms-1.5 size-3.5 transition-transform group-hover:translate-x-1 rtl:rotate-180" />
                       </div>
@@ -229,7 +230,7 @@ const Gallery4 = ({
             <ChevronLeft className="size-4 rtl:rotate-180" />
           </button>
           <span className="tabular-nums font-medium">
-            {currentSlide + 1} <span className="mx-1">—</span> {items.length}
+            {tCommon("slideOf", { current: currentSlide + 1, total: items.length })}
           </span>
           <button
             onClick={() => carouselApi?.scrollNext()}

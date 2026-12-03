@@ -88,8 +88,8 @@ function CheckRow({
         className={cn(
           "w-4 h-4 rounded border flex items-center justify-center shrink-0 transition-colors",
           checked
-            ? "bg-brand-red border-brand-red"
-            : "border-border group-hover:border-brand-red/50",
+            ? "bg-brand-green border-brand-green"
+            : "border-border group-hover:border-brand-green/50",
         )}
       >
         {checked && (
@@ -108,6 +108,10 @@ function CheckRow({
     </button>
   )
 }
+
+
+/** How many cards in the list may show the "Best Seller" badge. */
+const MAX_BEST_SELLER_BADGES = 4
 
 export default function PackageExplorer({
   packages,
@@ -128,6 +132,20 @@ export default function PackageExplorer({
   const [priceBucket, setPriceBucket] = useState<string>("")
   const [sort, setSort] = useState<SortKey>("recommended")
   const [mobileOpen, setMobileOpen] = useState(false)
+
+  // A "Best Seller" badge on every other card means nothing, so only the
+  // top few best sellers (by the order set in the Studio) carry it.
+  const badgedBestSellers = useMemo(
+    () =>
+      new Set(
+        packages
+          .filter((p) => p.isBestSeller)
+          .sort((a, b) => (a.order ?? Infinity) - (b.order ?? Infinity))
+          .slice(0, MAX_BEST_SELLER_BADGES)
+          .map((p) => p._id),
+      ),
+    [packages],
+  )
 
   // Derive available filter options from the data
   const availableTourTypes = useMemo(
@@ -261,7 +279,7 @@ export default function PackageExplorer({
         {hasActiveFilters && (
           <button
             onClick={clearAll}
-            className="text-xs text-brand-red hover:underline"
+            className="text-xs text-brand-green hover:underline"
           >
             {t("clearAll")}
           </button>
@@ -390,7 +408,7 @@ export default function PackageExplorer({
             {hasActiveFilters && (
               <button
                 onClick={clearAll}
-                className="mt-3 text-brand-red hover:underline text-sm"
+                className="mt-3 text-brand-green hover:underline text-sm"
               >
                 {t("clearAll")}
               </button>
@@ -410,6 +428,7 @@ export default function PackageExplorer({
                 pkg={pkg}
                 locale={locale}
                 layout={layout}
+                showBestSellerBadge={badgedBestSellers.has(pkg._id)}
               />
             ))}
           </div>

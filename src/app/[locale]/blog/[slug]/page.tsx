@@ -132,7 +132,7 @@ export default async function BlogPostPage({
           ),
         }}
       />
-      <Navbar variant="dark" />
+      <Navbar />
 
       {/* Cover hero */}
       <section className="relative w-full h-[45vh] min-h-[340px] md:h-[56vh] overflow-hidden">
@@ -196,7 +196,7 @@ export default async function BlogPostPage({
         <DeferredBg src="/pattern-bg2.webp" />
         <main className="relative z-10 max-w-3xl mx-auto w-full px-4 md:px-8 py-12 md:py-16">
           {bodyBlocks && bodyBlocks.length > 0 ? (
-            <article className="prose prose-neutral max-w-none prose-headings:font-display prose-headings:text-card-foreground prose-a:text-brand-red">
+            <article className="prose prose-neutral max-w-none prose-headings:font-display prose-headings:text-card-foreground prose-a:text-brand-green">
               <PortableText value={bodyBlocks} />
             </article>
           ) : (
@@ -209,7 +209,7 @@ export default async function BlogPostPage({
           {post.relatedDestination?.slug?.current && (
             <div className="mt-10 rounded-xl border border-border bg-accent/40 p-5 flex items-center justify-between gap-4 flex-wrap">
               <div className="flex items-center gap-3">
-                <SewingPinFilledIcon className="w-5 h-5 text-brand-red shrink-0" />
+                <SewingPinFilledIcon className="w-5 h-5 text-brand-green shrink-0" />
                 <p className="text-sm">
                   {localizedField(post.relatedDestination, "title", locale)}
                 </p>

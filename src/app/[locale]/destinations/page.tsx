@@ -40,7 +40,7 @@ export default async function DestinationsPage({ params }: { params: Promise<{ l
 
   return (
     <div className="min-h-screen flex flex-col">
-      <Navbar variant="dark" />
+      <Navbar />
 
       <PageHeader
         eyebrow={t("label")}

@@ -93,7 +93,7 @@ export function CustomerReviews({ testimonials, locale = "en" }: CustomerReviews
             <div className="shrink-0">
               <Button
                 asChild
-                className="min-h-11 rounded-md border border-white/30 bg-white/10 px-4 text-sm font-semibold text-white backdrop-blur-sm transition-colors hover:border-white hover:bg-white hover:text-foreground"
+                className="min-h-11 rounded-full border border-white/30 bg-white/10 px-5 text-sm font-semibold text-white backdrop-blur-sm transition-colors hover:border-white hover:bg-white hover:text-foreground"
               >
                 <Link href="/reviews">
                   {t("viewAllReviews")}
@@ -149,7 +149,16 @@ export function CustomerReviews({ testimonials, locale = "en" }: CustomerReviews
             )}
           </div>
 
-          <div className="hidden gap-5 md:grid md:grid-cols-2 xl:grid-cols-3">
+          {/* Columns follow the number of reviews, so a short list never leaves an empty column. */}
+          <div
+            className={`hidden gap-5 md:grid ${
+              testimonialsData.length === 1
+                ? "max-w-2xl grid-cols-1"
+                : testimonialsData.length === 2
+                  ? "grid-cols-2"
+                  : "grid-cols-2 xl:grid-cols-3"
+            }`}
+          >
             {testimonialsData.map((testimonial, index) => (
               <ReviewCard
                 key={`${testimonial.name}-${index}`}
@@ -172,7 +181,7 @@ function ReviewCard({
   const rating = Math.min(5, Math.max(0, Math.round(testimonial.rating)))
 
   return (
-    <article className="flex h-full min-h-72 flex-col rounded-lg border border-white/15 bg-black/35 p-5 shadow-lg shadow-black/10 backdrop-blur-sm sm:p-6">
+    <article className="flex h-full flex-col rounded-lg border border-white/15 bg-black/35 p-5 shadow-lg shadow-black/10 backdrop-blur-sm sm:p-6">
       <div className="mb-4 flex items-center justify-between gap-3">
         <Quote aria-hidden="true" className="size-6 text-brand-peach" />
         <div

@@ -81,29 +81,32 @@ const Logos3 = ({
   return (
     <section className="pt-10">
       <div className="relative mx-auto flex items-center justify-center w-full min-h-[48px] md:min-h-[80px]">
+        {/* w-full keeps the carousel narrower than its logos, which Embla needs
+            to loop and auto-scroll; without it the strip sizes to its content and stops. */}
         <Carousel
-          opts={{ loop: true, align: "start" }}
+          className="w-full"
+          opts={{ loop: true, align: "start", dragFree: true }}
           plugins={[
             AutoScroll({ playOnInit: true, stopOnInteraction: false }),
           ]}
         >
           <CarouselContent className="ms-0">
-            {logos.map((logo) => (
+            {/* Repeat short lists so the loop always has more logos than fit on screen. */}
+            {(logos.length < 12 ? [...logos, ...logos] : logos).map((logo, index) => (
               <CarouselItem
-                key={logo.id}
-                className="flex basis-1/2 justify-center ps-0 sm:basis-1/3 md:basis-1/4 lg:basis-1/5 xl:basis-1/6"
+                key={`${logo.id}-${index}`}
+                className="flex basis-auto justify-center ps-0"
               >
-                <div className="mx-6 md:mx-10 flex shrink-0 items-center justify-center">
-                  <div>
-                    <Image
-                      width={160}
-                      height={80}
-                      src={logo.image}
-                      alt={logo.description}
-                      className={logo.className}
-                      style={{ width: "auto", height: "auto", maxWidth: "100%", objectFit: "contain" }}
-                    />
-                  </div>
+                {/* Every logo gets the same white tile, so logos with and without
+                    their own white box look alike. */}
+                <div className="mx-2 flex h-24 w-40 shrink-0 items-center justify-center rounded-xl border border-black/5 bg-white p-3 shadow-sm md:mx-3 md:w-44">
+                  <Image
+                    width={160}
+                    height={80}
+                    src={logo.image}
+                    alt={logo.description}
+                    className="max-h-16 w-auto max-w-full object-contain"
+                  />
                 </div>
               </CarouselItem>
             ))}

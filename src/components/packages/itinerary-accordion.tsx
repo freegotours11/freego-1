@@ -18,7 +18,7 @@ export default function ItineraryAccordion({ days }: { days: ItineraryDay[] }) {
         <AccordionItem key={i} value={`day-${i}`}>
           <AccordionTrigger className="text-base">
             <span>
-              <span className="text-brand-red font-semibold me-1">
+              <span className="text-brand-green font-semibold me-1">
                 {t("day")} {d.day ?? i + 1}
               </span>{" "}
               {d.title}

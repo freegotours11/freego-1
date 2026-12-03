@@ -44,7 +44,7 @@ export default async function ExperiencesPage({ params }: { params: Promise<{ lo
 
   return (
     <div className="min-h-screen flex flex-col">
-      <Navbar variant="dark" />
+      <Navbar />
 
       <PageHeader
         eyebrow={t("label")}

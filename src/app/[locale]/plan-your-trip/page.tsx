@@ -41,7 +41,7 @@ export default async function PlanYourTripPage({
 
   return (
     <div className="min-h-screen flex flex-col">
-      <Navbar variant="dark" />
+      <Navbar variant="solid" />
 
       <div className="flex-1 relative">
         <div
@@ -57,13 +57,14 @@ export default async function PlanYourTripPage({
         />
         <main className="relative z-10 max-w-2xl mx-auto w-full px-4 md:px-8 pt-32 pb-20">
           <div className="text-center mb-8">
-            <p className="font-tagline text-sm text-brand-red mb-2">{t("eyebrow")}</p>
+            <p className="font-tagline text-sm text-brand-green mb-2">{t("eyebrow")}</p>
             <h1 className="font-display text-3xl md:text-5xl mb-3">{t("heading")}</h1>
             <p className="text-muted-foreground max-w-xl mx-auto">{t("description")}</p>
           </div>
 
           <PlanTripForm
             variant="page"
+            hideHeader
             destinations={options}
             preselectedSlug={preselectedSlug}
           />

@@ -42,7 +42,7 @@ export default async function ReviewsPage({ params }: { params: Promise<{ locale
 
   return (
     <div className="flex min-h-screen flex-col">
-      <Navbar variant="dark" />
+      <Navbar />
       <PageHeader
         eyebrow={t("label")}
         heading={t("heading")}

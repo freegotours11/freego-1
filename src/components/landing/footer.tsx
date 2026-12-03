@@ -2,7 +2,7 @@
 
 import { DEFAULT_PHONE, whatsappDigits } from "@/lib/contact"
 import { useEffect, useRef } from "react"
-import { Facebook, Instagram, Star } from "lucide-react"
+import { Facebook, Instagram, Mail, MessageCircle, Phone, Star } from "lucide-react"
 import { IconBrandTiktok } from "@tabler/icons-react"
 import Image from "next/image"
 import { Link } from "@/i18n/navigation"
@@ -129,42 +129,32 @@ export default function Footer({
     }
   }, [])
 
-  useEffect(() => {
-    const container = tripAdvisorWidgetRef.current
-    if (!container || container.querySelector("#tripadvisor_rated_widget_script")) {
-      return
-    }
-
-    const script = document.createElement("script")
-    script.id = "tripadvisor_rated_widget_script"
-    script.src =
-      "https://www.jscache.com/wejs?wtype=rated&uniq=671&locationId=34734666&lang=en_US&display_version=2"
-    script.async = true
-    script.setAttribute("data-loadtrk", "")
-    script.onload = () => Object.assign(script, { loadtrk: true })
-    script.onerror = () => {
-      console.error("Failed to load the TripAdvisor review widget.")
-    }
-
-    container.appendChild(script)
-  }, [])
+  // The TripAdvisor badge below is static markup in TripAdvisor's own colors,
+  // always reading "Recommended on Tripadvisor". TripAdvisor's "rated" widget
+  // script used to replace it a moment after load with a "Rated on" badge, so
+  // visitors saw one badge and then the other.
 
   return (
-    <footer className="bg-black pt-32 text-white">
+    <footer id="site-footer" className="bg-black pt-32 text-white">
       <div className="container mx-auto px-4 md:px-6">
         <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-[1.35fr_0.8fr_0.9fr_0.9fr] lg:gap-10">
           {/* Left Side - Logo and description */}
           <div className="flex flex-col gap-6">
             {/* Logo */}
             <div className="flex flex-col items-start gap-4">
-              <span className="seasonal-logo seasonal-logo--full">
-                <Image
-                  src="/logo-full.png"
-                  alt="Free Go Travel & Tourism"
-                  width={200}
-                  height={120}
-                  className="h-20 w-auto max-w-[200px]"
-                />
+              {/* The badge plus a white wordmark: the grey wordmark in logo-full.png
+                  can't be read on the black footer. */}
+              <span className="flex items-center gap-3">
+                <span className="seasonal-logo">
+                  <Image
+                    src="/logo.webp"
+                    alt=""
+                    width={128}
+                    height={128}
+                    className="h-16 w-auto"
+                  />
+                </span>
+                <span className="font-display text-xl text-white">FreeGo Tours</span>
               </span>
               <div className="flex flex-col gap-2">
                 <h3 className="font-display text-2xl md:text-3xl">
@@ -272,27 +262,32 @@ export default function Footer({
                 <ul className="flex flex-col items-start gap-3 text-sm text-white/80">
                   <li>
                     <a
-                      className="rounded-sm transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:ring-offset-4 focus-visible:ring-offset-black"
+                      className="inline-flex items-center gap-2 rounded-sm transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:ring-offset-4 focus-visible:ring-offset-black"
                       href={`mailto:${email}`}
+                      aria-label={`${t("email")}: ${email}`}
                     >
-                      {t("email")}
+                      <Mail aria-hidden="true" className="size-4 shrink-0 text-brand-peach" />
+                      <span dir="ltr">{email}</span>
                     </a>
                   </li>
                   <li>
                     <a
-                      className="rounded-sm transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:ring-offset-4 focus-visible:ring-offset-black"
+                      className="inline-flex items-center gap-2 rounded-sm transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:ring-offset-4 focus-visible:ring-offset-black"
                       href={`tel:${phone}`}
+                      aria-label={`${t("phone")}: ${phone}`}
                     >
-                      {t("phone")}
+                      <Phone aria-hidden="true" className="size-4 shrink-0 text-brand-peach" />
+                      <span dir="ltr">{phone}</span>
                     </a>
                   </li>
                   <li>
                     <a
-                      className="rounded-sm transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:ring-offset-4 focus-visible:ring-offset-black"
+                      className="inline-flex items-center gap-2 rounded-sm transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:ring-offset-4 focus-visible:ring-offset-black"
                       href={`https://wa.me/${whatsappNumber}`}
                       target="_blank"
                       rel="noopener noreferrer"
                     >
+                      <MessageCircle aria-hidden="true" className="size-4 shrink-0 text-brand-peach" />
                       {t("whatsApp")}
                     </a>
                   </li>

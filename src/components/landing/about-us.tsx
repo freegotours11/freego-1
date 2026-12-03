@@ -114,7 +114,7 @@ export function AboutUs({ data, locale = "en" }: AboutUsProps) {
       {/* Two-Column Layout */}
       <div className="relative z-20 max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-4 md:gap-0">
         {/* Left Column - Text Content */}
-        <div className="flex flex-col justify-between md:px-4">
+        <div className="flex flex-col justify-between lg:pe-10">
           <div>
             <h2 className="font-display text-3xl md:text-4xl lg:text-5xl mb-8 md:mb-12 leading-tight text-card-foreground">
               {heading}
@@ -136,7 +136,7 @@ export function AboutUs({ data, locale = "en" }: AboutUsProps) {
             <Button
               size="lg"
               variant="outline"
-              className="w-full md:w-auto border border-gray-800 rounded-md uppercase tracking-wider font-semibold bg-transparent px-8 py-6 text-sm md:text-base hover:bg-transparent hover:text-foreground transition-colors"
+              className="min-h-11 w-full rounded-full border-2 border-brand-green bg-transparent px-6 text-sm font-semibold text-brand-green transition-colors hover:bg-brand-green hover:text-white md:w-auto md:text-base"
               asChild
             >
               <a

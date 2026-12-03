@@ -87,6 +87,13 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
     getLocale(),
   ])
 
+  // Don't show the same trips twice on one page: Insider Picks skips anything
+  // already in the Popular Trips carousel, as long as at least 3 picks remain.
+  const discoverPackages = featured.length > 0 ? featured : bestSellers
+  const discoverIds = new Set(discoverPackages.map((p) => p._id))
+  const uniquePicks = insiderPickPackages.filter((p) => !discoverIds.has(p._id))
+  const insiderPicks = uniquePicks.length >= 3 ? uniquePicks : insiderPickPackages
+
   return (
     <div className="min-h-screen w-full">
       <Navbar />
@@ -99,13 +106,13 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         <DeferredBg src="/pattern-bg2.webp" />
         <div className="relative z-10">
           <WhereToGo destinations={destinations} locale={locale} />
-          <Discover packages={featured.length > 0 ? featured : bestSellers} locale={locale} />
+          <Discover packages={discoverPackages} locale={locale} />
         </div>
       </div>
       <div className="bg-brand-cream relative">
         <DeferredBg src="/pattern-bg.webp" />
         <div className="relative z-10">
-          <InsiderPicks packages={insiderPickPackages} locale={locale} />
+          <InsiderPicks packages={insiderPicks} locale={locale} />
           <AboutUs data={aboutUs} locale={locale} />
           <Partners partners={partners} />
         </div>

@@ -2,7 +2,7 @@
 
 import { whatsappUrl } from "@/lib/contact"
 import Image from "next/image"
-import { LinkIcon } from "lucide-react"
+import { ArrowRight, MessageCircle } from "lucide-react"
 import {
   BentoCell,
   BentoGrid,
@@ -47,10 +47,11 @@ export default function Banner({ siteSettings, locale = "en" }: BannerProps) {
     : t("cta")
   const ctaLink = siteSettings?.bannerCtaLink || whatsappUrl(siteSettings?.whatsappNumber)
   const isExternal = ctaLink.startsWith("http")
+  const isWhatsapp = /wa\.me|whatsapp/i.test(ctaLink)
 
   return (
     <ContainerScroll className="h-[170vh]">
-      <div className="sticky start-0 top-0 z-0 h-screen w-full px-4 md:px-8 py-20 overflow-hidden">
+      <div className="sticky start-0 top-0 z-0 h-screen w-full overflow-hidden bg-neutral-950 px-4 py-20 md:px-8">
         <div className="max-w-7xl mx-auto h-full">
           <BentoGrid className="h-full gap-2 overflow-hidden">
             {images.map((imageUrl, index) => (
@@ -71,20 +72,19 @@ export default function Banner({ siteSettings, locale = "en" }: BannerProps) {
           </BentoGrid>
         </div>
         {/* Dark overlay for text contrast */}
-        <div className="absolute inset-0 bg-black/55 z-10" aria-hidden="true" />
+        <div className="absolute inset-0 z-10 bg-[radial-gradient(ellipse_at_center,rgba(0,0,0,0.78)_0%,rgba(0,0,0,0.55)_55%,rgba(0,0,0,0.4)_100%)]" aria-hidden="true" />
         {/* CTA Content */}
         <div className="absolute inset-0 z-20 flex items-center justify-center">
           <div className="text-center space-y-4 md:space-y-6 px-8">
-            <h2 className="text-3xl md:text-5xl lg:text-7xl font-bold text-white">
+            <h2 className="font-display text-3xl text-white [text-shadow:0_2px_12px_rgba(0,0,0,0.6)] md:text-5xl lg:text-7xl">
               {heading}
             </h2>
-            <p className="text-sm md:text-lg text-white/90 max-w-xs sm:max-w-sm md:max-w-lg lg:max-w-2xl mx-auto">
+            <p className="text-base md:text-lg text-white [text-shadow:0_1px_6px_rgba(0,0,0,0.7)] max-w-xs sm:max-w-sm md:max-w-lg lg:max-w-2xl mx-auto">
               {description}
             </p>
             <Button
-              variant="ghost"
               asChild
-              className="p-6! rounded-lg! text-white font-semibold text-sm md:text-lg border border-white mt-4 md:mt-8"
+              className="mt-4 min-h-12 rounded-full bg-brand-orange px-7 text-sm font-semibold text-white shadow-lg shadow-black/30 hover:bg-brand-orange/90 md:mt-8 md:text-base"
             >
               <a
                 href={ctaLink}
@@ -92,8 +92,9 @@ export default function Banner({ siteSettings, locale = "en" }: BannerProps) {
                   ? { target: "_blank", rel: "noopener noreferrer" }
                   : {})}
               >
+                {isWhatsapp && <MessageCircle aria-hidden="true" className="me-2 size-5" />}
                 {ctaText}
-                <LinkIcon className="w-4 h-4 ms-2 inline-block" />
+                {!isWhatsapp && <ArrowRight aria-hidden="true" className="ms-2 size-4 rtl:rotate-180" />}
               </a>
             </Button>
           </div>
