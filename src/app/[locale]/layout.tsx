@@ -295,7 +295,16 @@ export default async function RootLayout({
     notFound()
   }
   setRequestLocale(locale)
-  const messages = await getMessages()
+  // Namespaces read only by server code (getTranslations) are not sent to the browser.
+  /* eslint-disable @typescript-eslint/no-unused-vars */
+  const {
+    metadata: _metadata,
+    contact: _contact,
+    booking: _booking,
+    experiencesPage: _experiencesPage,
+    ...messages
+  } = await getMessages()
+  /* eslint-enable @typescript-eslint/no-unused-vars */
 
   // SeasonScript sets <html data-season> before paint; suppressHydrationWarning keeps React quiet about it.
   return (
