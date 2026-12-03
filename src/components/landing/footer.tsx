@@ -129,8 +129,25 @@ export default function Footer({
     }
   }, [])
 
-  // The TripAdvisor badge below is our own markup linking to the real listing.
-  // TripAdvisor's widget script used to replace it with a bright green box.
+  useEffect(() => {
+    const container = tripAdvisorWidgetRef.current
+    if (!container || container.querySelector("#tripadvisor_rated_widget_script")) {
+      return
+    }
+
+    const script = document.createElement("script")
+    script.id = "tripadvisor_rated_widget_script"
+    script.src =
+      "https://www.jscache.com/wejs?wtype=rated&uniq=671&locationId=34734666&lang=en_US&display_version=2"
+    script.async = true
+    script.setAttribute("data-loadtrk", "")
+    script.onload = () => Object.assign(script, { loadtrk: true })
+    script.onerror = () => {
+      console.error("Failed to load the TripAdvisor review widget.")
+    }
+
+    container.appendChild(script)
+  }, [])
 
   return (
     <footer className="bg-black pt-32 text-white">
@@ -218,7 +235,7 @@ export default function Footer({
                   >
                     <div
                       id="TA_rated671"
-                      className="TA_rated h-[69px] w-[202px] max-w-full overflow-hidden rounded-lg border border-white/15 bg-white/5"
+                      className="TA_rated h-[69px] w-[202px] max-w-full overflow-hidden rounded-lg bg-[#34e0a1]"
                     >
                       <ul
                         id="3V2ygor9Ff"
@@ -226,7 +243,7 @@ export default function Footer({
                       >
                         <li id="u5zau4" className="df8N5nnThEiL !list-none">
                           <a
-                            className="flex h-full flex-col items-center justify-center gap-1 px-4 text-center text-white"
+                            className="flex h-full flex-col items-center justify-center gap-1 px-4 text-center text-[#15352f]"
                             target="_blank"
                             rel="noopener noreferrer"
                             href="https://www.tripadvisor.com/Attraction_Review-g294204-d34734666-Reviews-Free_Go_Tours-Aswan_Aswan_Governorate_Nile_River_Valley.html"
