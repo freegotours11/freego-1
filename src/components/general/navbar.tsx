@@ -7,6 +7,7 @@ import Image from "next/image"
 import { Link, usePathname } from "@/i18n/navigation"
 import {
   Menu as MenuIcon,
+  X,
   Thermometer,
   Sun,
   Cloud,
@@ -21,6 +22,7 @@ import {
   SheetContent,
   SheetHeader,
   SheetTitle,
+  SheetClose,
 } from "@/components/ui/sheet"
 import {
   Popover,
@@ -446,6 +448,7 @@ export default function FloatingNav({
             </button>
           </SheetTrigger>
           <SheetContent
+            showCloseButton={false}
             side={isRtl ? "left" : "right"}
             className={cn(
               "w-[85vw] sm:w-[350px] bg-black/80 backdrop-blur-xl p-0",
@@ -465,7 +468,15 @@ export default function FloatingNav({
                     />
                   </span>
                 </Link>
-                <LanguageToggle className="text-white/80 hover:text-white text-sm font-semibold px-3 py-1.5 bg-white/10 rounded-lg" />
+                <div className="flex items-center gap-2">
+                  <LanguageToggle className="flex min-h-11 items-center rounded-lg bg-white/10 px-3 text-sm font-semibold text-white/90 hover:bg-white/15 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-peach" />
+                  <SheetClose
+                    className="flex size-11 items-center justify-center rounded-lg bg-white/10 text-white transition-colors hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-peach"
+                    aria-label={t("closeMenu")}
+                  >
+                    <X aria-hidden="true" className="size-5" />
+                  </SheetClose>
+                </div>
                 <SheetTitle className="sr-only">
                   {t("navigationMenu")}
                 </SheetTitle>

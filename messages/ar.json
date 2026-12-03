@@ -22,7 +22,8 @@
     "categoryPackages": "باقات {name}",
     "helpMePlan": "ساعدني في تخطيط رحلتي",
     "whatsApp": "واتساب",
-    "slideOf": "{current} من {total}"
+    "slideOf": "{current} من {total}",
+    "backToTop": "العودة للأعلى"
   },
   "navbar": {
     "aboutUs": "من نحن",
@@ -36,7 +37,8 @@
     "openMenu": "فتح القائمة",
     "navigationMenu": "قائمة التنقل",
     "quickLinks": "روابط سريعة",
-    "experiences": "التجارب"
+    "experiences": "التجارب",
+    "closeMenu": "إغلاق القائمة"
   },
   "contact": {
     "title": "اتصل بنا",

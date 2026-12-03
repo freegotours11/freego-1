@@ -81,16 +81,20 @@ const Logos3 = ({
   return (
     <section className="pt-10">
       <div className="relative mx-auto flex items-center justify-center w-full min-h-[48px] md:min-h-[80px]">
+        {/* w-full keeps the carousel narrower than its logos, which Embla needs
+            to loop and auto-scroll; without it the strip sizes to its content and stops. */}
         <Carousel
-          opts={{ loop: true, align: "start" }}
+          className="w-full"
+          opts={{ loop: true, align: "start", dragFree: true }}
           plugins={[
             AutoScroll({ playOnInit: true, stopOnInteraction: false }),
           ]}
         >
           <CarouselContent className="ms-0">
-            {logos.map((logo) => (
+            {/* Repeat short lists so the loop always has more logos than fit on screen. */}
+            {(logos.length < 12 ? [...logos, ...logos] : logos).map((logo, index) => (
               <CarouselItem
-                key={logo.id}
+                key={`${logo.id}-${index}`}
                 className="flex basis-auto justify-center ps-0"
               >
                 {/* Every logo gets the same white tile, so logos with and without

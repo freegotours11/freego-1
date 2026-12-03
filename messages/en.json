@@ -22,7 +22,8 @@
     "categoryPackages": "{name} Packages",
     "helpMePlan": "Help Me Plan My Trip",
     "whatsApp": "WhatsApp",
-    "slideOf": "{current} of {total}"
+    "slideOf": "{current} of {total}",
+    "backToTop": "Back to top"
   },
   "navbar": {
     "aboutUs": "About Us",
@@ -36,7 +37,8 @@
     "openMenu": "Open menu",
     "navigationMenu": "Navigation Menu",
     "quickLinks": "Quick links",
-    "experiences": "Experiences"
+    "experiences": "Experiences",
+    "closeMenu": "Close menu"
   },
   "contact": {
     "title": "Call Us",

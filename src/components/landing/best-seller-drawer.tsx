@@ -47,6 +47,7 @@ export default function BestSellerDrawer({
       <motion.div
         className={`fixed bottom-[calc(env(safe-area-inset-bottom)+1rem)] end-4 z-50 sm:bottom-6 sm:end-6 ${footerInView ? "pointer-events-none" : ""}`}
         aria-hidden={footerInView || undefined}
+        data-best-sellers-button
         initial={{ opacity: 0, scale: shouldReduceMotion ? 1 : 0.8 }}
         animate={{
           // Motion owns the inline opacity, so hiding over the footer happens here.
