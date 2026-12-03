@@ -1,7 +1,7 @@
 "use client"
 
-import { useEffect, useState } from "react"
-import { ArrowUpRight, ChevronLeft, ChevronRight, Quote, Star } from "lucide-react"
+import { useEffect, useId, useState } from "react"
+import { ArrowUpRight, ChevronLeft, ChevronRight, Quote } from "lucide-react"
 import { Link } from "@/i18n/navigation"
 import { Button } from "@/components/ui/button"
 import {
@@ -184,22 +184,7 @@ function ReviewCard({
     <article className="flex h-full flex-col rounded-lg border border-white/15 bg-black/35 p-5 shadow-lg shadow-black/10 backdrop-blur-sm sm:p-6">
       <div className="mb-4 flex items-center justify-between gap-3">
         <Quote aria-hidden="true" className="size-6 text-brand-peach" />
-        <div
-          className="flex gap-1"
-          aria-label={t("ratingLabel", { rating })}
-        >
-          {Array.from({ length: 5 }, (_, index) => (
-            <Star
-              key={index}
-              aria-hidden="true"
-              className={`size-4 ${
-                index < rating
-                  ? "fill-brand-peach text-brand-peach"
-                  : "fill-transparent text-white/30"
-              }`}
-            />
-          ))}
-        </div>
+        <StarRating rating={rating} label={t("ratingLabel", { rating })} />
       </div>
       <blockquote className="line-clamp-6 text-sm leading-6 text-white/85 md:text-base md:leading-7">
         {testimonial.content}
@@ -210,5 +195,44 @@ function ReviewCard({
         </p>
       </footer>
     </article>
+  )
+}
+
+// Lucide's star outline. The five stars share one <svg> and one path through <use>,
+// instead of five separate icons per review card (and every card is rendered twice).
+const STAR_PATH =
+  "M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"
+
+function StarRating({ rating, label }: { rating: number; label: string }) {
+  const id = useId()
+  // 16px stars with a 4px gap, like the former `flex gap-1` row of size-4 icons:
+  // in 24-unit icon space that is a 6-unit gap, so each star starts 30 units apart.
+  return (
+    <div className="flex" aria-label={label}>
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 144 24"
+        className="h-4 w-24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth={2}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
+        <defs>
+          <path id={id} d={STAR_PATH} />
+        </defs>
+        {Array.from({ length: 5 }, (_, index) => (
+          <use
+            key={index}
+            href={`#${id}`}
+            x={index * 30}
+            className={
+              index < rating ? "fill-brand-peach text-brand-peach" : "fill-transparent text-white/30"
+            }
+          />
+        ))}
+      </svg>
+    </div>
   )
 }
