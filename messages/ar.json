@@ -21,7 +21,8 @@
     "packagesIn": "باقات في {name}",
     "categoryPackages": "باقات {name}",
     "helpMePlan": "ساعدني في تخطيط رحلتي",
-    "whatsApp": "واتساب"
+    "whatsApp": "واتساب",
+    "slideOf": "{current} من {total}"
   },
   "navbar": {
     "aboutUs": "من نحن",
@@ -316,7 +317,8 @@
     "ttDayTrip": "رحلة يومية",
     "ttShoreExcursion": "رحلة بحرية",
     "gsPrivate": "خاص",
-    "gsSmallGroup": "مجموعة صغيرة"
+    "gsSmallGroup": "مجموعة صغيرة",
+    "priceOnRequest": "السعر حسب الطلب"
   },
   "destinationsPage": {
     "label": "استكشف مصر",
@@ -376,7 +378,12 @@
     "note": "نرد خلال 24 ساعة عبر البريد الإلكتروني أو واتساب.",
     "successTitle": "وصلنا طلبك!",
     "successMessage": "شكراً لك! سيرسل لك أحد خبرائنا برنامجاً مخصصاً وعرض سعر خلال 24 ساعة.",
-    "errorMessage": "حدث خطأ ما. يرجى المحاولة مرة أخرى."
+    "errorMessage": "حدث خطأ ما. يرجى المحاولة مرة أخرى.",
+    "nameLabel": "الاسم الكامل",
+    "emailLabel": "البريد الإلكتروني",
+    "nationalityLabel": "الجنسية",
+    "phoneLabel": "الموبايل / واتساب",
+    "requirementsLabel": "هل هناك ما يجب أن نعرفه؟"
   },
   "cookies": {
     "title": "خصوصيتك تهمنا",

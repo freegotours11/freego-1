@@ -87,8 +87,15 @@ export default defineType({
       name: "duration",
       title: "Duration",
       type: "string",
-      description: 'e.g. "1 Day", "Evening", "7 Days"',
+      description: 'Keep it short for the cards, e.g. "1 Day", "Evening", "7 Nights"',
       group: "general",
+    }),
+    defineField({
+      name: "duration_ar",
+      title: "Duration (Arabic)",
+      type: "string",
+      description: 'e.g. "يوم واحد"، "مساءً"، "7 ليالٍ"',
+      group: "arabic",
     }),
     defineField({
       name: "departure",

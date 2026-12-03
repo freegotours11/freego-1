@@ -228,7 +228,7 @@ export default async function PackagePage({
           dangerouslySetInnerHTML={{ __html: serializeJsonLd(faqJsonLd) }}
         />
       )}
-      <Navbar variant="dark" />
+      <Navbar variant="solid" />
 
       <div className="flex-1 relative">
         <DeferredBg src="/pattern-bg2.webp" />
@@ -292,7 +292,7 @@ export default async function PackagePage({
           {hasFacts && (
             <div className="mb-8 grid grid-cols-2 gap-3 border-y border-border py-4 sm:grid-cols-3">
               {(pkg.duration || pkg.durationDays) && (
-                <Fact icon={<TimerIcon className="w-5 h-5" />} label={tDetail("factDuration")} value={pkg.duration || `${pkg.durationDays} ${tDetail("days")}`} />
+                <Fact icon={<TimerIcon className="w-5 h-5" />} label={tDetail("factDuration")} value={localizedField(pkg, "duration", locale) || `${pkg.durationDays} ${tDetail("days")}`} />
               )}
               {tourTypeLabel && (
                 <Fact icon={<HomeIcon className="w-5 h-5" />} label={tDetail("factType")} value={tourTypeLabel} />
@@ -333,7 +333,7 @@ export default async function PackagePage({
                       <ul className="grid sm:grid-cols-2 gap-2">
                         {highlights.map((h, i) => (
                           <li key={i} className="flex gap-2 text-sm">
-                            <CheckCircledIcon className="w-4 h-4 mt-0.5 text-brand-red shrink-0" />
+                            <CheckCircledIcon className="w-4 h-4 mt-0.5 text-brand-green shrink-0" />
                             <span>{h}</span>
                           </li>
                         ))}
@@ -439,7 +439,7 @@ export default async function PackagePage({
                   <h2 className="font-display text-2xl mb-4">{tDetail("tabReviews")}</h2>
                   <div className="flex items-center gap-4 bg-accent/40 rounded-xl p-6">
                     <div className="text-center">
-                      <div className="text-4xl font-display text-brand-red">{pkg.rating!.toFixed(1)}</div>
+                      <div className="text-4xl font-display text-brand-green">{pkg.rating!.toFixed(1)}</div>
                       <div className="flex justify-center mt-1">
                         {Array.from({ length: 5 }).map((_, i) => (
                           <StarFilledIcon
@@ -499,10 +499,10 @@ export default async function PackagePage({
 function Fact({ icon, label, value }: { icon: React.ReactNode; label: string; value: string }) {
   return (
     <div className="flex min-h-16 items-center gap-2.5 rounded-lg border border-border bg-card/80 p-3">
-      <span className="text-brand-red shrink-0">{icon}</span>
+      <span className="text-brand-green shrink-0">{icon}</span>
       <div className="leading-tight">
         <p className="text-xs text-muted-foreground uppercase tracking-wider">{label}</p>
-        <p className="text-sm font-medium">{value}</p>
+        <p className="text-sm font-medium"><bdi>{value}</bdi></p>
       </div>
     </div>
   )

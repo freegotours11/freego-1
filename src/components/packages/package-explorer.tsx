@@ -88,8 +88,8 @@ function CheckRow({
         className={cn(
           "w-4 h-4 rounded border flex items-center justify-center shrink-0 transition-colors",
           checked
-            ? "bg-brand-red border-brand-red"
-            : "border-border group-hover:border-brand-red/50",
+            ? "bg-brand-green border-brand-green"
+            : "border-border group-hover:border-brand-green/50",
         )}
       >
         {checked && (
@@ -261,7 +261,7 @@ export default function PackageExplorer({
         {hasActiveFilters && (
           <button
             onClick={clearAll}
-            className="text-xs text-brand-red hover:underline"
+            className="text-xs text-brand-green hover:underline"
           >
             {t("clearAll")}
           </button>
@@ -390,7 +390,7 @@ export default function PackageExplorer({
             {hasActiveFilters && (
               <button
                 onClick={clearAll}
-                className="mt-3 text-brand-red hover:underline text-sm"
+                className="mt-3 text-brand-green hover:underline text-sm"
               >
                 {t("clearAll")}
               </button>

@@ -82,7 +82,7 @@ export default async function CategoryPage({
           ),
         }}
       />
-      <Navbar variant="dark" />
+      <Navbar />
 
       {/* Hero Section */}
       <div className="relative w-full h-[50vh] md:h-[70vh] overflow-hidden">
@@ -95,7 +95,7 @@ export default async function CategoryPage({
             fetchPriority="high" loading="eager"
           />
         ) : (
-          <div className="absolute inset-0 bg-brand-red/30" />
+          <div className="absolute inset-0 bg-brand-green/30" />
         )}
         <div className="absolute inset-0 bg-linear-to-b from-black/50 to-transparent" />
         <div className="absolute inset-0 bg-linear-to-t from-black/30 to-transparent" />

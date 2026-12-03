@@ -93,17 +93,16 @@ const Logos3 = ({
                 key={logo.id}
                 className="flex basis-1/2 justify-center ps-0 sm:basis-1/3 md:basis-1/4 lg:basis-1/5 xl:basis-1/6"
               >
-                <div className="mx-6 md:mx-10 flex shrink-0 items-center justify-center">
-                  <div>
-                    <Image
-                      width={160}
-                      height={80}
-                      src={logo.image}
-                      alt={logo.description}
-                      className={logo.className}
-                      style={{ width: "auto", height: "auto", maxWidth: "100%", objectFit: "contain" }}
-                    />
-                  </div>
+                {/* Every logo gets the same white tile, so logos with and without
+                    their own white box look alike. */}
+                <div className="mx-2 flex h-24 w-40 shrink-0 items-center justify-center rounded-xl border border-black/5 bg-white p-3 shadow-sm md:mx-3 md:w-44">
+                  <Image
+                    width={160}
+                    height={80}
+                    src={logo.image}
+                    alt={logo.description}
+                    className="max-h-16 w-auto max-w-full object-contain"
+                  />
                 </div>
               </CarouselItem>
             ))}

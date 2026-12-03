@@ -1,4 +1,5 @@
 import localFont from "next/font/local"
+import { IBM_Plex_Sans_Arabic } from "next/font/google"
 import { NextIntlClientProvider } from "next-intl"
 import { notFound } from "next/navigation"
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server"
@@ -148,6 +149,16 @@ const zarid = localFont({
   display: "swap",
 })
 
+// Arabic text face for body copy. McQueen has no Arabic letters, so Arabic body
+// text used to fall back to whatever system font the visitor had.
+const plexArabic = IBM_Plex_Sans_Arabic({
+  subsets: ["arabic"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-arabic",
+  display: "swap",
+  preload: false,
+})
+
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://freegotours.com"
 
 export function generateStaticParams() {
@@ -269,7 +280,7 @@ export default async function RootLayout({
       data-scroll-behavior="smooth"
       suppressHydrationWarning
     >
-      <body className={`${argentCF.variable} ${mcqueen.variable} ${zarid.variable} antialiased`}>
+      <body className={`${argentCF.variable} ${mcqueen.variable} ${zarid.variable} ${plexArabic.variable} antialiased`}>
         {/* Agent discovery (React hoists these into <head>). */}
         <link rel="ai-catalog" href="/.well-known/ai-catalog.json" type="application/json" />
         <link rel="api-catalog" href="/.well-known/api-catalog" />

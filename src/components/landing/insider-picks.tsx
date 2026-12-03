@@ -125,7 +125,7 @@ export default function InsiderPicks({
       <ScatteredCirclePatterns count={3} side="both" opacity={0.5} />
       <div className="relative z-20 max-w-7xl mx-auto">
         {/* Section Header */}
-        <div className="flex flex-col gap-4 mb-8 md:mb-16 px-4 md:px-8">
+        <div className="flex flex-col gap-4 mb-8 md:mb-16 px-4 md:px-8 min-[1344px]:px-0">
           <span className="font-tagline text-sm text-muted-foreground">
             {t("label")}
           </span>
@@ -187,7 +187,7 @@ export default function InsiderPicks({
         </div>
 
         {/* Desktop Bento Grid */}
-        <div className="hidden md:grid grid-cols-1 md:grid-cols-3 gap-4 md:px-8">
+        <div className="hidden md:grid grid-cols-1 md:grid-cols-3 gap-4 md:px-8 min-[1344px]:px-0">
           {desktopItems.map((item, i) => (
             <div key={item.href || item.title} className={i === 3 || i === 6 ? "md:col-span-2" : ""}>
               <WobbleCard containerClassName="rounded-lg" className="h-full">
@@ -237,7 +237,7 @@ function InsiderCard({
           className="object-cover transition-transform duration-500 group-hover:scale-105"
           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/45 to-transparent" />
 
         <div className="absolute inset-0 flex flex-col justify-end p-6">
           <h3 className="text-xl md:text-2xl font-bold text-white mb-2">

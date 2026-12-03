@@ -81,7 +81,8 @@ export function ScatteredCirclePatterns({
         currentSide = side
       }
 
-      const horizontalVariation = 25 + rand() * 60
+      // Stay inside the side gutter so a pattern never sits on text.
+      const horizontalVariation = 12 + rand() * 24
 
       const randomImage =
         PATTERN_IMAGES[Math.floor(rand() * PATTERN_IMAGES.length)]
@@ -111,11 +112,11 @@ export function ScatteredCirclePatterns({
   const getSizeClass = (size: "small" | "medium" | "large") => {
     switch (size) {
       case "small":
-        return "w-[30px] h-[30px] md:w-[50px] md:h-[50px]"
+        return "w-[40px] h-[40px]"
       case "medium":
-        return "w-[40px] h-[40px] md:w-[70px] md:h-[70px]"
+        return "w-[50px] h-[50px]"
       case "large":
-        return "w-[50px] h-[50px] md:w-[90px] md:h-[90px]"
+        return "w-[60px] h-[60px]"
     }
   }
 
@@ -127,7 +128,7 @@ export function ScatteredCirclePatterns({
       {positions.map((pos, index) => (
         <div
           key={index}
-          className={`absolute ${getSizeClass(pos.size)} hidden select-none md:block`}
+          className={`absolute ${getSizeClass(pos.size)} hidden select-none 2xl:block`}
           style={{
             top: `${pos.top}%`,
             left: pos.left !== undefined ? `${pos.left}px` : undefined,

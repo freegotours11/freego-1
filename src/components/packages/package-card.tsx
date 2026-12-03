@@ -35,6 +35,7 @@ export function PackageCard({
   const imageUrl = pkg.image ? urlFor(pkg.image).url() : null
   const title = localizedField(pkg, "title", locale)
   const excerpt = localizedField(pkg, "excerpt", locale)
+  const duration = localizedField(pkg, "duration", locale)
   const categoryTitle = pkg.category ? localizedField(pkg.category, "title", locale) : null
   const tourTypeLabel = pkg.tourType && TOUR_TYPE_LABEL_KEYS[pkg.tourType]
     ? t(TOUR_TYPE_LABEL_KEYS[pkg.tourType])
@@ -72,7 +73,7 @@ export function PackageCard({
           <div className="absolute inset-0 bg-muted" />
         )}
         {categoryTitle && (
-          <span className="absolute start-3 top-3 rounded-sm bg-brand-green px-2.5 py-1 text-xs font-semibold text-white">
+          <span className="absolute start-3 top-3 rounded-sm bg-brand-green px-2.5 py-1 text-xs font-semibold text-white shadow-sm">
             {categoryTitle}
           </span>
         )}
@@ -103,9 +104,9 @@ export function PackageCard({
         </div>
 
         <div className="flex flex-wrap gap-x-4 gap-y-2 text-sm text-muted-foreground">
-          {pkg.duration && (
-            <span className="flex items-center gap-1">
-              <TimerIcon className="w-4 h-4" /> {pkg.duration}
+          {duration && (
+            <span className="flex min-w-0 items-center gap-1">
+              <TimerIcon className="w-4 h-4 shrink-0" /> <bdi className="truncate" title={duration}>{duration}</bdi>
             </span>
           )}
           {pkg.departure && (
@@ -124,26 +125,29 @@ export function PackageCard({
           <p className="line-clamp-3 text-sm leading-6 text-muted-foreground">{excerpt}</p>
         )}
 
-        <div className="flex flex-wrap gap-2 mt-1">
-          {tourTypeLabel && (
+        {/* The trip type only adds something when it isn't already the category on the image. */}
+        {tourTypeLabel && !categoryTitle && (
+          <div className="mt-1 flex flex-wrap gap-2">
             <span className="rounded-sm bg-accent/60 px-2.5 py-1 text-xs text-accent-foreground">
               {tourTypeLabel}
             </span>
-          )}
-        </div>
+          </div>
+        )}
 
         <div className="mt-auto flex items-end justify-between gap-3 border-t border-border pt-4">
           <div className="flex flex-col">
-            {pkg.price && (
+            {pkg.price ? (
               <>
                 <span className="text-xs text-muted-foreground">{t("from")}</span>{" "}
                 <span className="text-lg font-semibold leading-none text-brand-green">{stripFromPrefix(pkg.price)}</span>
               </>
+            ) : (
+              <span className="text-sm font-medium text-muted-foreground">{t("priceOnRequest")}</span>
             )}
           </div>
           <Link
             href={`/packages/${pkg.slug.current}`}
-              className="inline-flex min-h-11 items-center justify-center rounded-md bg-brand-blue px-4 text-sm font-semibold text-white transition-colors hover:bg-brand-blue/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-green focus-visible:ring-offset-2"
+              className="inline-flex min-h-11 items-center justify-center rounded-full bg-brand-orange px-5 text-sm font-semibold text-white transition-colors hover:bg-brand-orange/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-green focus-visible:ring-offset-2"
           >
             {tCommon("viewDetails")}
           </Link>

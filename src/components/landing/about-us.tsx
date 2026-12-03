@@ -136,7 +136,7 @@ export function AboutUs({ data, locale = "en" }: AboutUsProps) {
             <Button
               size="lg"
               variant="outline"
-              className="w-full md:w-auto border border-gray-800 rounded-md uppercase tracking-wider font-semibold bg-transparent px-8 py-6 text-sm md:text-base hover:bg-transparent hover:text-foreground transition-colors"
+              className="min-h-11 w-full rounded-full border-2 border-brand-green bg-transparent px-6 text-sm font-semibold text-brand-green transition-colors hover:bg-brand-green hover:text-white md:w-auto md:text-base"
               asChild
             >
               <a

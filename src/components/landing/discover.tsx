@@ -88,7 +88,7 @@ export default async function Discover({ packages, locale = "en" }: DiscoverProp
           description: localizedField(pkg, "excerpt", locale),
           href: `/packages/${pkg.slug.current}`,
           image: pkg.image ? urlFor(pkg.image).url() : "/insider1.png",
-          duration: pkg.duration,
+          duration: localizedField(pkg, "duration", locale),
           category: pkg.category ? localizedField(pkg.category, "title", locale) : undefined,
           destination: pkg.destination ? localizedField(pkg.destination, "title", locale) : undefined,
         }))

@@ -43,9 +43,9 @@ export default function PackageTabNav({
             className={cn(
               "whitespace-nowrap px-4 py-3 text-sm font-medium border-b-2 transition-colors",
               active === tab.id
-                ? "border-brand-red text-brand-red"
+                ? "border-brand-green text-brand-green"
                 : "border-transparent text-muted-foreground hover:text-foreground",
-              "rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red focus-visible:ring-offset-2",
+              "rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-green focus-visible:ring-offset-2",
             )}
           >
             {tab.label}

@@ -266,7 +266,7 @@ export default function WhereToGo({
       <ScatteredCirclePatterns count={4} side="both" opacity={0.5} />
       <div className="relative z-20 max-w-7xl mx-auto">
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-16 px-4 md:px-8">
+        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-16 px-4 md:px-8 min-[1344px]:px-0">
           <div className="flex flex-col gap-4">
             <span className="font-tagline text-sm text-muted-foreground">
               {t("label")}
@@ -278,7 +278,7 @@ export default function WhereToGo({
           </div>
           <Link
             href="/destinations"
-            className="shrink-0 inline-flex items-center justify-center gap-2 rounded-md bg-brand-orange text-white text-sm font-medium px-5 py-2.5 hover:bg-brand-orange/90 transition-colors"
+            className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-full bg-brand-orange px-5 text-sm font-semibold text-white transition-colors hover:bg-brand-orange/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:ring-offset-2"
           >
             {t("viewAll")}
             <ChevronRight className="w-4 h-4 rtl:rotate-180" />
@@ -316,8 +316,7 @@ export default function WhereToGo({
               <ChevronLeft className="w-4 h-4 rtl:rotate-180" />
             </button>
             <span className="tabular-nums font-medium">
-              {currentSlide + 1} <span className="mx-1">—</span>{" "}
-              {locations.length}
+              {tCommon("slideOf", { current: currentSlide + 1, total: locations.length })}
             </span>
             <button
               onClick={() => carouselApi?.scrollNext()}
@@ -331,7 +330,7 @@ export default function WhereToGo({
         </div>
 
         {/* Desktop Grid Layout — adaptive for 3/4/5/6+ cards */}
-        <div className="hidden md:flex flex-col gap-4 md:px-8">
+        <div className="hidden md:flex flex-col gap-4 md:px-8 min-[1344px]:px-0">
           {buildGridRows()}
 
           {hasMore && (
@@ -404,11 +403,11 @@ function LocationCard({
       )}
 
       {/* Dark Overlay */}
-      <div className="absolute inset-0 bg-linear-to-t from-black/70 via-black/20 to-black/30" />
+      <div className="absolute inset-0 bg-linear-to-t from-black/90 via-black/45 to-black/10" />
 
       {/* Content */}
       <div className="absolute inset-0 flex flex-col justify-end gap-3 p-6 md:p-8">
-        <h3 className="font-card-title text-start text-xl text-white md:text-2xl lg:text-3xl">
+        <h3 className="font-card-title text-start text-xl text-white [text-shadow:0_1px_3px_rgba(0,0,0,0.5)] md:text-2xl lg:text-3xl">
           {location.title}
         </h3>
 

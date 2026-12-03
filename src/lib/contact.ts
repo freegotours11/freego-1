@@ -16,5 +16,8 @@ export function whatsappUrl(value?: string | null, text?: string) {
 
 /** Strips a leading "From" so the card label and the price never read "From From $85". */
 export function stripFromPrefix(price: string) {
-  return price.replace(/^\s*from\s+/i, "")
+  // "$2530" -> "$2,530": add thousands separators to bare numbers.
+  return price
+    .replace(/^\s*from\s+/i, "")
+    .replace(/\d{4,}/g, (n) => Number(n).toLocaleString("en-US"))
 }

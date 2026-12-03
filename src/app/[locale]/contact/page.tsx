@@ -113,7 +113,7 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
 
   return (
     <div className="flex min-h-screen flex-col">
-      <Navbar variant="dark" className="bg-neutral-900/90" />
+      <Navbar variant="solid" />
 
       <main className="relative isolate flex-1 overflow-hidden">
         <ScatteredCirclePatterns count={5} side="both" opacity={0.3} />

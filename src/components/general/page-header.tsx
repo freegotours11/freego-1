@@ -36,7 +36,7 @@ export default function PageHeader({
         className="object-cover"
         sizes="100vw"
       />
-      <div className="absolute inset-0 bg-linear-to-t from-black/80 via-black/40 to-black/30" />
+      <div className="absolute inset-0 bg-linear-to-t from-black/85 via-black/50 to-black/35" />
 
       <div className="absolute inset-0 flex items-end">
         <div className="w-full max-w-7xl mx-auto px-4 md:px-8 pb-10 md:pb-14">
@@ -61,7 +61,7 @@ export default function PageHeader({
           )}
 
           {eyebrow && (
-            <span className="font-tagline text-sm text-brand-peach drop-shadow-lg">
+            <span className="inline-block rounded-full bg-black/45 px-3 py-1 font-tagline text-xs text-brand-peach backdrop-blur-sm md:text-sm">
               {eyebrow}
             </span>
           )}

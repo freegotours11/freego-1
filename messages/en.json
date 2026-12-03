@@ -21,7 +21,8 @@
     "packagesIn": "Packages in {name}",
     "categoryPackages": "{name} Packages",
     "helpMePlan": "Help Me Plan My Trip",
-    "whatsApp": "WhatsApp"
+    "whatsApp": "WhatsApp",
+    "slideOf": "{current} of {total}"
   },
   "navbar": {
     "aboutUs": "About Us",
@@ -63,7 +64,7 @@
   },
   "partners": {
     "label": "PARTNERS",
-    "heading": "OUR PARTNERS",
+    "heading": "Our Partners",
     "description": "Trusted by UN agencies, embassies, universities and leading travel associations."
   },
   "aboutUs": {
@@ -72,20 +73,20 @@
   },
   "whereToGo": {
     "label": "DESTINATIONS",
-    "heading": "WHERE TO GO",
+    "heading": "Where to Go",
     "description": "Pick a destination to see the trips we run there.",
     "showAllDestinations": "Show all {count} destinations",
     "viewAll": "View all destinations"
   },
   "discover": {
     "label": "TOP TRIPS",
-    "heading": "POPULAR TRIPS & EXPERIENCES",
+    "heading": "Popular Trips & Experiences",
     "description": "Our most-booked tours, Nile cruises and day trips, run by our own team in Aswan and Luxor since 2010.",
     "viewAll": "View all packages"
   },
   "insiderPicks": {
     "label": "HANDPICKED",
-    "heading": "INSIDER PICKS",
+    "heading": "Insider Picks",
     "description": "The places and moments our local guides recommend to their own friends, from famous temples to quiet Nubian corners.",
     "previousPick": "Previous pick",
     "nextPick": "Next pick",
@@ -316,7 +317,8 @@
     "ttDayTrip": "Day Trip",
     "ttShoreExcursion": "Shore Excursion",
     "gsPrivate": "Private",
-    "gsSmallGroup": "Small Group"
+    "gsSmallGroup": "Small Group",
+    "priceOnRequest": "Price on request"
   },
   "destinationsPage": {
     "label": "EXPLORE EGYPT",
@@ -376,7 +378,12 @@
     "note": "We reply within 24 hours by email or WhatsApp.",
     "successTitle": "Request received!",
     "successMessage": "Thank you! One of our Egypt experts will send you a tailor-made proposal within 24 hours.",
-    "errorMessage": "Something went wrong. Please try again."
+    "errorMessage": "Something went wrong. Please try again.",
+    "nameLabel": "Full name",
+    "emailLabel": "Email",
+    "nationalityLabel": "Nationality",
+    "phoneLabel": "Mobile / WhatsApp",
+    "requirementsLabel": "Anything we should know?"
   },
   "cookies": {
     "title": "We value your privacy",

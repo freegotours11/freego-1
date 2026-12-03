@@ -11,7 +11,6 @@ import {
   Sun,
   Cloud,
   CloudRain,
-  BookOpenText,
   Compass,
   MapPin,
   Star,
@@ -51,7 +50,6 @@ const MOBILE_QUICK_LINKS = [
   { href: "/experiences", key: "experiences", icon: Compass },
   { href: "/destinations", key: "destinations", icon: MapPin },
   { href: "/reviews", key: "customerReviews", icon: Star },
-  { href: "/blog", key: "blog", icon: BookOpenText },
 ]
 
 function weatherCodeToCondition(code: number): CityWeather["condition"] {
@@ -80,16 +78,13 @@ function getWeatherIcon(condition: string, size = "w-4 h-4") {
 
 function TemperatureWidget({
   cities,
-  scrolled,
-  dark,
+  onDarkSurface,
   weatherLabel,
 }: {
   cities: CityWeather[]
-  scrolled: boolean
-  dark: boolean
+  onDarkSurface: boolean
   weatherLabel: string
 }) {
-  const onDarkSurface = dark || !scrolled
 
   return (
     <Popover>
@@ -97,13 +92,9 @@ function TemperatureWidget({
         <button
           className={cn(
             "flex items-center justify-center w-10 h-10 rounded-lg transition-all duration-300 hover:scale-105",
-            dark
-              ? scrolled
-                ? "bg-white/10 backdrop-blur-sm border border-transparent hover:bg-white/15 text-white/80 hover:text-white"
-                : "bg-white/10 backdrop-blur-sm border border-white/20 hover:bg-white/15 text-white/80 hover:text-white"
-              : scrolled
-                ? "bg-gray-50/80 backdrop-blur-sm border border-transparent shadow-sm hover:bg-gray-100/80 text-gray-700 hover:text-gray-900"
-                : "bg-white/10 backdrop-blur-sm border border-white/20 hover:bg-white/15 text-white/80 hover:text-white",
+            onDarkSurface
+              ? "bg-white/10 backdrop-blur-sm border border-white/25 hover:bg-white/15 text-white hover:text-white"
+              : "bg-neutral-100 border border-neutral-200 hover:bg-neutral-200/70 text-neutral-700 hover:text-neutral-900",
           )}
           aria-label={weatherLabel}
         >
@@ -114,8 +105,8 @@ function TemperatureWidget({
         className={cn(
           "z-5010 w-72 rounded-xl border p-0 shadow-xl backdrop-blur-xl",
           onDarkSurface
-            ? "border-white/15 bg-transparent text-white"
-            : "border-foreground/10 bg-transparent text-foreground",
+            ? "border-white/15 bg-neutral-900/95 text-white"
+            : "border-foreground/10 bg-white text-foreground",
         )}
         align="end"
         sideOffset={8}
@@ -199,7 +190,7 @@ function Menu({
     <nav
       className={
         className ||
-        "relative rounded-full border border-transparent bg-brand-red/30 shadow-input flex justify-center space-x-4 px-8 py-6"
+        "relative rounded-full border border-transparent bg-brand-green/30 shadow-input flex justify-center space-x-4 px-8 py-6"
       }
     >
       {children}
@@ -207,15 +198,20 @@ function Menu({
   )
 }
 
+/**
+ * One navbar for every page.
+ * - "overlay" (default): sits transparent over a photo hero at the top of the page.
+ * - "solid": for pages that start on a light background (no photo hero).
+ * Once the page scrolls, both turn into the same light, solid floating bar.
+ */
 export default function FloatingNav({
   className,
-  variant = "default",
+  variant = "overlay",
 }: {
   className?: string
-  variant?: "default" | "dark"
+  variant?: "overlay" | "solid"
 }) {
   const shouldReduceMotion = useReducedMotion()
-  const dark = variant === "dark"
   const t = useTranslations("navbar")
   const tCommon = useTranslations("common")
   const locale = useLocale()
@@ -279,15 +275,15 @@ export default function FloatingNav({
     return () => clearInterval(interval)
   }, [])
 
+  // Light, solid bar with dark text; otherwise transparent over a photo with white text.
+  const solid = scrolled || variant === "solid"
+  const onDark = !solid
+
   const langToggleClass = cn(
     "flex size-11 items-center justify-center rounded-xl transition-colors duration-200 text-sm font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-peach",
-    dark
-      ? scrolled
-        ? "bg-white/10 backdrop-blur-sm border border-transparent hover:bg-white/15 text-white/80 hover:text-white"
-        : "bg-white/10 backdrop-blur-sm border border-white/20 hover:bg-white/15 text-white/80 hover:text-white"
-      : scrolled
-        ? "bg-gray-50/80 backdrop-blur-sm border border-transparent shadow-sm hover:bg-gray-100/80 text-gray-700 hover:text-gray-900"
-        : "bg-white/10 backdrop-blur-sm border border-white/20 hover:bg-white/15 text-white/80 hover:text-white",
+    onDark
+      ? "bg-white/10 backdrop-blur-sm border border-white/25 hover:bg-white/15 text-white"
+      : "bg-neutral-100 border border-neutral-200 hover:bg-neutral-200/70 text-neutral-700 hover:text-neutral-900",
   )
 
   return (
@@ -300,13 +296,11 @@ export default function FloatingNav({
       style={{ transformOrigin: "top center" }}
       className={cn(
         "fixed z-5000 py-2 overflow-x-hidden transition-all duration-300 motion-reduce:transition-none",
-        dark
-          ? scrolled
-            ? "top-2 start-3 end-3 mx-auto w-auto max-w-7xl rounded-2xl border border-transparent bg-neutral-900/90 px-1 shadow-xl shadow-black/15 backdrop-blur-xl sm:start-5 sm:end-5 md:px-3"
-            : "top-0 start-0 end-0 w-full border-b border-white/5 bg-transparent md:bg-neutral-800/60 backdrop-blur-xl"
-          : scrolled
-            ? "top-2 start-3 end-3 mx-auto w-auto max-w-7xl rounded-2xl border border-transparent bg-transparent px-1 shadow-xl shadow-black/15 backdrop-blur-xl sm:start-5 sm:end-5 md:px-3"
-            : "top-0 start-0 end-0 w-full border-b border-transparent bg-transparent",
+        scrolled
+          ? "top-2 start-3 end-3 mx-auto w-auto max-w-7xl rounded-2xl border border-black/5 bg-white/95 px-1 shadow-lg shadow-black/10 backdrop-blur-xl sm:start-5 sm:end-5 md:px-3"
+          : solid
+            ? "top-0 start-0 end-0 w-full border-b border-black/5 bg-white/95 backdrop-blur-xl"
+            : "top-0 start-0 end-0 w-full border-b border-transparent bg-linear-to-b from-black/45 to-transparent",
         mobileOpen && "pointer-events-none opacity-0",
         className,
       )}
@@ -322,7 +316,7 @@ export default function FloatingNav({
               width={160}
               height={160}
               loading="eager"
-              className="h-14 lg:h-18 w-auto"
+              className={cn("h-14 lg:h-18 w-auto", onDark && "drop-shadow-[0_2px_6px_rgba(0,0,0,0.45)]")}
             />
           </span>
         </Link>
@@ -334,11 +328,9 @@ export default function FloatingNav({
                 href={resolveHref(navItem.href)}
                 className={cn(
                   "font-nav inline-flex min-h-10 items-center rounded-full px-3 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-peach",
-                  dark
-                    ? cn("text-white", isCurrentPage(navItem.href) && "bg-white/15", "hover:bg-white/10")
-                    : scrolled
-                      ? cn("text-neutral-900", isCurrentPage(navItem.href) && "bg-brand-blue/12", "hover:bg-black/5")
-                      : cn("text-white", isCurrentPage(navItem.href) && "bg-white/15", "hover:bg-white/10"),
+                  onDark
+                    ? cn("text-white [text-shadow:0_1px_3px_rgba(0,0,0,0.45)]", isCurrentPage(navItem.href) && "bg-white/15", "hover:bg-white/10")
+                    : cn("text-neutral-900", isCurrentPage(navItem.href) && "bg-brand-orange/12", "hover:bg-black/5"),
                 )}
                 aria-current={isCurrentPage(navItem.href) ? "page" : undefined}
               >
@@ -359,8 +351,7 @@ export default function FloatingNav({
           )}
           <TemperatureWidget
             cities={cityTemperatures}
-            scrolled={scrolled}
-            dark={dark}
+            onDarkSurface={onDark}
             weatherLabel={t("weather")}
           />
           <LanguageToggle className={langToggleClass} />
@@ -388,13 +379,13 @@ export default function FloatingNav({
               width={128}
               height={128}
               loading="eager"
-              className={cn("w-auto", scrolled ? "h-9" : "h-12")}
+              className={cn("w-auto", scrolled ? "h-9" : "h-12", onDark && "drop-shadow-[0_2px_6px_rgba(0,0,0,0.45)]")}
             />
           </span>
           <span
             className={cn(
               "hidden whitespace-nowrap font-display text-sm min-[520px]:inline",
-              dark || !scrolled ? "text-white" : "text-foreground",
+              onDark ? "text-white" : "text-foreground",
             )}
           >
             Free Go Tours
@@ -416,14 +407,10 @@ export default function FloatingNav({
                   aria-label={t(key)}
                   title={t(key)}
                   className={cn(
-                    "inline-flex size-8 shrink-0 items-center justify-center rounded-lg border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-peach",
-                    dark
-                      ? active
-                        ? "border-brand-peach/60 bg-white/15 text-white"
-                        : "border-white/10 bg-white/5 text-white/80 hover:bg-white/10"
-                      : active
-                        ? "border-brand-green/20 bg-brand-green/10 text-brand-green"
-                        : "border-border bg-white/70 text-foreground hover:bg-white",
+                    "inline-flex size-9 shrink-0 items-center justify-center rounded-lg border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-peach",
+                    active
+                      ? "border-brand-green/20 bg-brand-green/10 text-brand-green"
+                      : "border-border bg-white text-foreground hover:bg-neutral-50",
                   )}
                 >
                   <Icon aria-hidden="true" className="size-4" />
@@ -432,7 +419,7 @@ export default function FloatingNav({
             })}
             <Link
               href="/plan-your-trip"
-              className="inline-flex min-h-8 shrink-0 items-center whitespace-nowrap rounded-lg bg-brand-orange px-2 text-[11px] font-semibold text-white transition-colors hover:bg-brand-orange/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-peach"
+              className="inline-flex min-h-9 shrink-0 items-center whitespace-nowrap rounded-lg bg-brand-orange px-3 text-[13px] font-semibold text-white transition-colors hover:bg-brand-orange/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-peach"
             >
               {tCommon("planYourTrip")}
             </Link>
@@ -449,11 +436,9 @@ export default function FloatingNav({
               <MenuIcon
                 className={cn(
                   "w-6 h-6 transition-colors",
-                  dark
-                    ? "text-white"
-                    : scrolled
-                      ? "text-black/70"
-                      : "text-white/50",
+                  onDark
+                    ? "text-white drop-shadow-[0_1px_3px_rgba(0,0,0,0.5)]"
+                    : "text-neutral-800",
                 )}
               />
             </button>

@@ -2,7 +2,7 @@
 
 import { DEFAULT_PHONE, whatsappDigits } from "@/lib/contact"
 import { useEffect, useRef } from "react"
-import { Facebook, Instagram, Star } from "lucide-react"
+import { Facebook, Instagram, Mail, MessageCircle, Phone, Star } from "lucide-react"
 import { IconBrandTiktok } from "@tabler/icons-react"
 import Image from "next/image"
 import { Link } from "@/i18n/navigation"
@@ -157,14 +157,19 @@ export default function Footer({
           <div className="flex flex-col gap-6">
             {/* Logo */}
             <div className="flex flex-col items-start gap-4">
-              <span className="seasonal-logo seasonal-logo--full">
-                <Image
-                  src="/logo-full.png"
-                  alt="Free Go Travel & Tourism"
-                  width={200}
-                  height={120}
-                  className="h-20 w-auto max-w-[200px]"
-                />
+              {/* The badge plus a white wordmark: the grey wordmark in logo-full.png
+                  can't be read on the black footer. */}
+              <span className="flex items-center gap-3">
+                <span className="seasonal-logo">
+                  <Image
+                    src="/logo.webp"
+                    alt=""
+                    width={128}
+                    height={128}
+                    className="h-16 w-auto"
+                  />
+                </span>
+                <span className="font-display text-xl text-white">FreeGo Tours</span>
               </span>
               <div className="flex flex-col gap-2">
                 <h3 className="font-display text-2xl md:text-3xl">
@@ -230,7 +235,7 @@ export default function Footer({
                   >
                     <div
                       id="TA_rated671"
-                      className="TA_rated h-[69px] w-[202px] max-w-full overflow-hidden rounded-lg bg-[#34e0a1]"
+                      className="TA_rated h-[69px] w-[202px] max-w-full overflow-hidden rounded-lg border border-white/15 bg-white/5"
                     >
                       <ul
                         id="3V2ygor9Ff"
@@ -238,7 +243,7 @@ export default function Footer({
                       >
                         <li id="u5zau4" className="df8N5nnThEiL !list-none">
                           <a
-                            className="flex h-full flex-col items-center justify-center gap-1 px-4 text-center text-[#15352f]"
+                            className="flex h-full flex-col items-center justify-center gap-1 px-4 text-center text-white"
                             target="_blank"
                             rel="noopener noreferrer"
                             href="https://www.tripadvisor.com/Attraction_Review-g294204-d34734666-Reviews-Free_Go_Tours-Aswan_Aswan_Governorate_Nile_River_Valley.html"
@@ -272,27 +277,32 @@ export default function Footer({
                 <ul className="flex flex-col items-start gap-3 text-sm text-white/80">
                   <li>
                     <a
-                      className="rounded-sm transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:ring-offset-4 focus-visible:ring-offset-black"
+                      className="inline-flex items-center gap-2 rounded-sm transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:ring-offset-4 focus-visible:ring-offset-black"
                       href={`mailto:${email}`}
+                      aria-label={`${t("email")}: ${email}`}
                     >
-                      {t("email")}
+                      <Mail aria-hidden="true" className="size-4 shrink-0 text-brand-peach" />
+                      <span dir="ltr">{email}</span>
                     </a>
                   </li>
                   <li>
                     <a
-                      className="rounded-sm transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:ring-offset-4 focus-visible:ring-offset-black"
+                      className="inline-flex items-center gap-2 rounded-sm transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:ring-offset-4 focus-visible:ring-offset-black"
                       href={`tel:${phone}`}
+                      aria-label={`${t("phone")}: ${phone}`}
                     >
-                      {t("phone")}
+                      <Phone aria-hidden="true" className="size-4 shrink-0 text-brand-peach" />
+                      <span dir="ltr">{phone}</span>
                     </a>
                   </li>
                   <li>
                     <a
-                      className="rounded-sm transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:ring-offset-4 focus-visible:ring-offset-black"
+                      className="inline-flex items-center gap-2 rounded-sm transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:ring-offset-4 focus-visible:ring-offset-black"
                       href={`https://wa.me/${whatsappNumber}`}
                       target="_blank"
                       rel="noopener noreferrer"
                     >
+                      <MessageCircle aria-hidden="true" className="size-4 shrink-0 text-brand-peach" />
                       {t("whatsApp")}
                     </a>
                   </li>
