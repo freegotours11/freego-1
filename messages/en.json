@@ -18,8 +18,9 @@
     "noBestSellers": "No best sellers yet.",
     "noPackages": "No packages available for this destination yet.",
     "noPackagesCategory": "No packages available for this category yet.",
-    "packagesIn": "Packages in {name}",
-    "categoryPackages": "{name} Packages",
+    "packagesIn": "{name} with FreeGo Tours",
+    "categoryPackages": "{name} with FreeGo Tours",
+    "brandIn": "FreeGo Tours · {name}",
     "helpMePlan": "Help Me Plan My Trip",
     "whatsApp": "WhatsApp",
     "slideOf": "{current} of {total}",
@@ -83,7 +84,7 @@
   "discover": {
     "label": "TOP TRIPS",
     "heading": "Popular Trips & Experiences",
-    "description": "Our most-booked tours, Nile cruises and day trips, run by our own team in Aswan and Luxor since 2010.",
+    "description": "Our most-booked tours, Nile cruises and day trips, run by the FreeGo Tours team in Aswan and Luxor since 2010.",
     "viewAll": "View all packages"
   },
   "insiderPicks": {
