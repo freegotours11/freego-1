@@ -8,7 +8,7 @@ import type { Metadata } from "next"
 
 // The locale layout sets robots "index, follow"; a 404 must not inherit it.
 export const metadata: Metadata = {
-  title: "Page not found | FreeGo Tours",
+  title: "Page not found",
   robots: { index: false, follow: true, googleBot: { index: false, follow: true } },
 }
 
