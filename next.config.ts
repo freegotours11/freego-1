@@ -33,6 +33,17 @@ const nextConfig: NextConfig = {
         destination: `/en/${section}/:slug`,
         permanent: true,
       })),
+      // Abu Simbel trip URLs from the previous site still get visits and returned 404.
+      {
+        source: "/trips/abu-simble-tour-free-go-tours-:id",
+        destination: "/en/packages/abu-simbel-shared-tour",
+        permanent: true,
+      },
+      {
+        source: "/:locale(en|ar)/trips/abu-simble-tour-free-go-tours-:id",
+        destination: "/:locale/packages/abu-simbel-shared-tour",
+        permanent: true,
+      },
       ...[...legacyPages, "blog", "destinations"].map((page) => ({
         source: `/${page}`,
         destination: `/en/${page}`,

@@ -404,5 +404,15 @@
       "snowOn": "Let it snow",
       "close": "Close"
     }
+  },
+  "notFoundPage": {
+    "eyebrow": "Error 404",
+    "heading": "This page has moved or no longer exists",
+    "description": "The link may be from our old website. Here are the best places to continue planning your trip.",
+    "home": "Back to home",
+    "planTrip": "Plan your trip",
+    "aswan": "Aswan tours",
+    "nileCruises": "Nile cruises",
+    "whatsapp": "Ask us on WhatsApp"
   }
 }

@@ -1,5 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { notFound } from "next/navigation"
+import { preload } from "react-dom"
 import { Link } from "@/i18n/navigation"
 import Navbar from "@/components/general/navbar"
 import DeferredBg from "@/components/general/deferred-bg"
@@ -127,6 +128,11 @@ export default async function PackagePage({
   const videoPoster = videoPosterImage
     ? urlForOptimized(videoPosterImage, 1600)
     : galleryUrls[0]
+  // With a video, the poster is the largest element on first paint (the LCP), but the
+  // browser only discovers it once the <video> tag is parsed. Fetch it early.
+  if (videoUrl && videoPoster) {
+    preload(videoPoster, { as: "image", fetchPriority: "high" })
+  }
 
   // Related tours (same destination, excluding current)
   let related: Package[] = []
