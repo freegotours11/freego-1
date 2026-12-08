@@ -4,6 +4,13 @@ import Navbar from "@/components/general/navbar"
 import Footer from "@/components/landing/footer"
 import { getDestinations, getSiteSettings } from "@/lib/sanity/fetch"
 import { whatsappUrl } from "@/lib/contact"
+import type { Metadata } from "next"
+
+// The locale layout sets robots "index, follow"; a 404 must not inherit it.
+export const metadata: Metadata = {
+  title: "Page not found | FreeGo Tours",
+  robots: { index: false, follow: true, googleBot: { index: false, follow: true } },
+}
 
 /**
  * Localized 404. Unknown /en/* and /ar/* paths reach it through [locale]/[...rest].
