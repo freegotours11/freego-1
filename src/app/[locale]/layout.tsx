@@ -11,6 +11,7 @@ import WebMcp from "@/components/general/web-mcp"
 import SeasonScript from "@/components/seasonal/season-script"
 import ChristmasEffects from "@/components/seasonal/christmas-effects"
 import BackToTop from "@/components/general/back-to-top"
+import ContactClickTracker from "@/components/general/contact-click-tracker"
 import { Toaster } from "@/components/ui/sonner"
 import { routing } from "@/i18n/routing"
 import "../globals.css"
@@ -332,6 +333,7 @@ export default async function RootLayout({
           <CookieBanner />
           <ChristmasEffects />
           <BackToTop />
+          <ContactClickTracker />
         </NextIntlClientProvider>
         <GoogleAnalytics />
         <WebMcp />

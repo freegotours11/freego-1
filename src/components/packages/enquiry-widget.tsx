@@ -61,6 +61,7 @@ export default function EnquiryWidget({
       {whatsappHref && (
         <a
           href={whatsappHref}
+          data-contact-tracked
           target="_blank"
           rel="noopener noreferrer"
           onClick={() =>
