@@ -8,6 +8,7 @@ import {
   getCategoryBySlug,
   getPackagesByCategory,
   getDestinations,
+  getPackageRefs,
 } from "@/lib/sanity/fetch"
 import { urlFor, urlForOg } from "@/lib/sanity/image"
 import PackageExplorer from "@/components/packages/package-explorer"
@@ -15,6 +16,7 @@ import { getLocale, getTranslations, setRequestLocale } from "next-intl/server"
 import { localizedField } from "@/lib/i18n/localized-field"
 import { serializeJsonLd } from "@/lib/utils"
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/i18n/metadata"
+import { isEmptyListing } from "@/lib/listings"
 
 export const revalidate = 300
 
@@ -33,16 +35,22 @@ export async function generateMetadata({
   const locale = await getLocale()
   const category = await getCategoryBySlug(slug)
   if (!category) return { title: "Tour Category" }
-  const title = localizedField(category, "title", locale)
-  const description = localizedField(category, "description", locale)
+  const name = localizedField(category, "title", locale)
+  const t = await getTranslations("common")
+  const title = localizedField(category, "seoTitle", locale) || t("categorySeoTitle", { name })
+  const description =
+    localizedField(category, "seoDescription", locale) || t("categorySeoDescription", { name })
   const imageUrl = category.image ? urlForOg(category.image) : undefined
-  return pageMetadata({
+  const empty = isEmptyListing(await getPackageRefs(), "category", slug)
+  const metadata = pageMetadata({
     locale,
     path: `/categories/${slug}`,
     title,
     description,
     image: imageUrl,
   })
+  // Keep pages with nothing to book out of search results until they have packages.
+  return empty ? { ...metadata, robots: { index: false, follow: true } } : metadata
 }
 
 export default async function CategoryPage({

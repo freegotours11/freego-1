@@ -43,6 +43,32 @@ export default defineType({
       group: "arabic",
     }),
     defineField({
+      name: "seoTitle",
+      title: "SEO Title",
+      type: "string",
+      description: "Optional. Page title in search results.",
+      group: "english",
+    }),
+    defineField({
+      name: "seoDescription",
+      title: "SEO Description",
+      type: "text",
+      description: "Optional. Search snippet, about 150 characters.",
+      group: "english",
+    }),
+    defineField({
+      name: "seoTitle_ar",
+      title: "SEO Title (Arabic)",
+      type: "string",
+      group: "arabic",
+    }),
+    defineField({
+      name: "seoDescription_ar",
+      title: "SEO Description (Arabic)",
+      type: "text",
+      group: "arabic",
+    }),
+    defineField({
       name: "image",
       title: "Image",
       type: "image",

@@ -14,6 +14,10 @@ import BackToTop from "@/components/general/back-to-top"
 import ContactClickTracker from "@/components/general/contact-click-tracker"
 import { Toaster } from "@/components/ui/sonner"
 import { routing } from "@/i18n/routing"
+import { FooterCategoriesProvider } from "@/components/landing/footer-categories"
+import { getCategories, getPackageRefs } from "@/lib/sanity/fetch"
+import { localizedField } from "@/lib/i18n/localized-field"
+import { isEmptyListing } from "@/lib/listings"
 import "../globals.css"
 
 const argentCF = localFont({
@@ -307,6 +311,12 @@ export default async function RootLayout({
   } = await getMessages()
   /* eslint-enable @typescript-eslint/no-unused-vars */
 
+  // Footer links to every category that has packages, on every page.
+  const [categories, packages] = await Promise.all([getCategories(), getPackageRefs()])
+  const footerCategories = categories
+    .filter((c) => c.slug?.current && !isEmptyListing(packages, "category", c.slug.current))
+    .map((c) => ({ slug: c.slug.current, label: localizedField(c, "title", locale) }))
+
   // SeasonScript sets <html data-season> before paint; suppressHydrationWarning keeps React quiet about it.
   return (
     <html
@@ -328,7 +338,9 @@ export default async function RootLayout({
         <ConsentDefaults />
         <GoogleTagManager />
         <NextIntlClientProvider messages={messages}>
-          {children}
+          <FooterCategoriesProvider categories={footerCategories}>
+            {children}
+          </FooterCategoriesProvider>
           <Toaster position="top-center" richColors />
           <CookieBanner />
           <ChristmasEffects />

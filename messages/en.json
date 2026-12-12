@@ -4,6 +4,8 @@
     "description": "Private Abu Simbel, Philae and Nubian village tours, Nile cruises and transfers in Aswan and Luxor. Local operator since 2010. Get a quote on WhatsApp."
   },
   "common": {
+    "categorySeoDescription": "{name} in Egypt with FreeGo Tours, a local team in Aswan since 2010. See options and prices, and get a free quote on WhatsApp.",
+    "categorySeoTitle": "{name} in Egypt",
     "planYourTrip": "Plan Your Trip",
     "viewDetails": "View Details",
     "showAll": "Show all",
@@ -146,6 +148,7 @@
     "description": "Our most popular travel packages"
   },
   "footer": {
+    "tourTypes": "Tour types",
     "findAdventure": "Find your next adventure",
     "companyDescription": "FreeGo Tours creates curated travel experiences across Egypt, operating in Cairo, Alexandria, Luxor, Aswan, the Red Sea, and Marsa Alam — with a focus on authenticity, flexibility, and professional service.",
     "explore": "Explore",
@@ -275,7 +278,7 @@
     "factGroup": "Group Size",
     "factDestination": "Destination",
     "factTheme": "Theme",
-    "citiesCount": "{count} cities",
+    "citiesCount": "{count, plural, one {# city} other {# cities}}",
     "basedOnReviews": "Based on {count} traveller reviews",
     "travellerRated": "Traveller rated",
     "tabGoodToKnow": "Good to know",
@@ -340,6 +343,7 @@
     "description": "Browse our full collection of tours and experiences across Egypt. Filter by theme, trip type, duration, price, and group size to find your perfect adventure."
   },
   "blog": {
+    "relatedTours": "Tours you can book",
     "label": "JOURNAL",
     "heading": "Travel Blog",
     "description": "Stories, guides, and insider tips for exploring Egypt — from ancient wonders to hidden gems along the Nile.",
