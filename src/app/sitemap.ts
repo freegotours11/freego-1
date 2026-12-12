@@ -7,6 +7,7 @@ import {
 } from "@/lib/sanity/fetch"
 import { routing } from "@/i18n/routing"
 import { CANONICAL_PACKAGE_SLUG } from "@/lib/i18n/metadata"
+import { isEmptyListing } from "@/lib/listings"
 
 const BASE = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://freegotours.com").replace(
   /\/+$/,
@@ -57,7 +58,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   })
 
   const destPages: MetadataRoute.Sitemap = destinations
-    .filter((d) => d.slug?.current)
+    .filter((d) => d.slug?.current && !isEmptyListing(packages, "destination", d.slug.current))
     .flatMap((d) => routing.locales.map((locale) => ({
       url: `${BASE}/${locale}/destinations/${d.slug!.current}`,
       ...(sitemapDate(d._updatedAt)
@@ -68,7 +69,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })))
 
   const categoryPages: MetadataRoute.Sitemap = categories
-    .filter((category) => category.slug?.current)
+    .filter((category) => category.slug?.current && !isEmptyListing(packages, "category", category.slug.current))
     .flatMap((category) => routing.locales.map((locale) => ({
       url: `${BASE}/${locale}/categories/${category.slug.current}`,
       ...(sitemapDate(category._updatedAt)

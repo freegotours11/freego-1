@@ -351,7 +351,7 @@ export default function PlanTripForm({
           <option value="">{t("selectNationality")}</option>
           {COUNTRIES.map((c) => (
             <option key={c.nationality} value={c.nationality}>
-              {c.nationality}
+              {locale === "ar" ? c.nationalityAr : c.nationality}
             </option>
           ))}
         </select>

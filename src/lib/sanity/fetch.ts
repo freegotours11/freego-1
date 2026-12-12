@@ -13,6 +13,7 @@ import {
   categoriesQuery,
   categoryBySlugQuery,
   packagesQuery,
+  packageRefsQuery,
   packagesByDestinationQuery,
   packagesByCategoryQuery,
   packageBySlugQuery,
@@ -95,6 +96,10 @@ export interface Destination {
 
 export interface Category {
   _id: string;
+  seoTitle?: string;
+  seoTitle_ar?: string;
+  seoDescription?: string;
+  seoDescription_ar?: string;
   _updatedAt?: string;
   title: string;
   title_ar?: string;
@@ -363,6 +368,17 @@ export async function getPackages(): Promise<Package[]> {
     return await safeFetch<Package[]>(packagesQuery);
   } catch (error) {
     console.warn("Failed to fetch packages from Sanity:", error);
+    return [];
+  }
+}
+
+export type PackageRef = Pick<Package, "destination" | "category">
+
+export async function getPackageRefs(): Promise<PackageRef[]> {
+  try {
+    return await safeFetch<PackageRef[]>(packageRefsQuery);
+  } catch (error) {
+    console.warn("Failed to fetch package references from Sanity:", error);
     return [];
   }
 }

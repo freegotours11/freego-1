@@ -9,6 +9,7 @@ import {
   getPosts,
   getDestinations,
   getSiteSettings,
+  getPackagesByDestination,
 } from "@/lib/sanity/fetch"
 import { urlFor, urlForOg } from "@/lib/sanity/image"
 import { PortableText } from "@portabletext/react"
@@ -99,6 +100,11 @@ export default async function BlogPostPage({
   const related = (await getPosts().catch(() => []))
     .filter((p) => p._id !== post._id)
     .slice(0, 3)
+
+  const destinationSlug = post.relatedDestination?.slug?.current
+  const tours = destinationSlug
+    ? (await getPackagesByDestination(destinationSlug)).slice(0, 4)
+    : []
 
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://freegotours.com"
   const articleJsonLd = {
@@ -221,6 +227,22 @@ export default async function BlogPostPage({
                 {tCommon("viewDetails")}
               </Link>
             </div>
+          )}
+
+          {/* Tours in the article's destination */}
+          {tours.length > 0 && (
+            <section className="mt-10">
+              <h2 className="font-display text-2xl mb-4">{t("relatedTours")}</h2>
+              <ul className="space-y-2">
+                {tours.map((tour) => (
+                  <li key={tour._id}>
+                    <Link href={`/packages/${tour.slug.current}`} className="text-brand-green underline underline-offset-2">
+                      {localizedField(tour, "title", locale)}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </section>
           )}
 
           {/* Back to blog */}

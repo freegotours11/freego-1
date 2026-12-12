@@ -11,6 +11,7 @@ import { useTranslations } from "next-intl"
 import { localizedField } from "@/lib/i18n/localized-field"
 import { urlForSized } from "@/lib/sanity/image"
 import NewsletterForm from "@/components/general/newsletter-form"
+import { useFooterCategories } from "@/components/landing/footer-categories"
 
 interface FooterProps {
   destinations?: Destination[]
@@ -25,6 +26,7 @@ export default function Footer({
 }: FooterProps) {
   const t = useTranslations("footer")
   const tCommon = useTranslations("common")
+  const categories = useFooterCategories()
   const reviewsWidgetRef = useRef<HTMLDivElement>(null)
   const tripAdvisorWidgetRef = useRef<HTMLDivElement>(null)
 
@@ -187,6 +189,22 @@ export default function Footer({
                     {t("reviews")}
                   </Link>
                 </nav>
+                {categories.length > 0 && (
+                  <nav aria-label={t("tourTypes")} className="mt-2 flex flex-col items-start gap-2 text-sm">
+                    <h4 className="mb-1 text-sm font-semibold uppercase tracking-wider text-white">
+                      {t("tourTypes")}
+                    </h4>
+                    {categories.map((category) => (
+                      <Link
+                        key={category.slug}
+                        href={`/categories/${category.slug}`}
+                        className="rounded-sm text-white/80 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:ring-offset-4 focus-visible:ring-offset-black"
+                      >
+                        {category.label}
+                      </Link>
+                    ))}
+                  </nav>
+                )}
               </div>
 
               <div className="flex flex-col gap-4">

@@ -167,6 +167,10 @@ export const categoriesQuery = groq`*[_type == "category"] | order(heroOrder asc
 
 export const categoryBySlugQuery = groq`*[_type == "category" && slug.current == $slug][0] {
   _id,
+  seoTitle,
+  seoTitle_ar,
+  seoDescription,
+  seoDescription_ar,
   title,
   title_ar,
   slug,
@@ -177,6 +181,12 @@ export const categoryBySlugQuery = groq`*[_type == "category" && slug.current ==
 }`;
 
 // Package queries
+// Only what's needed to know which destinations and categories have packages.
+export const packageRefsQuery = groq`*[_type == "package"] {
+  destination->{ slug },
+  category->{ slug }
+}`;
+
 export const packagesQuery = groq`*[_type == "package"] | order(order asc) {
   _id,
   _updatedAt,

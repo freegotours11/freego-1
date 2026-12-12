@@ -314,7 +314,7 @@ export default async function PackagePage({
                 />
               )}
               {categoryTitle && (
-                <Fact icon={<StarFilledIcon className="w-5 h-5" />} label={tDetail("factTheme")} value={categoryTitle} />
+                <Fact icon={<StarFilledIcon className="w-5 h-5" />} label={tDetail("factTheme")} value={categoryTitle} href={pkg.category?.slug?.current ? `/categories/${pkg.category.slug.current}` : undefined} />
               )}
             </div>
           )}
@@ -502,13 +502,19 @@ export default async function PackagePage({
   )
 }
 
-function Fact({ icon, label, value }: { icon: React.ReactNode; label: string; value: string }) {
+function Fact({ icon, label, value, href }: { icon: React.ReactNode; label: string; value: string; href?: string }) {
   return (
     <div className="flex min-h-16 items-center gap-2.5 rounded-lg border border-border bg-card/80 p-3">
       <span className="text-brand-green shrink-0">{icon}</span>
       <div className="leading-tight">
         <p className="text-xs text-muted-foreground uppercase tracking-wider">{label}</p>
-        <p className="text-sm font-medium"><bdi>{value}</bdi></p>
+        <p className="text-sm font-medium">
+          {href ? (
+            <Link href={href} className="underline underline-offset-2 hover:text-brand-green"><bdi>{value}</bdi></Link>
+          ) : (
+            <bdi>{value}</bdi>
+          )}
+        </p>
       </div>
     </div>
   )
