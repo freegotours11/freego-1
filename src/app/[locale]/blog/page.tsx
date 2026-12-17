@@ -47,6 +47,7 @@ export default async function BlogPage({ params }: { params: Promise<{ locale: s
       <Navbar />
 
       <PageHeader
+        path="/blog"
         eyebrow={t("label")}
         heading={t("heading")}
         description={t("description")}
