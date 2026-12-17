@@ -357,7 +357,8 @@
     "publishedOn": "نُشر في",
     "relatedArticles": "مقالات ذات صلة",
     "backToBlog": "العودة إلى المدونة",
-    "noResults": "لم يتم العثور على مقالات."
+    "noResults": "لم يتم العثور على مقالات.",
+    "faqTitle": "الأسئلة الشائعة"
   },
   "planTrip": {
     "eyebrow": "حسب الطلب",
