@@ -391,7 +391,8 @@
     "nationalityLabel": "Nationality",
     "phoneLabel": "Mobile / WhatsApp",
     "requirementsLabel": "Anything we should know?",
-    "pickDate": "Pick a date"
+    "pickDate": "Pick a date",
+    "formHeading": "Tell us about your trip"
   },
   "cookies": {
     "title": "We value your privacy",

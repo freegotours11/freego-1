@@ -28,19 +28,9 @@ const argentCF = localFont({
       style: "normal",
     },
     {
-      path: "../../../public/fonts/argent-cf/Fontspring-DEMO-argentcf-thinitalic.otf",
-      weight: "100",
-      style: "italic",
-    },
-    {
       path: "../../../public/fonts/argent-cf/Fontspring-DEMO-argentcf-light.otf",
       weight: "300",
       style: "normal",
-    },
-    {
-      path: "../../../public/fonts/argent-cf/Fontspring-DEMO-argentcf-lightitalic.otf",
-      weight: "300",
-      style: "italic",
     },
     {
       path: "../../../public/fonts/argent-cf/Fontspring-DEMO-argentcf-regular.otf",
@@ -48,19 +38,9 @@ const argentCF = localFont({
       style: "normal",
     },
     {
-      path: "../../../public/fonts/argent-cf/Fontspring-DEMO-argentcf-regularitalic.otf",
-      weight: "400",
-      style: "italic",
-    },
-    {
       path: "../../../public/fonts/argent-cf/Fontspring-DEMO-argentcf-demibold.otf",
       weight: "600",
       style: "normal",
-    },
-    {
-      path: "../../../public/fonts/argent-cf/Fontspring-DEMO-argentcf-demibolditalic.otf",
-      weight: "600",
-      style: "italic",
     },
     {
       path: "../../../public/fonts/argent-cf/Fontspring-DEMO-argentcf-bold.otf",
@@ -68,19 +48,9 @@ const argentCF = localFont({
       style: "normal",
     },
     {
-      path: "../../../public/fonts/argent-cf/Fontspring-DEMO-argentcf-bolditalic.otf",
-      weight: "700",
-      style: "italic",
-    },
-    {
       path: "../../../public/fonts/argent-cf/Fontspring-DEMO-argentcf-extrabold.otf",
       weight: "800",
       style: "normal",
-    },
-    {
-      path: "../../../public/fonts/argent-cf/Fontspring-DEMO-argentcf-extrabolditalic.otf",
-      weight: "800",
-      style: "italic",
     },
     {
       path: "../../../public/fonts/argent-cf/Fontspring-DEMO-argentcf-super.otf",
@@ -100,19 +70,9 @@ const mcqueen = localFont({
       style: "normal",
     },
     {
-      path: "../../../public/fonts/mcqueen/McQueenDisplayTrial-LightItalic.otf",
-      weight: "300",
-      style: "italic",
-    },
-    {
       path: "../../../public/fonts/mcqueen/McQueenDisplayTrial-Regular.otf",
       weight: "400",
       style: "normal",
-    },
-    {
-      path: "../../../public/fonts/mcqueen/McQueenDisplayTrial-Italic.otf",
-      weight: "400",
-      style: "italic",
     },
     {
       path: "../../../public/fonts/mcqueen/McQueenDisplayTrial-Medium.otf",
@@ -120,29 +80,14 @@ const mcqueen = localFont({
       style: "normal",
     },
     {
-      path: "../../../public/fonts/mcqueen/McQueenDisplayTrial-MediumItalic.otf",
-      weight: "500",
-      style: "italic",
-    },
-    {
       path: "../../../public/fonts/mcqueen/McQueenDisplayTrial-Bold.otf",
       weight: "700",
       style: "normal",
     },
     {
-      path: "../../../public/fonts/mcqueen/McQueenDisplayTrial-BoldItalic.otf",
-      weight: "700",
-      style: "italic",
-    },
-    {
       path: "../../../public/fonts/mcqueen/McQueenDisplayTrial-Black.otf",
       weight: "900",
       style: "normal",
-    },
-    {
-      path: "../../../public/fonts/mcqueen/McQueenDisplayTrial-BlackItalic.otf",
-      weight: "900",
-      style: "italic",
     },
   ],
   variable: "--font-mcqueen",

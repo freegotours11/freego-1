@@ -391,7 +391,8 @@
     "nationalityLabel": "الجنسية",
     "phoneLabel": "الموبايل / واتساب",
     "requirementsLabel": "هل هناك ما يجب أن نعرفه؟",
-    "pickDate": "اختر التاريخ"
+    "pickDate": "اختر التاريخ",
+    "formHeading": "احكِ لنا عن رحلتك"
   },
   "cookies": {
     "title": "خصوصيتك تهمنا",
