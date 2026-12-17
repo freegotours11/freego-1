@@ -8,6 +8,7 @@ import {
 import { routing } from "@/i18n/routing"
 import { CANONICAL_PACKAGE_SLUG } from "@/lib/i18n/metadata"
 import { isEmptyListing } from "@/lib/listings"
+import { DESTINATION_SUPERSEDED_BY_CATEGORY } from "@/lib/superseded-listings"
 
 const BASE = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://freegotours.com").replace(
   /\/+$/,
@@ -58,7 +59,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   })
 
   const destPages: MetadataRoute.Sitemap = destinations
-    .filter((d) => d.slug?.current && !isEmptyListing(packages, "destination", d.slug.current))
+    .filter(
+      (d) =>
+        d.slug?.current &&
+        !isEmptyListing(packages, "destination", d.slug.current) &&
+        // Redirected to its category page, so it must not be submitted.
+        !DESTINATION_SUPERSEDED_BY_CATEGORY[d.slug.current],
+    )
     .flatMap((d) => routing.locales.map((locale) => ({
       url: `${BASE}/${locale}/destinations/${d.slug!.current}`,
       ...(sitemapDate(d._updatedAt)

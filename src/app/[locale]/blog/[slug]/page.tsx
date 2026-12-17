@@ -18,6 +18,7 @@ import { getLocale, getTranslations, setRequestLocale } from "next-intl/server"
 import { localizedField, localizedBlockField } from "@/lib/i18n/localized-field"
 import { serializeJsonLd } from "@/lib/utils"
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/i18n/metadata"
+import { destinationHref } from "@/lib/superseded-listings"
 
 export const revalidate = 300
 
@@ -221,7 +222,7 @@ export default async function BlogPostPage({
                 </p>
               </div>
               <Link
-                href={`/destinations/${post.relatedDestination.slug.current}`}
+                href={destinationHref(post.relatedDestination.slug.current)}
                 className="rounded-md bg-brand-orange text-white text-sm font-medium px-4 py-2 hover:bg-brand-orange/90 transition-colors"
               >
                 {tCommon("viewDetails")}

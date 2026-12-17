@@ -17,7 +17,25 @@ const nextConfig: NextConfig = {
     const legacySections = ["packages", "destinations", "categories", "blog"]
     const legacyPages = ["experiences", "plan-your-trip", "reviews", "contact"]
 
+    // "Nile Cruises" was both a destination and a category, and both pages
+    // listed the same ships. The category page is the commercial target, so the
+    // destination page hands its ranking over. These come first: the generic
+    // /destinations/:slug rule below would otherwise answer with a hop to /en.
+    const supersededDestinations: [string, string][] = [["nile-cruises", "nile-cruises"]]
+
     return [
+      ...supersededDestinations.flatMap(([from, to]) => [
+        {
+          source: `/:locale(en|ar)/destinations/${from}`,
+          destination: `/:locale/categories/${to}`,
+          permanent: true,
+        },
+        {
+          source: `/destinations/${from}`,
+          destination: `/en/categories/${to}`,
+          permanent: true,
+        },
+      ]),
       ...dottedSlugs.map(([from, to]) => ({
         source: `/:locale(en|ar)/packages/${from}`,
         destination: `/:locale/packages/${to}`,
