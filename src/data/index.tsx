@@ -24,8 +24,8 @@ export const navItems = [
 // key is used with t(key) for translated display names
 export const landingNavItems = [
   { key: "aboutUs", href: "#about-us" },
-  { key: "packages", href: "#discover" },
-  { key: "destinations", href: "#where-to-go" },
+  { key: "packages", href: "/experiences" },
+  { key: "destinations", href: "/destinations" },
   { key: "insiderPicks", href: "#insider-picks" },
   { key: "customerReviews", href: "/reviews" },
   { key: "blog", href: "/blog" },

@@ -4,7 +4,8 @@ import PlanTripForm, { type PlanTripDestinationOption } from "@/components/gener
 import { getDestinations } from "@/lib/sanity/fetch"
 import { getLocale, getTranslations } from "next-intl/server"
 import { localizedField } from "@/lib/i18n/localized-field"
-import { pageMetadata } from "@/lib/i18n/metadata"
+import { breadcrumbJsonLd, pageMetadata } from "@/lib/i18n/metadata"
+import { serializeJsonLd } from "@/lib/utils"
 
 export const dynamic = "force-dynamic"
 
@@ -29,7 +30,10 @@ export default async function PlanYourTripPage({
 }) {
   const { destination } = await searchParams
   const locale = await getLocale()
-  const t = await getTranslations("planTrip")
+  const [t, tCommon] = await Promise.all([
+    getTranslations("planTrip"),
+    getTranslations("common"),
+  ])
 
   const destinations = await getDestinations().catch(() => [])
 
@@ -41,6 +45,17 @@ export default async function PlanYourTripPage({
 
   return (
     <div className="min-h-screen flex flex-col">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: serializeJsonLd(
+            breadcrumbJsonLd(locale, [
+              { name: tCommon("home"), path: "/" },
+              { name: t("heading"), path: "/plan-your-trip" },
+            ]),
+          ),
+        }}
+      />
       <Navbar variant="solid" />
 
       <div className="flex-1 relative">
@@ -61,6 +76,10 @@ export default async function PlanYourTripPage({
             <h1 className="font-display text-3xl md:text-5xl mb-3">{t("heading")}</h1>
             <p className="text-muted-foreground max-w-xl mx-auto">{t("description")}</p>
           </div>
+
+          <h2 className="font-display text-2xl md:text-3xl mb-4 text-center">
+            {t("formHeading")}
+          </h2>
 
           <PlanTripForm
             variant="page"
