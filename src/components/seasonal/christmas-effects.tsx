@@ -7,7 +7,6 @@ import { Link } from "@/i18n/navigation"
 import { cn } from "@/lib/utils"
 import {
   CHRISTMAS_PROMO_HREF,
-  GREETING_CLOSED_STORAGE_KEY,
   SNOW_OFF_STORAGE_KEY,
   getActiveSeason,
 } from "@/lib/seasonal"
@@ -27,13 +26,6 @@ function writeStorage(key: string, value: string | null) {
   } catch {
     // storage blocked: the choice lasts for this page view only
   }
-}
-
-/** The season runs over New Year, so key the greeting by the year it started. */
-function seasonKey() {
-  const now = new Date()
-  const year = now.getMonth() === 0 ? now.getFullYear() - 1 : now.getFullYear()
-  return `${GREETING_CLOSED_STORAGE_KEY}_christmas_${year}`
 }
 
 /* ------------------------------------------------------------------ */
@@ -181,8 +173,10 @@ function Greeting({
   const [open, setOpen] = useState(false)
 
   // Wait until the visitor scrolls past the hero, so the card never covers its buttons.
+  // Closing it only hides it for the current page view: it comes back on the next
+  // load, by request, so the seasonal offer keeps its reach. The snow setting is
+  // separate and does stay saved.
   useEffect(() => {
-    if (readStorage(seasonKey())) return
     const onScroll = () => {
       if (window.scrollY < window.innerHeight * 0.6) return
       setOpen(true)
@@ -194,7 +188,6 @@ function Greeting({
   }, [])
 
   const close = () => {
-    writeStorage(seasonKey(), "1")
     setOpen(false)
   }
 
