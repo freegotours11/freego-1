@@ -13,9 +13,11 @@ import {
 } from "@/lib/sanity/fetch"
 import { urlFor, urlForOg } from "@/lib/sanity/image"
 import { PortableText } from "@portabletext/react"
+import FaqAccordion from "@/components/packages/faq-accordion"
+import type { FaqItem } from "@/lib/sanity/fetch"
 import { ArrowLeftIcon, SewingPinFilledIcon } from "@radix-ui/react-icons"
 import { getLocale, getTranslations, setRequestLocale } from "next-intl/server"
-import { localizedField, localizedBlockField } from "@/lib/i18n/localized-field"
+import { localizedField, localizedBlockField, localizedArray } from "@/lib/i18n/localized-field"
 import { serializeJsonLd } from "@/lib/utils"
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/i18n/metadata"
 
@@ -49,12 +51,18 @@ export async function generateMetadata({
   const post = await getPostBySlug(slug)
   if (!post) return { title: "Blog" }
   const title = localizedField(post, "title", locale)
-  const description = localizedField(post, "excerpt", locale) || undefined
+  // Prefer the hand-written SEO title: article titles are often too long for
+  // search results once " | FreeGo Tours" is appended.
+  const seoTitle = localizedField(post, "seoTitle", locale) || title
+  const description =
+    localizedField(post, "seoDescription", locale) ||
+    localizedField(post, "excerpt", locale) ||
+    undefined
   const imageUrl = post.coverImage ? urlForOg(post.coverImage) : undefined
   const metadata = pageMetadata({
     locale,
     path: `/blog/${slug}`,
-    title,
+    title: seoTitle,
     description,
     image: imageUrl,
   })
@@ -101,6 +109,23 @@ export default async function BlogPostPage({
     .filter((p) => p._id !== post._id)
     .slice(0, 3)
 
+  // Same shape and markup as the package pages, so an article that answers
+  // questions gets the FAQ section and FAQPage data too.
+  const faqs = localizedArray<typeof post, FaqItem>(post, "faqs", locale).filter(
+    (f) => f.question?.trim() && f.answer?.trim(),
+  )
+  const faqJsonLd = faqs.length
+    ? {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        mainEntity: faqs.map((f) => ({
+          "@type": "Question",
+          name: f.question,
+          acceptedAnswer: { "@type": "Answer", text: f.answer },
+        })),
+      }
+    : null
+
   const destinationSlug = post.relatedDestination?.slug?.current
   const tours = destinationSlug
     ? (await getPackagesByDestination(destinationSlug)).slice(0, 4)
@@ -126,6 +151,12 @@ export default async function BlogPostPage({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(articleJsonLd) }}
       />
+      {faqJsonLd && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(faqJsonLd) }}
+        />
+      )}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -209,6 +240,14 @@ export default async function BlogPostPage({
             <p className="text-muted-foreground">
               {localizedField(post, "excerpt", locale)}
             </p>
+          )}
+
+          {/* FAQ — must stay visible, the FAQPage data above describes it */}
+          {faqs.length > 0 && (
+            <section id="faq" className="scroll-mt-28 mt-12">
+              <h2 className="font-display text-2xl mb-4">{t("faqTitle")}</h2>
+              <FaqAccordion items={faqs} />
+            </section>
           )}
 
           {/* Related destination CTA */}

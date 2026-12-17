@@ -1,4 +1,4 @@
-import { defineField, defineType } from "sanity";
+import { defineArrayMember, defineField, defineType } from "sanity";
 
 export default defineType({
   name: "post",
@@ -100,6 +100,75 @@ export default defineType({
       to: [{ type: "destination" }],
       description: "Optional — links the article to a destination page",
       group: "general",
+    }),
+    defineField({
+      name: "seoTitle",
+      title: "SEO title",
+      description:
+        "Optional. Up to about 60 characters; the site appends \" | FreeGo Tours\". Falls back to the article title, which is often too long for search results.",
+      type: "string",
+      validation: (Rule) => Rule.max(70),
+      group: "english",
+    }),
+    defineField({
+      name: "seoDescription",
+      title: "SEO description",
+      description: "Optional. Up to about 155 characters. Falls back to the excerpt.",
+      type: "text",
+      rows: 3,
+      validation: (Rule) => Rule.max(170),
+      group: "english",
+    }),
+    defineField({
+      name: "seoTitle_ar",
+      title: "SEO title (Arabic)",
+      type: "string",
+      validation: (Rule) => Rule.max(70),
+      group: "arabic",
+    }),
+    defineField({
+      name: "seoDescription_ar",
+      title: "SEO description (Arabic)",
+      type: "text",
+      rows: 3,
+      validation: (Rule) => Rule.max(170),
+      group: "arabic",
+    }),
+    defineField({
+      name: "faqs",
+      title: "FAQ",
+      type: "array" as const,
+      description:
+        "Question and answer pairs. Also published as FAQ structured data for Google, so every answer must be true and visible on the page.",
+      of: [
+        defineArrayMember({
+          type: "object",
+          name: "faqItem",
+          fields: [
+            { name: "question", title: "Question", type: "string" },
+            { name: "answer", title: "Answer", type: "text" },
+          ],
+          preview: { select: { title: "question" } },
+        }),
+      ],
+      group: "english",
+    }),
+    defineField({
+      name: "faqs_ar",
+      title: "FAQ (Arabic)",
+      type: "array" as const,
+      of: [
+        defineArrayMember({
+          type: "object",
+          name: "faqItemAr",
+          fields: [
+            { name: "question", title: "Question", type: "string" },
+            { name: "answer", title: "Answer", type: "text" },
+          ],
+          preview: { select: { title: "question" } },
+        }),
+      ],
+      group: "arabic",
     }),
     defineField({
       name: "featured",

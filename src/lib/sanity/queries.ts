@@ -407,5 +407,11 @@ export const postBySlugQuery = groq`*[_type == "post" && slug.current == $slug][
   publishedAt,
   tags,
   featured,
+  seoTitle,
+  seoTitle_ar,
+  seoDescription,
+  seoDescription_ar,
+  faqs,
+  faqs_ar,
   relatedDestination->{ _id, title, title_ar, slug, image }
 }`;
