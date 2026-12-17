@@ -1,5 +1,8 @@
 import Image from "next/image"
 import { Link } from "@/i18n/navigation"
+import { getLocale } from "next-intl/server"
+import { breadcrumbJsonLd } from "@/lib/i18n/metadata"
+import { serializeJsonLd } from "@/lib/utils"
 
 interface Breadcrumb {
   label: string
@@ -12,6 +15,9 @@ interface PageHeaderProps {
   description?: string
   image?: string
   breadcrumbs?: Breadcrumb[]
+  /** Locale-relative path of this page, e.g. "/destinations". Required for the
+   *  breadcrumb data: the last crumb is the current page and carries no href. */
+  path?: string
 }
 
 /**
@@ -19,15 +25,37 @@ interface PageHeaderProps {
  * Mirrors the detail-page hero: full-width image with a dark gradient overlay
  * and white text, sized to clear the fixed navbar.
  */
-export default function PageHeader({
+export default async function PageHeader({
   eyebrow,
   heading,
   description,
   image = "/hero3.jpg",
   breadcrumbs,
+  path,
 }: PageHeaderProps) {
+  const locale = await getLocale()
+
+  // The trail is already drawn below; this only describes it to search engines,
+  // the way the package, category, destination and article pages already do.
+  // Emitted only when every crumb resolves to a URL, so no item can point at
+  // the wrong page.
+  const trail = (breadcrumbs ?? []).map((crumb, index, all) => ({
+    name: crumb.label,
+    path: crumb.href ?? (index === all.length - 1 ? path : undefined),
+  }))
+  const complete =
+    trail.length > 1 && trail.every((crumb) => typeof crumb.path === "string")
+
   return (
     <section className="relative w-full h-[42vh] min-h-[320px] md:h-[52vh] overflow-hidden">
+      {complete && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(
+              breadcrumbJsonLd(locale, trail as { name: string; path: string }[]),
+            ) }}
+        />
+      )}
       <Image
         src={image}
         alt={heading}

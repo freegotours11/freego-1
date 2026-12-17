@@ -47,6 +47,7 @@ export default async function ExperiencesPage({ params }: { params: Promise<{ lo
       <Navbar />
 
       <PageHeader
+        path="/experiences"
         eyebrow={t("label")}
         heading={t("heading")}
         description={t("description")}
