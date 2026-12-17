@@ -1,5 +1,4 @@
-import localFont from "next/font/local"
-import { IBM_Plex_Sans_Arabic } from "next/font/google"
+import { Amiri, Cormorant_Garamond, IBM_Plex_Sans_Arabic, Inter } from "next/font/google"
 import { NextIntlClientProvider } from "next-intl"
 import { notFound } from "next/navigation"
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server"
@@ -20,83 +19,30 @@ import { localizedField } from "@/lib/i18n/localized-field"
 import { isEmptyListing } from "@/lib/listings"
 import "../globals.css"
 
-const argentCF = localFont({
-  src: [
-    {
-      path: "../../../public/fonts/argent-cf/Fontspring-DEMO-argentcf-thin.otf",
-      weight: "100",
-      style: "normal",
-    },
-    {
-      path: "../../../public/fonts/argent-cf/Fontspring-DEMO-argentcf-light.otf",
-      weight: "300",
-      style: "normal",
-    },
-    {
-      path: "../../../public/fonts/argent-cf/Fontspring-DEMO-argentcf-regular.otf",
-      weight: "400",
-      style: "normal",
-    },
-    {
-      path: "../../../public/fonts/argent-cf/Fontspring-DEMO-argentcf-demibold.otf",
-      weight: "600",
-      style: "normal",
-    },
-    {
-      path: "../../../public/fonts/argent-cf/Fontspring-DEMO-argentcf-bold.otf",
-      weight: "700",
-      style: "normal",
-    },
-    {
-      path: "../../../public/fonts/argent-cf/Fontspring-DEMO-argentcf-extrabold.otf",
-      weight: "800",
-      style: "normal",
-    },
-    {
-      path: "../../../public/fonts/argent-cf/Fontspring-DEMO-argentcf-super.otf",
-      weight: "900",
-      style: "normal",
-    },
-  ],
-  variable: "--font-argent-cf",
+// Latin display face for headings. Replaces Argent CF, which was a Fontspring
+// DEMO build and not licensed for production use.
+const cormorant = Cormorant_Garamond({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-cormorant",
   display: "swap",
 })
 
-const mcqueen = localFont({
-  src: [
-    {
-      path: "../../../public/fonts/mcqueen/McQueenDisplayTrial-Light.otf",
-      weight: "300",
-      style: "normal",
-    },
-    {
-      path: "../../../public/fonts/mcqueen/McQueenDisplayTrial-Regular.otf",
-      weight: "400",
-      style: "normal",
-    },
-    {
-      path: "../../../public/fonts/mcqueen/McQueenDisplayTrial-Medium.otf",
-      weight: "500",
-      style: "normal",
-    },
-    {
-      path: "../../../public/fonts/mcqueen/McQueenDisplayTrial-Bold.otf",
-      weight: "700",
-      style: "normal",
-    },
-    {
-      path: "../../../public/fonts/mcqueen/McQueenDisplayTrial-Black.otf",
-      weight: "900",
-      style: "normal",
-    },
-  ],
-  variable: "--font-mcqueen",
+// Latin text face for body and UI. Replaces McQueen Display, which was a trial
+// build and, being a display face, was never meant to carry body copy.
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
   display: "swap",
 })
 
-const zarid = localFont({
-  src: "../../../public/fonts/zarid.woff",
-  variable: "--font-zarid",
+// Arabic display face for headings. Replaces 29LT Zarid Serif, which is a
+// commercial font. Amiri is a Naskh revival of the Bulaq Press type cut in
+// Cairo in 1905, under the SIL Open Font License.
+const amiri = Amiri({
+  subsets: ["arabic"],
+  weight: ["400", "700"],
+  variable: "--font-amiri",
   display: "swap",
 })
 
@@ -270,7 +216,7 @@ export default async function RootLayout({
       data-scroll-behavior="smooth"
       suppressHydrationWarning
     >
-      <body className={`${argentCF.variable} ${mcqueen.variable} ${zarid.variable} ${plexArabic.variable} antialiased`}>
+      <body className={`${cormorant.variable} ${inter.variable} ${amiri.variable} ${plexArabic.variable} antialiased`}>
         {/* Agent discovery (React hoists these into <head>). */}
         <link rel="ai-catalog" href="/.well-known/ai-catalog.json" type="application/json" />
         <link rel="api-catalog" href="/.well-known/api-catalog" />
