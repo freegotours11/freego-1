@@ -17,6 +17,7 @@ import { ChevronLeft, ChevronRight } from "lucide-react"
 import { useTranslations } from "next-intl"
 import { localizedField } from "@/lib/i18n/localized-field"
 import { useDestinationHoverVideo } from "@/components/destinations/use-destination-hover-video"
+import { destinationHref } from "@/lib/superseded-listings"
 
 interface Destination {
   _id: string
@@ -433,7 +434,7 @@ function LocationCard({
 
   return (
     <Link
-      href={`/destinations/${location.slug}`}
+      href={destinationHref(location.slug)}
       className={`relative block group cursor-pointer overflow-hidden w-full h-full ${sizeClassName}`}
       onMouseEnter={play}
       onMouseLeave={pause}

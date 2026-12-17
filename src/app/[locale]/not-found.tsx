@@ -5,6 +5,7 @@ import Footer from "@/components/landing/footer"
 import { getDestinations, getSiteSettings } from "@/lib/sanity/fetch"
 import { whatsappUrl } from "@/lib/contact"
 import type { Metadata } from "next"
+import { destinationHref } from "@/lib/superseded-listings"
 
 // The locale layout sets robots "index, follow"; a 404 must not inherit it.
 export const metadata: Metadata = {
@@ -29,7 +30,7 @@ export default async function NotFound() {
     { href: "/", label: t("home"), primary: true },
     { href: "/plan-your-trip", label: t("planTrip") },
     { href: "/destinations/aswan", label: t("aswan") },
-    { href: "/destinations/nile-cruises", label: t("nileCruises") },
+    { href: destinationHref("nile-cruises"), label: t("nileCruises") },
   ]
 
   return (

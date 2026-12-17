@@ -12,6 +12,7 @@ import { useDebounce } from "@/lib/hooks/use-debounce"
 import type { Destination } from "@/lib/sanity/fetch"
 import { useDestinationHoverVideo } from "./use-destination-hover-video"
 import { cn } from "@/lib/utils"
+import { destinationHref } from "@/lib/superseded-listings"
 
 type SortKey = "featured" | "az"
 
@@ -133,7 +134,7 @@ function DestinationCard({
 
   return (
     <Link
-      href={`/destinations/${item.slug}`}
+      href={destinationHref(item.slug)}
       className="group relative block h-80 w-full cursor-pointer overflow-hidden rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-green focus-visible:ring-offset-2 md:h-96"
       onMouseEnter={play}
       onMouseLeave={pause}

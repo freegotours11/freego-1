@@ -35,6 +35,7 @@ import { getLocale, getTranslations, setRequestLocale } from "next-intl/server"
 import { localizedField, localizedBlockField, localizedArray } from "@/lib/i18n/localized-field"
 import { serializeJsonLd } from "@/lib/utils"
 import { breadcrumbJsonLd, CANONICAL_PACKAGE_SLUG, pageMetadata } from "@/lib/i18n/metadata"
+import { destinationHref } from "@/lib/superseded-listings"
 
 export const revalidate = 300
 
@@ -213,7 +214,7 @@ export default async function PackagePage({
   const breadcrumbs = breadcrumbJsonLd(locale, [
     { name: t("home"), path: "/" },
     ...(pkg.destination?.slug?.current && destTitle
-      ? [{ name: destTitle, path: `/destinations/${pkg.destination.slug.current}` }]
+      ? [{ name: destTitle, path: destinationHref(pkg.destination.slug.current) }]
       : []),
     { name: title, path: `/packages/${slug}` },
   ])
@@ -248,7 +249,7 @@ export default async function PackagePage({
             {pkg.destination && (
               <>
                 <Link
-                  href={`/destinations/${pkg.destination.slug.current}`}
+                  href={destinationHref(pkg.destination.slug.current)}
                   className="hover:text-foreground transition-colors"
                 >
                   {destTitle}

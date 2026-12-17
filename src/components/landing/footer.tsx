@@ -12,6 +12,7 @@ import { localizedField } from "@/lib/i18n/localized-field"
 import { urlForSized } from "@/lib/sanity/image"
 import NewsletterForm from "@/components/general/newsletter-form"
 import { useFooterCategories } from "@/components/landing/footer-categories"
+import { destinationHref } from "@/lib/superseded-listings"
 
 interface FooterProps {
   destinations?: Destination[]
@@ -216,7 +217,7 @@ export default function Footer({
                     <div key={dest._id}>
                       {dest.slug?.current ? (
                         <Link
-                          href={`/destinations/${dest.slug.current}`}
+                          href={destinationHref(dest.slug.current)}
                           className="rounded-sm transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:ring-offset-4 focus-visible:ring-offset-black"
                         >
                           {localizedField(dest, "title", locale)}
