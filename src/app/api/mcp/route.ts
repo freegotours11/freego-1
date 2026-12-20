@@ -1,4 +1,5 @@
 import { agentTools, findAgentTool } from "@/lib/agent/tools"
+import { createRateLimiter, getClientIp } from "@/lib/rate-limit"
 import { AGENT_VERSION, SITE_DESCRIPTION, SITE_NAME } from "@/lib/agent/site"
 
 // Minimal stateless MCP server over Streamable HTTP (JSON responses only).
@@ -93,20 +94,48 @@ async function handle(message: JsonRpcRequest) {
   }
 }
 
+const MAX_BODY_CHARS = 64 * 1024
+const MAX_BATCH = 10
+const isRateLimited = createRateLimiter({ windowMs: 60_000, max: 60 })
+
 export async function POST(request: Request) {
+  if (isRateLimited(getClientIp(request))) {
+    return Response.json(error(null, -32000, "Too many requests"), {
+      status: 429,
+      headers: { ...CORS, "Retry-After": "60" },
+    })
+  }
+  if (Number(request.headers.get("content-length") ?? 0) > MAX_BODY_CHARS) {
+    return Response.json(error(null, -32600, "Request too large"), { status: 413, headers: CORS })
+  }
+  const raw = await request.text().catch(() => "")
+  if (raw.length > MAX_BODY_CHARS) {
+    return Response.json(error(null, -32600, "Request too large"), { status: 413, headers: CORS })
+  }
   let body: unknown
   try {
-    body = await request.json()
+    body = JSON.parse(raw)
   } catch {
     return Response.json(error(null, -32700, "Parse error"), { status: 400, headers: CORS })
   }
+  if (Array.isArray(body) && (body.length === 0 || body.length > MAX_BATCH)) {
+    return Response.json(error(null, -32600, `Batch must hold 1-${MAX_BATCH} messages`), {
+      status: 400,
+      headers: CORS,
+    })
+  }
 
-  const messages = (Array.isArray(body) ? body : [body]) as JsonRpcRequest[]
+  const messages: unknown[] = Array.isArray(body) ? body : [body]
   const responses = []
   for (const message of messages) {
-    const response = await handle(message)
+    if (typeof message !== "object" || message === null || Array.isArray(message)) {
+      responses.push(error(null, -32600, "Invalid Request"))
+      continue
+    }
+    const msg = message as JsonRpcRequest
+    const response = await handle(msg)
     // Responses to notifications are dropped.
-    if (response && message.id !== undefined) responses.push(response)
+    if (response && msg.id !== undefined) responses.push(response)
   }
 
   if (responses.length === 0) {

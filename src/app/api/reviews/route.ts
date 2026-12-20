@@ -1,11 +1,11 @@
 import { NextResponse } from "next/server"
 import { z } from "zod"
+import { createRateLimiter, getClientIp } from "@/lib/rate-limit"
 import { writeClient } from "@/lib/sanity/write-client"
 
 const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000
 const RATE_LIMIT_MAX_REQUESTS = 3
-const MAX_RATE_LIMIT_ENTRIES = 5000
-const submissionCounts = new Map<string, { count: number; resetAt: number }>()
+const isRateLimited = createRateLimiter({ windowMs: RATE_LIMIT_WINDOW_MS, max: RATE_LIMIT_MAX_REQUESTS })
 
 const submissionSchema = z.object({
   name: z.string().trim().min(2).max(80),
@@ -13,25 +13,6 @@ const submissionSchema = z.object({
   rating: z.number().int().min(1).max(5),
   website: z.string().max(200).optional(),
 })
-
-function isRateLimited(clientIp: string, now = Date.now()) {
-  const current = submissionCounts.get(clientIp)
-  if (current && current.resetAt > now) {
-    if (current.count >= RATE_LIMIT_MAX_REQUESTS) return true
-    current.count += 1
-    return false
-  }
-
-  if (submissionCounts.size >= MAX_RATE_LIMIT_ENTRIES) {
-    for (const [ip, entry] of submissionCounts) {
-      if (entry.resetAt <= now) submissionCounts.delete(ip)
-    }
-    if (submissionCounts.size >= MAX_RATE_LIMIT_ENTRIES) return true
-  }
-
-  submissionCounts.set(clientIp, { count: 1, resetAt: now + RATE_LIMIT_WINDOW_MS })
-  return false
-}
 
 export async function POST(request: Request) {
   if (!writeClient) {
@@ -41,9 +22,7 @@ export async function POST(request: Request) {
     )
   }
 
-  const forwardedIp = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim()
-  const clientIp = (request.headers.get("x-real-ip") || forwardedIp || "unknown").slice(0, 128)
-  if (isRateLimited(clientIp)) {
+  if (isRateLimited(getClientIp(request))) {
     return NextResponse.json(
       { error: "Too many submissions. Please try again later." },
       { status: 429, headers: { "Retry-After": String(RATE_LIMIT_WINDOW_MS / 1000) } },

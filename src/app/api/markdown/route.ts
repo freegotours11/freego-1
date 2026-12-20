@@ -58,32 +58,64 @@ function cleanMarkdown(markdown: string) {
     .trim()
 }
 
-export async function GET(request: Request) {
-  const requestUrl = new URL(request.url)
-  const rawPath = requestUrl.searchParams.get("path") || "/"
-  // Only same-origin paths; never let this become an open proxy.
-  if (!rawPath.startsWith("/") || rawPath.startsWith("//") || rawPath.startsWith("/api")) {
-    return new Response("Bad path", { status: 400 })
-  }
-
-  const target = new URL(rawPath, requestUrl.origin)
-  let pageResponse: Response
+/** Resolves `raw` against our own origin; null if it leaves the origin or targets /api or /_next. */
+function resolveSameOrigin(raw: string, origin: string, base: string | URL = origin): URL | null {
+  // The URL parser strips tabs/newlines and treats "\\" as "/", so reject them outright.
+  if (/[\u0000-\u001f\\]/.test(raw)) return null
+  let url: URL
   try {
-    pageResponse = await fetch(target, {
-      headers: {
-        accept: "text/html",
-        [MARKDOWN_INTERNAL_HEADER]: "1",
-        "accept-language": request.headers.get("accept-language") ?? "en",
-      },
-      redirect: "follow",
-      cache: "no-store",
-    })
+    url = new URL(raw, base)
+  } catch {
+    return null
+  }
+  if (url.origin !== origin) return null
+  let path: string
+  try {
+    path = decodeURIComponent(url.pathname).toLowerCase()
+  } catch {
+    return null
+  }
+  if (path.startsWith("/api") || path.startsWith("/_next")) return null
+  return url
+}
+
+export async function GET(request: Request) {
+  // Our own page fetch sends this header; seeing it here means a loop.
+  if (request.headers.get(MARKDOWN_INTERNAL_HEADER)) return new Response("Bad path", { status: 400 })
+  const requestUrl = new URL(request.url)
+  const origin = requestUrl.origin
+  let url = resolveSameOrigin(requestUrl.searchParams.get("path") || "/", origin)
+  if (!url) return new Response("Bad path", { status: 400 })
+
+  let pageResponse: Response | null = null
+  try {
+    for (let hop = 0; hop < 5 && !pageResponse; hop++) {
+      const res: Response = await fetch(url, {
+        headers: {
+          accept: "text/html",
+          [MARKDOWN_INTERNAL_HEADER]: "1",
+          "accept-language": request.headers.get("accept-language") ?? "en",
+        },
+        redirect: "manual",
+        cache: "no-store",
+      })
+      const location = res.status >= 300 && res.status < 400 ? res.headers.get("location") : null
+      if (!location) {
+        pageResponse = res
+        break
+      }
+      await res.body?.cancel()
+      const next: URL | null = resolveSameOrigin(location, origin, url)
+      if (!next) return new Response("Could not render page", { status: 502 })
+      url = next
+    }
   } catch {
     return new Response("Could not render page", { status: 502 })
   }
+  if (!pageResponse) return new Response("Too many redirects", { status: 502 })
 
   const html = await pageResponse.text()
-  const finalUrl = new URL(pageResponse.url || target.toString())
+  const finalUrl = url
   const title = decodeEntities(extractTag(html, "title")?.trim() ?? "")
   const description = decodeEntities(
     html.match(/<meta name="description" content="([^"]*)"/i)?.[1] ?? "",

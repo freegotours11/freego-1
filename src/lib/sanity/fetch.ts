@@ -353,14 +353,15 @@ export async function getCategories(): Promise<Category[]> {
   }
 }
 
+/** Slug pages call notFound() on null. Rethrow fetch errors so ISR keeps the last good page
+ *  instead of caching a 404. null = not configured or the document doesn't exist. */
+async function fetchBySlug<T>(query: string, slug: string): Promise<T | null> {
+  if (!client) return null;
+  return client.fetch<T | null>(query, { slug });
+}
+
 export async function getCategoryBySlug(slug: string): Promise<Category | null> {
-  try {
-    if (!client) throw new Error("Sanity client not configured.");
-    return await client.fetch<Category | null>(categoryBySlugQuery, { slug });
-  } catch (error) {
-    console.warn("Failed to fetch category by slug from Sanity:", error);
-    return null;
-  }
+  return fetchBySlug<Category>(categoryBySlugQuery, slug);
 }
 
 export async function getPackages(): Promise<Package[]> {
@@ -384,33 +385,17 @@ export async function getPackageRefs(): Promise<PackageRef[]> {
 }
 
 export async function getPackagesByDestination(slug: string): Promise<Package[]> {
-  try {
-    if (!client) throw new Error("Sanity client not configured.");
-    return await client.fetch<Package[]>(packagesByDestinationQuery, { slug });
-  } catch (error) {
-    console.warn("Failed to fetch packages by destination from Sanity:", error);
-    return [];
-  }
+  if (!client) return [];
+  return client.fetch<Package[]>(packagesByDestinationQuery, { slug });
 }
 
 export async function getPackagesByCategory(slug: string): Promise<Package[]> {
-  try {
-    if (!client) throw new Error("Sanity client not configured.");
-    return await client.fetch<Package[]>(packagesByCategoryQuery, { slug });
-  } catch (error) {
-    console.warn("Failed to fetch packages by category from Sanity:", error);
-    return [];
-  }
+  if (!client) return [];
+  return client.fetch<Package[]>(packagesByCategoryQuery, { slug });
 }
 
 export async function getPackageBySlug(slug: string): Promise<Package | null> {
-  try {
-    if (!client) throw new Error("Sanity client not configured.");
-    return await client.fetch<Package | null>(packageBySlugQuery, { slug });
-  } catch (error) {
-    console.warn("Failed to fetch package by slug from Sanity:", error);
-    return null;
-  }
+  return fetchBySlug<Package>(packageBySlugQuery, slug);
 }
 
 export async function getBestSellerPackages(): Promise<Package[]> {
@@ -441,13 +426,7 @@ export async function getInsiderPickPackages(): Promise<Package[]> {
 }
 
 export async function getDestinationBySlug(slug: string): Promise<Destination | null> {
-  try {
-    if (!client) throw new Error("Sanity client not configured.");
-    return await client.fetch<Destination | null>(destinationBySlugQuery, { slug });
-  } catch (error) {
-    console.warn("Failed to fetch destination by slug from Sanity:", error);
-    return null;
-  }
+  return fetchBySlug<Destination>(destinationBySlugQuery, slug);
 }
 
 export async function getPosts(): Promise<Post[]> {
@@ -460,11 +439,5 @@ export async function getPosts(): Promise<Post[]> {
 }
 
 export async function getPostBySlug(slug: string): Promise<Post | null> {
-  try {
-    if (!client) throw new Error("Sanity client not configured.");
-    return await client.fetch<Post | null>(postBySlugQuery, { slug });
-  } catch (error) {
-    console.warn("Failed to fetch post by slug from Sanity:", error);
-    return null;
-  }
+  return fetchBySlug<Post>(postBySlugQuery, slug);
 }

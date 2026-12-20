@@ -18,9 +18,9 @@ FreeGo Tours — a travel agency website for tours in Aswan and Luxor, Egypt. Bu
 ### Data Flow
 
 All content is managed in Sanity CMS and fetched server-side:
-- **Schemas** defined in `src/sanity/schemas/` (10 types: siteSettings, heroSection, aboutUs, partner, destination, category, package, insiderPick, discoverItem, testimonial)
+- **Schemas** defined in `src/sanity/schemas/` (13 types: siteSettings, heroSection, aboutUs, contactPage, partner, destination, category, package, insiderPick, discoverItem, testimonial, post, reviewSubmission)
 - **GROQ queries** in `src/lib/sanity/queries.ts`
-- **Typed fetch functions** in `src/lib/sanity/fetch.ts` — every fetcher catches errors and returns safe defaults (empty arrays or null)
+- **Typed fetch functions** in `src/lib/sanity/fetch.ts` — list fetchers catch errors and return safe defaults (empty arrays or null); slug fetchers (`get*BySlug`) throw on Sanity errors so ISR keeps the last good page instead of caching a 404
 - **Sanity client** in `src/lib/sanity/client.ts` — returns null if `NEXT_PUBLIC_SANITY_PROJECT_ID` is not set (graceful degradation)
 
 ### Sanity Studio
@@ -29,7 +29,8 @@ Embedded at `/studio` route via `src/app/studio/[[...index]]/page.tsx`. Config i
 
 ### Routes
 
-- `/` — landing page (Server Component, `force-dynamic`). Fetches all content in parallel via `Promise.all`.
+- All page routes live under `/[locale]` (`en`/`ar`, next-intl via `src/proxy.ts`).
+- `/` — landing page (Server Component, `revalidate = 300`). Fetches all content in parallel via `Promise.all`.
 - `/packages/[slug]` — individual package detail
 - `/destinations/[slug]` — packages filtered by destination
 - `/categories/[slug]` — packages filtered by category
@@ -45,8 +46,12 @@ Embedded at `/studio` route via `src/app/studio/[[...index]]/page.tsx`. Config i
 ### Styling
 
 - Tailwind CSS v4 with `@tailwindcss/postcss`
-- Two custom local fonts: Argent CF (`--font-argent-cf`) and McQueen Display (`--font-mcqueen`), loaded via `next/font/local` in root layout
+- Fonts via `next/font/google` in `src/app/[locale]/layout.tsx`: Cormorant Garamond, Inter, Amiri and IBM Plex Sans Arabic
 - `tw-animate-css` for animation utilities
+
+### API routes
+
+`/api/booking` (SMTP email), `/api/newsletter` (Brevo), `/api/reviews` (Sanity write), `/api/mcp` (read-only MCP), `/api/markdown` (Markdown for agents, same-origin only), `/api/health`. Rate limiting lives in `src/lib/rate-limit.ts` (per instance; add a Vercel Firewall rate-limit rule for real protection).
 
 ### Path Alias
 
@@ -69,7 +74,7 @@ Embedded at `/studio` route via `src/app/studio/[[...index]]/page.tsx`. Config i
 
 <!-- BEGIN:nextjs-agent-rules -->
 
-# This is NOT the Next.js you know
+## This is NOT the Next.js you know
 
 This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
 

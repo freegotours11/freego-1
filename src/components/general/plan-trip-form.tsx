@@ -177,6 +177,7 @@ export default function PlanTripForm({
   const [children, setChildren] = useState(0)
   const [infants, setInfants] = useState(0)
   const [requirements, setRequirements] = useState(defaultRequirements)
+  const [website, setWebsite] = useState("")
   const [touched, setTouched] = useState(false)
   const [loading, setLoading] = useState(false)
   const [submitted, setSubmitted] = useState(false)
@@ -217,6 +218,7 @@ export default function PlanTripForm({
           children,
           infants,
           requirements,
+          website,
         }),
       })
 
@@ -432,6 +434,18 @@ export default function PlanTripForm({
           value={requirements}
           onChange={(e) => setRequirements(e.target.value)}
         />
+        </div>
+
+        <div className="sr-only" aria-hidden="true">
+          <label htmlFor="plan-trip-website">Website</label>
+          <input
+            id="plan-trip-website"
+            name="website"
+            tabIndex={-1}
+            autoComplete="off"
+            value={website}
+            onChange={(e) => setWebsite(e.target.value)}
+          />
         </div>
 
         {/* Submit */}

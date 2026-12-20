@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { useSyncExternalStore } from "react"
 import { cn } from "@/lib/utils"
 
 const FLAME_FROM =
@@ -20,21 +20,15 @@ interface AnimatedFireIconProps {
   size?: number
 }
 
+const REDUCED = "(prefers-reduced-motion: reduce)"
+const noopSubscribe = () => () => {}
+function subscribeReduced(cb: () => void) {
+  const mq = window.matchMedia(REDUCED)
+  mq.addEventListener("change", cb)
+  return () => mq.removeEventListener("change", cb)
+}
 function usePrefersReducedMotion() {
-  const [reduced, setReduced] = useState(
-    () =>
-      typeof window !== "undefined" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches,
-  )
-
-  useEffect(() => {
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)")
-    const handler = (e: MediaQueryListEvent) => setReduced(e.matches)
-    mq.addEventListener("change", handler)
-    return () => mq.removeEventListener("change", handler)
-  }, [])
-
-  return reduced
+  return useSyncExternalStore(subscribeReduced, () => window.matchMedia(REDUCED).matches, () => false)
 }
 
 export function AnimatedFireIcon({
@@ -44,8 +38,7 @@ export function AnimatedFireIcon({
   const reducedMotion = usePrefersReducedMotion()
   // The keyframe data is ~20 KB. Adding the animation after hydration keeps it out of
   // the server HTML of every page; the static flame shows until then.
-  const [mounted, setMounted] = useState(false)
-  useEffect(() => setMounted(true), [])
+  const mounted = useSyncExternalStore(noopSubscribe, () => true, () => false)
 
   return (
     <svg
