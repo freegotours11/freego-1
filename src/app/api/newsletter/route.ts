@@ -1,30 +1,21 @@
 import { NextResponse } from "next/server"
+import { createRateLimiter, getClientIp } from "@/lib/rate-limit"
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
 const WINDOW_MS = 10 * 60 * 1000
 const MAX_REQUESTS = 5
-const hits = new Map<string, { count: number; resetAt: number }>()
-
-function limited(ip: string) {
-  const now = Date.now()
-  const cur = hits.get(ip)
-  if (cur && cur.resetAt > now) {
-    cur.count += 1
-    return cur.count > MAX_REQUESTS
-  }
-  if (hits.size > 5000) hits.clear()
-  hits.set(ip, { count: 1, resetAt: now + WINDOW_MS })
-  return false
-}
+const limited = createRateLimiter({ windowMs: WINDOW_MS, max: MAX_REQUESTS })
 
 /**
  * Adds an email to a Brevo list. Needs BREVO_API_KEY and BREVO_LIST_ID in the
  * environment; without them the endpoint answers 503 and nothing is stored.
  */
 export async function POST(request: Request) {
-  const ip = (request.headers.get("x-real-ip") || request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown").slice(0, 128)
-  if (limited(ip)) {
-    return NextResponse.json({ error: "Too many requests" }, { status: 429 })
+  if (limited(getClientIp(request))) {
+    return NextResponse.json(
+      { error: "Too many requests" },
+      { status: 429, headers: { "Retry-After": String(WINDOW_MS / 1000) } },
+    )
   }
 
   let email = ""

@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useRef, useState } from "react"
+import { useEffect, useRef, useState, useSyncExternalStore } from "react"
 import { useTranslations } from "next-intl"
 import { Snowflake, X } from "lucide-react"
 import { Link } from "@/i18n/navigation"
@@ -244,27 +244,25 @@ function Greeting({
 
 /* ------------------------------------------------------------------ */
 
+const MOTION = "(prefers-reduced-motion: no-preference)"
+const noopSubscribe = () => () => {}
+function subscribeMotion(cb: () => void) {
+  const mq = window.matchMedia(MOTION)
+  mq.addEventListener("change", cb)
+  return () => mq.removeEventListener("change", cb)
+}
+
 export default function ChristmasEffects() {
-  const [active, setActive] = useState(false)
-  const [canAnimate, setCanAnimate] = useState(false)
-  const [snowOn, setSnowOn] = useState(true)
+  const isClient = useSyncExternalStore(noopSubscribe, () => true, () => false)
+  const canAnimate = useSyncExternalStore(subscribeMotion, () => window.matchMedia(MOTION).matches, () => false)
+  const [snowChoice, setSnowChoice] = useState<boolean | null>(null)
 
-  useEffect(() => {
-    if (getActiveSeason() !== "christmas") return
-    const motion = window.matchMedia("(prefers-reduced-motion: no-preference)")
-    const update = () => setCanAnimate(motion.matches)
-    update()
-    motion.addEventListener("change", update)
-    setSnowOn(readStorage(SNOW_OFF_STORAGE_KEY) !== "1")
-    setActive(true)
-    return () => motion.removeEventListener("change", update)
-  }, [])
-
-  if (!active) return null
+  if (!isClient || getActiveSeason() !== "christmas") return null
+  const snowOn = snowChoice ?? readStorage(SNOW_OFF_STORAGE_KEY) !== "1"
 
   const toggleSnow = () => {
     const next = !snowOn
-    setSnowOn(next)
+    setSnowChoice(next)
     writeStorage(SNOW_OFF_STORAGE_KEY, next ? null : "1")
   }
 

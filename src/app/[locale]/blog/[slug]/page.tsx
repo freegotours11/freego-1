@@ -129,7 +129,7 @@ export default async function BlogPostPage({
 
   const destinationSlug = post.relatedDestination?.slug?.current
   const tours = destinationSlug
-    ? (await getPackagesByDestination(destinationSlug)).slice(0, 4)
+    ? (await getPackagesByDestination(destinationSlug).catch(() => [])).slice(0, 4)
     : []
 
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://freegotours.com"
