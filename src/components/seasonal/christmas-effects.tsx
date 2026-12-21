@@ -2,10 +2,11 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react"
 import { useTranslations } from "next-intl"
-import { Snowflake, X } from "lucide-react"
+import { Music, Snowflake, VolumeX, X } from "lucide-react"
 import { Link } from "@/i18n/navigation"
 import { cn } from "@/lib/utils"
 import {
+  CHRISTMAS_MUSIC_SRC,
   CHRISTMAS_PROMO_HREF,
   SNOW_OFF_STORAGE_KEY,
   getActiveSeason,
@@ -164,10 +165,14 @@ function Greeting({
   snowOn,
   onToggleSnow,
   canAnimate,
+  musicOn,
+  onToggleMusic,
 }: {
   snowOn: boolean
   onToggleSnow: () => void
   canAnimate: boolean
+  musicOn: boolean
+  onToggleMusic: () => void
 }) {
   const t = useTranslations("seasonal.christmas")
   const [open, setOpen] = useState(false)
@@ -236,6 +241,19 @@ function Greeting({
               {snowOn ? t("snowOff") : t("snowOn")}
             </button>
           )}
+          <button
+            type="button"
+            onClick={onToggleMusic}
+            aria-pressed={musicOn}
+            className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-white/40 px-3 text-sm text-white transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+          >
+            {musicOn ? (
+              <VolumeX className="size-4" aria-hidden="true" />
+            ) : (
+              <Music className="size-4" aria-hidden="true" />
+            )}
+            {musicOn ? t("musicOff") : t("musicOn")}
+          </button>
         </div>
       </div>
     </aside>
@@ -256,6 +274,29 @@ export default function ChristmasEffects() {
   const isClient = useSyncExternalStore(noopSubscribe, () => true, () => false)
   const canAnimate = useSyncExternalStore(subscribeMotion, () => window.matchMedia(MOTION).matches, () => false)
   const [snowChoice, setSnowChoice] = useState<boolean | null>(null)
+  const [musicOn, setMusicOn] = useState(false)
+  const audioRef = useRef<HTMLAudioElement | null>(null)
+
+  // Browsers block sound until the visitor asks for it, so music only starts from a
+  // click, and the file is not downloaded before that.
+  const toggleMusic = () => {
+    if (musicOn) {
+      audioRef.current?.pause()
+      setMusicOn(false)
+      return
+    }
+    if (!audioRef.current) {
+      const audio = new Audio(CHRISTMAS_MUSIC_SRC)
+      audio.loop = true
+      audio.volume = 0.35
+      audio.addEventListener("error", () => setMusicOn(false))
+      audioRef.current = audio
+    }
+    setMusicOn(true)
+    audioRef.current.play().catch(() => setMusicOn(false))
+  }
+
+  useEffect(() => () => audioRef.current?.pause(), [])
 
   if (!isClient || getActiveSeason() !== "christmas") return null
   const snowOn = snowChoice ?? readStorage(SNOW_OFF_STORAGE_KEY) !== "1"
@@ -270,7 +311,13 @@ export default function ChristmasEffects() {
     <>
       <Garland />
       {canAnimate && snowOn && <Snowfall />}
-      <Greeting snowOn={snowOn} onToggleSnow={toggleSnow} canAnimate={canAnimate} />
+      <Greeting
+        snowOn={snowOn}
+        onToggleSnow={toggleSnow}
+        canAnimate={canAnimate}
+        musicOn={musicOn}
+        onToggleMusic={toggleMusic}
+      />
     </>
   )
 }
