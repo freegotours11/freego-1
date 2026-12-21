@@ -23,7 +23,26 @@ const nextConfig: NextConfig = {
     // /destinations/:slug rule below would otherwise answer with a hop to /en.
     const supersededDestinations: [string, string][] = [["nile-cruises", "nile-cruises"]]
 
+    // The "times by city" eclipse article was merged into the FAQ article, since
+    // both competed for "solar eclipse in egypt". The FAQ article now carries the
+    // per-city times, so the old URL hands its ranking over.
+    const supersededPosts: [string, string][] = [
+      ["solar-eclipse-egypt-2027-times-by-city", "2027-solar-eclipse-egypt-faq"],
+    ]
+
     return [
+      ...supersededPosts.flatMap(([from, to]) => [
+        {
+          source: `/:locale(en|ar)/blog/${from}`,
+          destination: `/:locale/blog/${to}`,
+          permanent: true,
+        },
+        {
+          source: `/blog/${from}`,
+          destination: `/en/blog/${to}`,
+          permanent: true,
+        },
+      ]),
       ...supersededDestinations.flatMap(([from, to]) => [
         {
           source: `/:locale(en|ar)/destinations/${from}`,
