@@ -51,7 +51,7 @@ Embedded at `/studio` route via `src/app/studio/[[...index]]/page.tsx`. Config i
 
 ### API routes
 
-`/api/booking` (SMTP email), `/api/newsletter` (Brevo), `/api/reviews` (Sanity write), `/api/mcp` (read-only MCP), `/api/markdown` (Markdown for agents, same-origin only), `/api/health`. Rate limiting lives in `src/lib/rate-limit.ts` (per instance; add a Vercel Firewall rate-limit rule for real protection).
+`/api/booking` (SMTP email, reCAPTCHA v2 checkbox verified server-side in `src/lib/recaptcha.ts`), `/api/views` (visitor view counter in Upstash Redis; shown by `ViewCounter` on package and blog pages), `/api/newsletter` (Brevo), `/api/reviews` (Sanity write), `/api/mcp` (read-only MCP), `/api/markdown` (Markdown for agents, same-origin only), `/api/health`. Rate limiting lives in `src/lib/rate-limit.ts` (per instance; add a Vercel Firewall rate-limit rule for real protection).
 
 ### Path Alias
 
@@ -62,6 +62,8 @@ Embedded at `/studio` route via `src/app/studio/[[...index]]/page.tsx`. Config i
 - `NEXT_PUBLIC_SANITY_PROJECT_ID` — Sanity project ID (required for CMS)
 - `NEXT_PUBLIC_SANITY_DATASET` — Sanity dataset (defaults to "production")
 - `SANITY_API_READ_TOKEN` — server-side Sanity read token
+- `NEXT_PUBLIC_RECAPTCHA_SITE_KEY` / `RECAPTCHA_SECRET_KEY` — reCAPTCHA v2 ("I'm not a robot" checkbox) keys. Without them, preview and dev use Google's test keys; production returns 503 on `/api/booking` if the secret is missing.
+- `KV_REST_API_URL` / `KV_REST_API_TOKEN` (or `UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN`) — Upstash Redis from the Vercel Marketplace, for view counts. Without them the counter is simply not shown. Preview and production use separate key prefixes.
 
 ## Key Patterns
 

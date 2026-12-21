@@ -20,6 +20,7 @@ import ItineraryAccordion from "@/components/packages/itinerary-accordion"
 import EnquiryWidget from "@/components/packages/enquiry-widget"
 import StickyWhatsAppBar from "@/components/packages/sticky-whatsapp-bar"
 import FaqAccordion from "@/components/packages/faq-accordion"
+import ViewCounter from "@/components/general/view-counter"
 import { whatsappUrl } from "@/lib/contact"
 import { PortableText } from "@portabletext/react"
 import {
@@ -268,13 +269,9 @@ export default async function PackagePage({
                 <span className="flex items-center gap-1.5 text-sm">
                   <StarFilledIcon className="w-4 h-4 text-yellow-500" />
                   <span className="font-semibold">{pkg.rating!.toFixed(1)}</span>
-                  {pkg.reviewsCount ? (
-                    <span className="text-muted-foreground">
-                      {tDetail("reviewsCount", { count: pkg.reviewsCount })}
-                    </span>
-                  ) : null}
                 </span>
               )}
+              <ViewCounter type="package" id={pkg._id} />
               {pkg.isBestSeller && (
                 <span className="inline-flex items-center gap-1 bg-yellow-100 text-yellow-700 text-xs font-semibold px-2.5 py-1 rounded-full">
                   <StarFilledIcon className="w-3.5 h-3.5" /> {tDetail("topRated")}
@@ -457,9 +454,7 @@ export default async function PackagePage({
                       </div>
                     </div>
                     <div className="text-sm text-muted-foreground">
-                      {pkg.reviewsCount
-                        ? tDetail("basedOnReviews", { count: pkg.reviewsCount })
-                        : tDetail("travellerRated")}
+                      {tDetail("travellerRated")}
                     </div>
                   </div>
                 </section>

@@ -286,7 +286,6 @@ export const packageBySlugQuery = groq`*[_type == "package" && slug.current == $
   groupSize,
   citiesCount,
   rating,
-  reviewsCount,
   highlights,
   highlights_ar,
   included,
