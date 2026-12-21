@@ -2,6 +2,7 @@ import { NextResponse } from "next/server"
 import nodemailer, { type Transporter } from "nodemailer"
 import { z } from "zod"
 import { createRateLimiter, getClientIp } from "@/lib/rate-limit"
+import { verifyRecaptcha } from "@/lib/recaptcha"
 
 const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000
 const isRateLimited = createRateLimiter({ windowMs: RATE_LIMIT_WINDOW_MS, max: 5 })
@@ -28,6 +29,7 @@ const bookingSchema = z
     infants: count.default(0),
     requirements: z.string().trim().max(2000).optional().nullable().transform((v) => v || undefined),
     website: z.string().max(200).optional(), // honeypot
+    recaptchaToken: z.string().min(20).max(4096),
   })
   .refine((d) => !d.to || d.to >= d.from, { path: ["to"] })
 
@@ -85,13 +87,30 @@ export async function POST(request: Request) {
   }
   const {
     name, email, nationality, code, mobile, destinations,
-    from, to, adults, children, infants, requirements, website,
+    from, to, adults, children, infants, requirements, website, recaptchaToken,
   } = parsed.data
 
   if (website) {
     console.warn("[booking] honeypot triggered")
     return NextResponse.json({ success: true })
   }
+
+  const captcha = await verifyRecaptcha(recaptchaToken, getClientIp(request))
+  if (captcha === "not-configured") {
+    console.error("[booking] RECAPTCHA_SECRET_KEY is not configured")
+    return NextResponse.json(
+      { error: "Booking is temporarily unavailable. Please email us." },
+      { status: 503 },
+    )
+  }
+  if (captcha === "failed") {
+    return NextResponse.json(
+      { error: "Please confirm you are not a robot and try again." },
+      { status: 400 },
+    )
+  }
+  // Google unreachable: do not lose a real enquiry, but flag it in the email.
+  const unverified = captcha === "unavailable"
 
   const mailer = getTransporter()
   if (!mailer) {
@@ -201,7 +220,7 @@ export async function POST(request: Request) {
       from: `"FreeGo Tours" <${process.env.SMTP_USER}>`,
       to: process.env.BOOKING_EMAIL || "info@freegotours.com",
       replyTo: email,
-      subject: `New Booking: ${name} — ${(destinations || "General Inquiry").slice(0, 120)}`,
+      subject: `${unverified ? "[UNVERIFIED] " : ""}New Booking: ${name} — ${(destinations || "General Inquiry").slice(0, 120)}`,
       text: textBody,
       html: htmlBody,
     })

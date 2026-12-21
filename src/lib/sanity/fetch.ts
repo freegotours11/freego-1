@@ -147,7 +147,6 @@ export interface Package {
   groupSize?: string;
   citiesCount?: number;
   rating?: number;
-  reviewsCount?: number;
   highlights?: string[];
   highlights_ar?: string[];
   included?: string[];

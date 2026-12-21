@@ -8,6 +8,7 @@ import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover
 import { cn } from "@/lib/utils"
 import { COUNTRIES } from "@/data/countries"
 import { toast } from "sonner"
+import RecaptchaCheckbox from "@/components/general/recaptcha-checkbox"
 import {
   trackAnalyticsEvent,
   type AnalyticsEventParams,
@@ -181,6 +182,8 @@ export default function PlanTripForm({
   const [touched, setTouched] = useState(false)
   const [loading, setLoading] = useState(false)
   const [submitted, setSubmitted] = useState(false)
+  const [captchaToken, setCaptchaToken] = useState<string | null>(null)
+  const [captchaReset, setCaptchaReset] = useState(0)
 
   const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
   const nameValid = name.trim().length > 0
@@ -194,7 +197,7 @@ export default function PlanTripForm({
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
     setTouched(true)
-    if (!isValid) return
+    if (!isValid || !captchaToken) return
 
     const destLabels = selected
       .map((slug) => destinations.find((d) => d.slug === slug)?.label || slug)
@@ -219,6 +222,7 @@ export default function PlanTripForm({
           infants,
           requirements,
           website,
+          recaptchaToken: captchaToken,
         }),
       })
 
@@ -237,6 +241,9 @@ export default function PlanTripForm({
         err instanceof Error ? err.message : t("errorMessage"),
       )
     } finally {
+      // A reCAPTCHA token works only once, so the visitor ticks it again after a failure.
+      setCaptchaToken(null)
+      setCaptchaReset((n) => n + 1)
       setLoading(false)
     }
   }
@@ -448,10 +455,12 @@ export default function PlanTripForm({
           />
         </div>
 
+        <RecaptchaCheckbox onChange={setCaptchaToken} resetSignal={captchaReset} />
+
         {/* Submit */}
         <button
           type="submit"
-          disabled={loading}
+          disabled={loading || !captchaToken}
           className="w-full rounded-lg bg-brand-orange text-white font-semibold py-3.5 text-base hover:bg-brand-orange/90 transition-colors disabled:opacity-60 flex items-center justify-center gap-2"
         >
           {loading && <Loader2 className="w-4 h-4 animate-spin" />}

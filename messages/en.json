@@ -360,6 +360,9 @@
     "noResults": "No articles found.",
     "faqTitle": "Frequently asked questions"
   },
+  "views": {
+    "count": "{count, plural, one {# view} other {# views}}"
+  },
   "planTrip": {
     "eyebrow": "TAILOR-MADE",
     "heading": "Plan Your Trip",

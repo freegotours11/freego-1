@@ -169,7 +169,9 @@ export default defineType({
       name: "reviewsCount",
       title: "Reviews Count",
       type: "number",
-      description: "Optional. Number of reviews shown next to the rating.",
+      description:
+        "No longer shown on the site (replaced by the automatic view counter). Kept only so old values are not lost.",
+      hidden: true,
       group: "general",
     }),
     defineField({

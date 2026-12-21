@@ -99,9 +99,6 @@ export function PackageCard({
             <span className="flex items-center gap-1 text-sm shrink-0">
               <StarFilledIcon className="w-4 h-4 text-brand-orange" />
               <span className="font-semibold">{pkg.rating.toFixed(1)}</span>
-              {pkg.reviewsCount ? (
-                <span className="text-muted-foreground">({pkg.reviewsCount})</span>
-              ) : null}
             </span>
           )}
         </div>

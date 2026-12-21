@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation"
+import ViewCounter from "@/components/general/view-counter"
 import { Link } from "@/i18n/navigation"
 import Image from "next/image"
 import Navbar from "@/components/general/navbar"
@@ -222,9 +223,12 @@ export default async function BlogPostPage({
             <h1 className="font-display text-white text-3xl md:text-4xl lg:text-5xl drop-shadow-2xl">
               {title}
             </h1>
-            <p className="mt-4 text-white/80 text-sm">
-              {t("by")} {author}
-              {date ? ` · ${date}` : ""}
+            <p className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-white/80 text-sm">
+              <span>
+                {t("by")} {author}
+                {date ? ` · ${date}` : ""}
+              </span>
+              <ViewCounter type="post" id={post._id} className="text-white/80" />
             </p>
           </div>
         </div>

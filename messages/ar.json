@@ -360,6 +360,9 @@
     "noResults": "لم يتم العثور على مقالات.",
     "faqTitle": "الأسئلة الشائعة"
   },
+  "views": {
+    "count": "{count, plural, zero {# مشاهدة} one {مشاهدة واحدة} two {مشاهدتان} few {# مشاهدات} many {# مشاهدة} other {# مشاهدة}}"
+  },
   "planTrip": {
     "eyebrow": "حسب الطلب",
     "heading": "خطّط رحلتك",
