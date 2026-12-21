@@ -344,20 +344,22 @@ export default function FloatingNav({
           </div>
         </Menu>
         {/* Right side: Weather + Language */}
-        <div className="shrink-0 hidden lg:flex items-center gap-2 xl:gap-3 ms-2">
+        <div className="shrink-0 hidden md:flex items-center gap-2 xl:gap-3 ms-2">
           {SHOW_PLAN_TRIP_BUTTON && (
             <Button
               asChild
-              className="min-h-11 rounded-full bg-brand-orange-solid px-4 text-sm xl:px-5 font-semibold text-white hover:bg-brand-orange-solid/90"
+              className="hidden min-h-11 rounded-full bg-brand-orange-solid px-4 text-sm lg:inline-flex xl:px-5 font-semibold text-white hover:bg-brand-orange-solid/90"
             >
               <Link href="/plan-your-trip" aria-label={tCommon("planYourTrip")}>{tCommon("planYourTrip")}</Link>
             </Button>
           )}
-          <TemperatureWidget
-            cities={cityTemperatures}
-            onDarkSurface={onDark}
-            weatherLabel={t("weather")}
-          />
+          <div className="hidden lg:block">
+            <TemperatureWidget
+              cities={cityTemperatures}
+              onDarkSurface={onDark}
+              weatherLabel={t("weather")}
+            />
+          </div>
           <LanguageToggle className={langToggleClass} portal />
         </div>
       </div>
