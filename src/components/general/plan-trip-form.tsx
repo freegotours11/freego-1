@@ -91,7 +91,7 @@ function DateField({
           <CalendarDays aria-hidden="true" className="size-4 shrink-0 text-muted-foreground" />
         </button>
       </PopoverTrigger>
-      <PopoverContent className="z-[6000] w-auto p-0" align="start">
+      <PopoverContent className="z-[10000] w-auto p-0" align="start">
         <Calendar
           mode="single"
           selected={selected}
