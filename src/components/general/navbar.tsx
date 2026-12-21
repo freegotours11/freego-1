@@ -325,13 +325,13 @@ export default function FloatingNav({
           </span>
         </Link>
         <Menu className="flex min-w-0 flex-1 items-center justify-center py-1">
-          <div className="flex flex-wrap items-center justify-center gap-1 text-sm xl:gap-2 xl:text-base">
+          <div className="flex flex-wrap items-center justify-center gap-0.5 text-[13px] min-[1100px]:gap-1 min-[1100px]:text-sm xl:gap-2 xl:text-base">
             {landingNavItems.map((navItem) => (
               <Link
                 key={navItem.href}
                 href={resolveHref(navItem.href)}
                 className={cn(
-                  "font-nav inline-flex min-h-10 items-center rounded-full px-3 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-peach",
+                  "font-nav inline-flex min-h-10 items-center whitespace-nowrap rounded-full px-2 min-[1100px]:px-3 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-peach",
                   onDark
                     ? cn("text-white [text-shadow:0_1px_3px_rgba(0,0,0,0.45)]", isCurrentPage(navItem.href) && "bg-white/15", "hover:bg-white/10")
                     : cn("text-foreground", isCurrentPage(navItem.href) && "bg-brand-orange/12", "hover:bg-foreground/5"),
@@ -344,20 +344,22 @@ export default function FloatingNav({
           </div>
         </Menu>
         {/* Right side: Weather + Language */}
-        <div className="shrink-0 hidden lg:flex items-center gap-3 ms-2">
+        <div className="shrink-0 hidden md:flex items-center gap-2 xl:gap-3 ms-2">
           {SHOW_PLAN_TRIP_BUTTON && (
             <Button
               asChild
-              className="min-h-11 rounded-full bg-brand-orange-solid px-5 text-sm font-semibold text-white hover:bg-brand-orange-solid/90"
+              className="hidden min-h-11 rounded-full bg-brand-orange-solid px-4 text-sm lg:inline-flex xl:px-5 font-semibold text-white hover:bg-brand-orange-solid/90"
             >
               <Link href="/plan-your-trip" aria-label={tCommon("planYourTrip")}>{tCommon("planYourTrip")}</Link>
             </Button>
           )}
-          <TemperatureWidget
-            cities={cityTemperatures}
-            onDarkSurface={onDark}
-            weatherLabel={t("weather")}
-          />
+          <div className="hidden lg:block">
+            <TemperatureWidget
+              cities={cityTemperatures}
+              onDarkSurface={onDark}
+              weatherLabel={t("weather")}
+            />
+          </div>
           <LanguageToggle className={langToggleClass} portal />
         </div>
       </div>
