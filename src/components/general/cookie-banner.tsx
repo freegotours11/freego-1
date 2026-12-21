@@ -42,7 +42,7 @@ export default function CookieBanner() {
       className="fixed inset-x-3 bottom-3 z-50 mx-auto max-w-3xl animate-in fade-in slide-in-from-bottom-4 duration-500 sm:inset-x-5 sm:bottom-5 max-lg:[body:has([data-sticky-wa])_&]:bottom-24"
     >
       {/* Same glass treatment as the floating navbar: translucent, blurred, soft shadow */}
-      <div className="flex flex-col gap-4 rounded-2xl border border-white/40 bg-white/65 p-4 shadow-xl shadow-black/15 backdrop-blur-xl sm:flex-row sm:items-center sm:gap-6 sm:p-5">
+      <div className="flex flex-col gap-4 rounded-2xl border border-border bg-card/80 p-4 shadow-xl shadow-black/15 backdrop-blur-xl sm:flex-row sm:items-center sm:gap-6 sm:p-5">
         <div className="flex items-start gap-3 sm:flex-1">
           <span
             aria-hidden="true"
@@ -59,14 +59,14 @@ export default function CookieBanner() {
           <button
             type="button"
             onClick={() => choose(false)}
-            className="min-h-11 rounded-full border border-foreground/20 bg-white/40 px-5 text-sm font-semibold text-foreground transition-colors hover:bg-white/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:ring-offset-2"
+            className="min-h-11 rounded-full border border-foreground/20 bg-card/50 px-5 text-sm font-semibold text-foreground transition-colors hover:bg-white/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:ring-offset-2"
           >
             {t("decline")}
           </button>
           <button
             type="button"
             onClick={() => choose(true)}
-            className="min-h-11 rounded-full bg-brand-orange px-6 text-sm font-semibold text-white shadow-md shadow-brand-orange/25 transition-colors hover:bg-brand-orange/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:ring-offset-2"
+            className="min-h-11 rounded-full bg-brand-orange-solid px-6 text-sm font-semibold text-white shadow-md shadow-brand-orange/25 transition-colors hover:bg-brand-orange-solid/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:ring-offset-2"
           >
             {t("accept")}
           </button>

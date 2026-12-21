@@ -60,7 +60,7 @@ export default function BlogCard({
           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
         />
         {post.tags && post.tags.length > 0 && (
-          <span className="absolute start-4 top-4 inline-flex items-center rounded-sm bg-brand-green px-2.5 py-1 text-[11px] font-medium text-white">
+          <span className="absolute start-4 top-4 inline-flex items-center rounded-sm bg-brand-green-solid px-2.5 py-1 text-[11px] font-medium text-white">
             {post.tags[0]}
           </span>
         )}

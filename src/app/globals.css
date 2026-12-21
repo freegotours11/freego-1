@@ -1,7 +1,7 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
-@custom-variant dark (&:is(.dark *));
+@custom-variant dark (@media (prefers-color-scheme: dark));
 
 @theme inline {
   --color-background: var(--background);
@@ -46,6 +46,9 @@
   --color-brand-orange: var(--brand-orange);
   --color-brand-peach: var(--brand-peach);
   --color-brand-cream: var(--brand-cream);
+  /* Solid button fills that carry white text: same in both modes, so contrast holds. */
+  --color-brand-green-solid: var(--brand-green-solid);
+  --color-brand-orange-solid: var(--brand-orange-solid);
   /* Border radius system */
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
@@ -56,6 +59,7 @@
 }
 
 :root {
+  color-scheme: light;
   --radius: 0.5rem;
 
   /* Nile teal, coral, and gold retain the existing brand utility names. */
@@ -63,6 +67,8 @@
   --brand-orange: #b64e35;
   --brand-peach: #e9bd64;
   --brand-cream: #f3f7f6;
+  --brand-green-solid: #12625b;
+  --brand-orange-solid: #b64e35;
 
   /* Core colors */
   --background: #f3f7f6;
@@ -99,48 +105,53 @@
   --sidebar-ring: #12625b;
 }
 
-.dark {
-  --brand-green: #53b9aa;
-  --brand-orange: #e47a5a;
-  --brand-peach: #f0c871;
-  --brand-cream: #142b2c;
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --brand-green: #53b9aa;
+    --brand-orange: #e47a5a;
+    --brand-peach: #f0c871;
+    --brand-cream: #142b2c;
+    --brand-green-solid: #1a7a71;
+    --brand-orange-solid: #b64e35;
 
-  --background: #102223;
-  --foreground: #edf4f1;
-  --card: #1a3030;
-  --card-foreground: #e6f0ec;
-  --popover: #1a3030;
-  --popover-foreground: #edf4f1;
+    --background: #102223;
+    --foreground: #edf4f1;
+    --card: #1a3030;
+    --card-foreground: #e6f0ec;
+    --popover: #1a3030;
+    --popover-foreground: #edf4f1;
 
-  --primary: #53b9aa;
-  --primary-foreground: #102223;
+    --primary: #53b9aa;
+    --primary-foreground: #102223;
 
-  --secondary: #e47a5a;
-  --secondary-foreground: #102223;
+    --secondary: #e47a5a;
+    --secondary-foreground: #102223;
 
-  --muted: #223a39;
-  --muted-foreground: #b1c4bf;
-  --accent: #3a3930;
-  --accent-foreground: #f0c871;
-  --destructive: #d56a5e;
-  --border: #36504d;
-  --input: #36504d;
-  --ring: #53b9aa;
+    --muted: #223a39;
+    --muted-foreground: #b1c4bf;
+    --accent: #3a3930;
+    --accent-foreground: #f0c871;
+    --destructive: #d56a5e;
+    --border: #36504d;
+    --input: #36504d;
+    --ring: #53b9aa;
 
-  --chart-1: #53b9aa;
-  --chart-2: #e47a5a;
-  --chart-3: #f0c871;
-  --chart-4: #a3cdc3;
-  --chart-5: #779f96;
+    --chart-1: #53b9aa;
+    --chart-2: #e47a5a;
+    --chart-3: #f0c871;
+    --chart-4: #a3cdc3;
+    --chart-5: #779f96;
 
-  --sidebar: #142b2c;
-  --sidebar-foreground: #edf4f1;
-  --sidebar-primary: #53b9aa;
-  --sidebar-primary-foreground: #102223;
-  --sidebar-accent: #3a3930;
-  --sidebar-accent-foreground: #f0c871;
-  --sidebar-border: #36504d;
-  --sidebar-ring: #53b9aa;
+    --sidebar: #142b2c;
+    --sidebar-foreground: #edf4f1;
+    --sidebar-primary: #53b9aa;
+    --sidebar-primary-foreground: #102223;
+    --sidebar-accent: #3a3930;
+    --sidebar-accent-foreground: #f0c871;
+    --sidebar-border: #36504d;
+    --sidebar-ring: #53b9aa;
+  }
 }
 
 @layer base {

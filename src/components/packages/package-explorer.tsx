@@ -88,7 +88,7 @@ function CheckRow({
         className={cn(
           "w-4 h-4 rounded border flex items-center justify-center shrink-0 transition-colors",
           checked
-            ? "bg-brand-green border-brand-green"
+            ? "bg-brand-green-solid border-brand-green"
             : "border-border group-hover:border-brand-green/50",
         )}
       >
@@ -379,7 +379,7 @@ export default function PackageExplorer({
             >
               <MixerHorizontalIcon className="w-4 h-4" /> {t("filters")}
               {activeFilterCount > 0 && (
-                <span className="inline-flex size-5 items-center justify-center rounded-full bg-brand-green text-xs font-semibold text-white">
+                <span className="inline-flex size-5 items-center justify-center rounded-full bg-brand-green-solid text-xs font-semibold text-white">
                   {activeFilterCount}
                 </span>
               )}
@@ -445,7 +445,7 @@ export default function PackageExplorer({
             <SheetClose asChild>
               <button
                 type="button"
-                className="w-full rounded-md bg-brand-orange text-white font-semibold py-2.5"
+                className="w-full rounded-md bg-brand-orange-solid text-white font-semibold py-2.5"
               >
                 {t("showResults", { count: filtered.length })}
               </button>

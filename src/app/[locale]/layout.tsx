@@ -58,6 +58,15 @@ const plexArabic = IBM_Plex_Sans_Arabic({
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://freegotours.com"
 
+// The browser UI (address bar, scrollbars) follows the device's light or dark setting too.
+export const viewport = {
+  colorScheme: "light dark",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f3f7f6" },
+    { media: "(prefers-color-scheme: dark)", color: "#102223" },
+  ],
+}
+
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }))
 }

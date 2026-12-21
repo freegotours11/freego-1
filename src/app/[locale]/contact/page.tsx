@@ -138,7 +138,7 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
                   href={`https://wa.me/${s.whatsappNumber}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-12 items-center gap-2 rounded-full bg-brand-green px-6 text-sm font-semibold text-white transition-colors hover:bg-brand-green/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-green focus-visible:ring-offset-2 md:text-base"
+                  className="inline-flex min-h-12 items-center gap-2 rounded-full bg-brand-green-solid px-6 text-sm font-semibold text-white transition-colors hover:bg-brand-green-solid/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-green focus-visible:ring-offset-2 md:text-base"
                 >
                   <MessageCircle aria-hidden="true" className="size-5" />
                   {t("chatNow")}
@@ -146,7 +146,7 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
               )}
               <Link
                 href="/plan-your-trip"
-                className="inline-flex min-h-12 items-center gap-2 rounded-full bg-brand-orange px-6 text-sm font-semibold text-white transition-colors hover:bg-brand-orange/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:ring-offset-2 md:text-base"
+                className="inline-flex min-h-12 items-center gap-2 rounded-full bg-brand-orange-solid px-6 text-sm font-semibold text-white transition-colors hover:bg-brand-orange-solid/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:ring-offset-2 md:text-base"
               >
                 {tCommon("planYourTrip")}
                 <ArrowRight aria-hidden="true" className="size-4 rtl:rotate-180" />
@@ -156,7 +156,7 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
 
           {/* Contact details beside a large map */}
           <div className="mt-12 grid gap-5 lg:grid-cols-5">
-            <div className="divide-y divide-border rounded-2xl border border-border bg-white/90 backdrop-blur-sm lg:col-span-2">
+            <div className="divide-y divide-border rounded-2xl border border-border bg-card/90 backdrop-blur-sm lg:col-span-2">
               {cards.map((c) => (
                 <a
                   key={c.label}
@@ -212,7 +212,7 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
 
           {/* Socials and QR code in one compact strip */}
           {(hasQr || socials.length > 0) && (
-            <div className="mt-5 flex flex-col gap-6 rounded-2xl border border-border bg-white/90 p-6 backdrop-blur-sm sm:flex-row sm:items-center sm:justify-between">
+            <div className="mt-5 flex flex-col gap-6 rounded-2xl border border-border bg-card/90 p-6 backdrop-blur-sm sm:flex-row sm:items-center sm:justify-between">
               {socials.length > 0 && (
                 <div>
                   <h2 className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">
@@ -227,7 +227,7 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
                         rel="noopener noreferrer"
                         aria-label={label}
                         title={label}
-                        className="flex size-12 items-center justify-center rounded-full border border-border text-foreground transition-colors hover:border-brand-orange hover:bg-brand-orange hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange"
+                        className="flex size-12 items-center justify-center rounded-full border border-border text-foreground transition-colors hover:border-brand-orange hover:bg-brand-orange-solid hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange"
                       >
                         <Icon aria-hidden="true" className="size-5" />
                       </a>

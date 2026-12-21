@@ -79,7 +79,7 @@ export default function RecaptchaCheckbox({
         if (cancelled) return
         widgetId.current = g.render(holder, {
           sitekey: SITE_KEY,
-          theme: "light",
+          theme: window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light",
           callback: (token) => onChangeRef.current(token),
           "expired-callback": () => onChangeRef.current(null),
           "error-callback": () => onChangeRef.current(null),

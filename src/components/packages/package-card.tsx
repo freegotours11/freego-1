@@ -76,7 +76,7 @@ export function PackageCard({
           <div className="absolute inset-0 bg-muted" />
         )}
         {categoryTitle && (
-          <span className="absolute start-3 top-3 rounded-sm bg-brand-green px-2.5 py-1 text-xs font-semibold text-white shadow-sm">
+          <span className="absolute start-3 top-3 rounded-sm bg-brand-green-solid px-2.5 py-1 text-xs font-semibold text-white shadow-sm">
             {categoryTitle}
           </span>
         )}
@@ -147,7 +147,7 @@ export function PackageCard({
           </div>
           <Link
             href={`/packages/${pkg.slug.current}`}
-              className="inline-flex min-h-11 items-center justify-center rounded-full bg-brand-orange px-5 text-sm font-semibold text-white transition-colors hover:bg-brand-orange/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-green focus-visible:ring-offset-2"
+              className="inline-flex min-h-11 items-center justify-center rounded-full bg-brand-orange-solid px-5 text-sm font-semibold text-white transition-colors hover:bg-brand-orange-solid/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-green focus-visible:ring-offset-2"
           >
             {tCommon("viewDetails")}
           </Link>

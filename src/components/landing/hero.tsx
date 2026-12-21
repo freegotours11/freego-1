@@ -231,7 +231,7 @@ export default function Hero({
 
             <Button
               variant="default"
-              className="min-h-12 rounded-full bg-brand-orange px-7 text-sm font-semibold text-white shadow-lg shadow-black/15 hover:bg-brand-orange/90 md:text-base"
+              className="min-h-12 rounded-full bg-brand-orange-solid px-7 text-sm font-semibold text-white shadow-lg shadow-black/15 hover:bg-brand-orange-solid/90 md:text-base"
               aria-label={cta2Label}
               asChild
             >

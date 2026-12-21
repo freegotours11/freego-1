@@ -109,7 +109,7 @@ const Gallery4 = ({
               {ctaHref && ctaLabel && (
                 <Link
                   href={ctaHref}
-                  className="me-2 inline-flex min-h-11 w-fit items-center justify-center gap-2 rounded-full bg-brand-orange px-5 text-sm font-semibold text-white transition-colors hover:bg-brand-orange/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:ring-offset-2"
+                  className="me-2 inline-flex min-h-11 w-fit items-center justify-center gap-2 rounded-full bg-brand-orange-solid px-5 text-sm font-semibold text-white transition-colors hover:bg-brand-orange-solid/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:ring-offset-2"
                 >
                   {ctaLabel}
                   <ArrowRight className="w-4 h-4 rtl:rotate-180" />
@@ -126,7 +126,7 @@ const Gallery4 = ({
                 className={`size-11 rounded-full transition-colors disabled:cursor-not-allowed disabled:opacity-40 ${
                   headerTextClassName
                     ? "border-white/30 bg-white/10 text-white backdrop-blur-sm hover:bg-white/20 hover:text-white"
-                    : "border-transparent bg-brand-green text-white hover:bg-brand-green/90 hover:text-white"
+                    : "border-transparent bg-brand-green-solid text-white hover:bg-brand-green-solid/90 hover:text-white"
                 }`}
               >
                 <ArrowLeft className="size-4 md:size-5 rtl:rotate-180" />
@@ -142,7 +142,7 @@ const Gallery4 = ({
                 className={`size-11 rounded-full transition-colors disabled:cursor-not-allowed disabled:opacity-40 ${
                   headerTextClassName
                     ? "border-white/30 bg-white/10 text-white backdrop-blur-sm hover:bg-white/20 hover:text-white"
-                    : "border-transparent bg-brand-green text-white hover:bg-brand-green/90 hover:text-white"
+                    : "border-transparent bg-brand-green-solid text-white hover:bg-brand-green-solid/90 hover:text-white"
                 }`}
               >
                 <ArrowRight className="size-4 md:size-5 rtl:rotate-180" />

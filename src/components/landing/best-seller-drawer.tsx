@@ -68,7 +68,7 @@ export default function BestSellerDrawer({
       >
         <button
           onClick={() => setOpen(true)}
-          className="relative flex size-12 items-center justify-center gap-2 rounded-full bg-brand-green font-semibold text-white shadow-lg shadow-black/20 transition-colors hover:bg-brand-green/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-brand-green sm:size-auto sm:min-h-12 sm:px-5 sm:py-2.5"
+          className="relative flex size-12 items-center justify-center gap-2 rounded-full bg-brand-green-solid font-semibold text-white shadow-lg shadow-black/20 transition-colors hover:bg-brand-green-solid/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-brand-green sm:size-auto sm:min-h-12 sm:px-5 sm:py-2.5"
           aria-label={t("heading")}
           aria-haspopup="dialog"
           aria-expanded={open}

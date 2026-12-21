@@ -142,7 +142,7 @@ export default async function DestinationPage({
             </h2>
             <Link
               href={`/plan-your-trip?destination=${slug}`}
-              className="inline-flex items-center justify-center rounded-md bg-brand-orange text-white text-sm font-semibold px-5 py-2.5 hover:bg-brand-orange/90 transition-colors shrink-0"
+              className="inline-flex items-center justify-center rounded-md bg-brand-orange-solid text-white text-sm font-semibold px-5 py-2.5 hover:bg-brand-orange-solid/90 transition-colors shrink-0"
             >
               {t("helpMePlan")}
             </Link>

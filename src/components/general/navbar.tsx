@@ -96,7 +96,7 @@ function TemperatureWidget({
             "flex items-center justify-center w-10 h-10 rounded-lg transition-all duration-300 hover:scale-105",
             onDarkSurface
               ? "bg-white/10 backdrop-blur-sm border border-white/25 hover:bg-white/15 text-white hover:text-white"
-              : "bg-neutral-100 border border-neutral-200 hover:bg-neutral-200/70 text-neutral-700 hover:text-neutral-900",
+              : "bg-muted border border-border hover:bg-muted/70 text-foreground/80 hover:text-foreground",
           )}
           aria-label={weatherLabel}
         >
@@ -108,7 +108,7 @@ function TemperatureWidget({
           "z-5010 w-72 rounded-xl border p-0 shadow-xl backdrop-blur-xl",
           onDarkSurface
             ? "border-white/15 bg-neutral-900/95 text-white"
-            : "border-foreground/10 bg-white text-foreground",
+            : "border-foreground/10 bg-card text-foreground",
         )}
         align="end"
         sideOffset={8}
@@ -285,7 +285,7 @@ export default function FloatingNav({
     "flex size-11 items-center justify-center rounded-xl transition-colors duration-200 text-sm font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-peach",
     onDark
       ? "bg-white/10 backdrop-blur-sm border border-white/25 hover:bg-white/15 text-white"
-      : "bg-neutral-100 border border-neutral-200 hover:bg-neutral-200/70 text-neutral-700 hover:text-neutral-900",
+      : "bg-muted border border-border hover:bg-muted/70 text-foreground/80 hover:text-foreground",
   )
 
   return (
@@ -299,9 +299,9 @@ export default function FloatingNav({
       className={cn(
         "fixed z-5000 py-2 overflow-x-hidden transition-[background-color,box-shadow,border-color] duration-150 motion-reduce:transition-none",
         scrolled
-          ? "top-2 start-3 end-3 mx-auto w-auto max-w-7xl rounded-2xl border border-black/5 bg-white/95 px-1 shadow-lg shadow-black/10 backdrop-blur-xl sm:start-5 sm:end-5 md:px-3"
+          ? "top-2 start-3 end-3 mx-auto w-auto max-w-7xl rounded-2xl border border-border bg-card/95 px-1 shadow-lg shadow-black/10 backdrop-blur-xl sm:start-5 sm:end-5 md:px-3"
           : solid
-            ? "top-0 start-0 end-0 w-full bg-white/95 backdrop-blur-xl"
+            ? "top-0 start-0 end-0 w-full bg-card/95 backdrop-blur-xl"
             : // No background or border of its own over a photo: any band here shows
               // as a hard line where the bar ends. The hero darkens its own top instead.
               "top-0 start-0 end-0 w-full bg-transparent",
@@ -334,7 +334,7 @@ export default function FloatingNav({
                   "font-nav inline-flex min-h-10 items-center rounded-full px-3 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-peach",
                   onDark
                     ? cn("text-white [text-shadow:0_1px_3px_rgba(0,0,0,0.45)]", isCurrentPage(navItem.href) && "bg-white/15", "hover:bg-white/10")
-                    : cn("text-neutral-900", isCurrentPage(navItem.href) && "bg-brand-orange/12", "hover:bg-black/5"),
+                    : cn("text-foreground", isCurrentPage(navItem.href) && "bg-brand-orange/12", "hover:bg-foreground/5"),
                 )}
                 aria-current={isCurrentPage(navItem.href) ? "page" : undefined}
               >
@@ -348,7 +348,7 @@ export default function FloatingNav({
           {SHOW_PLAN_TRIP_BUTTON && (
             <Button
               asChild
-              className="min-h-11 rounded-full bg-brand-orange px-5 text-sm font-semibold text-white hover:bg-brand-orange/90"
+              className="min-h-11 rounded-full bg-brand-orange-solid px-5 text-sm font-semibold text-white hover:bg-brand-orange-solid/90"
             >
               <Link href="/plan-your-trip" aria-label={tCommon("planYourTrip")}>{tCommon("planYourTrip")}</Link>
             </Button>
@@ -414,7 +414,7 @@ export default function FloatingNav({
                     "inline-flex size-9 shrink-0 items-center justify-center rounded-lg border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-peach",
                     active
                       ? "border-brand-green/20 bg-brand-green/10 text-brand-green"
-                      : "border-border bg-white text-foreground hover:bg-neutral-50",
+                      : "border-border bg-card text-foreground hover:bg-muted",
                   )}
                 >
                   <Icon aria-hidden="true" className="size-4" />
@@ -423,7 +423,7 @@ export default function FloatingNav({
             })}
             <Link
               href="/plan-your-trip"
-              className="inline-flex min-h-9 shrink-0 items-center whitespace-nowrap rounded-lg bg-brand-orange px-3 text-[13px] font-semibold text-white transition-colors hover:bg-brand-orange/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-peach"
+              className="inline-flex min-h-9 shrink-0 items-center whitespace-nowrap rounded-lg bg-brand-orange-solid px-3 text-[13px] font-semibold text-white transition-colors hover:bg-brand-orange-solid/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-peach"
             >
               {tCommon("planYourTrip")}
             </Link>
@@ -442,7 +442,7 @@ export default function FloatingNav({
                   "w-6 h-6 transition-colors",
                   onDark
                     ? "text-white drop-shadow-[0_1px_3px_rgba(0,0,0,0.5)]"
-                    : "text-neutral-800",
+                    : "text-foreground",
                 )}
               />
             </button>
@@ -507,7 +507,7 @@ export default function FloatingNav({
                     <Link
                       href="/plan-your-trip"
                       onClick={() => setMobileOpen(false)}
-                      className="flex min-h-12 w-full items-center justify-center rounded-xl bg-brand-orange py-3 text-base font-semibold text-white transition-colors hover:bg-brand-orange/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                      className="flex min-h-12 w-full items-center justify-center rounded-xl bg-brand-orange-solid py-3 text-base font-semibold text-white transition-colors hover:bg-brand-orange-solid/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
                     >
                       {tCommon("planYourTrip")}
                     </Link>

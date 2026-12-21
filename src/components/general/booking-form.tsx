@@ -45,7 +45,7 @@ export default function BookingForm({
     <Dialog open={open} onOpenChange={handleOpenChange}>
       <DialogTrigger asChild>
         {trigger || (
-          <Button className="bg-brand-orange text-white hover:bg-brand-orange/90 px-6 py-3 rounded-md font-semibold text-base">
+          <Button className="bg-brand-orange-solid text-white hover:bg-brand-orange-solid/90 px-6 py-3 rounded-md font-semibold text-base">
             {tCommon("planYourTrip")}
           </Button>
         )}

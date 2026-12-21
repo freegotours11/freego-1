@@ -84,7 +84,7 @@ export default function Banner({ siteSettings, locale = "en" }: BannerProps) {
             </p>
             <Button
               asChild
-              className="mt-4 min-h-12 rounded-full bg-brand-orange px-7 text-sm font-semibold text-white shadow-lg shadow-black/30 hover:bg-brand-orange/90 md:mt-8 md:text-base"
+              className="mt-4 min-h-12 rounded-full bg-brand-orange-solid px-7 text-sm font-semibold text-white shadow-lg shadow-black/30 hover:bg-brand-orange-solid/90 md:mt-8 md:text-base"
             >
               <a
                 href={ctaLink}

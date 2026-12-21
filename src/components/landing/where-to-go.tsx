@@ -279,7 +279,7 @@ export default function WhereToGo({
           </div>
           <Link
             href="/destinations"
-            className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-full bg-brand-orange px-5 text-sm font-semibold text-white transition-colors hover:bg-brand-orange/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:ring-offset-2"
+            className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-full bg-brand-orange-solid px-5 text-sm font-semibold text-white transition-colors hover:bg-brand-orange-solid/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:ring-offset-2"
           >
             {t("viewAll")}
             <ChevronRight className="w-4 h-4 rtl:rotate-180" />

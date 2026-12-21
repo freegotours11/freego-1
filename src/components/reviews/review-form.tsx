@@ -131,7 +131,7 @@ export default function ReviewForm() {
       <button
         type="submit"
         disabled={submitting || rating === 0}
-        className="min-h-12 w-full rounded-lg bg-brand-orange px-5 text-sm font-semibold text-white transition-colors hover:bg-brand-orange/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+        className="min-h-12 w-full rounded-lg bg-brand-orange-solid px-5 text-sm font-semibold text-white transition-colors hover:bg-brand-orange-solid/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
       >
         {submitting ? t("submitting") : t("submit")}
       </button>
