@@ -41,3 +41,4 @@ export function getActiveSeason(): SeasonId | null {
 
 /** Where the Christmas greeting card sends people. Change it here if the tour is renamed. */
 export const CHRISTMAS_PROMO_HREF = "/packages/4-day-aswan-christmas-new-year-tour"
+export const CHRISTMAS_MUSIC_SRC = "/seasonal/christmas-music.mp3"

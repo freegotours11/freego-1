@@ -411,6 +411,8 @@
       "cta": "See the Christmas tour",
       "snowOff": "Stop the snow",
       "snowOn": "Let it snow",
+      "musicOn": "Play music",
+      "musicOff": "Stop music",
       "close": "Close"
     }
   },
