@@ -1,4 +1,5 @@
 import { defineField, defineType } from "sanity";
+import { translationFields, translationGroups } from "./translations";
 
 export default defineType({
   name: "category",
@@ -7,8 +8,15 @@ export default defineType({
   groups: [
     { name: "english", title: "English", default: true },
     { name: "arabic", title: "Arabic (عربي)" },
+    ...translationGroups,
   ],
   fields: [
+    ...translationFields([
+      { name: "title", title: "Title", type: "string" },
+      { name: "description", title: "Description", type: "text" },
+      { name: "seoTitle", title: "SEO title", type: "string", max: 70 },
+      { name: "seoDescription", title: "SEO description", type: "text", max: 170 },
+    ]),
     defineField({
       name: "title",
       title: "Title",
