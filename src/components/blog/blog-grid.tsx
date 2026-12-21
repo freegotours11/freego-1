@@ -1,5 +1,6 @@
 "use client"
 
+import { intlTag } from "@/lib/i18n/format"
 import { useMemo, useState } from "react"
 import { useLocale, useTranslations } from "next-intl"
 import { MagnifyingGlassIcon } from "@radix-ui/react-icons"
@@ -37,9 +38,7 @@ export default function BlogGrid({ posts }: { posts: Post[] }) {
       return true
     })
   }, [posts, query, activeTag, locale])
-  const formattedCount = new Intl.NumberFormat(
-    locale === "ar" ? "ar-EG" : "en-US",
-  ).format(filtered.length)
+  const formattedCount = new Intl.NumberFormat(intlTag(locale)).format(filtered.length)
 
   return (
     <div className="space-y-8 md:space-y-10">

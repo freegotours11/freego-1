@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation"
+import { intlTag } from "@/lib/i18n/format"
 import ViewCounter from "@/components/general/view-counter"
 import { Link } from "@/i18n/navigation"
 import Image from "next/image"
@@ -34,7 +35,7 @@ function formatDate(value: string | undefined, locale: string) {
   if (!value) return ""
   try {
     return new Date(value).toLocaleDateString(
-      locale === "ar" ? "ar-EG" : "en-US",
+      intlTag(locale),
       { year: "numeric", month: "long", day: "numeric" },
     )
   } catch {

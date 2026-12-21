@@ -8,13 +8,14 @@ import { urlFor } from "@/lib/sanity/image"
 import { localizedField } from "@/lib/i18n/localized-field"
 import type { Post } from "@/lib/sanity/fetch"
 import { cn } from "@/lib/utils"
+import { intlTag } from "@/lib/i18n/format"
 
 const PLACEHOLDER = "/insider3.png"
 
 export function formatDate(value: string | undefined, locale: string) {
   if (!value) return ""
   try {
-    return new Date(value).toLocaleDateString(locale === "ar" ? "ar-EG" : "en-US", {
+    return new Date(value).toLocaleDateString(intlTag(locale), {
       year: "numeric",
       month: "long",
       day: "numeric",

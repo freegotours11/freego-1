@@ -5,7 +5,7 @@ import {
   getPackages,
   getPosts,
 } from "@/lib/sanity/fetch"
-import { routing } from "@/i18n/routing"
+import { INDEXABLE_LOCALES, routing } from "@/i18n/routing"
 import { CANONICAL_PACKAGE_SLUG } from "@/lib/i18n/metadata"
 import { isEmptyListing } from "@/lib/listings"
 import { DESTINATION_SUPERSEDED_BY_CATEGORY } from "@/lib/superseded-listings"
@@ -30,7 +30,7 @@ function withAlternates(entry: MetadataRoute.Sitemap[number]): MetadataRoute.Sit
     ...entry,
     alternates: {
       languages: {
-        ...Object.fromEntries(routing.locales.map((l) => [l, `${BASE}/${l}${path}`])),
+        ...Object.fromEntries(INDEXABLE_LOCALES.map((l) => [l, `${BASE}/${l}${path}`])),
         "x-default": `${BASE}/${routing.defaultLocale}${path}`,
       },
     },
@@ -45,7 +45,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     getPosts().catch(() => []),
   ])
 
-  const statics: MetadataRoute.Sitemap = routing.locales.flatMap((locale) => {
+  const statics: MetadataRoute.Sitemap = INDEXABLE_LOCALES.flatMap((locale) => {
     const root = `${BASE}/${locale}`
     return [
       { url: root, changeFrequency: "daily" as const, priority: 1.0 },
@@ -66,7 +66,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         // Redirected to its category page, so it must not be submitted.
         !DESTINATION_SUPERSEDED_BY_CATEGORY[d.slug.current],
     )
-    .flatMap((d) => routing.locales.map((locale) => ({
+    .flatMap((d) => INDEXABLE_LOCALES.map((locale) => ({
       url: `${BASE}/${locale}/destinations/${d.slug!.current}`,
       ...(sitemapDate(d._updatedAt)
         ? { lastModified: sitemapDate(d._updatedAt) }
@@ -77,7 +77,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const categoryPages: MetadataRoute.Sitemap = categories
     .filter((category) => category.slug?.current && !isEmptyListing(packages, "category", category.slug.current))
-    .flatMap((category) => routing.locales.map((locale) => ({
+    .flatMap((category) => INDEXABLE_LOCALES.map((locale) => ({
       url: `${BASE}/${locale}/categories/${category.slug.current}`,
       ...(sitemapDate(category._updatedAt)
         ? { lastModified: sitemapDate(category._updatedAt) }
@@ -88,7 +88,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const pkgPages: MetadataRoute.Sitemap = packages
     .filter((p) => p.slug?.current && !CANONICAL_PACKAGE_SLUG[p.slug.current])
-    .flatMap((p) => routing.locales.map((locale) => ({
+    .flatMap((p) => INDEXABLE_LOCALES.map((locale) => ({
       url: `${BASE}/${locale}/packages/${p.slug.current}`,
       ...(sitemapDate(p._updatedAt)
         ? { lastModified: sitemapDate(p._updatedAt) }
@@ -99,7 +99,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const blogPages: MetadataRoute.Sitemap = posts
     .filter((p) => p.slug?.current)
-    .flatMap((p) => routing.locales.map((locale) => ({
+    .flatMap((p) => INDEXABLE_LOCALES.map((locale) => ({
       url: `${BASE}/${locale}/blog/${p.slug.current}`,
       ...(sitemapDate(p._updatedAt ?? p.publishedAt)
         ? { lastModified: sitemapDate(p._updatedAt ?? p.publishedAt) }

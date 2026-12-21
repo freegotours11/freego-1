@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
 import { SITE_NAME, SITE_URL } from "@/lib/agent/site"
+import { INDEXABLE_LOCALES, LOCALE_LABELS, type Locale } from "@/i18n/routing"
 
 /** Duplicate listings that should defer to a primary page (slug -> primary slug). Empty: every package is its own program. */
 export const CANONICAL_PACKAGE_SLUG: Record<string, string> = {}
@@ -10,8 +11,7 @@ export function localizedAlternates(locale: string, pathname: string): Metadata[
   return {
     canonical: `/${locale}${path}`,
     languages: {
-      en: `/en${path}`,
-      ar: `/ar${path}`,
+      ...Object.fromEntries(INDEXABLE_LOCALES.map((l) => [l, `/${l}${path}`])),
       "x-default": `/en${path}`,
     },
   }
@@ -59,7 +59,7 @@ export function pageMetadata({
     ...(summary ? { description: summary } : {}),
     openGraph: {
       siteName: SITE_NAME,
-      locale: locale === "ar" ? "ar_EG" : "en_US",
+      locale: LOCALE_LABELS[locale as Locale]?.og ?? "en_US",
       type: "website",
       url: `/${locale}${path === "/" ? "" : path}`,
       title,
