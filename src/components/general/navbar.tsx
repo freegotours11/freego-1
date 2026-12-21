@@ -358,7 +358,7 @@ export default function FloatingNav({
             onDarkSurface={onDark}
             weatherLabel={t("weather")}
           />
-          <LanguageToggle className={langToggleClass} />
+          <LanguageToggle className={langToggleClass} portal />
         </div>
       </div>
 
