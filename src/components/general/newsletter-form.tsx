@@ -52,7 +52,7 @@ export default function NewsletterForm() {
         <button
           type="submit"
           disabled={busy}
-          className="min-h-11 rounded-md bg-brand-orange px-4 text-sm font-semibold text-white disabled:opacity-60"
+          className="min-h-11 rounded-md bg-brand-orange-solid px-4 text-sm font-semibold text-white disabled:opacity-60"
         >
           {t("newsletterButton")}
         </button>

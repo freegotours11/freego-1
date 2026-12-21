@@ -29,7 +29,7 @@ export default function StickyWhatsAppBar({
             contact_method: "whatsapp",
           })
         }
-        className="flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-brand-green px-4 text-base font-semibold text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-green focus-visible:ring-offset-2"
+        className="flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-brand-green-solid px-4 text-base font-semibold text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-green focus-visible:ring-offset-2"
       >
         <MessageCircle className="h-5 w-5" />
         {t("chatOnWhatsApp")}

@@ -65,14 +65,14 @@ export default function FixedAd({ siteSettings, locale = "en" }: FixedAdProps) {
           animate={{ opacity: 1, x: 0 }}
           exit={{ opacity: 0, x: slideX }}
           transition={{ duration: 0.3 }}
-          className="fixed start-2 md:start-4 top-1/2 -translate-y-1/2 z-50 w-[280px] sm:w-[320px] md:w-[380px] bg-white shadow-2xl overflow-hidden"
+          className="fixed start-2 md:start-4 top-1/2 -translate-y-1/2 z-50 w-[280px] sm:w-[320px] md:w-[380px] bg-card shadow-2xl overflow-hidden"
         >
           <button
             onClick={handleClose}
-            className="absolute top-2 end-2 z-10 bg-white/90 hover:bg-white p-1.5 transition-colors shadow-sm"
+            className="absolute top-2 end-2 z-10 bg-card/90 hover:bg-card p-1.5 transition-colors shadow-sm"
             aria-label={t("closeAd")}
           >
-            <X className="w-4 h-4 text-gray-700" />
+            <X className="w-4 h-4 text-foreground/80" />
           </button>
 
           <div className="relative w-full h-[200px] md:h-[240px]">
@@ -86,10 +86,10 @@ export default function FixedAd({ siteSettings, locale = "en" }: FixedAdProps) {
           </div>
 
           <div className="p-4 md:p-5 space-y-3">
-            <h3 className="text-xl md:text-2xl font-bold text-gray-900">
+            <h3 className="text-xl md:text-2xl font-bold text-foreground">
               {adTitle}
             </h3>
-            <p className="text-sm md:text-base text-gray-600 leading-relaxed">
+            <p className="text-sm md:text-base text-muted-foreground leading-relaxed">
               {adDescription}
             </p>
             <div className="pt-2">

@@ -266,7 +266,7 @@ export default async function BlogPostPage({
               </div>
               <Link
                 href={destinationHref(post.relatedDestination.slug.current)}
-                className="rounded-md bg-brand-orange text-white text-sm font-medium px-4 py-2 hover:bg-brand-orange/90 transition-colors"
+                className="rounded-md bg-brand-orange-solid text-white text-sm font-medium px-4 py-2 hover:bg-brand-orange-solid/90 transition-colors"
               >
                 {tCommon("viewDetails")}
               </Link>

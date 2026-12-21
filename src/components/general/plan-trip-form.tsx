@@ -135,7 +135,7 @@ function Counter({
           onClick={() => onChange(Math.max(min, value - 1))}
           disabled={value <= min}
           aria-label="decrease"
-          className="w-8 h-8 rounded-md bg-brand-orange text-white flex items-center justify-center disabled:opacity-40 hover:bg-brand-orange/90 transition-colors"
+          className="w-8 h-8 rounded-md bg-brand-orange-solid text-white flex items-center justify-center disabled:opacity-40 hover:bg-brand-orange-solid/90 transition-colors"
         >
           <Minus className="w-4 h-4" />
         </button>
@@ -144,7 +144,7 @@ function Counter({
           type="button"
           onClick={() => onChange(value + 1)}
           aria-label="increase"
-          className="w-8 h-8 rounded-md bg-brand-orange text-white flex items-center justify-center hover:bg-brand-orange/90 transition-colors"
+          className="w-8 h-8 rounded-md bg-brand-orange-solid text-white flex items-center justify-center hover:bg-brand-orange-solid/90 transition-colors"
         >
           <Plus className="w-4 h-4" />
         </button>
@@ -281,7 +281,7 @@ export default function PlanTripForm({
       )}
     >
       {!hideHeader && (
-        <div className="bg-brand-green text-white text-center py-4 px-5">
+        <div className="bg-brand-green-solid text-white text-center py-4 px-5">
           <h3 className="font-display text-xl md:text-2xl">{t("headerTitle")}</h3>
         </div>
       )}
@@ -304,7 +304,7 @@ export default function PlanTripForm({
                     className={cn(
                       "inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-sm transition-colors",
                       active
-                        ? "bg-brand-orange text-white border-brand-orange"
+                        ? "bg-brand-orange-solid text-white border-brand-orange"
                         : "border-border hover:border-brand-orange/50",
                     )}
                   >
@@ -461,7 +461,7 @@ export default function PlanTripForm({
         <button
           type="submit"
           disabled={loading || !captchaToken}
-          className="w-full rounded-lg bg-brand-orange text-white font-semibold py-3.5 text-base hover:bg-brand-orange/90 transition-colors disabled:opacity-60 flex items-center justify-center gap-2"
+          className="w-full rounded-lg bg-brand-orange-solid text-white font-semibold py-3.5 text-base hover:bg-brand-orange-solid/90 transition-colors disabled:opacity-60 flex items-center justify-center gap-2"
         >
           {loading && <Loader2 className="w-4 h-4 animate-spin" />}
           {t("submit")}

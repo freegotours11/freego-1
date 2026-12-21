@@ -131,7 +131,7 @@ function TagChip({
       className={cn(
         "shrink-0 rounded-md border px-3 py-2 text-sm transition-colors",
         active
-          ? "border-brand-green bg-brand-green text-white"
+          ? "border-brand-green bg-brand-green-solid text-white"
           : "border-border bg-card text-muted-foreground hover:border-brand-green/50 hover:text-foreground",
       )}
     >
