@@ -12,7 +12,7 @@ import ChristmasEffects from "@/components/seasonal/christmas-effects"
 import BackToTop from "@/components/general/back-to-top"
 import ContactClickTracker from "@/components/general/contact-click-tracker"
 import { Toaster } from "@/components/ui/sonner"
-import { routing } from "@/i18n/routing"
+import { INDEXABLE_LOCALES, LOCALE_LABELS, routing, type Locale } from "@/i18n/routing"
 import { FooterCategoriesProvider } from "@/components/landing/footer-categories"
 import { getCategories, getPackageRefs } from "@/lib/sanity/fetch"
 import { localizedField } from "@/lib/i18n/localized-field"
@@ -86,7 +86,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     description: t("description"),
     openGraph: {
       siteName: locale === "ar" ? "فري جو تورز" : "FreeGo Tours",
-      locale: locale === "ar" ? "ar_EG" : "en_US",
+      locale: LOCALE_LABELS[locale as Locale]?.og ?? "en_US",
       type: "website",
       url: `${SITE_URL}/${locale}`,
       title: t("title"),
@@ -99,11 +99,14 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
       description: t("description"),
       images: ["/social-share.jpg"],
     },
-    robots: {
-      index: true,
-      follow: true,
-      googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
-    },
+    // Locales without translated CMS content yet stay out of the index (see INDEXABLE_LOCALES).
+    robots: INDEXABLE_LOCALES.includes(locale as Locale)
+      ? {
+          index: true,
+          follow: true,
+          googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
+        }
+      : { index: false, follow: true },
     ...(gscVerification ? { verification: { google: gscVerification } } : {}),
   }
 }

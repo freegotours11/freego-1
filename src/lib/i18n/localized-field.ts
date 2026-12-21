@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
 /**
- * Returns the Arabic version of a field when locale is 'ar',
+ * Returns the `<field>_<locale>` version of a field for a non-English locale,
  * falling back to the English (default) field value.
  */
 export function localizedField<T extends Record<string, any>>(
@@ -9,17 +9,17 @@ export function localizedField<T extends Record<string, any>>(
   field: string,
   locale: string,
 ): string {
-  if (locale === "ar") {
-    const arValue = item[`${field}_ar`]
-    if (arValue && typeof arValue === "string" && arValue.trim() !== "") {
-      return arValue
+  if (locale !== "en") {
+    const value = item[`${field}_${locale}`]
+    if (value && typeof value === "string" && value.trim() !== "") {
+      return value
     }
   }
   return item[field] ?? ""
 }
 
 /**
- * Returns the Arabic version of a Portable Text (block array) field when locale is 'ar',
+ * Returns the `<field>_<locale>` version of a Portable Text (block array) field,
  * falling back to the English (default) field value.
  */
 export function localizedBlockField<T extends Record<string, any>>(
@@ -27,10 +27,10 @@ export function localizedBlockField<T extends Record<string, any>>(
   field: string,
   locale: string,
 ): any[] | undefined {
-  if (locale === "ar") {
-    const arValue = item[`${field}_ar`]
-    if (Array.isArray(arValue) && arValue.length > 0) {
-      return arValue
+  if (locale !== "en") {
+    const value = item[`${field}_${locale}`]
+    if (Array.isArray(value) && value.length > 0) {
+      return value
     }
   }
   return item[field]
@@ -38,17 +38,17 @@ export function localizedBlockField<T extends Record<string, any>>(
 
 /**
  * Returns the Arabic version of an array field (strings or objects, e.g. highlights,
- * included/excluded, itinerary) when locale is 'ar', falling back to the English field.
+ * included/excluded, itinerary) for a non-English locale, falling back to the English field.
  */
 export function localizedArray<T extends Record<string, any>, V = any>(
   item: T,
   field: string,
   locale: string,
 ): V[] {
-  if (locale === "ar") {
-    const arValue = item[`${field}_ar`]
-    if (Array.isArray(arValue) && arValue.length > 0) {
-      return arValue as V[]
+  if (locale !== "en") {
+    const value = item[`${field}_${locale}`]
+    if (Array.isArray(value) && value.length > 0) {
+      return value as V[]
     }
   }
   const value = item[field]

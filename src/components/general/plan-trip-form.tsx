@@ -2,7 +2,7 @@
 import React, { useState } from "react"
 import { useLocale, useTranslations } from "next-intl"
 import { Minus, Plus, Check, Loader2, CalendarDays } from "lucide-react"
-import { ar as arLocale, enUS } from "date-fns/locale"
+import { dateFnsLocale, intlTag, isRtlLocale } from "@/lib/i18n/format"
 import { Calendar } from "@/components/ui/calendar"
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
 import { cn } from "@/lib/utils"
@@ -67,7 +67,7 @@ function DateField({
   today.setHours(0, 0, 0, 0)
   const minDate = parseIsoDate(min ?? "") ?? today
   const label = selected
-    ? new Intl.DateTimeFormat(locale === "ar" ? "ar-EG" : "en-GB", {
+    ? new Intl.DateTimeFormat(intlTag(locale), {
         day: "numeric",
         month: "short",
         year: "numeric",
@@ -97,8 +97,8 @@ function DateField({
           selected={selected}
           defaultMonth={selected ?? minDate}
           disabled={{ before: minDate }}
-          locale={locale === "ar" ? arLocale : enUS}
-          dir={locale === "ar" ? "rtl" : "ltr"}
+          locale={dateFnsLocale(locale)}
+          dir={isRtlLocale(locale) ? "rtl" : "ltr"}
           onSelect={(date) => {
             if (!date) return
             onChange(toIsoDate(date))
