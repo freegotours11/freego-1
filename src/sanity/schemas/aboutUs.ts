@@ -1,4 +1,5 @@
 import { defineArrayMember, defineField, defineType } from "sanity";
+import { translationFields, translationGroups } from "./translations"
 
 export default defineType({
   name: "aboutUs",
@@ -8,8 +9,14 @@ export default defineType({
     { name: "english", title: "English", default: true },
     { name: "arabic", title: "Arabic (عربي)" },
     { name: "general", title: "General" },
+    ...translationGroups,
   ],
   fields: [
+    ...translationFields([
+      { name: "heading", title: "Heading", type: "string" },
+      { name: "benefits", title: "Benefits", type: "textList" },
+      { name: "ctaText", title: "Button Text", type: "string" },
+    ]),
     defineField({
       name: "heading",
       title: "Heading",

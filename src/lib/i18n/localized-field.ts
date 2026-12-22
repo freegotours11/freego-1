@@ -37,7 +37,7 @@ export function localizedBlockField<T extends Record<string, any>>(
 }
 
 /**
- * Returns the Arabic version of an array field (strings or objects, e.g. highlights,
+ * Returns the `<field>_<locale>` version of an array field (strings or objects, e.g. highlights,
  * included/excluded, itinerary) for a non-English locale, falling back to the English field.
  */
 export function localizedArray<T extends Record<string, any>, V = any>(

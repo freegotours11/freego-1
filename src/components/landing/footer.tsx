@@ -42,8 +42,7 @@ export default function Footer({
   
   const tiktokUrl = siteSettings?.tiktokUrl || "https://www.tiktok.com/@freegotours"
 
-  const qrLabel =
-    locale === "ar" ? siteSettings?.qrCodeLabel_ar : siteSettings?.qrCodeLabel
+  const qrLabel = siteSettings ? localizedField(siteSettings, "qrCodeLabel", locale) : undefined
   const qrLink = siteSettings?.qrCodeLink || `https://wa.me/${whatsappNumber}`
 
   useEffect(() => {
