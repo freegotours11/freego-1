@@ -1,4 +1,4 @@
-import { defineField, type StringRule } from "sanity"
+import { defineArrayMember, defineField, type StringRule } from "sanity"
 
 /** Editor tabs for the machine-translated content languages (see messages/*.json for the UI strings). */
 export const translationGroups = [
@@ -32,4 +32,60 @@ export function translationFields(specs: Spec[]) {
       }),
     ),
   )
+}
+
+/** Same as translationFields, for the package list fields (highlights, itinerary, FAQ...). */
+export function translationListFields() {
+  return LANGUAGES.flatMap(({ code, label, group }) => [
+    ...[
+      { name: "highlights", title: "Highlights" },
+      { name: "included", title: "What's Included" },
+      { name: "excluded", title: "What's Excluded" },
+    ].map(({ name, title }) =>
+      defineField({
+        name: `${name}_${code}`,
+        title: `${title} (${label})`,
+        type: "array" as const,
+        of: [defineArrayMember({ type: "string" })],
+        group,
+      }),
+    ),
+    defineField({
+      name: `itinerary_${code}`,
+      title: `Itinerary (${label})`,
+      type: "array" as const,
+      of: [
+        defineArrayMember({
+          type: "object",
+          name: `itineraryDay_${code}`,
+          fields: [
+            { name: "day", title: "Day", type: "number" },
+            { name: "title", title: "Title", type: "string" },
+            { name: "description", title: "Description", type: "text" },
+            { name: "overnight", title: "Overnight", type: "string" },
+            { name: "meals", title: "Meals", type: "string" },
+          ],
+          preview: { select: { title: "title" } },
+        }),
+      ],
+      group,
+    }),
+    defineField({
+      name: `faqs_${code}`,
+      title: `FAQ (${label})`,
+      type: "array" as const,
+      of: [
+        defineArrayMember({
+          type: "object",
+          name: `faqItem_${code}`,
+          fields: [
+            { name: "question", title: "Question", type: "string" },
+            { name: "answer", title: "Answer", type: "text" },
+          ],
+          preview: { select: { title: "question" } },
+        }),
+      ],
+      group,
+    }),
+  ])
 }
