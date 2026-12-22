@@ -13,11 +13,9 @@ export type Locale = (typeof routing.locales)[number]
 
 /**
  * Locales whose pages are submitted to search engines (sitemap, hreflang, indexable).
- * es/fr/de exist as pages but stay noindex until their CMS content is translated, so
- * Google never indexes "Spanish" URLs whose body is still English. Add a locale here
- * once its content is ready.
+ * Only list a locale once its CMS content is translated and published.
  */
-export const INDEXABLE_LOCALES: readonly Locale[] = ["en", "ar"]
+export const INDEXABLE_LOCALES: readonly Locale[] = ["en", "ar", "es", "fr", "de"]
 
 export const LOCALE_LABELS: Record<Locale, { short: string; name: string; og: string }> = {
   en: { short: "EN", name: "English", og: "en_US" },
