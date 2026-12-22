@@ -1,4 +1,5 @@
 import { defineArrayMember, defineField, defineType } from "sanity";
+import { translationFields, translationGroups } from "./translations"
 
 export default defineType({
   name: "siteSettings",
@@ -8,8 +9,18 @@ export default defineType({
     { name: "english", title: "English", default: true },
     { name: "arabic", title: "Arabic (عربي)" },
     { name: "general", title: "General" },
+    ...translationGroups,
   ],
   fields: [
+    ...translationFields([
+      { name: "qrCodeLabel", title: "QR code label", type: "string" },
+      { name: "adTitle", title: "Ad title", type: "string" },
+      { name: "adDescription", title: "Ad description", type: "text" },
+      { name: "adCtaText", title: "Ad button text", type: "string" },
+      { name: "bannerHeading", title: "Banner heading", type: "string" },
+      { name: "bannerDescription", title: "Banner description", type: "text" },
+      { name: "bannerCtaText", title: "Banner button text", type: "string" },
+    ]),
     defineField({
       name: "qrCode",
       title: "QR Code",

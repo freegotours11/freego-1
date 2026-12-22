@@ -1,4 +1,5 @@
 import { getLocale, getTranslations, setRequestLocale } from "next-intl/server"
+import { localizedField } from "@/lib/i18n/localized-field"
 import { client } from "@/lib/sanity/client"
 import { urlFor } from "@/lib/sanity/image"
 import Navbar from "@/components/general/navbar"
@@ -30,7 +31,7 @@ const QUERY = `{
   "settings": *[_id == "siteSettings"][0]{
     email, phone, whatsappNumber,
     facebookUrl, instagramUrl, tiktokUrl,
-    qrCode, qrCodeLabel, qrCodeLabel_ar, qrCodeLink
+    qrCode, qrCodeLabel, qrCodeLabel_ar, qrCodeLabel_es, qrCodeLabel_fr, qrCodeLabel_de, qrCodeLink
   }
 }`
 
@@ -79,7 +80,7 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
   const subheading = pick(page?.subheading, page?.subheading_ar)
   const address = pick(page?.address, page?.address_ar)
   const hours = pick(page?.workingHours, page?.workingHours_ar)
-  const qrLabel = pick(s?.qrCodeLabel, s?.qrCodeLabel_ar)
+  const qrLabel = s ? localizedField(s, "qrCodeLabel", locale) : undefined
 
   const tCommon = await getTranslations("common")
 

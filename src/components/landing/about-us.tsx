@@ -17,6 +17,7 @@ import { MessageCircle } from "lucide-react"
 import { urlForOptimized } from "@/lib/sanity/image"
 import { ScatteredCirclePatterns } from "@/components/general/scattered-circle-patterns"
 import { useTranslations } from "next-intl"
+import { localizedArray, localizedField } from "@/lib/i18n/localized-field"
 
 interface AboutUsData {
   heading?: string
@@ -27,6 +28,15 @@ interface AboutUsData {
   ctaText_ar?: string
   insiderImages?: any[]
   contactPhone?: string
+  heading_es?: string
+  heading_fr?: string
+  heading_de?: string
+  benefits_es?: string[]
+  benefits_fr?: string[]
+  benefits_de?: string[]
+  ctaText_es?: string
+  ctaText_fr?: string
+  ctaText_de?: string
 }
 
 interface AboutUsProps {
@@ -69,22 +79,12 @@ export function AboutUs({ data, locale = "en" }: AboutUsProps) {
   const fallbackBenefits =
     locale === "ar" ? fallbackBenefitsAr : fallbackBenefitsEn
 
-  const benefits =
-    locale === "ar" && data?.benefits_ar && data.benefits_ar.length > 0
-      ? data.benefits_ar
-      : data?.benefits && data.benefits.length > 0
-        ? data.benefits
-        : fallbackBenefits
+  const localizedBenefits = data ? localizedArray<AboutUsData, string>(data, "benefits", locale) : []
+  const benefits = localizedBenefits.length > 0 ? localizedBenefits : fallbackBenefits
 
-  const heading =
-    (locale === "ar" ? data?.heading_ar : data?.heading) ||
-    data?.heading ||
-    t("heading")
+  const heading = (data && localizedField(data, "heading", locale)) || t("heading")
 
-  const ctaText =
-    (locale === "ar" ? data?.ctaText_ar : data?.ctaText) ||
-    data?.ctaText ||
-    t("cta")
+  const ctaText = (data && localizedField(data, "ctaText", locale)) || t("cta")
 
   const insiderImages =
     data?.insiderImages && data.insiderImages.length > 0

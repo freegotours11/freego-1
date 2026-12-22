@@ -19,6 +19,7 @@ export default defineType({
       { name: "seoTitle", title: "SEO title", type: "string", max: 70 },
       { name: "seoDescription", title: "SEO description", type: "text", max: 170 },
       { name: "duration", title: "Duration", type: "string" },
+      { name: "description", title: "Full Description", type: "blocks" },
     ]),
     defineField({
       name: "title",
