@@ -18,7 +18,7 @@ export async function GET() {
     "",
     `> ${SITE_DESCRIPTION}`,
     "",
-    "The site is available in English (/en) and Arabic (/ar). Any page returns Markdown when requested with `Accept: text/markdown`.",
+    "The site is available in English (/en), Arabic (/ar), Spanish (/es), French (/fr) and German (/de). Any page returns Markdown when requested with `Accept: text/markdown`.",
     "",
     "## Main pages",
     "",

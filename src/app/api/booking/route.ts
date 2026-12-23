@@ -17,7 +17,7 @@ const count = z.number().int().min(0).max(50)
 const bookingSchema = z
   .object({
     name: z.string().trim().min(1).max(100).regex(singleLine),
-    email: z.email().max(254),
+    email: z.union([z.email().max(254), z.literal("")]).optional().transform((v) => v || undefined),
     nationality: optionalLine(80),
     code: optionalLine(8),
     mobile: optionalLine(30),
@@ -28,10 +28,12 @@ const bookingSchema = z
     children: count.default(0),
     infants: count.default(0),
     requirements: z.string().trim().max(2000).optional().nullable().transform((v) => v || undefined),
-    website: z.string().max(200).optional(), // honeypot
+    hp: z.string().max(200).optional(), // honeypot
+    page: optionalLine(300),
     recaptchaToken: z.string().min(20).max(4096),
   })
   .refine((d) => !d.to || d.to >= d.from, { path: ["to"] })
+  .refine((d) => Boolean(d.email) || (d.mobile?.replace(/\D/g, "").length ?? 0) >= 6, { path: ["email"] })
 
 let transporter: Transporter | null = null
 function getTransporter() {
@@ -87,10 +89,10 @@ export async function POST(request: Request) {
   }
   const {
     name, email, nationality, code, mobile, destinations,
-    from, to, adults, children, infants, requirements, website, recaptchaToken,
+    from, to, adults, children, infants, requirements, hp, page, recaptchaToken,
   } = parsed.data
 
-  if (website) {
+  if (hp) {
     console.warn("[booking] honeypot triggered")
     return NextResponse.json({ success: true })
   }
@@ -152,12 +154,14 @@ export async function POST(request: Request) {
             <td style="padding: 10px 0; border-bottom: 1px solid #f3f4f6; font-weight: 600; width: 140px; vertical-align: top;">Name</td>
             <td style="padding: 10px 0; border-bottom: 1px solid #f3f4f6;">${escapeHtml(name)}</td>
           </tr>
-          <tr>
+          ${email
+          ? `<tr>
             <td style="padding: 10px 0; border-bottom: 1px solid #f3f4f6; font-weight: 600; vertical-align: top;">Email</td>
             <td style="padding: 10px 0; border-bottom: 1px solid #f3f4f6;">
               <a href="mailto:${escapeHtml(email)}" style="color: #2563eb; text-decoration: none;">${escapeHtml(email)}</a>
             </td>
-          </tr>
+          </tr>`
+          : ""}
           ${nationality
       ? `<tr>
             <td style="padding: 10px 0; border-bottom: 1px solid #f3f4f6; font-weight: 600; vertical-align: top;">Nationality</td>
@@ -195,7 +199,7 @@ export async function POST(request: Request) {
       </div>
 
       <p style="text-align: center; font-size: 12px; color: #9ca3af; margin-top: 20px;">
-        This booking was submitted via freegotours.com
+        This booking was submitted via freegotours.com${page ? escapeHtml(page) : ""}
       </p>
     </div>
   `
@@ -204,7 +208,8 @@ export async function POST(request: Request) {
     `New Trip Booking Request`,
     ``,
     `Name: ${name}`,
-    `Email: ${email}`,
+    email ? `Email: ${email}` : null,
+    page ? `Page: ${page}` : null,
     nationality ? `Nationality: ${nationality}` : null,
     `Phone: ${phone}`,
     destinations ? `Destinations: ${destinations}` : null,
@@ -219,7 +224,7 @@ export async function POST(request: Request) {
     await mailer.sendMail({
       from: `"FreeGo Tours" <${process.env.SMTP_USER}>`,
       to: process.env.BOOKING_EMAIL || "info@freegotours.com",
-      replyTo: email,
+      ...(email ? { replyTo: email } : {}),
       subject: `${unverified ? "[UNVERIFIED] " : ""}New Booking: ${name} — ${(destinations || "General Inquiry").slice(0, 120)}`,
       text: textBody,
       html: htmlBody,

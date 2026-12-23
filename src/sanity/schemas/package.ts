@@ -161,6 +161,8 @@ export default defineType({
       },
       group: "general",
     }),
+    defineField({ name: "groupMin", title: "Group size: minimum", type: "number", group: "general", validation: (rule) => rule.integer().min(1) }),
+    defineField({ name: "groupMax", title: "Group size: maximum", type: "number", group: "general", validation: (rule) => rule.integer().min(1) }),
     defineField({
       name: "citiesCount",
       title: "Number of Cities",
@@ -172,7 +174,8 @@ export default defineType({
       name: "rating",
       title: "Rating (0–5)",
       type: "number",
-      description: "Optional. Average review score, shows as stars on cards & detail page.",
+      description: "Not shown on the site. Ratings come only from approved reviews.",
+      hidden: true,
       validation: (Rule) => Rule.min(0).max(5),
       group: "general",
     }),
@@ -395,6 +398,20 @@ export default defineType({
       title: "Best Seller",
       type: "boolean",
       initialValue: false,
+      validation: (Rule) =>
+        Rule.custom(async (value, context) => {
+          const doc = context.document as { _id?: string; destination?: { _ref?: string } } | undefined
+          const destination = doc?.destination?._ref
+          if (!value || !destination || !doc?._id) return true
+          const id = doc._id.replace(/^drafts\./, "")
+          const others = await context
+            .getClient({ apiVersion: "2025-01-01" })
+            .fetch<number>(
+              `count(*[_type == "package" && isBestSeller == true && destination._ref == $destination && !(_id in [$id, "drafts." + $id]) && !(_id in path("drafts.**"))])`,
+              { destination, id },
+            )
+          return others < 3 || "This destination already has 3 best sellers. Untick one first."
+        }),
       group: "general",
     }),
     defineField({

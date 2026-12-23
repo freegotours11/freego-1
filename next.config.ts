@@ -33,7 +33,7 @@ const nextConfig: NextConfig = {
     return [
       ...supersededPosts.flatMap(([from, to]) => [
         {
-          source: `/:locale(en|ar)/blog/${from}`,
+          source: `/:locale(en|ar|es|fr|de)/blog/${from}`,
           destination: `/:locale/blog/${to}`,
           permanent: true,
         },
@@ -45,7 +45,7 @@ const nextConfig: NextConfig = {
       ]),
       ...supersededDestinations.flatMap(([from, to]) => [
         {
-          source: `/:locale(en|ar)/destinations/${from}`,
+          source: `/:locale(en|ar|es|fr|de)/destinations/${from}`,
           destination: `/:locale/categories/${to}`,
           permanent: true,
         },
@@ -56,7 +56,7 @@ const nextConfig: NextConfig = {
         },
       ]),
       ...dottedSlugs.map(([from, to]) => ({
-        source: `/:locale(en|ar)/packages/${from}`,
+        source: `/:locale(en|ar|es|fr|de)/packages/${from}`,
         destination: `/:locale/packages/${to}`,
         permanent: true,
       })),
@@ -77,7 +77,7 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
-        source: "/:locale(en|ar)/trips/abu-simble-tour-free-go-tours-:id",
+        source: "/:locale(en|ar|es|fr|de)/trips/abu-simble-tour-free-go-tours-:id",
         destination: "/:locale/packages/abu-simbel-shared-tour",
         permanent: true,
       },

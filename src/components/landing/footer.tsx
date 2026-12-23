@@ -8,6 +8,7 @@ import Image from "next/image"
 import { Link } from "@/i18n/navigation"
 import type { Destination, SiteSettings } from "@/lib/sanity/fetch"
 import { useTranslations } from "next-intl"
+import { whatsappUrl } from "@/lib/contact"
 import { localizedField } from "@/lib/i18n/localized-field"
 import { urlForSized } from "@/lib/sanity/image"
 import NewsletterForm from "@/components/general/newsletter-form"
@@ -43,7 +44,7 @@ export default function Footer({
   const tiktokUrl = siteSettings?.tiktokUrl || "https://www.tiktok.com/@freegotours"
 
   const qrLabel = siteSettings ? localizedField(siteSettings, "qrCodeLabel", locale) : undefined
-  const qrLink = siteSettings?.qrCodeLink || `https://wa.me/${whatsappNumber}`
+  const qrLink = siteSettings?.qrCodeLink || whatsappUrl(whatsappNumber, tCommon("whatsappHello"))
 
   useEffect(() => {
     const container = reviewsWidgetRef.current
@@ -188,6 +189,12 @@ export default function Footer({
                     <Star aria-hidden="true" className="size-4 text-brand-orange" />
                     {t("reviews")}
                   </Link>
+                  <Link href="/blog" className="rounded-sm text-white/80 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:ring-offset-4 focus-visible:ring-offset-black">
+                    {t("blog")}
+                  </Link>
+                  <Link href="/contact" className="rounded-sm text-white/80 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:ring-offset-4 focus-visible:ring-offset-black">
+                    {t("contactUs")}
+                  </Link>
                 </nav>
                 {categories.length > 0 && (
                   <nav aria-label={t("tourTypes")} className="mt-2 flex flex-col items-start gap-2 text-sm">
@@ -252,7 +259,7 @@ export default function Footer({
                             href="https://www.tripadvisor.com/Attraction_Review-g294204-d34734666-Reviews-Free_Go_Tours-Aswan_Aswan_Governorate_Nile_River_Valley.html"
                           >
                             <span className="text-xs font-medium">
-                              Recommended on
+                              {t("findUsOn")}
                             </span>
                             <span className="flex items-center gap-2 text-lg font-bold">
                               <Image
@@ -301,7 +308,7 @@ export default function Footer({
                   <li>
                     <a
                       className="inline-flex items-center gap-2 rounded-sm transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:ring-offset-4 focus-visible:ring-offset-black"
-                      href={`https://wa.me/${whatsappNumber}`}
+                      href={whatsappUrl(whatsappNumber, tCommon("whatsappHello"))}
                       target="_blank"
                       rel="noopener noreferrer"
                     >
@@ -330,7 +337,7 @@ export default function Footer({
                       </a>
                     </li>
                   )}
-                  <li className="flex items-center gap-4 pt-1">
+                  <li className="flex flex-wrap items-center gap-4 pt-1">
                     <a
                       href={facebookUrl}
                       target="_blank"
@@ -358,6 +365,20 @@ export default function Footer({
                     >
                       <IconBrandTiktok aria-hidden="true" className="size-6" />
                     </a>
+                    {siteSettings?.socialLinks?.map(
+                      (link) =>
+                        link.url && (
+                          <a
+                            key={link._key}
+                            href={link.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="rounded-sm text-sm text-white/80 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange"
+                          >
+                            {link.label}
+                          </a>
+                        ),
+                    )}
                   </li>
                 </ul>
               </div>

@@ -169,16 +169,14 @@ export default function PlanTripForm({
   )
   const [name, setName] = useState("")
   const [email, setEmail] = useState("")
-  const [nationality, setNationality] = useState("")
   const [code, setCode] = useState("")
   const [mobile, setMobile] = useState("")
   const [from, setFrom] = useState("")
   const [to, setTo] = useState("")
   const [adults, setAdults] = useState(2)
   const [children, setChildren] = useState(0)
-  const [infants, setInfants] = useState(0)
   const [requirements, setRequirements] = useState(defaultRequirements)
-  const [website, setWebsite] = useState("")
+  const [hp, setHp] = useState("")
   const [touched, setTouched] = useState(false)
   const [loading, setLoading] = useState(false)
   const [submitted, setSubmitted] = useState(false)
@@ -188,7 +186,9 @@ export default function PlanTripForm({
   const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
   const nameValid = name.trim().length > 0
   const fromValid = from.trim().length > 0
-  const isValid = nameValid && emailValid && fromValid
+  const phoneValid = mobile.replace(/\D/g, "").length >= 6
+  const contactValid = (email ? emailValid : phoneValid) && (!mobile || phoneValid)
+  const isValid = nameValid && contactValid && fromValid
 
   function toggleDest(slug: string) {
     setSelected((s) => (s.includes(slug) ? s.filter((x) => x !== slug) : [...s, slug]))
@@ -211,7 +211,6 @@ export default function PlanTripForm({
         body: JSON.stringify({
           name,
           email,
-          nationality,
           code,
           mobile,
           destinations: destLabels || null,
@@ -219,27 +218,20 @@ export default function PlanTripForm({
           to,
           adults,
           children,
-          infants,
           requirements,
-          website,
+          hp,
+          page: window.location.pathname,
           recaptchaToken: captchaToken,
         }),
       })
 
-      if (!res.ok) {
-        const data = await res.json().catch(() => ({}))
-        throw new Error(data.error || "Failed to send booking")
-      }
+      if (!res.ok) throw new Error(`booking failed: ${res.status}`)
 
       setSubmitted(true)
-      if (analyticsContext) {
-        trackAnalyticsEvent("generate_lead", analyticsContext)
-      }
+      trackAnalyticsEvent("generate_lead", analyticsContext ?? { form_location: `plan_trip_${variant}` })
       toast.success(t("successMessage"))
-    } catch (err) {
-      toast.error(
-        err instanceof Error ? err.message : t("errorMessage"),
-      )
+    } catch {
+      toast.error(t("errorMessage"))
     } finally {
       // A reCAPTCHA token works only once, so the visitor ticks it again after a failure.
       setCaptchaToken(null)
@@ -334,36 +326,18 @@ export default function PlanTripForm({
 
         {/* Email */}
         <div>
-          <label htmlFor="plan-trip-email" className="mb-1 block text-sm font-medium text-foreground">{t("emailLabel")} *</label>
+          <label htmlFor="plan-trip-email" className="mb-1 block text-sm font-medium text-foreground">{t("emailLabel")}</label>
           <input
             id="plan-trip-email"
             type="email"
             autoComplete="email"
-            className={cn(inputCls, touched && !emailValid && "border-red-400")}
+            className={cn(inputCls, touched && !!email && !emailValid && "border-red-400")}
             value={email}
             onChange={(e) => setEmail(e.target.value)}
           />
-          {touched && !emailValid && (
+          {touched && !!email && !emailValid && (
             <p className="text-xs text-red-500 mt-1">{t("emailInvalid")}</p>
           )}
-        </div>
-
-        {/* Nationality */}
-        <div>
-        <label htmlFor="plan-trip-nationality" className="mb-1 block text-sm font-medium text-foreground">{t("nationalityLabel")}</label>
-        <select
-          id="plan-trip-nationality"
-          className={inputCls}
-          value={nationality}
-          onChange={(e) => setNationality(e.target.value)}
-        >
-          <option value="">{t("selectNationality")}</option>
-          {COUNTRIES.map((c) => (
-            <option key={c.nationality} value={c.nationality}>
-              {locale === "ar" ? c.nationalityAr : c.nationality}
-            </option>
-          ))}
-        </select>
         </div>
 
         {/* Code + Mobile */}
@@ -395,6 +369,10 @@ export default function PlanTripForm({
         </div>
         </div>
 
+        <p className={cn("-mt-2 text-xs", touched && !contactValid ? "text-red-500" : "text-muted-foreground")}>
+          {t("contactHint")}
+        </p>
+
         {/* Dates */}
         <div className="flex gap-3">
           <div className="flex-1">
@@ -424,11 +402,15 @@ export default function PlanTripForm({
           </div>
         </div>
 
+        <details className="group border-t border-border pt-3">
+          <summary className="flex min-h-11 cursor-pointer items-center text-sm font-medium text-brand-green">
+            {t("optionalDetails")}
+          </summary>
+          <div className="mt-2 flex flex-col gap-3.5">
         {/* Travellers */}
-        <div className="space-y-3 border-t border-border pt-3">
+        <div className="space-y-3">
           <Counter label={t("adults")} sub={t("adultsAge")} value={adults} onChange={setAdults} min={1} />
           <Counter label={t("children")} sub={t("childrenAge")} value={children} onChange={setChildren} />
-          <Counter label={t("infants")} sub={t("infantsAge")} value={infants} onChange={setInfants} />
         </div>
 
         {/* Requirements */}
@@ -443,15 +425,17 @@ export default function PlanTripForm({
         />
         </div>
 
+          </div>
+        </details>
+
         <div className="sr-only" aria-hidden="true">
-          <label htmlFor="plan-trip-website">Website</label>
           <input
-            id="plan-trip-website"
-            name="website"
+            id="plan-trip-hp"
+            name="hp"
             tabIndex={-1}
             autoComplete="off"
-            value={website}
-            onChange={(e) => setWebsite(e.target.value)}
+            value={hp}
+            onChange={(e) => setHp(e.target.value)}
           />
         </div>
 

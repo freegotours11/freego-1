@@ -70,6 +70,23 @@ export default defineType({
       group: "general",
     }),
     defineField({
+      name: "socialLinks",
+      title: "More profile links (footer)",
+      description: "YouTube, LinkedIn, Google Business Profile, GetYourGuide, Viator. Add one when the profile exists.",
+      type: "array",
+      of: [
+        {
+          type: "object",
+          fields: [
+            // eslint-disable-next-line @typescript-eslint/no-explicit-any
+            { name: "label", title: "Name", type: "string", validation: (rule: any) => rule.required() },
+            // eslint-disable-next-line @typescript-eslint/no-explicit-any
+            { name: "url", title: "Link", type: "url", validation: (rule: any) => rule.required().uri({ scheme: ["https"] }) },
+          ],
+        },
+      ],
+    }),
+    defineField({
       name: "facebookUrl",
       title: "Facebook URL",
       type: "url",

@@ -23,13 +23,11 @@ export const navItems = [
 // Landing page section navigation (anchor links)
 // key is used with t(key) for translated display names
 export const landingNavItems = [
-  { key: "aboutUs", href: "#about-us" },
-  { key: "packages", href: "/experiences" },
-  { key: "destinations", href: "/destinations" },
-  { key: "insiderPicks", href: "#insider-picks" },
+  { key: "aswan", href: "/destinations/aswan" },
+  { key: "luxor", href: "/destinations/luxor" },
+  { key: "nileCruises", href: "/categories/nile-cruises" },
+  { key: "allTours", href: "/experiences" },
   { key: "customerReviews", href: "/reviews" },
-  { key: "blog", href: "/blog" },
-  { key: "contact", href: "/contact" },
 ]
 
 // Tourism navigation menu data

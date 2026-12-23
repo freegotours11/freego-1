@@ -53,8 +53,6 @@ function summarizePackage(pkg: Package, locale: Locale) {
     tourType: pkg.tourType ?? undefined,
     destination: pkg.destination ? localizedField(pkg.destination, "title", locale) : undefined,
     category: pkg.category ? localizedField(pkg.category, "title", locale) : undefined,
-    rating: pkg.rating ?? undefined,
-    bestSeller: pkg.isBestSeller || undefined,
     url: pkg.slug?.current ? `${SITE_URL}/${locale}/packages/${pkg.slug.current}` : undefined,
   }
 }

@@ -1,3 +1,4 @@
+import { whatsappUrl } from "@/lib/contact"
 import { getLocale, getTranslations, setRequestLocale } from "next-intl/server"
 import { localizedField } from "@/lib/i18n/localized-field"
 import { client } from "@/lib/sanity/client"
@@ -56,8 +57,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return pageMetadata({
     locale,
     path: "/contact",
-    title: (isAr && page?.heading_ar) || page?.heading || t("title"),
-    description: (isAr && page?.subheading_ar) || page?.subheading || tMeta("description"),
+    title: (isAr && page?.heading_ar) || (locale === "en" && page?.heading) || t("title"),
+    description: (isAr && page?.subheading_ar) || (locale === "en" && page?.subheading) || t("subtitle") || tMeta("description"),
   })
 }
 
@@ -76,13 +77,15 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
 
   const pick = (en?: string, ar?: string) => (isAr ? ar || en : en)
 
-  const heading = pick(page?.heading, page?.heading_ar) ?? t("title")
-  const subheading = pick(page?.subheading, page?.subheading_ar)
+  const cmsText = locale === "en" || isAr
+  const heading = (cmsText ? pick(page?.heading, page?.heading_ar) : undefined) ?? t("title")
+  const subheading = cmsText ? pick(page?.subheading, page?.subheading_ar) : t("subtitle")
   const address = pick(page?.address, page?.address_ar)
   const hours = pick(page?.workingHours, page?.workingHours_ar)
   const qrLabel = s ? localizedField(s, "qrCodeLabel", locale) : undefined
 
   const tCommon = await getTranslations("common")
+  const hello = tCommon("whatsappHello")
 
   // "+201070731122" -> "+20 107 073 1122" for reading; links keep the raw number.
   const formatPhone = (raw: string) => {
@@ -97,7 +100,7 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
       icon: MessageCircle,
       label: t("whatsapp"),
       value: t("chatNow"),
-      href: `https://wa.me/${s.whatsappNumber}`,
+      href: whatsappUrl(s.whatsappNumber, hello),
       external: true,
     },
     s?.email && { icon: Mail, label: t("email"), value: s.email, href: `mailto:${s.email}`, ltr: true },
@@ -136,7 +139,7 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
             <div className="mt-8 flex flex-wrap gap-3">
               {s?.whatsappNumber && (
                 <a
-                  href={`https://wa.me/${s.whatsappNumber}`}
+                  href={whatsappUrl(s.whatsappNumber, hello)}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex min-h-12 items-center gap-2 rounded-full bg-brand-green-solid px-6 text-sm font-semibold text-white transition-colors hover:bg-brand-green-solid/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-green focus-visible:ring-offset-2 md:text-base"

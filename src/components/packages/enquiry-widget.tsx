@@ -1,11 +1,11 @@
 "use client"
-import { useTranslations } from "next-intl"
+import { useLocale, useTranslations } from "next-intl"
 import { Button } from "@/components/ui/button"
 import BookingForm from "@/components/general/booking-form"
 import { type PlanTripDestinationOption } from "@/components/general/plan-trip-form"
 import { MessageCircle } from "lucide-react"
 import { trackAnalyticsEvent } from "@/lib/analytics"
-import { stripFromPrefix } from "@/lib/contact"
+import { enquiryRef, stripFromPrefix } from "@/lib/contact"
 
 export default function EnquiryWidget({
   price,
@@ -23,10 +23,11 @@ export default function EnquiryWidget({
   whatsappNumber?: string
 }) {
   const t = useTranslations("packageDetail")
+  const locale = useLocale()
   const whatsappDigits = whatsappNumber?.replace(/\D/g, "")
   const whatsappHref =
     whatsappDigits && whatsappDigits.length >= 8
-      ? `https://wa.me/${whatsappDigits}?text=${encodeURIComponent(`Hi, I'm interested in ${packageTitle}`)}`
+      ? `https://wa.me/${whatsappDigits}?text=${encodeURIComponent(t("whatsappMessage", { tour: packageTitle, ref: enquiryRef(locale, packageSlug) }))}`
       : null
   const analyticsContext = {
     form_location: "package_detail",

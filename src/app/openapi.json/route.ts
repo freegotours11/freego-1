@@ -25,7 +25,8 @@ const spec = {
             "application/json": {
               schema: {
                 type: "object",
-                required: ["name", "email", "from"],
+                required: ["name", "from"],
+                anyOf: [{ required: ["email"] }, { required: ["mobile"] }],
                 properties: {
                   name: { type: "string", description: "Traveller's full name." },
                   email: { type: "string", format: "email" },

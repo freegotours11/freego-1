@@ -39,6 +39,7 @@ export interface SiteSettings {
   qrCodeLabel_de?: string;
   qrCodeLink?: string;
   facebookUrl?: string;
+  socialLinks?: { _key: string; label?: string; url?: string }[];
   instagramUrl?: string;
   tiktokUrl?: string;
   adImage?: any;
@@ -187,6 +188,8 @@ export interface Package {
   departure?: string;
   tourType?: string;
   groupSize?: string;
+  groupMin?: number;
+  groupMax?: number;
   citiesCount?: number;
   rating?: number;
   highlights?: string[];

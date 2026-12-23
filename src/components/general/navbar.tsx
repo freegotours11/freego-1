@@ -394,7 +394,7 @@ export default function FloatingNav({
               onDark ? "text-white" : "text-foreground",
             )}
           >
-            Free Go Tours
+            FreeGo Tours
           </span>
         </Link>
 

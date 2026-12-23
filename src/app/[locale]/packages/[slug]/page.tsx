@@ -21,7 +21,7 @@ import EnquiryWidget from "@/components/packages/enquiry-widget"
 import StickyWhatsAppBar from "@/components/packages/sticky-whatsapp-bar"
 import FaqAccordion from "@/components/packages/faq-accordion"
 import ViewCounter from "@/components/general/view-counter"
-import { whatsappUrl } from "@/lib/contact"
+import { enquiryRef, whatsappUrl } from "@/lib/contact"
 import { PortableText } from "@portabletext/react"
 import {
   TimerIcon,
@@ -154,6 +154,7 @@ export default async function PackagePage({
   const groupSizeLabel = pkg.groupSize && GROUP_SIZE_LABEL_KEYS[pkg.groupSize]
     ? tExplore(GROUP_SIZE_LABEL_KEYS[pkg.groupSize])
     : null
+  const groupRange = pkg.groupMin && pkg.groupMax ? `${pkg.groupMin}–${pkg.groupMax}` : null
 
   const hasOverview = (descriptionBlocks && descriptionBlocks.length > 0) || highlights.length > 0
   const hasFacts = Boolean(
@@ -165,7 +166,6 @@ export default async function PackagePage({
     pickupInfo || cancellationPolicy || languages.length > 0 || whatToBring.length > 0,
   )
   const hasFaq = faqs.length > 0
-  const hasReviews = typeof pkg.rating === "number" && pkg.rating > 0
   const hasRelated = related.length > 0
 
   // Build the sticky tab nav only from sections that have content
@@ -175,7 +175,6 @@ export default async function PackagePage({
   if (hasIncluded) tabs.push({ id: "included", label: tDetail("tabIncluded") })
   if (hasGoodToKnow) tabs.push({ id: "good-to-know", label: tDetail("tabGoodToKnow") })
   if (hasFaq) tabs.push({ id: "faq", label: tDetail("tabFaq") })
-  if (hasReviews) tabs.push({ id: "reviews", label: tDetail("tabReviews") })
   if (hasRelated) tabs.push({ id: "related", label: tDetail("tabRelated") })
 
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://freegotours.com"
@@ -187,7 +186,6 @@ export default async function PackagePage({
     url: `${siteUrl}/${locale}/packages/${slug}`,
     inLanguage: locale,
     ...(galleryUrls[0] ? { image: galleryUrls[0] } : {}),
-    ...(pkg.duration ? { duration: pkg.duration } : {}),
     // Reference the site-wide TravelAgency node (layout) instead of a second, incomplete one
     provider: { "@id": `${siteUrl}/#organization` },
     ...(pkg.priceFrom
@@ -209,7 +207,7 @@ export default async function PackagePage({
 
   const stickyWhatsappHref = whatsappUrl(
     siteSettings?.whatsappNumber,
-    `Hi, I'm interested in ${title}`,
+    tDetail("whatsappMessage", { tour: title, ref: enquiryRef(locale, slug) }),
   )
 
   const breadcrumbs = breadcrumbJsonLd(locale, [
@@ -261,22 +259,11 @@ export default async function PackagePage({
             <span className="text-foreground">{title}</span>
           </div>
 
-          {/* Title + rating */}
+          {/* Title */}
           <div className="mb-5">
             <h1 className="font-display text-3xl md:text-4xl mb-2">{title}</h1>
             <div className="flex flex-wrap items-center gap-3">
-              {hasReviews && (
-                <span className="flex items-center gap-1.5 text-sm">
-                  <StarFilledIcon className="w-4 h-4 text-yellow-500" />
-                  <span className="font-semibold">{pkg.rating!.toFixed(1)}</span>
-                </span>
-              )}
               <ViewCounter type="package" id={pkg._id} />
-              {pkg.isBestSeller && (
-                <span className="inline-flex items-center gap-1 bg-yellow-100 text-yellow-700 text-xs font-semibold px-2.5 py-1 rounded-full">
-                  <StarFilledIcon className="w-3.5 h-3.5" /> {tDetail("topRated")}
-                </span>
-              )}
             </div>
           </div>
 
@@ -302,7 +289,7 @@ export default async function PackagePage({
                 <Fact icon={<HomeIcon className="w-5 h-5" />} label={tDetail("factType")} value={tourTypeLabel} />
               )}
               {groupSizeLabel && (
-                <Fact icon={<PersonIcon className="w-5 h-5" />} label={tDetail("factGroup")} value={groupSizeLabel} />
+                <Fact icon={<PersonIcon className="w-5 h-5" />} label={tDetail("factGroup")} value={groupRange ? `${groupSizeLabel} · ${groupRange}` : groupSizeLabel} />
               )}
               {destTitle && (
                 <Fact
@@ -434,29 +421,6 @@ export default async function PackagePage({
                 <section id="faq" className="scroll-mt-28 mb-12">
                   <h2 className="font-display text-2xl mb-4">{tDetail("faqTitle")}</h2>
                   <FaqAccordion items={faqs} />
-                </section>
-              )}
-
-              {/* Reviews */}
-              {hasReviews && (
-                <section id="reviews" className="scroll-mt-28 mb-12">
-                  <h2 className="font-display text-2xl mb-4">{tDetail("tabReviews")}</h2>
-                  <div className="flex items-center gap-4 bg-accent/40 rounded-xl p-6">
-                    <div className="text-center">
-                      <div className="text-4xl font-display text-brand-green">{pkg.rating!.toFixed(1)}</div>
-                      <div className="flex justify-center mt-1">
-                        {Array.from({ length: 5 }).map((_, i) => (
-                          <StarFilledIcon
-                            key={i}
-                            className={i < Math.round(pkg.rating!) ? "w-4 h-4 text-yellow-500" : "w-4 h-4 text-border"}
-                          />
-                        ))}
-                      </div>
-                    </div>
-                    <div className="text-sm text-muted-foreground">
-                      {tDetail("travellerRated")}
-                    </div>
-                  </div>
                 </section>
               )}
 

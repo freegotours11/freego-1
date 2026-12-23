@@ -26,7 +26,8 @@
     "helpMePlan": "ساعدني في تخطيط رحلتي",
     "whatsApp": "واتساب",
     "slideOf": "{current} من {total}",
-    "backToTop": "العودة للأعلى"
+    "backToTop": "العودة للأعلى",
+    "whatsappHello": "أهلاً FreeGo، أحتاج مساعدة في تخطيط رحلة."
   },
   "navbar": {
     "aboutUs": "من نحن",
@@ -41,7 +42,11 @@
     "navigationMenu": "قائمة التنقل",
     "quickLinks": "روابط سريعة",
     "experiences": "التجارب",
-    "closeMenu": "إغلاق القائمة"
+    "closeMenu": "إغلاق القائمة",
+    "aswan": "أسوان",
+    "luxor": "الأقصر",
+    "nileCruises": "الرحلات النيلية",
+    "allTours": "كل الرحلات"
   },
   "contact": {
     "title": "اتصل بنا",
@@ -74,7 +79,8 @@
   },
   "aboutUs": {
     "heading": "لماذا فري جو؟",
-    "cta": "تواصل معنا على واتساب"
+    "cta": "تواصل معنا على واتساب",
+    "whatsappMessage": "أهلاً FreeGo، أحتاج مساعدة في تخطيط رحلة."
   },
   "whereToGo": {
     "label": "الوجهات",
@@ -113,7 +119,7 @@
     "description": "تجارب حقيقية من مسافرين استكشفوا مصر مع فريجو تورز.",
     "ratingSummary": "متوسط تقييم المسافرين",
     "noRating": "لا توجد تقييمات بعد",
-    "reviewsCount": "{count} تقييم",
+    "reviewsCount": "{count, plural, one {تقييم واحد} two {تقييمان} few {# تقييمات} many {# تقييمًا} other {# تقييم}}",
     "moderationNote": "يراجع فريقنا كل تقييم قبل ظهوره هنا.",
     "approvedHeading": "آراء العملاء",
     "noReviews": "كن أول من يشارك تجربته.",
@@ -135,7 +141,8 @@
   "banner": {
     "heading": "هل أنت مستعد لتخطيط رحلتك إلى مصر؟",
     "description": "برامج مخصصة للمسافرين الخاصين والعائلات والمجموعات — صممها خبراء محليون.",
-    "cta": "تواصل معنا على واتساب"
+    "cta": "تواصل معنا على واتساب",
+    "whatsappMessage": "أهلاً FreeGo، أريد التخطيط لرحلة كسوف أغسطس 2027."
   },
   "fixedAd": {
     "title": "أسوان: حيث يتدفق التاريخ",
@@ -159,14 +166,17 @@
     "phone": "الهاتف",
     "whatsApp": "واتساب",
     "copyright": "© {year} فري جو تورز. جميع الحقوق محفوظة.",
-    "poweredBy": "بدعم من Free Go Tours",
+    "poweredBy": "بدعم من FreeGo Tours",
     "social": "تابعنا على وسائل التواصل الاجتماعي",
     "newsletterError": "يرجى إدخال بريد إلكتروني صحيح.",
     "newsletterTitle": "احصل على نصائح السفر والعروض",
     "newsletterPlaceholder": "بريدك الإلكتروني",
     "newsletterButton": "اشترك",
     "newsletterSuccess": "شكرًا! تم اشتراكك.",
-    "newsletterFailed": "تعذر الاشتراك الآن. حاول مرة أخرى لاحقًا."
+    "newsletterFailed": "تعذر الاشتراك الآن. حاول مرة أخرى لاحقًا.",
+    "findUsOn": "تجدنا على",
+    "blog": "المدونة",
+    "contactUs": "اتصل بنا"
   },
   "booking": {
     "stepOf": "الخطوة {current} من {total}",
@@ -288,7 +298,8 @@
     "cancellation": "سياسة الإلغاء",
     "whatToBring": "ماذا تحضر معك",
     "faqTitle": "الأسئلة الشائعة",
-    "chatOnWhatsApp": "تحدث معنا على واتساب"
+    "chatOnWhatsApp": "تحدث معنا على واتساب",
+    "whatsappMessage": "أهلاً FreeGo، أريد حجز: {tour}.\nالتاريخ: \nعدد الأفراد: \nكود: {ref}"
   },
   "explore": {
     "filters": "التصفية",
@@ -396,7 +407,9 @@
     "phoneLabel": "الموبايل / واتساب",
     "requirementsLabel": "هل هناك ما يجب أن نعرفه؟",
     "pickDate": "اختر التاريخ",
-    "formHeading": "احكِ لنا عن رحلتك"
+    "formHeading": "احكِ لنا عن رحلتك",
+    "contactHint": "أضف البريد الإلكتروني أو رقم واتساب لنتمكن من الرد.",
+    "optionalDetails": "تفاصيل إضافية (اختياري)"
   },
   "cookies": {
     "title": "خصوصيتك تهمنا",

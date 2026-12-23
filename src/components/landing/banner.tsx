@@ -45,7 +45,7 @@ export default function Banner({ siteSettings, locale = "en" }: BannerProps) {
   const ctaText = siteSettings
     ? localizedField(siteSettings, "bannerCtaText", locale) || t("cta")
     : t("cta")
-  const ctaLink = siteSettings?.bannerCtaLink || whatsappUrl(siteSettings?.whatsappNumber)
+  const ctaLink = siteSettings?.bannerCtaLink || whatsappUrl(siteSettings?.whatsappNumber, t("whatsappMessage"))
   const isExternal = ctaLink.startsWith("http")
   const isWhatsapp = /wa\.me|whatsapp/i.test(ctaLink)
 

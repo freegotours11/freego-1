@@ -187,7 +187,7 @@ const websiteJsonLd = {
   "@id": `${SITE_URL}/#website`,
   name: "FreeGo Tours",
   url: SITE_URL,
-  inLanguage: ["en", "ar"],
+  inLanguage: ["en", "ar", "es", "fr", "de"],
   publisher: { "@id": `${SITE_URL}/#organization` },
 }
 

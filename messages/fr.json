@@ -26,7 +26,8 @@
     "helpMePlan": "Aidez-moi à planifier mon voyage",
     "whatsApp": "WhatsApp",
     "slideOf": "{current} sur {total}",
-    "backToTop": "Retour en haut"
+    "backToTop": "Retour en haut",
+    "whatsappHello": "Bonjour FreeGo, j'aimerais de l'aide pour organiser un voyage."
   },
   "navbar": {
     "aboutUs": "À propos",
@@ -41,7 +42,11 @@
     "navigationMenu": "Menu de navigation",
     "quickLinks": "Liens rapides",
     "experiences": "Expériences",
-    "closeMenu": "Fermer le menu"
+    "closeMenu": "Fermer le menu",
+    "aswan": "Assouan",
+    "luxor": "Louxor",
+    "nileCruises": "Croisières sur le Nil",
+    "allTours": "Toutes les visites"
   },
   "contact": {
     "title": "Appelez-nous",
@@ -74,7 +79,8 @@
   },
   "aboutUs": {
     "heading": "Pourquoi FreeGo ?",
-    "cta": "Écrivez-nous sur WhatsApp"
+    "cta": "Écrivez-nous sur WhatsApp",
+    "whatsappMessage": "Bonjour FreeGo, j'aimerais de l'aide pour organiser un voyage."
   },
   "whereToGo": {
     "label": "DESTINATIONS",
@@ -135,7 +141,8 @@
   "banner": {
     "heading": "Prêt à planifier votre voyage en Égypte ?",
     "description": "Des itinéraires sur mesure pour voyageurs individuels, familles et groupes, conçus par des experts locaux.",
-    "cta": "Écrivez-nous sur WhatsApp"
+    "cta": "Écrivez-nous sur WhatsApp",
+    "whatsappMessage": "Bonjour FreeGo, je souhaite organiser mon voyage pour l'éclipse d'août 2027."
   },
   "fixedAd": {
     "title": "Assouan : là où coule l'histoire",
@@ -159,14 +166,17 @@
     "phone": "Téléphone",
     "whatsApp": "WhatsApp",
     "copyright": "© {year} FreeGo Tours. Tous droits réservés.",
-    "poweredBy": "Propulsé par Free Go Tours",
+    "poweredBy": "Propulsé par FreeGo Tours",
     "social": "Suivez-nous sur les réseaux sociaux",
     "newsletterError": "Veuillez saisir une adresse e-mail valide.",
     "newsletterTitle": "Recevez conseils de voyage et offres",
     "newsletterPlaceholder": "Votre e-mail",
     "newsletterButton": "S'abonner",
     "newsletterSuccess": "Merci ! Vous êtes abonné.",
-    "newsletterFailed": "Impossible de vous abonner pour le moment. Veuillez réessayer plus tard."
+    "newsletterFailed": "Impossible de vous abonner pour le moment. Veuillez réessayer plus tard.",
+    "findUsOn": "Retrouvez-nous sur",
+    "blog": "Blog",
+    "contactUs": "Contact"
   },
   "booking": {
     "stepOf": "Étape {current} sur {total}",
@@ -288,7 +298,8 @@
     "cancellation": "Conditions d'annulation",
     "whatToBring": "À emporter",
     "faqTitle": "Questions fréquentes",
-    "chatOnWhatsApp": "Écrire sur WhatsApp"
+    "chatOnWhatsApp": "Écrire sur WhatsApp",
+    "whatsappMessage": "Bonjour FreeGo, je souhaite réserver : {tour}.\nDate : \nNombre de personnes : \nRéf : {ref}"
   },
   "explore": {
     "filters": "Filtres",
@@ -396,7 +407,9 @@
     "phoneLabel": "Mobile / WhatsApp",
     "requirementsLabel": "Quelque chose à nous signaler ?",
     "pickDate": "Choisissez une date",
-    "formHeading": "Parlez-nous de votre voyage"
+    "formHeading": "Parlez-nous de votre voyage",
+    "contactHint": "Indiquez un e-mail ou un numéro WhatsApp pour que nous puissions répondre.",
+    "optionalDetails": "Plus de détails (facultatif)"
   },
   "cookies": {
     "title": "Nous respectons votre vie privée",
