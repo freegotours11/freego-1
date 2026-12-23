@@ -47,7 +47,8 @@
     "aswan": "Assouan",
     "luxor": "Louxor",
     "nileCruises": "Croisières sur le Nil",
-    "allTours": "Toutes les visites"
+    "allTours": "Toutes les visites",
+    "extras": "Extras"
   },
   "contact": {
     "title": "Appelez-nous",
@@ -179,7 +180,9 @@
     "blog": "Blog",
     "contactUs": "Contact",
     "eclipse": "Éclipse 2027",
-    "tourOperators": "Pour les tour-opérateurs"
+    "tourOperators": "Pour les tour-opérateurs",
+    "extras": "Extras",
+    "allTours": "Tous les circuits"
   },
   "booking": {
     "stepOf": "Étape {current} sur {total}",
@@ -482,5 +485,9 @@
     "pdf": "Télécharger la présentation (PDF)",
     "points": "Tarifs nets sur demande|Service en marque blanche : votre marque, notre équipe à Assouan|Assistance WhatsApp 24 h/24",
     "whatsapp": "Numéro WhatsApp (facultatif)"
+  },
+  "extrasPage": {
+    "title": "Extras",
+    "intro": "Des expériences courtes à ajouter à votre voyage : montgolfière, felouque, kayak et plus."
   }
 }

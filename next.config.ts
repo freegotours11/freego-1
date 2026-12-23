@@ -30,7 +30,20 @@ const nextConfig: NextConfig = {
       ["solar-eclipse-egypt-2027-times-by-city", "2027-solar-eclipse-egypt-faq"],
     ]
 
+    // Short links for social bios. Temporary redirects so the campaign tags can change later.
+    const bioLinks = [
+      ["ig", "instagram", "bio", "profile"],
+      ["fb", "facebook", "social", "profile"],
+      ["tt", "tiktok", "bio", "profile"],
+      ["ta", "tripadvisor", "referral", "listing"],
+    ]
+
     return [
+      ...bioLinks.map(([path, source, medium, campaign]) => ({
+        source: `/${path}`,
+        destination: `/en?utm_source=${source}&utm_medium=${medium}&utm_campaign=${campaign}`,
+        permanent: false,
+      })),
       ...supersededPosts.flatMap(([from, to]) => [
         {
           source: `/:locale(en|ar|es|fr|de)/blog/${from}`,

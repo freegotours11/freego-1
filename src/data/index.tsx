@@ -26,9 +26,8 @@ export const landingNavItems = [
   { key: "aswan", href: "/destinations/aswan" },
   { key: "luxor", href: "/destinations/luxor" },
   { key: "nileCruises", href: "/categories/nile-cruises" },
-  { key: "allTours", href: "/experiences" },
+  { key: "extras", href: "/extras" },
   { key: "eclipse", href: "/eclipse-2027" },
-  { key: "customerReviews", href: "/reviews" },
 ]
 
 // Tourism navigation menu data

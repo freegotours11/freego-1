@@ -47,7 +47,8 @@
     "aswan": "Assuan",
     "luxor": "Luxor",
     "nileCruises": "Nilkreuzfahrten",
-    "allTours": "Alle Touren"
+    "allTours": "Alle Touren",
+    "extras": "Extras"
   },
   "contact": {
     "title": "Rufen Sie uns an",
@@ -179,7 +180,9 @@
     "blog": "Blog",
     "contactUs": "Kontakt",
     "eclipse": "Sonnenfinsternis 2027",
-    "tourOperators": "Für Reiseveranstalter"
+    "tourOperators": "Für Reiseveranstalter",
+    "extras": "Extras",
+    "allTours": "Alle Touren"
   },
   "booking": {
     "stepOf": "Schritt {current} von {total}",
@@ -482,5 +485,9 @@
     "pdf": "Kurzprofil herunterladen (PDF)",
     "points": "Nettopreise auf Anfrage|White-Label-Service: Ihre Marke, unser Team in Assuan|WhatsApp-Support rund um die Uhr",
     "whatsapp": "WhatsApp-Nummer (optional)"
+  },
+  "extrasPage": {
+    "title": "Extras",
+    "intro": "Kurze Erlebnisse zum Dazubuchen: Ballonfahrt, Feluke, Kajak und mehr."
   }
 }

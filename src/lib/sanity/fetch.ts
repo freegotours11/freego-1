@@ -238,6 +238,7 @@ export interface Package {
   faqs_fr?: FaqItem[];
   faqs_de?: FaqItem[];
   isBestSeller?: boolean;
+  isExtra?: boolean;
   isInsiderPick?: boolean;
   isFeatured?: boolean;
   order?: number;

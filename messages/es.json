@@ -47,7 +47,8 @@
     "aswan": "Asuán",
     "luxor": "Lúxor",
     "nileCruises": "Cruceros por el Nilo",
-    "allTours": "Todos los tours"
+    "allTours": "Todos los tours",
+    "extras": "Extras"
   },
   "contact": {
     "title": "Llámenos",
@@ -179,7 +180,9 @@
     "blog": "Blog",
     "contactUs": "Contacto",
     "eclipse": "Eclipse 2027",
-    "tourOperators": "Para turoperadores"
+    "tourOperators": "Para turoperadores",
+    "extras": "Extras",
+    "allTours": "Todos los tours"
   },
   "booking": {
     "stepOf": "Paso {current} de {total}",
@@ -482,5 +485,9 @@
     "pdf": "Descargar la presentación (PDF)",
     "points": "Tarifas netas a solicitud|Servicio de marca blanca: tu marca, nuestro equipo en Asuán|Atención por WhatsApp 24/7",
     "whatsapp": "Número de WhatsApp (opcional)"
+  },
+  "extrasPage": {
+    "title": "Extras",
+    "intro": "Experiencias cortas para añadir a su viaje: globo, faluca, kayak y más."
   }
 }

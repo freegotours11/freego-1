@@ -427,6 +427,13 @@ export default defineType({
       group: "general",
     }),
     defineField({
+      name: "isExtra",
+      title: "Show on the Extras page",
+      type: "boolean",
+      initialValue: false,
+      group: "general",
+    }),
+    defineField({
       name: "seoTitle",
       title: "SEO title",
       description: "Optional. Up to about 60 characters. Falls back to the title.",

@@ -191,6 +191,12 @@ export default function Footer({
                     <Star aria-hidden="true" className="size-4 text-brand-orange" />
                     {t("reviews")}
                   </Link>
+                  <Link href="/experiences" className="rounded-sm text-white/80 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:ring-offset-4 focus-visible:ring-offset-black">
+                    {t("allTours")}
+                  </Link>
+                  <Link href="/extras" className="rounded-sm text-white/80 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:ring-offset-4 focus-visible:ring-offset-black">
+                    {t("extras")}
+                  </Link>
                   <Link href="/blog" className="rounded-sm text-white/80 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:ring-offset-4 focus-visible:ring-offset-black">
                     {t("blog")}
                   </Link>
