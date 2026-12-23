@@ -30,6 +30,7 @@
     "whatsappHello": "Hello FreeGo, I'd like help planning a trip."
   },
   "navbar": {
+    "eclipse": "Eclipse 2027",
     "aboutUs": "About Us",
     "packages": "Packages",
     "destinations": "Destinations",
@@ -454,6 +455,7 @@
     "whatsappMessage": "Hello FreeGo, I'm interested in the 2027 eclipse.\nNumber of people: \nRef: {ref}"
   },
   "partnerPage": {
+    "services": "Services needed",
     "title": "For tour operators",
     "intro": "FreeGo Tours is an Aswan-based travel agency offering private tours, Nile cruises and tailor-made trips in Egypt. Tell us about your company and what you need.",
     "company": "Company",

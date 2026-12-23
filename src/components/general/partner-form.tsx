@@ -9,6 +9,7 @@ const FIELDS = [
   { key: "name", type: "text", required: true, auto: "name" },
   { key: "email", type: "email", required: true, auto: "email" },
   { key: "country", type: "text", required: false, auto: "country-name" },
+  { key: "services", type: "text", required: false, auto: "off" },
 ] as const
 
 const inputClass = "min-h-11 w-full rounded-md border border-input bg-background px-3 py-2 text-base"

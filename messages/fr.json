@@ -30,6 +30,7 @@
     "whatsappHello": "Bonjour FreeGo, j'aimerais de l'aide pour organiser un voyage."
   },
   "navbar": {
+    "eclipse": "Éclipse 2027",
     "aboutUs": "À propos",
     "packages": "Forfaits",
     "destinations": "Destinations",
@@ -454,6 +455,7 @@
     "whatsappMessage": "Bonjour FreeGo, l'éclipse de 2027 m'intéresse.\nNombre de personnes : \nRef: {ref}"
   },
   "partnerPage": {
+    "services": "Services recherchés",
     "title": "Pour les tour-opérateurs",
     "intro": "FreeGo Tours est une agence de voyages basée à Assouan qui propose des visites privées, des croisières sur le Nil et des voyages sur mesure en Égypte. Présentez-nous votre entreprise et vos besoins.",
     "company": "Entreprise",

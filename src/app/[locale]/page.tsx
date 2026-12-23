@@ -4,6 +4,7 @@ import Navbar from "@/components/general/navbar"
 import InsiderPicks from "@/components/landing/insider-picks"
 import WhereToGo from "@/components/landing/where-to-go"
 import TripRow from "@/components/landing/trip-row"
+import CityTabs from "@/components/landing/city-tabs"
 import FaqAccordion from "@/components/packages/faq-accordion"
 import { Link } from "@/i18n/navigation"
 import { localizedArray, localizedField } from "@/lib/i18n/localized-field"
@@ -135,16 +136,19 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       <div className="bg-background relative">
         <DeferredBg src="/pattern-bg2.webp" />
         <div className="relative z-10">
-          {cities.map(({ city, packages }) => (
-            <TripRow
-              key={city}
-              title={tHome("topIn", { city: tNav(city) })}
-              href={`/destinations/${city}`}
-              linkLabel={tHome("seeAll")}
-              packages={forCards(packages)}
-              locale={locale}
-            />
-          ))}
+          <CityTabs
+            labels={{ aswan: tNav("aswan"), luxor: tNav("luxor") }}
+            panels={Object.fromEntries(cities.map(({ city, packages }) => [city, (
+              <TripRow
+                key={city}
+                title={tHome("topIn", { city: tNav(city) })}
+                href={`/destinations/${city}`}
+                linkLabel={tHome("seeAll")}
+                packages={forCards(packages)}
+                locale={locale}
+              />
+            )])) as Record<"aswan" | "luxor", React.ReactNode>}
+          />
           {addOns.length > 0 && (
             <section className="mx-auto w-full max-w-7xl px-4 py-6 md:px-8">
               <h2 className="font-display text-2xl mb-3">{tDetail("addOns")}</h2>

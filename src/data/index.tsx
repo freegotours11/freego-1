@@ -27,6 +27,7 @@ export const landingNavItems = [
   { key: "luxor", href: "/destinations/luxor" },
   { key: "nileCruises", href: "/categories/nile-cruises" },
   { key: "allTours", href: "/experiences" },
+  { key: "eclipse", href: "/eclipse-2027" },
   { key: "customerReviews", href: "/reviews" },
 ]
 

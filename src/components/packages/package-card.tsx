@@ -8,6 +8,7 @@ import { stripFromPrefix } from "@/lib/contact"
 import { localizedField } from "@/lib/i18n/localized-field"
 import type { Package } from "@/lib/sanity/fetch"
 import { cn } from "@/lib/utils"
+import { localizedDeparture } from "@/lib/i18n/departure"
 
 const TOUR_TYPE_LABEL_KEYS: Record<string, string> = {
   package: "ttPackage",
@@ -105,7 +106,7 @@ export function PackageCard({
           )}
           {pkg.departure && (
             <span className="flex items-center gap-1">
-              <SewingPinFilledIcon className="w-4 h-4" /> {pkg.departure}
+              <SewingPinFilledIcon className="w-4 h-4" /> {localizedDeparture(pkg.departure, locale)}
             </span>
           )}
           {groupSizeLabel && (
