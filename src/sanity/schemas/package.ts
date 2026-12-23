@@ -301,6 +301,9 @@ export default defineType({
       rows: 3,
       group: "arabic",
     }),
+    defineField({ name: "pickupInfo_es", title: "Pickup place & time (ES)", type: "text", rows: 3, group: "general" }),
+    defineField({ name: "pickupInfo_fr", title: "Pickup place & time (FR)", type: "text", rows: 3, group: "general" }),
+    defineField({ name: "pickupInfo_de", title: "Pickup place & time (DE)", type: "text", rows: 3, group: "general" }),
     defineField({
       name: "languages",
       title: "Tour languages",
@@ -316,6 +319,9 @@ export default defineType({
       of: [defineArrayMember({ type: "string" })],
       group: "arabic",
     }),
+    defineField({ name: "languages_es", title: "Tour languages (ES)", type: "array" as const, of: [defineArrayMember({ type: "string" })], group: "general" }),
+    defineField({ name: "languages_fr", title: "Tour languages (FR)", type: "array" as const, of: [defineArrayMember({ type: "string" })], group: "general" }),
+    defineField({ name: "languages_de", title: "Tour languages (DE)", type: "array" as const, of: [defineArrayMember({ type: "string" })], group: "general" }),
     defineField({
       name: "cancellationPolicy",
       title: "Cancellation policy",
@@ -330,6 +336,9 @@ export default defineType({
       rows: 3,
       group: "arabic",
     }),
+    defineField({ name: "cancellationPolicy_es", title: "Cancellation policy (ES)", type: "text", rows: 3, group: "general" }),
+    defineField({ name: "cancellationPolicy_fr", title: "Cancellation policy (FR)", type: "text", rows: 3, group: "general" }),
+    defineField({ name: "cancellationPolicy_de", title: "Cancellation policy (DE)", type: "text", rows: 3, group: "general" }),
     defineField({
       name: "whatToBring",
       title: "What to bring",
@@ -344,6 +353,9 @@ export default defineType({
       of: [defineArrayMember({ type: "string" })],
       group: "arabic",
     }),
+    defineField({ name: "whatToBring_es", title: "What to bring (ES)", type: "array" as const, of: [defineArrayMember({ type: "string" })], group: "general" }),
+    defineField({ name: "whatToBring_fr", title: "What to bring (FR)", type: "array" as const, of: [defineArrayMember({ type: "string" })], group: "general" }),
+    defineField({ name: "whatToBring_de", title: "What to bring (DE)", type: "array" as const, of: [defineArrayMember({ type: "string" })], group: "general" }),
     defineField({
       name: "faqs",
       title: "FAQ",
@@ -448,6 +460,7 @@ export default defineType({
     }),
     defineField({
       name: "isFeatured",
+      hidden: true,
       title: "Featured on homepage",
       description: "Shows in the homepage Discover carousel. Keep it to 8-12 tours.",
       type: "boolean",
@@ -459,6 +472,37 @@ export default defineType({
       title: "Insider Pick",
       type: "boolean",
       initialValue: false,
+      group: "general",
+    }),
+    defineField({
+      name: "addOns",
+      title: "Optional add-ons",
+      description: "Extras a guest can tick; ticked ones are added to their WhatsApp message.",
+      type: "array" as const,
+      of: [
+        defineArrayMember({
+          type: "object",
+          name: "addOn",
+          fields: [
+            { name: "label", title: "Name", type: "string" },
+            { name: "label_ar", title: "Name (AR)", type: "string" },
+            { name: "label_es", title: "Name (ES)", type: "string" },
+            { name: "label_fr", title: "Name (FR)", type: "string" },
+            { name: "label_de", title: "Name (DE)", type: "string" },
+            { name: "price", title: "Price per person (USD)", type: "number" },
+          ],
+          preview: { select: { title: "label", subtitle: "price" } },
+        }),
+      ],
+      group: "general",
+    }),
+    defineField({
+      name: "pairsWith",
+      title: "Pairs well with",
+      description: "Up to three trips. Empty: other trips in the same destination are shown.",
+      type: "array" as const,
+      of: [{ type: "reference", to: [{ type: "package" }] }],
+      validation: (Rule) => Rule.max(3).unique(),
       group: "general",
     }),
     defineField({

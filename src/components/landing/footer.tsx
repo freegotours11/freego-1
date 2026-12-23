@@ -12,7 +12,7 @@ import { whatsappUrl } from "@/lib/contact"
 import { localizedField } from "@/lib/i18n/localized-field"
 import { urlForSized } from "@/lib/sanity/image"
 import NewsletterForm from "@/components/general/newsletter-form"
-import { useFooterCategories, useSocialLinks } from "@/components/landing/footer-categories"
+import { useFooterCategories, useLegalLine, useSocialLinks } from "@/components/landing/footer-categories"
 import { destinationHref } from "@/lib/superseded-listings"
 
 interface FooterProps {
@@ -28,6 +28,7 @@ export default function Footer({
 }: FooterProps) {
   const t = useTranslations("footer")
   const socialLinks = useSocialLinks()
+  const legalLine = useLegalLine()
   const tCommon = useTranslations("common")
   const categories = useFooterCategories()
   const reviewsWidgetRef = useRef<HTMLDivElement>(null)
@@ -192,6 +193,12 @@ export default function Footer({
                   </Link>
                   <Link href="/blog" className="rounded-sm text-white/80 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:ring-offset-4 focus-visible:ring-offset-black">
                     {t("blog")}
+                  </Link>
+                  <Link href="/eclipse-2027" className="rounded-sm text-white/80 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:ring-offset-4 focus-visible:ring-offset-black">
+                    {t("eclipse")}
+                  </Link>
+                  <Link href="/tour-operators" className="rounded-sm text-white/80 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:ring-offset-4 focus-visible:ring-offset-black">
+                    {t("tourOperators")}
                   </Link>
                   <Link href="/contact" className="rounded-sm text-white/80 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:ring-offset-4 focus-visible:ring-offset-black">
                     {t("contactUs")}
@@ -387,6 +394,7 @@ export default function Footer({
         </div>
 
         {/* Copyright */}
+        {legalLine && <p className="border-t border-white/10 pt-4 text-center text-xs text-white/70">{legalLine}</p>}
         <div className="py-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-4">
           <p className="text-sm text-white/70 text-center">
             {t("copyright", { year: new Date().getFullYear() })}

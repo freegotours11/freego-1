@@ -176,7 +176,9 @@
     "newsletterFailed": "Die Anmeldung ist gerade nicht möglich. Bitte versuchen Sie es später erneut.",
     "findUsOn": "Sie finden uns auf",
     "blog": "Blog",
-    "contactUs": "Kontakt"
+    "contactUs": "Kontakt",
+    "eclipse": "Sonnenfinsternis 2027",
+    "tourOperators": "Für Reiseveranstalter"
   },
   "booking": {
     "stepOf": "Schritt {current} von {total}",
@@ -274,7 +276,7 @@
     "tabOverview": "Überblick",
     "tabItinerary": "Reiseverlauf",
     "tabIncluded": "Inklusive und nicht inklusive",
-    "tabReviews": "Bewertungen",
+    "tabReviews": "Gästebewertungen",
     "tabRelated": "Das könnte Ihnen auch gefallen",
     "highlights": "Highlights",
     "included": "Das ist inklusive",
@@ -299,7 +301,9 @@
     "whatToBring": "Was Sie mitbringen sollten",
     "faqTitle": "Häufig gestellte Fragen",
     "chatOnWhatsApp": "Per WhatsApp schreiben",
-    "whatsappMessage": "Hallo FreeGo, ich möchte buchen: {tour}.\nDatum: \nAnzahl Personen: \nRef: {ref}"
+    "whatsappMessage": "Hallo FreeGo, ich möchte buchen: {tour}.\nDatum: \nAnzahl Personen: \nRef: {ref}",
+    "addOnsLine": "Außerdem dazu: {items}",
+    "addOns": "Optionale Extras"
   },
   "explore": {
     "filters": "Filter",
@@ -438,5 +442,28 @@
     "aswan": "Touren in Assuan",
     "nileCruises": "Nilkreuzfahrten",
     "whatsapp": "Fragen Sie uns per WhatsApp"
+  },
+  "home": {
+    "topIn": "Top-Ausflüge in {city}",
+    "seeAll": "Alle ansehen"
+  },
+  "eclipsePage": {
+    "title": "Totale Sonnenfinsternis, 2. August 2027",
+    "intro": "Die Totalität zieht über Luxor; in Assuan ist die Finsternis nur partiell. Nennen Sie uns Termin und Personenzahl, wir bestätigen die Verfügbarkeit.",
+    "ask": "Per WhatsApp fragen",
+    "whatsappMessage": "Hallo FreeGo, ich interessiere mich für die Sonnenfinsternis 2027.\nAnzahl Personen: \nRef: {ref}"
+  },
+  "partnerPage": {
+    "title": "Für Reiseveranstalter",
+    "intro": "FreeGo Tours ist eine Reiseagentur in Assuan für Privattouren, Nilkreuzfahrten und maßgeschneiderte Reisen in Ägypten. Erzählen Sie uns von Ihrem Unternehmen und Ihrem Bedarf.",
+    "company": "Unternehmen",
+    "name": "Ihr Name",
+    "email": "Geschäftliche E-Mail",
+    "country": "Land",
+    "message": "Nachricht",
+    "send": "Senden",
+    "sent": "Danke. Ihre Nachricht ist angekommen.",
+    "error": "Senden fehlgeschlagen. Bitte erneut versuchen oder per E-Mail schreiben.",
+    "pdf": "Kurzprofil herunterladen (PDF)"
   }
 }

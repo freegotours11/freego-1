@@ -42,6 +42,11 @@ export default defineType({
       validation: (Rule) => Rule.required().min(1).max(5),
       description: "Rating from 1 to 5",
     }),
+    defineField({ name: "country", title: "Country", type: "string" }),
+    defineField({ name: "date", title: "Date of review", type: "date" }),
+    defineField({ name: "source", title: "Source (e.g. TripAdvisor)", type: "string" }),
+    defineField({ name: "sourceUrl", title: "Link to the original review", type: "url" }),
+    defineField({ name: "package", title: "Trip reviewed", type: "reference", to: [{ type: "package" }] }),
     defineField({
       name: "order",
       title: "Display Order",

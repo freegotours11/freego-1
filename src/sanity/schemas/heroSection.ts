@@ -127,6 +127,7 @@ defineField({
     }),
     defineField({
       name: "cta1Label",
+      hidden: true,
       title: "CTA Button 1 Label",
       type: "string",
       description: 'e.g. "Discover Egypt"',
@@ -134,12 +135,14 @@ defineField({
     }),
     defineField({
       name: "cta1Label_ar",
+      hidden: true,
       title: "CTA Button 1 Label (Arabic)",
       type: "string",
       group: "arabic",
     }),
     defineField({
       name: "cta1Link",
+      hidden: true,
       title: "CTA Button 1 Link",
       type: "string",
       description: 'e.g. "#where-to-go" or a full URL',

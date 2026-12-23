@@ -40,6 +40,13 @@ export interface SiteSettings {
   qrCodeLink?: string;
   facebookUrl?: string;
   socialLinks?: { _key: string; label?: string; url?: string }[];
+  licenceText?: string;
+  licenceText_ar?: string;
+  licenceText_es?: string;
+  licenceText_fr?: string;
+  licenceText_de?: string;
+  partnerPdfUrl?: string;
+  homeFaqs?: { question: string; answer: string }[];
   instagramUrl?: string;
   tiktokUrl?: string;
   adImage?: any;
@@ -161,6 +168,9 @@ export interface ItineraryDay {
 }
 
 export interface Package {
+  addOns?: AddOn[];
+  pairsWith?: Package[];
+  reviews?: Testimonial[];
   _id: string;
   seoTitle?: string;
   seoTitle_ar?: string;
@@ -238,7 +248,17 @@ export interface FaqItem {
   answer?: string;
 }
 
+export interface AddOn {
+  _key: string;
+  label: string;
+  price?: number;
+}
+
 export interface Testimonial {
+  country?: string;
+  date?: string;
+  source?: string;
+  sourceUrl?: string;
   _id: string;
   name: string;
   name_ar?: string;

@@ -212,6 +212,17 @@ export default defineType({
       description: 'e.g. "https://wa.me/201070731122"',
       group: "general",
     }),
+    defineField({ name: "licenceText", title: "Licence & insurance line", type: "string", group: "general" }),
+    defineField({ name: "licenceText_ar", title: "Licence & insurance line (AR)", type: "string", group: "general" }),
+    defineField({ name: "licenceText_es", title: "Licence & insurance line (ES)", type: "string", group: "general" }),
+    defineField({ name: "licenceText_fr", title: "Licence & insurance line (FR)", type: "string", group: "general" }),
+    defineField({ name: "licenceText_de", title: "Licence & insurance line (DE)", type: "string", group: "general" }),
+    defineField({ name: "homeFaqs", title: "Homepage FAQ", type: "array", group: "general", of: [{ type: "object", name: "homeFaq", fields: [{ name: "question", type: "string" }, { name: "answer", type: "text" }] }] }),
+    defineField({ name: "homeFaqs_ar", title: "Homepage FAQ AR", type: "array", group: "general", of: [{ type: "object", name: "homeFaqAr", fields: [{ name: "question", type: "string" }, { name: "answer", type: "text" }] }] }),
+    defineField({ name: "homeFaqs_es", title: "Homepage FAQ ES", type: "array", group: "general", of: [{ type: "object", name: "homeFaqEs", fields: [{ name: "question", type: "string" }, { name: "answer", type: "text" }] }] }),
+    defineField({ name: "homeFaqs_fr", title: "Homepage FAQ FR", type: "array", group: "general", of: [{ type: "object", name: "homeFaqFr", fields: [{ name: "question", type: "string" }, { name: "answer", type: "text" }] }] }),
+    defineField({ name: "homeFaqs_de", title: "Homepage FAQ DE", type: "array", group: "general", of: [{ type: "object", name: "homeFaqDe", fields: [{ name: "question", type: "string" }, { name: "answer", type: "text" }] }] }),
+    defineField({ name: "partnerPdf", title: "Partner one-page PDF", type: "file", options: { accept: "application/pdf" }, group: "general" }),
   ],
   preview: {
     prepare() {

@@ -176,7 +176,9 @@
     "newsletterFailed": "No se ha podido completar la suscripción. Inténtelo más tarde.",
     "findUsOn": "Encuéntrenos en",
     "blog": "Blog",
-    "contactUs": "Contacto"
+    "contactUs": "Contacto",
+    "eclipse": "Eclipse 2027",
+    "tourOperators": "Para turoperadores"
   },
   "booking": {
     "stepOf": "Paso {current} de {total}",
@@ -299,7 +301,9 @@
     "whatToBring": "Qué llevar",
     "faqTitle": "Preguntas frecuentes",
     "chatOnWhatsApp": "Escribir por WhatsApp",
-    "whatsappMessage": "Hola FreeGo, quiero reservar: {tour}.\nFecha: \nNúmero de personas: \nRef: {ref}"
+    "whatsappMessage": "Hola FreeGo, quiero reservar: {tour}.\nFecha: \nNúmero de personas: \nRef: {ref}",
+    "addOnsLine": "Añadir también: {items}",
+    "addOns": "Extras opcionales"
   },
   "explore": {
     "filters": "Filtros",
@@ -438,5 +442,28 @@
     "aswan": "Tours en Asuán",
     "nileCruises": "Cruceros por el Nilo",
     "whatsapp": "Escríbanos por WhatsApp"
+  },
+  "home": {
+    "topIn": "Mejores excursiones en {city}",
+    "seeAll": "Ver todo"
+  },
+  "eclipsePage": {
+    "title": "Eclipse solar total, 2 de agosto de 2027",
+    "intro": "La totalidad pasa por Lúxor; desde Asuán el eclipse es solo parcial. Díganos sus fechas y cuántos son y le confirmaremos la disponibilidad.",
+    "ask": "Preguntar por WhatsApp",
+    "whatsappMessage": "Hola FreeGo, me interesa el eclipse de 2027.\nNúmero de personas: \nRef: {ref}"
+  },
+  "partnerPage": {
+    "title": "Para turoperadores",
+    "intro": "FreeGo Tours es una agencia de viajes con sede en Asuán que ofrece tours privados, cruceros por el Nilo y viajes a medida en Egipto. Cuéntenos sobre su empresa y lo que necesita.",
+    "company": "Empresa",
+    "name": "Su nombre",
+    "email": "Correo de trabajo",
+    "country": "País",
+    "message": "Mensaje",
+    "send": "Enviar",
+    "sent": "Gracias. Hemos recibido su mensaje.",
+    "error": "No se pudo enviar. Inténtelo de nuevo o escríbanos por correo.",
+    "pdf": "Descargar la presentación (PDF)"
   }
 }

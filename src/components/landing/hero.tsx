@@ -1,5 +1,6 @@
 "use client"
 
+import { Link } from "@/i18n/navigation"
 import { useEffect, useState } from "react"
 import Image from "next/image"
 import { Button } from "../ui/button"
@@ -68,6 +69,7 @@ export default function Hero({
   locale?: string
 }) {
   const t = useTranslations("hero")
+  const tNav = useTranslations("navbar")
 
   // أي فيديو نعرض: حسب مقاس الشاشة، مع احترام تفضيل تقليل الحركة
   const [videoMode, setVideoMode] = useState<"none" | "mobile" | "desktop">(
@@ -159,10 +161,6 @@ export default function Hero({
   const tagline = heroData
     ? localizedField(heroData, "tagline", locale) || t("tagline")
     : t("tagline")
-  const cta1Label = heroData
-    ? localizedField(heroData, "cta1Label", locale) || t("cta1")
-    : t("cta1")
-  const cta1 = resolveHref(heroData?.cta1Link || "#where-to-go", locale)
   const cta2Label = heroData
     ? localizedField(heroData, "cta2Label", locale) || t("cta2")
     : t("cta2")
@@ -220,15 +218,15 @@ export default function Hero({
           </p>
 
           <div className="flex flex-wrap gap-3 mt-6">
-            <Button
-              variant="ghost"
-              className="min-h-12 rounded-full border border-white/70 px-6 text-sm font-semibold text-white hover:bg-white/10 hover:text-white md:text-base"
-              aria-label={cta1Label}
-              asChild
-            >
-              <a href={cta1.href}>{cta1Label}</a>
-            </Button>
-
+            {(["aswan", "luxor"] as const).map((city) => (
+              <Link
+                key={city}
+                href={`/destinations/${city}`}
+                className="inline-flex min-h-12 items-center rounded-full bg-white px-7 text-sm font-semibold text-black hover:bg-white/90 md:text-base"
+              >
+                {tNav(city)}
+              </Link>
+            ))}
             <Button
               variant="default"
               className="min-h-12 rounded-full bg-brand-orange-solid px-7 text-sm font-semibold text-white shadow-lg shadow-black/15 hover:bg-brand-orange-solid/90 md:text-base"
