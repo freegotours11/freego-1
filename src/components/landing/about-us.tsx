@@ -140,7 +140,7 @@ export function AboutUs({ data, locale = "en" }: AboutUsProps) {
               asChild
             >
               <a
-                href={whatsappUrl(contactPhone)}
+                href={whatsappUrl(contactPhone, t("whatsappMessage"))}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center"

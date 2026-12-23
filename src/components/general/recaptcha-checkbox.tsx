@@ -74,7 +74,7 @@ export default function RecaptchaCheckbox({
     const holder = document.createElement("div")
     containerRef.current?.appendChild(holder)
 
-    loadRecaptcha(locale === "ar" ? "ar" : "en")
+    loadRecaptcha(locale)
       .then((g) => {
         if (cancelled) return
         widgetId.current = g.render(holder, {

@@ -19,6 +19,7 @@ export const metadata: Metadata = {
  * old or mistyped link can carry on instead of leaving the site.
  */
 export default async function NotFound() {
+  const tHello = await getTranslations("common")
   const [t, locale, destinations, siteSettings] = await Promise.all([
     getTranslations("notFoundPage"),
     getLocale(),
@@ -58,7 +59,7 @@ export default async function NotFound() {
               </Link>
             ))}
             <a
-              href={whatsappUrl(siteSettings?.whatsappNumber)}
+              href={whatsappUrl(siteSettings?.whatsappNumber, tHello("whatsappHello"))}
               target="_blank"
               rel="noopener noreferrer"
               className="rounded-full border border-border px-5 py-2.5 text-sm font-semibold transition-colors hover:bg-muted"

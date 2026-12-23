@@ -95,12 +95,6 @@ export function PackageCard({
               {title}
             </Link>
           </h3>
-          {typeof pkg.rating === "number" && pkg.rating > 0 && (
-            <span className="flex items-center gap-1 text-sm shrink-0">
-              <StarFilledIcon className="w-4 h-4 text-brand-orange" />
-              <span className="font-semibold">{pkg.rating.toFixed(1)}</span>
-            </span>
-          )}
         </div>
 
         <div className="flex flex-wrap gap-x-4 gap-y-2 text-sm text-muted-foreground">

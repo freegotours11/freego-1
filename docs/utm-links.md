@@ -1,0 +1,12 @@
+# Tagged links
+
+Use these exact links so GA4 shows which platform each visit came from. Names are lowercase with no spaces.
+
+| Where | Link |
+|---|---|
+| Instagram bio | https://freegotours.com/en?utm_source=instagram&utm_medium=bio&utm_campaign=profile |
+| Facebook page | https://freegotours.com/en?utm_source=facebook&utm_medium=social&utm_campaign=profile |
+| TikTok bio | https://freegotours.com/en?utm_source=tiktok&utm_medium=bio&utm_campaign=profile |
+| TripAdvisor listing | https://freegotours.com/en?utm_source=tripadvisor&utm_medium=referral&utm_campaign=listing |
+| Email signature | https://freegotours.com/en?utm_source=email&utm_medium=signature&utm_campaign=team |
+| Partner message | https://freegotours.com/en?utm_source=partner&utm_medium=outreach&utm_campaign=rates_2027 |

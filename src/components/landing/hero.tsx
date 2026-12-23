@@ -23,7 +23,7 @@ function resolveHref(raw: string, locale: string): { href: string; external: boo
     // relative link
   }
   const path = value.startsWith("/") ? value : `/${value}`
-  return { href: /^\/(en|ar)(\/|$)/.test(path) ? path : `/${locale}${path}`, external: false }
+  return { href: /^\/(en|ar|es|fr|de)(\/|$)/.test(path) ? path : `/${locale}${path}`, external: false }
 }
 
 /* eslint-disable @typescript-eslint/no-explicit-any */

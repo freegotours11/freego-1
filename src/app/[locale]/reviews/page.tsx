@@ -36,7 +36,7 @@ export default async function ReviewsPage({ params }: { params: Promise<{ locale
     getTranslations("common"),
   ])
 
-  const averageRating = reviews.length
+  const averageRating = reviews.length >= 3
     ? reviews.reduce((total, review) => total + review.rating, 0) / reviews.length
     : null
 
@@ -55,6 +55,7 @@ export default async function ReviewsPage({ params }: { params: Promise<{ locale
       <main className="relative flex-1 bg-background">
         <div className="mx-auto max-w-7xl px-4 py-12 md:px-8 md:py-16">
           <div className="mb-10 flex flex-wrap items-end justify-between gap-6 border-b border-border pb-8">
+            {averageRating !== null && (
             <div>
               <p className="text-sm text-muted-foreground">{t("ratingSummary")}</p>
               <div className="mt-2 flex flex-wrap items-center gap-3">
@@ -75,6 +76,7 @@ export default async function ReviewsPage({ params }: { params: Promise<{ locale
                 </span>
               </div>
             </div>
+            )}
             <p className="max-w-md text-sm leading-relaxed text-muted-foreground">
               {t("moderationNote")}
             </p>

@@ -14,7 +14,7 @@ export default function FaqAccordion({ items }: { items: FaqItem[] }) {
       {items.map((f, i) => (
         <AccordionItem key={i} value={`faq-${i}`}>
           <AccordionTrigger className="text-base text-start">{f.question}</AccordionTrigger>
-          <AccordionContent className="text-sm text-muted-foreground whitespace-pre-line">
+          <AccordionContent forceMount className="text-sm text-muted-foreground whitespace-pre-line">
             {f.answer}
           </AccordionContent>
         </AccordionItem>

@@ -26,7 +26,8 @@
     "helpMePlan": "Help Me Plan My Trip",
     "whatsApp": "WhatsApp",
     "slideOf": "{current} of {total}",
-    "backToTop": "Back to top"
+    "backToTop": "Back to top",
+    "whatsappHello": "Hello FreeGo, I'd like help planning a trip."
   },
   "navbar": {
     "aboutUs": "About Us",
@@ -41,7 +42,11 @@
     "navigationMenu": "Navigation Menu",
     "quickLinks": "Quick links",
     "experiences": "Experiences",
-    "closeMenu": "Close menu"
+    "closeMenu": "Close menu",
+    "aswan": "Aswan",
+    "luxor": "Luxor",
+    "nileCruises": "Nile Cruises",
+    "allTours": "All Tours"
   },
   "contact": {
     "title": "Call Us",
@@ -74,7 +79,8 @@
   },
   "aboutUs": {
     "heading": "Why FreeGo?",
-    "cta": "Chat with us on WhatsApp"
+    "cta": "Chat with us on WhatsApp",
+    "whatsappMessage": "Hello FreeGo, I'd like help planning a trip."
   },
   "whereToGo": {
     "label": "DESTINATIONS",
@@ -113,7 +119,7 @@
     "description": "Real experiences shared by travelers who explored Egypt with FreeGo Tours.",
     "ratingSummary": "Average traveler rating",
     "noRating": "No ratings yet",
-    "reviewsCount": "{count} reviews",
+    "reviewsCount": "{count, plural, one {# review} other {# reviews}}",
     "moderationNote": "Every review is checked by our team before it appears here.",
     "approvedHeading": "Customer reviews",
     "noReviews": "Be the first to share your experience.",
@@ -135,7 +141,8 @@
   "banner": {
     "heading": "Ready to Plan Your Egypt Trip?",
     "description": "Custom itineraries for private travelers, families, and groups — designed by local experts.",
-    "cta": "Chat with us on WhatsApp"
+    "cta": "Chat with us on WhatsApp",
+    "whatsappMessage": "Hello FreeGo, I'd like to plan my August 2027 eclipse trip."
   },
   "fixedAd": {
     "title": "Aswan: Where History Flows",
@@ -159,14 +166,17 @@
     "phone": "Phone",
     "whatsApp": "WhatsApp",
     "copyright": "© {year} FreeGo Tours. All rights reserved.",
-    "poweredBy": "Powered by Free Go Tours",
+    "poweredBy": "Powered by FreeGo Tours",
     "social": "Follow us on social media",
     "newsletterError": "Please enter a valid email address.",
     "newsletterTitle": "Get travel tips and offers",
     "newsletterPlaceholder": "Your email",
     "newsletterButton": "Subscribe",
     "newsletterSuccess": "Thanks! You are subscribed.",
-    "newsletterFailed": "Could not subscribe right now. Please try again later."
+    "newsletterFailed": "Could not subscribe right now. Please try again later.",
+    "findUsOn": "Find us on",
+    "blog": "Blog",
+    "contactUs": "Contact us"
   },
   "booking": {
     "stepOf": "Step {current} of {total}",
@@ -288,7 +298,8 @@
     "cancellation": "Cancellation policy",
     "whatToBring": "What to bring",
     "faqTitle": "Frequently asked questions",
-    "chatOnWhatsApp": "Chat on WhatsApp"
+    "chatOnWhatsApp": "Chat on WhatsApp",
+    "whatsappMessage": "Hello FreeGo, I'd like to book: {tour}.\nDate: \nNumber of people: \nRef: {ref}"
   },
   "explore": {
     "filters": "Filters",
@@ -396,7 +407,9 @@
     "phoneLabel": "Mobile / WhatsApp",
     "requirementsLabel": "Anything we should know?",
     "pickDate": "Pick a date",
-    "formHeading": "Tell us about your trip"
+    "formHeading": "Tell us about your trip",
+    "contactHint": "Add an email, or a WhatsApp number with its country code, so we can reply.",
+    "optionalDetails": "More details (optional)"
   },
   "cookies": {
     "title": "We value your privacy",

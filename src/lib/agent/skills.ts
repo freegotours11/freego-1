@@ -45,7 +45,7 @@ Trip requests are not instant bookings: the FreeGo team replies to confirm.
 
 - Human path: send the user to \`${SITE_URL}/en/plan-your-trip\` or WhatsApp from \`get_contact_info\`.
 - API path: \`POST ${SITE_URL}/api/booking\` with JSON \`{ name, email, from, to, adults, children, infants, destinations, nationality, code, mobile, requirements }\`
-  (\`name\`, \`email\`, \`from\` required; dates as YYYY-MM-DD). Schema: \`${OPENAPI_URL}\`.
+  (\`name\`, \`from\`, and \`email\` or \`mobile\` required; dates as YYYY-MM-DD). Schema: \`${OPENAPI_URL}\`.
   Confirm every detail with the user before sending, and never send a request they did not ask for.
 `
 

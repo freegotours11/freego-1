@@ -38,7 +38,7 @@ export function CustomerReviews({ testimonials, locale = "en" }: CustomerReviews
   const testimonialsData = (testimonials ?? []).map((testimonial) => ({
     name: localizedField(testimonial, "name", locale),
     content: localizedField(testimonial, "content", locale),
-    rating: testimonial.rating || 5,
+    rating: testimonial.rating || 0,
   }))
 
   useEffect(() => {
@@ -184,7 +184,7 @@ function ReviewCard({
     <article className="flex h-full flex-col rounded-lg border border-white/15 bg-black/35 p-5 shadow-lg shadow-black/10 backdrop-blur-sm sm:p-6">
       <div className="mb-4 flex items-center justify-between gap-3">
         <Quote aria-hidden="true" className="size-6 text-brand-peach" />
-        <StarRating rating={rating} label={t("ratingLabel", { rating })} />
+        {rating > 0 && <StarRating rating={rating} label={t("ratingLabel", { rating })} />}
       </div>
       <blockquote className="line-clamp-6 text-sm leading-6 text-white/85 md:text-base md:leading-7">
         {testimonial.content}

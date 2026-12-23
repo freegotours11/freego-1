@@ -14,7 +14,7 @@ import ContactClickTracker from "@/components/general/contact-click-tracker"
 import { Toaster } from "@/components/ui/sonner"
 import { INDEXABLE_LOCALES, LOCALE_LABELS, routing, type Locale } from "@/i18n/routing"
 import { FooterCategoriesProvider } from "@/components/landing/footer-categories"
-import { getCategories, getPackageRefs } from "@/lib/sanity/fetch"
+import { getCategories, getPackageRefs, getSiteSettings } from "@/lib/sanity/fetch"
 import { localizedField } from "@/lib/i18n/localized-field"
 import { isEmptyListing } from "@/lib/listings"
 import "../globals.css"
@@ -187,7 +187,7 @@ const websiteJsonLd = {
   "@id": `${SITE_URL}/#website`,
   name: "FreeGo Tours",
   url: SITE_URL,
-  inLanguage: ["en", "ar"],
+  inLanguage: ["en", "ar", "es", "fr", "de"],
   publisher: { "@id": `${SITE_URL}/#organization` },
 }
 
@@ -215,7 +215,8 @@ export default async function RootLayout({
   /* eslint-enable @typescript-eslint/no-unused-vars */
 
   // Footer links to every category that has packages, on every page.
-  const [categories, packages] = await Promise.all([getCategories(), getPackageRefs()])
+  const [categories, packages, settings] = await Promise.all([getCategories(), getPackageRefs(), getSiteSettings()])
+  const socialLinks = settings?.socialLinks ?? []
   const footerCategories = categories
     .filter((c) => c.slug?.current && !isEmptyListing(packages, "category", c.slug.current))
     .map((c) => ({ slug: c.slug.current, label: localizedField(c, "title", locale) }))
@@ -235,13 +236,16 @@ export default async function RootLayout({
         <link rel="alternate" type="text/markdown" href="/llms.txt" title="llms.txt" />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify([orgJsonLd, websiteJsonLd]) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify([
+              { ...orgJsonLd, sameAs: [...orgJsonLd.sameAs, ...socialLinks.flatMap((l) => (l.url ? [l.url] : []))] },
+              websiteJsonLd,
+            ]).replace(/</g, "\\u003c") }}
         />
         <SeasonScript />
         <ConsentDefaults />
         <GoogleTagManager />
         <NextIntlClientProvider messages={messages}>
-          <FooterCategoriesProvider categories={footerCategories}>
+          <FooterCategoriesProvider categories={footerCategories} socialLinks={socialLinks}>
             {children}
           </FooterCategoriesProvider>
           <Toaster position="top-center" richColors />

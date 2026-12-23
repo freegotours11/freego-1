@@ -21,3 +21,8 @@ export function stripFromPrefix(price: string) {
     .replace(/^\s*from\s+/i, "")
     .replace(/\d{4,}/g, (n) => Number(n).toLocaleString("en-US"))
 }
+
+/** Short code added to the WhatsApp message so the team can tell which page and language it came from. */
+export function enquiryRef(locale: string, slug: string) {
+  return `${locale.toUpperCase()}-${slug}`
+}
