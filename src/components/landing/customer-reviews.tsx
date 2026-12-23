@@ -20,6 +20,10 @@ interface Testimonial {
   content: string
   content_ar?: string
   rating: number
+  country?: string
+  date?: string
+  source?: string
+  sourceUrl?: string
 }
 
 interface CustomerReviewsProps {
@@ -39,6 +43,9 @@ export function CustomerReviews({ testimonials, locale = "en" }: CustomerReviews
     name: localizedField(testimonial, "name", locale),
     content: localizedField(testimonial, "content", locale),
     rating: testimonial.rating || 0,
+    details: [testimonial.country, testimonial.date].filter(Boolean).join(" · "),
+    source: testimonial.source,
+    sourceUrl: testimonial.sourceUrl,
   }))
 
   useEffect(() => {
@@ -175,7 +182,7 @@ export function CustomerReviews({ testimonials, locale = "en" }: CustomerReviews
 function ReviewCard({
   testimonial,
 }: {
-  testimonial: { name: string; content: string; rating: number }
+  testimonial: { name: string; content: string; rating: number; details: string; source?: string; sourceUrl?: string }
 }) {
   const t = useTranslations("reviews")
   const rating = Math.min(5, Math.max(0, Math.round(testimonial.rating)))
@@ -192,6 +199,12 @@ function ReviewCard({
       <footer className="mt-auto pt-5">
         <p className="border-t border-white/15 pt-4 text-sm font-semibold text-white">
           {testimonial.name}
+          {testimonial.details && <span className="font-normal text-white/70"> · {testimonial.details}</span>}
+          {testimonial.sourceUrl && (
+            <a href={testimonial.sourceUrl} target="_blank" rel="noopener noreferrer" className="ms-2 font-normal underline">
+              {testimonial.source || "↗"}
+            </a>
+          )}
         </p>
       </footer>
     </article>

@@ -19,9 +19,10 @@ import PackageTabNav from "@/components/packages/package-tab-nav"
 import ItineraryAccordion from "@/components/packages/itinerary-accordion"
 import EnquiryWidget from "@/components/packages/enquiry-widget"
 import StickyWhatsAppBar from "@/components/packages/sticky-whatsapp-bar"
+import { AddOnsProvider } from "@/components/packages/add-ons"
 import FaqAccordion from "@/components/packages/faq-accordion"
 import ViewCounter from "@/components/general/view-counter"
-import { enquiryRef, whatsappUrl } from "@/lib/contact"
+import { enquiryRef } from "@/lib/contact"
 import { PortableText } from "@portabletext/react"
 import {
   TimerIcon,
@@ -136,9 +137,14 @@ export default async function PackagePage({
     preload(videoPoster, { as: "image", fetchPriority: "high" })
   }
 
-  // Related tours (same destination, excluding current)
-  let related: Package[] = []
-  if (pkg.destination?.slug?.current) {
+  const addOns = (pkg.addOns ?? [])
+    .filter((a) => a.label)
+    .map((a) => ({ key: a._key, label: localizedField(a, "label", locale), price: a.price }))
+  const reviews = pkg.reviews ?? []
+
+  // Trips picked in the Studio, else others in the same destination
+  let related: Package[] = (pkg.pairsWith ?? []).filter((p) => p?.slug?.current)
+  if (related.length === 0 && pkg.destination?.slug?.current) {
     related = (await getPackagesByDestination(pkg.destination.slug.current).catch(() => []))
       .filter((p) => p._id !== pkg._id)
       .slice(0, 3)
@@ -205,10 +211,7 @@ export default async function PackagePage({
       }
     : null
 
-  const stickyWhatsappHref = whatsappUrl(
-    siteSettings?.whatsappNumber,
-    tDetail("whatsappMessage", { tour: title, ref: enquiryRef(locale, slug) }),
-  )
+  const stickyMessage = tDetail("whatsappMessage", { tour: title, ref: enquiryRef(locale, slug) })
 
   const breadcrumbs = breadcrumbJsonLd(locale, [
     { name: t("home"), path: "/" },
@@ -219,6 +222,7 @@ export default async function PackagePage({
   ])
 
   return (
+    <AddOnsProvider options={addOns}>
     <div className="min-h-screen flex flex-col pb-20 lg:pb-0">
       <script
         type="application/ld+json"
@@ -424,6 +428,25 @@ export default async function PackagePage({
                 </section>
               )}
 
+              {reviews.length > 0 && (
+                <section id="reviews" className="scroll-mt-28 mb-12">
+                  <h2 className="font-display text-2xl mb-4">{tDetail("tabReviews")}</h2>
+                  <div className="space-y-4">
+                    {reviews.map((r) => (
+                      <blockquote key={r._id} className="rounded-xl border border-border bg-card p-4 text-sm">
+                        <p className="whitespace-pre-line">{localizedField(r, "content", locale)}</p>
+                        <footer className="mt-2 text-muted-foreground">
+                          {[localizedField(r, "name", locale), r.country, r.date].filter(Boolean).join(" · ")}
+                          {r.sourceUrl && (
+                            <> · <a href={r.sourceUrl} target="_blank" rel="noopener noreferrer" className="underline">{r.source || "Source"}</a></>
+                          )}
+                        </footer>
+                      </blockquote>
+                    ))}
+                  </div>
+                </section>
+              )}
+
               {/* Related */}
               {hasRelated && (
                 <section id="related" className="scroll-mt-28 mb-4">
@@ -454,11 +477,13 @@ export default async function PackagePage({
 
       <Footer destinations={destinations} locale={locale} />
       <StickyWhatsAppBar
-        href={stickyWhatsappHref}
+        whatsappNumber={siteSettings?.whatsappNumber}
+        message={stickyMessage}
         packageTitle={title}
         packageSlug={pkg.slug.current}
       />
     </div>
+    </AddOnsProvider>
   )
 }
 

@@ -5,6 +5,7 @@ import BookingForm from "@/components/general/booking-form"
 import { type PlanTripDestinationOption } from "@/components/general/plan-trip-form"
 import { MessageCircle } from "lucide-react"
 import { trackAnalyticsEvent } from "@/lib/analytics"
+import { AddOnPicker, useWithAddOns } from "@/components/packages/add-ons"
 import { enquiryRef, stripFromPrefix } from "@/lib/contact"
 
 export default function EnquiryWidget({
@@ -24,10 +25,11 @@ export default function EnquiryWidget({
 }) {
   const t = useTranslations("packageDetail")
   const locale = useLocale()
+  const withAddOns = useWithAddOns()
   const whatsappDigits = whatsappNumber?.replace(/\D/g, "")
   const whatsappHref =
     whatsappDigits && whatsappDigits.length >= 8
-      ? `https://wa.me/${whatsappDigits}?text=${encodeURIComponent(t("whatsappMessage", { tour: packageTitle, ref: enquiryRef(locale, packageSlug) }))}`
+      ? `https://wa.me/${whatsappDigits}?text=${encodeURIComponent(withAddOns(t("whatsappMessage", { tour: packageTitle, ref: enquiryRef(locale, packageSlug) })))}`
       : null
   const analyticsContext = {
     form_location: "package_detail",
@@ -47,10 +49,12 @@ export default function EnquiryWidget({
         </div>
       )}
 
+      <AddOnPicker />
+
       <BookingForm
         destinations={destinations}
         preselectedSlug={preselectedSlug}
-        defaultRequirements={`Interested in: ${packageTitle}`}
+        defaultRequirements={withAddOns(`Interested in: ${packageTitle}`)}
         analyticsContext={analyticsContext}
         trigger={
           <Button className="min-h-12 w-full rounded-full bg-brand-orange-solid text-base font-semibold text-white hover:bg-brand-orange-solid/90">

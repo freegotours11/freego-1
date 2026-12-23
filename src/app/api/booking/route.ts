@@ -1,8 +1,8 @@
 import { NextResponse } from "next/server"
-import nodemailer, { type Transporter } from "nodemailer"
 import { z } from "zod"
 import { createRateLimiter, getClientIp } from "@/lib/rate-limit"
 import { verifyRecaptcha } from "@/lib/recaptcha"
+import { escapeHtml, getTransporter } from "@/lib/mail"
 
 const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000
 const isRateLimited = createRateLimiter({ windowMs: RATE_LIMIT_WINDOW_MS, max: 5 })
@@ -39,31 +39,6 @@ const bookingSchema = z
       ((d.mobile?.replace(/\D/g, "").length ?? 0) >= 6 && (Boolean(d.code) || /^(\+|00)/.test(d.mobile ?? ""))),
     { path: ["mobile"] },
   )
-
-let transporter: Transporter | null = null
-function getTransporter() {
-  const { SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS } = process.env
-  if (!SMTP_HOST || !SMTP_USER || !SMTP_PASS) return null
-  transporter ??= nodemailer.createTransport({
-    host: SMTP_HOST,
-    port: Number(SMTP_PORT) || 587,
-    secure: Number(SMTP_PORT) === 465,
-    auth: { user: SMTP_USER, pass: SMTP_PASS },
-  })
-  return transporter
-}
-
-const HTML_ESCAPE_ENTITIES: Record<string, string> = {
-  "&": "&amp;",
-  "<": "&lt;",
-  ">": "&gt;",
-  '"': "&quot;",
-  "'": "&#39;",
-}
-
-function escapeHtml(value: unknown): string {
-  return String(value ?? "").replace(/[&<>"']/g, (character) => HTML_ESCAPE_ENTITIES[character])
-}
 
 export async function POST(request: Request) {
   if (isRateLimited(getClientIp(request))) {

@@ -462,6 +462,37 @@ export default defineType({
       group: "general",
     }),
     defineField({
+      name: "addOns",
+      title: "Optional add-ons",
+      description: "Extras a guest can tick; ticked ones are added to their WhatsApp message.",
+      type: "array" as const,
+      of: [
+        defineArrayMember({
+          type: "object",
+          name: "addOn",
+          fields: [
+            { name: "label", title: "Name", type: "string" },
+            { name: "label_ar", title: "Name (AR)", type: "string" },
+            { name: "label_es", title: "Name (ES)", type: "string" },
+            { name: "label_fr", title: "Name (FR)", type: "string" },
+            { name: "label_de", title: "Name (DE)", type: "string" },
+            { name: "price", title: "Price per person (USD)", type: "number" },
+          ],
+          preview: { select: { title: "label", subtitle: "price" } },
+        }),
+      ],
+      group: "general",
+    }),
+    defineField({
+      name: "pairsWith",
+      title: "Pairs well with",
+      description: "Up to three trips. Empty: other trips in the same destination are shown.",
+      type: "array" as const,
+      of: [{ type: "reference", to: [{ type: "package" }] }],
+      validation: (Rule) => Rule.max(3).unique(),
+      group: "general",
+    }),
+    defineField({
       name: "order",
       title: "Display Order",
       type: "number",

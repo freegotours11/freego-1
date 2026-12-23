@@ -2,18 +2,24 @@
 import { useTranslations } from "next-intl"
 import { MessageCircle } from "lucide-react"
 import { trackAnalyticsEvent } from "@/lib/analytics"
+import { whatsappUrl } from "@/lib/contact"
+import { useWithAddOns } from "@/components/packages/add-ons"
 
 /** Mobile-only bar pinned to the bottom of a tour page; opens WhatsApp with the tour name. */
 export default function StickyWhatsAppBar({
-  href,
+  whatsappNumber,
+  message,
   packageTitle,
   packageSlug,
 }: {
-  href: string
+  whatsappNumber?: string
+  message: string
   packageTitle: string
   packageSlug: string
 }) {
   const t = useTranslations("packageDetail")
+  const withAddOns = useWithAddOns()
+  const href = whatsappUrl(whatsappNumber, withAddOns(message))
   return (
     <div data-sticky-wa className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-background/95 p-3 backdrop-blur lg:hidden">
       <a

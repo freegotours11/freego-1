@@ -176,7 +176,9 @@
     "newsletterFailed": "Impossible de vous abonner pour le moment. Veuillez réessayer plus tard.",
     "findUsOn": "Retrouvez-nous sur",
     "blog": "Blog",
-    "contactUs": "Contact"
+    "contactUs": "Contact",
+    "eclipse": "Éclipse 2027",
+    "tourOperators": "Pour les tour-opérateurs"
   },
   "booking": {
     "stepOf": "Étape {current} sur {total}",
@@ -274,7 +276,7 @@
     "tabOverview": "Aperçu",
     "tabItinerary": "Itinéraire",
     "tabIncluded": "Inclus et non inclus",
-    "tabReviews": "Avis",
+    "tabReviews": "Avis des voyageurs",
     "tabRelated": "Vous aimerez aussi",
     "highlights": "Points forts",
     "included": "Ce qui est inclus",
@@ -299,7 +301,9 @@
     "whatToBring": "À emporter",
     "faqTitle": "Questions fréquentes",
     "chatOnWhatsApp": "Écrire sur WhatsApp",
-    "whatsappMessage": "Bonjour FreeGo, je souhaite réserver : {tour}.\nDate : \nNombre de personnes : \nRéf : {ref}"
+    "whatsappMessage": "Bonjour FreeGo, je souhaite réserver : {tour}.\nDate : \nNombre de personnes : \nRéf : {ref}",
+    "addOnsLine": "Ajouter aussi : {items}",
+    "addOns": "Options"
   },
   "explore": {
     "filters": "Filtres",
@@ -438,5 +442,28 @@
     "aswan": "Excursions à Assouan",
     "nileCruises": "Croisières sur le Nil",
     "whatsapp": "Écrivez-nous sur WhatsApp"
+  },
+  "home": {
+    "topIn": "Les meilleures excursions à {city}",
+    "seeAll": "Voir tout"
+  },
+  "eclipsePage": {
+    "title": "Éclipse totale de Soleil, 2 août 2027",
+    "intro": "Observez l'éclipse totale au-dessus de Louxor avec FreeGo Tours : circuit à terre ou croisière sur le Nil.",
+    "ask": "Demander sur WhatsApp",
+    "whatsappMessage": "Bonjour FreeGo, l'éclipse de 2027 m'intéresse.\nNombre de personnes : \nRef: {ref}"
+  },
+  "partnerPage": {
+    "title": "Pour les tour-opérateurs",
+    "intro": "FreeGo Tours est une agence de voyages basée à Assouan qui organise des visites privées, des croisières sur le Nil et des voyages sur mesure en Égypte. Présentez-nous votre entreprise et vos besoins.",
+    "company": "Entreprise",
+    "name": "Votre nom",
+    "email": "E-mail professionnel",
+    "country": "Pays",
+    "message": "Message",
+    "send": "Envoyer",
+    "sent": "Merci. Nous avons bien reçu votre message.",
+    "error": "Envoi impossible. Réessayez ou écrivez-nous par e-mail.",
+    "pdf": "Télécharger la présentation (PDF)"
   }
 }

@@ -12,6 +12,9 @@ export const siteSettingsQuery = groq`*[_type == "siteSettings" && _id == "siteS
   qrCodeLink,
   facebookUrl,
   socialLinks[]{ _key, label, url },
+  licenceText, licenceText_ar, licenceText_es, licenceText_fr, licenceText_de,
+  "partnerPdfUrl": partnerPdf.asset->url,
+  homeFaqs, homeFaqs_ar, homeFaqs_es, homeFaqs_fr, homeFaqs_de,
   instagramUrl,
   tiktokUrl,
   adImage,
@@ -84,7 +87,11 @@ export const testimonialsQuery = groq`*[_type == "testimonial"] | order(order as
   content,
   content_ar,
   rating,
-  order
+  order,
+  country,
+  date,
+  source,
+  sourceUrl
 }`;
 
 // An approved submission that was also copied into a testimonial (same name and text)
@@ -211,6 +218,7 @@ export const packagesQuery = groq`*[_type == "package"] | order(order asc) {
   groupMax,
   rating,
   isBestSeller,
+  addOns[]{ _key, label, label_ar, label_es, label_fr, label_de, price },
   destination->{ _id, title, title_ar, title_es, title_fr, title_de, slug },
   category->{ _id, title, title_ar, title_es, title_fr, title_de, slug }
 }`;
@@ -315,6 +323,9 @@ export const packageBySlugQuery = groq`*[_type == "package" && slug.current == $
   faqs_ar, faqs_es, faqs_fr, faqs_de,
   isBestSeller,
   isInsiderPick,
+  addOns[]{ _key, label, label_ar, label_es, label_fr, label_de, price },
+  pairsWith[]->{ _id, title, title_ar, title_es, title_fr, title_de, slug, excerpt, excerpt_ar, excerpt_es, excerpt_fr, excerpt_de, image, price, priceFrom, duration, duration_ar, duration_es, duration_fr, duration_de, durationDays, tourType, groupSize, destination->{ _id, title, title_ar, title_es, title_fr, title_de, slug }, category->{ _id, title, title_ar, title_es, title_fr, title_de, slug } },
+  "reviews": *[_type == "testimonial" && package._ref == ^._id] | order(order asc)[0...3]{ _id, name, name_ar, content, content_ar, country, date, source, sourceUrl },
   destination->{ _id, title, title_ar, title_es, title_fr, title_de, slug },
   category->{ _id, title, title_ar, title_es, title_fr, title_de, slug }
 }`;

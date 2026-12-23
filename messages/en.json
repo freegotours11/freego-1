@@ -176,7 +176,9 @@
     "newsletterFailed": "Could not subscribe right now. Please try again later.",
     "findUsOn": "Find us on",
     "blog": "Blog",
-    "contactUs": "Contact us"
+    "contactUs": "Contact us",
+    "eclipse": "Eclipse 2027",
+    "tourOperators": "For tour operators"
   },
   "booking": {
     "stepOf": "Step {current} of {total}",
@@ -274,7 +276,7 @@
     "tabOverview": "Overview",
     "tabItinerary": "Itinerary",
     "tabIncluded": "Included & Excluded",
-    "tabReviews": "Reviews",
+    "tabReviews": "Guest reviews",
     "tabRelated": "You May Also Like",
     "highlights": "Highlights",
     "included": "What's Included",
@@ -299,7 +301,9 @@
     "whatToBring": "What to bring",
     "faqTitle": "Frequently asked questions",
     "chatOnWhatsApp": "Chat on WhatsApp",
-    "whatsappMessage": "Hello FreeGo, I'd like to book: {tour}.\nDate: \nNumber of people: \nRef: {ref}"
+    "whatsappMessage": "Hello FreeGo, I'd like to book: {tour}.\nDate: \nNumber of people: \nRef: {ref}",
+    "addOnsLine": "Also add: {items}",
+    "addOns": "Optional add-ons"
   },
   "explore": {
     "filters": "Filters",
@@ -438,5 +442,28 @@
     "aswan": "Aswan tours",
     "nileCruises": "Nile cruises",
     "whatsapp": "Ask us on WhatsApp"
+  },
+  "home": {
+    "topIn": "Top trips in {city}",
+    "seeAll": "See all"
+  },
+  "eclipsePage": {
+    "title": "Total solar eclipse, 2 August 2027",
+    "intro": "Watch the total solar eclipse over Luxor with FreeGo Tours: choose a land tour or a Nile cruise.",
+    "ask": "Ask on WhatsApp",
+    "whatsappMessage": "Hello FreeGo, I'm interested in the 2027 eclipse.\nNumber of people: \nRef: {ref}"
+  },
+  "partnerPage": {
+    "title": "For tour operators",
+    "intro": "FreeGo Tours is an Aswan-based travel agency running private tours, Nile cruises and tailor-made trips in Egypt. Tell us about your company and what you need.",
+    "company": "Company",
+    "name": "Your name",
+    "email": "Work email",
+    "country": "Country",
+    "message": "Message",
+    "send": "Send",
+    "sent": "Thank you. We received your message.",
+    "error": "Could not send. Please try again or email us.",
+    "pdf": "Download our one-page overview (PDF)"
   }
 }

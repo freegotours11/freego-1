@@ -217,6 +217,10 @@ export default async function RootLayout({
   // Footer links to every category that has packages, on every page.
   const [categories, packages, settings] = await Promise.all([getCategories(), getPackageRefs(), getSiteSettings()])
   const socialLinks = settings?.socialLinks ?? []
+  const legalLine = settings ? localizedField(settings, "licenceText", locale) : ""
+  // Same email and phone as the footer and contact page: Sanity first, then the fallback.
+  const email = settings?.email || orgJsonLd.email
+  const telephone = settings?.phone || orgJsonLd.telephone
   const footerCategories = categories
     .filter((c) => c.slug?.current && !isEmptyListing(packages, "category", c.slug.current))
     .map((c) => ({ slug: c.slug.current, label: localizedField(c, "title", locale) }))
@@ -237,7 +241,7 @@ export default async function RootLayout({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify([
-              { ...orgJsonLd, sameAs: [...orgJsonLd.sameAs, ...socialLinks.flatMap((l) => (l.url ? [l.url] : []))] },
+              { ...orgJsonLd, email, telephone, contactPoint: { ...orgJsonLd.contactPoint, email, telephone }, sameAs: [...orgJsonLd.sameAs, ...socialLinks.flatMap((l) => (l.url ? [l.url] : []))] },
               websiteJsonLd,
             ]).replace(/</g, "\\u003c") }}
         />
@@ -245,7 +249,7 @@ export default async function RootLayout({
         <ConsentDefaults />
         <GoogleTagManager />
         <NextIntlClientProvider messages={messages}>
-          <FooterCategoriesProvider categories={footerCategories} socialLinks={socialLinks}>
+          <FooterCategoriesProvider categories={footerCategories} socialLinks={socialLinks} legalLine={legalLine}>
             {children}
           </FooterCategoriesProvider>
           <Toaster position="top-center" richColors />

@@ -3,14 +3,16 @@ import Hero from "@/components/landing/hero"
 import Navbar from "@/components/general/navbar"
 import InsiderPicks from "@/components/landing/insider-picks"
 import WhereToGo from "@/components/landing/where-to-go"
-import Discover from "@/components/landing/discover"
+import TripRow from "@/components/landing/trip-row"
+import FaqAccordion from "@/components/packages/faq-accordion"
+import { Link } from "@/i18n/navigation"
+import { localizedArray, localizedField } from "@/lib/i18n/localized-field"
 import Footer from "@/components/landing/footer"
 import { Partners } from "@/components/landing/partners"
 import { AboutUs } from "@/components/landing/about-us"
 import DeferredBg from "@/components/general/deferred-bg"
 
 const FixedAd = nextDynamic(() => import("@/components/landing/fixed-ad"))
-const BestSellerDrawer = nextDynamic(() => import("@/components/landing/best-seller-drawer"))
 const CustomerReviews = nextDynamic(
   () => import("@/components/landing/customer-reviews").then((mod) => ({ default: mod.CustomerReviews })),
 )
@@ -19,10 +21,9 @@ import {
   getDestinations,
   getTestimonials,
   getInsiderPickPackages,
-  getFeaturedPackages,
+  getPackages,
   getAboutUs,
   getPartners,
-  getBestSellerPackages,
   getSiteSettings,
   getHeroSection,
   getCategories,
@@ -34,6 +35,7 @@ import {
   type SiteSettings,
   type HeroSectionData,
   type Category,
+  type FaqItem,
 } from "@/lib/sanity/fetch"
 // Banner is dynamically imported above
 import { getLocale, getTranslations, setRequestLocale } from "next-intl/server"
@@ -94,10 +96,9 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
     allDestinations,
     testimonials,
     insiderPickPackages,
-    featured,
+    allPackages,
     aboutUs,
     partners,
-    bestSellers,
     siteSettings,
     heroData,
     categories,
@@ -106,10 +107,9 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
     getDestinations().catch((): Destination[] => []),
     getTestimonials().catch((): Testimonial[] => []),
     getInsiderPickPackages().catch((): Package[] => []),
-    getFeaturedPackages().catch((): Package[] => []),
+    getPackages().catch((): Package[] => []),
     getAboutUs().catch((): AboutUsData | null => null),
     getPartners().catch((): Partner[] => []),
-    getBestSellerPackages().catch((): Package[] => []),
     getSiteSettings().catch((): SiteSettings | null => null),
     getHeroSection().catch((): HeroSectionData | null => null),
     getCategories().catch((): Category[] => []),
@@ -118,42 +118,81 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
 
   const destinations = forHomepage(allDestinations, locale)
 
-  // Don't show the same trips twice on one page: Insider Picks skips anything
-  // already in the Popular Trips carousel, as long as at least 3 picks remain.
-  const discoverPackages = featured.length > 0 ? featured : bestSellers
-  const discoverIds = new Set(discoverPackages.map((p) => p._id))
-  const uniquePicks = insiderPickPackages.filter((p) => !discoverIds.has(p._id))
-  const insiderPicks = forCards(
-    (uniquePicks.length >= 3 ? uniquePicks : insiderPickPackages).slice(0, MAX_INSIDER_PICKS),
+  // Best sellers first, then Studio order. Each trip appears in one row only.
+  const ranked = [...allPackages].sort((a, b) => Number(Boolean(b.isBestSeller)) - Number(Boolean(a.isBestSeller)))
+  const cruises = ranked.filter((p) => p.category?.slug?.current === "nile-cruises").slice(0, 3)
+  const shown = new Set(cruises.map((p) => p._id))
+  const byCity = (city: string) =>
+    ranked.filter((p) => p.destination?.slug?.current === city && !shown.has(p._id)).slice(0, 3)
+  const cities = (["aswan", "luxor"] as const).map((city) => ({ city, packages: byCity(city) }))
+  cities.forEach(({ packages }) => packages.forEach((p) => shown.add(p._id)))
+
+  const insiderPicks = forCards(insiderPickPackages.filter((p) => !shown.has(p._id)).slice(0, MAX_INSIDER_PICKS))
+  const addOns = allPackages.flatMap((p) =>
+    (p.addOns ?? []).map((a) => ({ key: `${p._id}-${a._key}`, label: localizedField(a, "label", locale), slug: p.slug.current })),
   )
+  const faqs = siteSettings ? localizedArray<SiteSettings, FaqItem>(siteSettings, "homeFaqs", locale) : []
+  const [tNav, tHome, tDetail, tCommon] = await Promise.all([
+    getTranslations("navbar"),
+    getTranslations("home"),
+    getTranslations("packageDetail"),
+    getTranslations("common"),
+  ])
 
   return (
     <div className="min-h-screen w-full">
       <Navbar />
       <FixedAd siteSettings={siteSettings} locale={locale} />
-      <BestSellerDrawer bestSellers={forCards(bestSellers)} locale={locale} />
       <main>
       <Hero heroData={heroData} categories={categories} destinations={destinations} locale={locale} />
-      {/* <Pattern rotate={false} /> */}
       <div className="bg-background relative">
         <DeferredBg src="/pattern-bg2.webp" />
         <div className="relative z-10">
-          <WhereToGo destinations={destinations} locale={locale} />
-          <Discover packages={discoverPackages} locale={locale} />
+          {cities.map(({ city, packages }) => (
+            <TripRow
+              key={city}
+              title={tHome("topIn", { city: tNav(city) })}
+              href={`/destinations/${city}`}
+              linkLabel={tHome("seeAll")}
+              packages={forCards(packages)}
+              locale={locale}
+            />
+          ))}
+          {addOns.length > 0 && (
+            <section className="mx-auto w-full max-w-7xl px-4 py-6 md:px-8">
+              <h2 className="font-display text-2xl mb-3">{tDetail("addOns")}</h2>
+              <ul className="flex flex-wrap gap-3">
+                {addOns.map((a) => (
+                  <li key={a.key}>
+                    <Link href={`/packages/${a.slug}`} className="inline-flex min-h-11 items-center rounded-full border border-border bg-card px-4 text-sm">{a.label}</Link>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+          <TripRow title={tNav("nileCruises")} href="/categories/nile-cruises" linkLabel={tHome("seeAll")} packages={forCards(cruises)} locale={locale} />
         </div>
       </div>
       <div className="bg-brand-cream relative">
         <DeferredBg src="/pattern-bg.webp" />
         <div className="relative z-10">
           <InsiderPicks packages={insiderPicks} locale={locale} />
+          <WhereToGo destinations={destinations} locale={locale} />
           <AboutUs data={aboutUs} locale={locale} />
           <Partners partners={partners} />
         </div>
       </div>
 
-      {/* <Pattern rotate={true} /> */}
-
       <CustomerReviews testimonials={testimonials} locale={locale} />
+      {faqs.length > 0 && (
+        <section className="mx-auto w-full max-w-3xl px-4 py-12">
+          <h2 className="font-display text-3xl mb-4">{tDetail("faqTitle")}</h2>
+          <FaqAccordion items={faqs} />
+        </section>
+      )}
+      <div className="px-4 py-10 text-center">
+        <Link href="/plan-your-trip" className="inline-flex min-h-12 items-center rounded-full bg-brand-orange-solid px-8 font-semibold text-white">{tCommon("planYourTrip")}</Link>
+      </div>
       <Banner siteSettings={siteSettings} locale={locale} />
       </main>
       <Footer

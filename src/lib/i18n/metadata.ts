@@ -52,7 +52,8 @@ export function pageMetadata({
   const summary = metaDescription(description)
   const src = image || "/social-share.jpg"
   // The default share image is 1200x630; declaring it lets crawlers render the card without probing.
-  const size = image ? {} : { width: 1200, height: 630 }
+  // urlForOg crops CMS photos to 1200x630 too.
+  const size = !image || /[?&]w=1200&h=630/.test(image) ? { width: 1200, height: 630 } : {}
   return {
     alternates: localizedAlternates(locale, canonicalPath ?? path),
     title,
