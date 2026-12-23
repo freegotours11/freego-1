@@ -41,7 +41,7 @@ const nextConfig: NextConfig = {
     // One link for every bio: the in-app browser (or referrer) tells the platform apart.
     // Order matters; the last rule catches visitors that can't be identified.
     const goTarget = (source: string, medium: string) =>
-      `/en?utm_source=${source}&utm_medium=${medium}&utm_campaign=profile`
+      `/en/links?utm_source=${source}&utm_medium=${medium}&utm_campaign=profile`
     const goRules = [
       ["user-agent", ".*Instagram.*", "instagram", "bio"],
       ["user-agent", ".*(FBAN|FBAV|FB_IAB).*", "facebook", "social"],

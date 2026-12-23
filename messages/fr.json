@@ -489,5 +489,16 @@
   "extrasPage": {
     "title": "Extras",
     "intro": "Des expériences courtes à ajouter à votre voyage : montgolfière, felouque, kayak et plus."
+  },
+  "linksPage": {
+    "title": "Liens",
+    "tagline": "Circuits privés et croisières sur le Nil à Assouan et Louxor",
+    "whatsappMessage": "Bonjour FreeGo, je vous contacte depuis votre page de liens. Ref: {ref}",
+    "plan": "Préparez votre voyage",
+    "tours": "Tous les circuits",
+    "extras": "Extras",
+    "eclipse": "Éclipse solaire 2027",
+    "reviews": "Avis clients",
+    "website": "Visiter le site"
   }
 }

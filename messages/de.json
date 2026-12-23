@@ -489,5 +489,16 @@
   "extrasPage": {
     "title": "Extras",
     "intro": "Kurze Erlebnisse zum Dazubuchen: Ballonfahrt, Feluke, Kajak und mehr."
+  },
+  "linksPage": {
+    "title": "Links",
+    "tagline": "Private Touren und Nilkreuzfahrten in Assuan und Luxor",
+    "whatsappMessage": "Hallo FreeGo, ich schreibe über Ihre Link-Seite. Ref: {ref}",
+    "plan": "Reise planen",
+    "tours": "Alle Touren",
+    "extras": "Extras",
+    "eclipse": "Sonnenfinsternis 2027",
+    "reviews": "Gästebewertungen",
+    "website": "Zur Website"
   }
 }
