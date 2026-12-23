@@ -169,6 +169,8 @@ export interface ItineraryDay {
 
 export interface Package {
   addOns?: AddOn[];
+  options?: AddOn[];
+  stops?: { _key: string; time?: string; name?: string }[];
   pairsWith?: Package[];
   reviews?: Testimonial[];
   _id: string;

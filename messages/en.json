@@ -304,7 +304,10 @@
     "chatOnWhatsApp": "Chat on WhatsApp",
     "whatsappMessage": "Hello FreeGo, I'd like to book: {tour}.\nDate: \nNumber of people: \nRef: {ref}",
     "addOnsLine": "Also add: {items}",
-    "addOns": "Optional add-ons"
+    "addOns": "Optional add-ons",
+    "stops": "Stops and times",
+    "options": "Choose your option",
+    "optionLine": "Option: {item}"
   },
   "explore": {
     "filters": "Filters",
@@ -409,11 +412,11 @@
     "nameLabel": "Full name",
     "emailLabel": "Email",
     "nationalityLabel": "Nationality",
-    "phoneLabel": "Mobile / WhatsApp",
+    "phoneLabel": "WhatsApp number",
     "requirementsLabel": "Anything we should know?",
     "pickDate": "Pick a date",
     "formHeading": "Tell us about your trip",
-    "contactHint": "Add an email, or a WhatsApp number with its country code, so we can reply.",
+    "contactHint": "Include the country code so we can reply on WhatsApp.",
     "optionalDetails": "More details (optional)"
   },
   "cookies": {
@@ -452,7 +455,17 @@
     "title": "Total solar eclipse, 2 August 2027",
     "intro": "Totality passes over Luxor; Aswan sees only a partial eclipse. Tell us your dates and group size, and we will confirm what is available.",
     "ask": "Ask on WhatsApp",
-    "whatsappMessage": "Hello FreeGo, I'm interested in the 2027 eclipse.\nNumber of people: \nRef: {ref}"
+    "whatsappMessage": "Hello FreeGo, I'm interested in the 2027 eclipse.\nNumber of people: \nRef: {ref}",
+    "whatH": "What happens",
+    "what": "On 2 August 2027 the Moon fully covers the Sun. In Luxor totality lasts a little over six minutes, shortly after 1 pm local time; the partial phase starts at about 11:40.",
+    "whereH": "Where to watch",
+    "where": "Luxor city, the West Bank and the Valley of the Kings area are all inside the path of totality. Aswan is south of the path and sees a deep partial eclipse only. August in Luxor is very hot, and access to individual sites on the day is not yet confirmed.",
+    "q1": "How long does totality last in Luxor?",
+    "a1": "A little over six minutes, one of the longest of this century.",
+    "q2": "Can I see the total eclipse from Aswan?",
+    "a2": "No. Aswan sees a partial eclipse, so travel to Luxor for totality.",
+    "q3": "Do I need eclipse glasses?",
+    "a3": "Yes. Use certified eclipse glasses for every partial phase. Only during totality is it safe to look without them."
   },
   "partnerPage": {
     "services": "Services needed",
@@ -463,9 +476,11 @@
     "email": "Work email",
     "country": "Country",
     "message": "Message",
-    "send": "Send",
+    "send": "Request rates",
     "sent": "Thank you. We received your message.",
     "error": "Could not send. Please try again or email us.",
-    "pdf": "Download our one-page overview (PDF)"
+    "pdf": "Download our one-page overview (PDF)",
+    "points": "Net rates on request|White-label service: your brand, our team in Aswan|WhatsApp support, 24/7",
+    "whatsapp": "WhatsApp number (optional)"
   }
 }

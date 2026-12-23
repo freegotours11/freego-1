@@ -6,6 +6,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server"
 import { pageMetadata } from "@/lib/i18n/metadata"
 import { enquiryRef, whatsappUrl } from "@/lib/contact"
 import { forCards } from "@/lib/for-cards"
+import { serializeJsonLd } from "@/lib/utils"
 
 export const revalidate = 3600
 
@@ -28,6 +29,12 @@ export default async function EclipsePage({ params }: { params: Promise<{ locale
     getPackages().catch(() => []),
   ])
   const trips = SLUGS.flatMap((slug) => packages.filter((p) => p.slug?.current === slug))
+  const faqs = ([1, 2, 3] as const).map((n) => ({ q: t(`q${n}`), a: t(`a${n}`) }))
+  const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+  }
   return (
     <div className="min-h-screen flex flex-col">
       <Navbar variant="solid" />
@@ -47,6 +54,24 @@ export default async function EclipsePage({ params }: { params: Promise<{ locale
             <PackageCard key={p._id} pkg={p} locale={locale} layout="grid" />
           ))}
         </div>
+        <section className="mt-12 max-w-2xl space-y-6">
+          {(["what", "where"] as const).map((k) => (
+            <div key={k}>
+              <h2 className="font-display text-2xl mb-2">{t(`${k}H`)}</h2>
+              <p className="text-muted-foreground">{t(k)}</p>
+            </div>
+          ))}
+          <div>
+            <h2 className="font-display text-2xl mb-3">FAQ</h2>
+            {faqs.map((f) => (
+              <div key={f.q} className="mb-4">
+                <h3 className="font-semibold">{f.q}</h3>
+                <p className="text-muted-foreground">{f.a}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(faqJsonLd) }} />
       </main>
       <Footer destinations={destinations} siteSettings={settings} locale={locale} />
     </div>

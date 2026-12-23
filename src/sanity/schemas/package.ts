@@ -475,6 +475,50 @@ export default defineType({
       group: "general",
     }),
     defineField({
+      name: "stops",
+      title: "Stops and times",
+      description: "Shown on the tour page in order. Empty: hidden.",
+      type: "array" as const,
+      of: [
+        defineArrayMember({
+          type: "object",
+          name: "stopsItem",
+          fields: [
+            { name: "time", title: "Time", type: "string" },
+            { name: "name", title: "Stop", type: "string" },
+            { name: "name_ar", title: "Stop (AR)", type: "string" },
+            { name: "name_es", title: "Stop (ES)", type: "string" },
+            { name: "name_fr", title: "Stop (FR)", type: "string" },
+            { name: "name_de", title: "Stop (DE)", type: "string" },
+          ],
+          preview: { select: { title: "name", subtitle: "time" } },
+        }),
+      ],
+      group: "general",
+    }),
+    defineField({
+      name: "options",
+      title: "Tour options",
+      description: "e.g. Shared, Private, Private + extras. The guest picks one and it is added to their WhatsApp message.",
+      type: "array" as const,
+      of: [
+        defineArrayMember({
+          type: "object",
+          name: "optionsItem",
+          fields: [
+            { name: "label", title: "Name", type: "string" },
+            { name: "label_ar", title: "Name (AR)", type: "string" },
+            { name: "label_es", title: "Name (ES)", type: "string" },
+            { name: "label_fr", title: "Name (FR)", type: "string" },
+            { name: "label_de", title: "Name (DE)", type: "string" },
+            { name: "price", title: "Price per person (USD)", type: "number" },
+          ],
+          preview: { select: { title: "label", subtitle: "price" } },
+        }),
+      ],
+      group: "general",
+    }),
+    defineField({
       name: "addOns",
       title: "Optional add-ons",
       description: "Extras a guest can tick; ticked ones are added to their WhatsApp message.",

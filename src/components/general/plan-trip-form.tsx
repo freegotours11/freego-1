@@ -1,7 +1,7 @@
 "use client"
 import React, { useState } from "react"
 import { useLocale, useTranslations } from "next-intl"
-import { Minus, Plus, Check, Loader2, CalendarDays } from "lucide-react"
+import { Plus, Check, Loader2, CalendarDays } from "lucide-react"
 import { dateFnsLocale, intlTag, isRtlLocale } from "@/lib/i18n/format"
 import { Calendar } from "@/components/ui/calendar"
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
@@ -110,49 +110,6 @@ function DateField({
   )
 }
 
-function Counter({
-  label,
-  sub,
-  value,
-  onChange,
-  min = 0,
-}: {
-  label: string
-  sub: string
-  value: number
-  onChange: (v: number) => void
-  min?: number
-}) {
-  return (
-    <div className="flex items-center justify-between gap-3">
-      <div className="leading-tight">
-        <p className="font-semibold text-brand-green">{label}</p>
-        <p className="text-xs text-muted-foreground">{sub}</p>
-      </div>
-      <div className="flex items-center gap-3 rounded-lg border border-border px-2 py-1.5">
-        <button
-          type="button"
-          onClick={() => onChange(Math.max(min, value - 1))}
-          disabled={value <= min}
-          aria-label="decrease"
-          className="w-8 h-8 rounded-md bg-brand-orange-solid text-white flex items-center justify-center disabled:opacity-40 hover:bg-brand-orange-solid/90 transition-colors"
-        >
-          <Minus className="w-4 h-4" />
-        </button>
-        <span className="w-6 text-center font-semibold tabular-nums">{value}</span>
-        <button
-          type="button"
-          onClick={() => onChange(value + 1)}
-          aria-label="increase"
-          className="w-8 h-8 rounded-md bg-brand-orange-solid text-white flex items-center justify-center hover:bg-brand-orange-solid/90 transition-colors"
-        >
-          <Plus className="w-4 h-4" />
-        </button>
-      </div>
-    </div>
-  )
-}
-
 export default function PlanTripForm({
   variant = "page",
   destinations = [],
@@ -168,14 +125,10 @@ export default function PlanTripForm({
     preselectedSlug ? [preselectedSlug] : [],
   )
   const [name, setName] = useState("")
-  const [email, setEmail] = useState("")
   const [code, setCode] = useState("")
   const [mobile, setMobile] = useState("")
   const [from, setFrom] = useState("")
   const [to, setTo] = useState("")
-  const [adults, setAdults] = useState(2)
-  const [children, setChildren] = useState(0)
-  const [requirements, setRequirements] = useState(defaultRequirements)
   const [hp, setHp] = useState("")
   const [touched, setTouched] = useState(false)
   const [loading, setLoading] = useState(false)
@@ -183,14 +136,11 @@ export default function PlanTripForm({
   const [captchaToken, setCaptchaToken] = useState<string | null>(null)
   const [captchaReset, setCaptchaReset] = useState(0)
 
-  const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
   const nameValid = name.trim().length > 0
   const fromValid = from.trim().length > 0
-  // Without an email, the number is the only way to reply, so it needs a country code.
   const hasCountry = Boolean(code) || /^\s*(\+|00)/.test(mobile)
-  const phoneValid = mobile.replace(/\D/g, "").length >= 6 && (Boolean(email) || hasCountry)
-  const contactValid = (email ? emailValid : phoneValid) && (!mobile || phoneValid)
-  const isValid = nameValid && contactValid && fromValid
+  const phoneValid = mobile.replace(/\D/g, "").length >= 6 && hasCountry
+  const isValid = nameValid && phoneValid && fromValid
 
   function toggleDest(slug: string) {
     setSelected((s) => (s.includes(slug) ? s.filter((x) => x !== slug) : [...s, slug]))
@@ -212,15 +162,12 @@ export default function PlanTripForm({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           name,
-          email,
           code,
           mobile,
           destinations: destLabels || null,
           from,
           to,
-          adults,
-          children,
-          requirements,
+          requirements: defaultRequirements,
           hp,
           page: window.location.pathname,
           recaptchaToken: captchaToken,
@@ -326,25 +273,9 @@ export default function PlanTripForm({
           )}
         </div>
 
-        {/* Email */}
+        {/* WhatsApp number */}
         <div>
-          <label htmlFor="plan-trip-email" className="mb-1 block text-sm font-medium text-foreground">{t("emailLabel")}</label>
-          <input
-            id="plan-trip-email"
-            type="email"
-            autoComplete="email"
-            className={cn(inputCls, touched && !!email && !emailValid && "border-red-400")}
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-          />
-          {touched && !!email && !emailValid && (
-            <p className="text-xs text-red-500 mt-1">{t("emailInvalid")}</p>
-          )}
-        </div>
-
-        {/* Code + Mobile */}
-        <div>
-        <label htmlFor="plan-trip-mobile" className="mb-1 block text-sm font-medium text-foreground">{t("phoneLabel")}</label>
+          <label htmlFor="plan-trip-mobile" className="mb-1 block text-sm font-medium text-foreground">{t("phoneLabel")} *</label>
         <div className="flex gap-3">
           <select
             aria-label={t("code")}
@@ -371,7 +302,7 @@ export default function PlanTripForm({
         </div>
         </div>
 
-        <p className={cn("-mt-2 text-xs", touched && !contactValid ? "text-red-500" : "text-muted-foreground")}>
+        <p className={cn("-mt-2 text-xs", touched && !phoneValid ? "text-red-500" : "text-muted-foreground")}>
           {t("contactHint")}
         </p>
 
@@ -403,32 +334,6 @@ export default function PlanTripForm({
             />
           </div>
         </div>
-
-        <details className="group border-t border-border pt-3">
-          <summary className="flex min-h-11 cursor-pointer items-center text-sm font-medium text-brand-green">
-            {t("optionalDetails")}
-          </summary>
-          <div className="mt-2 flex flex-col gap-3.5">
-        {/* Travellers */}
-        <div className="space-y-3">
-          <Counter label={t("adults")} sub={t("adultsAge")} value={adults} onChange={setAdults} min={1} />
-          <Counter label={t("children")} sub={t("childrenAge")} value={children} onChange={setChildren} />
-        </div>
-
-        {/* Requirements */}
-        <div>
-        <label htmlFor="plan-trip-notes" className="mb-1 block text-sm font-medium text-foreground">{t("requirementsLabel")}</label>
-        <textarea
-          id="plan-trip-notes"
-          className={cn(inputCls, "resize-none min-h-[88px]")}
-          placeholder={t("requirementsPlaceholder")}
-          value={requirements}
-          onChange={(e) => setRequirements(e.target.value)}
-        />
-        </div>
-
-          </div>
-        </details>
 
         <div className="sr-only" aria-hidden="true">
           <input

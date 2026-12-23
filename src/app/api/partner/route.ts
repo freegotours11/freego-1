@@ -13,6 +13,7 @@ const schema = z.object({
   email: z.email().max(254),
   country: line.optional(),
   services: line.optional(),
+  whatsapp: line.optional(),
   message: z.string().trim().max(2000).optional(),
   hp: z.string().max(200).optional(),
   recaptchaToken: z.string().min(20).max(4096),
@@ -32,7 +33,7 @@ export async function POST(request: Request) {
   }
   const parsed = schema.safeParse(json)
   if (!parsed.success) return NextResponse.json({ error: "Invalid request." }, { status: 400 })
-  const { company, name, email, country, services, message, hp, recaptchaToken } = parsed.data
+  const { company, name, email, country, services, whatsapp, message, hp, recaptchaToken } = parsed.data
   if (hp) return NextResponse.json({ success: true })
 
   const captcha = await verifyRecaptcha(recaptchaToken, getClientIp(request))
@@ -47,7 +48,7 @@ export async function POST(request: Request) {
       to: process.env.BOOKING_EMAIL || "info@freegotours.com",
       replyTo: email,
       subject: `${captcha === "unavailable" ? "[UNVERIFIED] " : ""}Partner enquiry: ${company}`,
-      text: [`Company: ${company}`, `Name: ${name}`, `Email: ${email}`, `Country: ${country || "-"}`, `Services needed: ${services || "-"}`, "", message || ""].join("\n"),
+      text: [`Company: ${company}`, `Name: ${name}`, `Email: ${email}`, `Country: ${country || "-"}`, `Services needed: ${services || "-"}`, `WhatsApp: ${whatsapp || "-"}`, "", message || ""].join("\n"),
     })
     return NextResponse.json({ success: true })
   } catch (error) {

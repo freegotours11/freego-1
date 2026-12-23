@@ -304,7 +304,10 @@
     "chatOnWhatsApp": "Écrire sur WhatsApp",
     "whatsappMessage": "Bonjour FreeGo, je souhaite réserver : {tour}.\nDate : \nNombre de personnes : \nRéf : {ref}",
     "addOnsLine": "Ajouter aussi : {items}",
-    "addOns": "Options"
+    "addOns": "Options",
+    "stops": "Étapes et horaires",
+    "options": "Choisissez votre formule",
+    "optionLine": "Formule : {item}"
   },
   "explore": {
     "filters": "Filtres",
@@ -409,11 +412,11 @@
     "nameLabel": "Nom complet",
     "emailLabel": "E-mail",
     "nationalityLabel": "Nationalité",
-    "phoneLabel": "Mobile / WhatsApp",
+    "phoneLabel": "Numéro WhatsApp",
     "requirementsLabel": "Quelque chose à nous signaler ?",
     "pickDate": "Choisissez une date",
     "formHeading": "Parlez-nous de votre voyage",
-    "contactHint": "Indiquez un e-mail ou un numéro WhatsApp avec l'indicatif du pays pour que nous puissions répondre.",
+    "contactHint": "Indiquez l’indicatif du pays pour que nous puissions vous répondre sur WhatsApp.",
     "optionalDetails": "Plus de détails (facultatif)"
   },
   "cookies": {
@@ -452,7 +455,17 @@
     "title": "Éclipse totale de Soleil, 2 août 2027",
     "intro": "La totalité passe sur Louxor ; à Assouan, l'éclipse n'est que partielle. Indiquez-nous vos dates et le nombre de personnes, nous vous confirmerons les disponibilités.",
     "ask": "Demander sur WhatsApp",
-    "whatsappMessage": "Bonjour FreeGo, l'éclipse de 2027 m'intéresse.\nNombre de personnes : \nRef: {ref}"
+    "whatsappMessage": "Bonjour FreeGo, l'éclipse de 2027 m'intéresse.\nNombre de personnes : \nRef: {ref}",
+    "whatH": "Ce qui se passe",
+    "what": "Le 2 août 2027, la Lune couvrira entièrement le Soleil. À Louxor, la totalité dure un peu plus de six minutes, peu après 13 h, heure locale ; la phase partielle commence vers 11 h 40.",
+    "whereH": "Où l’observer",
+    "where": "La ville de Louxor, la rive ouest et le secteur de la Vallée des Rois sont dans la bande de totalité. Assouan est au sud et ne verra qu’une éclipse partielle. Il fait très chaud à Louxor en août, et l’accès aux sites ce jour-là n’est pas encore confirmé.",
+    "q1": "Combien de temps dure la totalité à Louxor ?",
+    "a1": "Un peu plus de six minutes, l’une des plus longues de ce siècle.",
+    "q2": "Voit-on l’éclipse totale depuis Assouan ?",
+    "a2": "Non. Elle y est partielle ; pour la totalité, il faut être à Louxor.",
+    "q3": "Faut-il des lunettes d’éclipse ?",
+    "a3": "Oui. Portez des lunettes certifiées pendant toute la phase partielle. Seule la totalité peut être regardée sans protection."
   },
   "partnerPage": {
     "services": "Services recherchés",
@@ -463,9 +476,11 @@
     "email": "E-mail professionnel",
     "country": "Pays",
     "message": "Message",
-    "send": "Envoyer",
+    "send": "Demander les tarifs",
     "sent": "Merci. Nous avons bien reçu votre message.",
     "error": "Envoi impossible. Réessayez ou écrivez-nous par e-mail.",
-    "pdf": "Télécharger la présentation (PDF)"
+    "pdf": "Télécharger la présentation (PDF)",
+    "points": "Tarifs nets sur demande|Service en marque blanche : votre marque, notre équipe à Assouan|Assistance WhatsApp 24 h/24",
+    "whatsapp": "Numéro WhatsApp (facultatif)"
   }
 }

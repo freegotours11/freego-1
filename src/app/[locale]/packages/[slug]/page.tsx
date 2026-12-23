@@ -140,6 +140,10 @@ export default async function PackagePage({
   const addOns = (pkg.addOns ?? [])
     .filter((a) => a.label)
     .map((a) => ({ key: a._key, label: localizedField(a, "label", locale), price: a.price }))
+  const tiers = (pkg.options ?? [])
+    .filter((o) => o.label)
+    .map((o) => ({ key: o._key, label: localizedField(o, "label", locale), price: o.price }))
+  const stops = (pkg.stops ?? []).filter((s) => s.name)
   const reviews = pkg.reviews ?? []
 
   // Trips picked in the Studio, else others in the same destination
@@ -222,7 +226,7 @@ export default async function PackagePage({
   ])
 
   return (
-    <AddOnsProvider options={addOns}>
+    <AddOnsProvider options={addOns} tiers={tiers}>
     <div className="min-h-screen flex flex-col pb-20 lg:pb-0">
       <script
         type="application/ld+json"
@@ -339,6 +343,20 @@ export default async function PackagePage({
               )}
 
               {/* Itinerary */}
+              {stops.length > 0 && (
+                <section className="mb-12">
+                  <h2 className="font-display text-2xl mb-4">{tDetail("stops")}</h2>
+                  <ol className="space-y-2">
+                    {stops.map((s) => (
+                      <li key={s._key} className="flex gap-4">
+                        <bdi className="w-20 shrink-0 text-muted-foreground">{s.time}</bdi>
+                        <span>{localizedField(s, "name", locale)}</span>
+                      </li>
+                    ))}
+                  </ol>
+                </section>
+              )}
+
               {hasItinerary && (
                 <section id="itinerary" className="scroll-mt-28 mb-12">
                   <h2 className="font-display text-2xl mb-4">{tDetail("tabItinerary")}</h2>
