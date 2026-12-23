@@ -30,6 +30,7 @@
     "whatsappHello": "Hola FreeGo, necesito ayuda para planificar un viaje."
   },
   "navbar": {
+    "eclipse": "Eclipse 2027",
     "aboutUs": "Sobre nosotros",
     "packages": "Paquetes",
     "destinations": "Destinos",
@@ -454,6 +455,7 @@
     "whatsappMessage": "Hola FreeGo, me interesa el eclipse de 2027.\nNúmero de personas: \nRef: {ref}"
   },
   "partnerPage": {
+    "services": "Servicios que necesita",
     "title": "Para turoperadores",
     "intro": "FreeGo Tours es una agencia de viajes con sede en Asuán que ofrece tours privados, cruceros por el Nilo y viajes a medida en Egipto. Cuéntenos sobre su empresa y lo que necesita.",
     "company": "Empresa",

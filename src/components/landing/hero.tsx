@@ -1,6 +1,5 @@
 "use client"
 
-import { Link } from "@/i18n/navigation"
 import { useEffect, useState } from "react"
 import Image from "next/image"
 import { Button } from "../ui/button"
@@ -219,13 +218,13 @@ export default function Hero({
 
           <div className="flex flex-wrap gap-3 mt-6">
             {(["aswan", "luxor"] as const).map((city) => (
-              <Link
+              <a
                 key={city}
-                href={`/destinations/${city}`}
+                href={`#city-${city}`}
                 className="inline-flex min-h-12 items-center rounded-full bg-white px-7 text-sm font-semibold text-black hover:bg-white/90 md:text-base"
               >
                 {tNav(city)}
-              </Link>
+              </a>
             ))}
             <Button
               variant="default"

@@ -30,6 +30,7 @@
     "whatsappHello": "Hallo FreeGo, ich hätte gern Hilfe bei der Reiseplanung."
   },
   "navbar": {
+    "eclipse": "Sonnenfinsternis 2027",
     "aboutUs": "Über uns",
     "packages": "Pakete",
     "destinations": "Reiseziele",
@@ -454,6 +455,7 @@
     "whatsappMessage": "Hallo FreeGo, ich interessiere mich für die Sonnenfinsternis 2027.\nAnzahl Personen: \nRef: {ref}"
   },
   "partnerPage": {
+    "services": "Benötigte Leistungen",
     "title": "Für Reiseveranstalter",
     "intro": "FreeGo Tours ist eine Reiseagentur in Assuan für Privattouren, Nilkreuzfahrten und maßgeschneiderte Reisen in Ägypten. Erzählen Sie uns von Ihrem Unternehmen und Ihrem Bedarf.",
     "company": "Unternehmen",
