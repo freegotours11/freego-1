@@ -489,5 +489,16 @@
   "extrasPage": {
     "title": "Extras",
     "intro": "Experiencias cortas para añadir a su viaje: globo, faluca, kayak y más."
+  },
+  "linksPage": {
+    "title": "Enlaces",
+    "tagline": "Tours privados y cruceros por el Nilo en Asuán y Luxor",
+    "whatsappMessage": "Hola FreeGo, les escribo desde su página de enlaces. Ref: {ref}",
+    "plan": "Planifique su viaje",
+    "tours": "Todos los tours",
+    "extras": "Extras",
+    "eclipse": "Eclipse solar 2027",
+    "reviews": "Opiniones",
+    "website": "Visitar la web"
   }
 }

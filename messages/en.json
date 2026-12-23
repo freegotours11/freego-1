@@ -489,5 +489,16 @@
   "extrasPage": {
     "title": "Extras",
     "intro": "Short experiences to add to your trip: balloon rides, felucca sails, kayaking and more."
+  },
+  "linksPage": {
+    "title": "Links",
+    "tagline": "Private tours and Nile cruises in Aswan and Luxor",
+    "whatsappMessage": "Hello FreeGo, I found you through your link page. Ref: {ref}",
+    "plan": "Plan your trip",
+    "tours": "All tours",
+    "extras": "Extras",
+    "eclipse": "Solar eclipse 2027",
+    "reviews": "Guest reviews",
+    "website": "Visit our website"
   }
 }
