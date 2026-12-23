@@ -1,7 +1,7 @@
 "use client"
 import React, { useState } from "react"
 import { useLocale, useTranslations } from "next-intl"
-import { Plus, Check, Loader2, CalendarDays } from "lucide-react"
+import { Check, Loader2, CalendarDays } from "lucide-react"
 import { dateFnsLocale, intlTag, isRtlLocale } from "@/lib/i18n/format"
 import { Calendar } from "@/components/ui/calendar"
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
