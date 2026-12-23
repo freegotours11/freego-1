@@ -105,8 +105,9 @@ export async function POST(request: Request) {
   const safeRequirements = requirements ?? ""
 
   // Build the email
+  // The plan form no longer asks for guest counts, so 0 adults means "not asked".
   const pax = [
-    `${adults || 0} ${(adults || 0) === 1 ? "adult" : "adults"}`,
+    adults > 0 ? `${adults} ${adults === 1 ? "adult" : "adults"}` : null,
     children > 0
       ? `${children} ${children === 1 ? "child" : "children"}`
       : null,
@@ -115,7 +116,7 @@ export async function POST(request: Request) {
       : null,
   ]
     .filter(Boolean)
-    .join(", ")
+    .join(", ") || "—"
 
   const phone = mobile ? `${code || ""} ${mobile}`.trim() : "—"
   const dateRange = to ? `${from} → ${to}` : from
