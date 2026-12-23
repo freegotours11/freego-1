@@ -460,6 +460,7 @@ export default defineType({
     }),
     defineField({
       name: "isFeatured",
+      hidden: true,
       title: "Featured on homepage",
       description: "Shows in the homepage Discover carousel. Keep it to 8-12 tours.",
       type: "boolean",
