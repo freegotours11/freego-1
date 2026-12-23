@@ -323,6 +323,8 @@ export const packageBySlugQuery = groq`*[_type == "package" && slug.current == $
   faqs_ar, faqs_es, faqs_fr, faqs_de,
   isBestSeller,
   isInsiderPick,
+  stops[]{ _key, time, name, name_ar, name_es, name_fr, name_de },
+  options[]{ _key, label, label_ar, label_es, label_fr, label_de, price },
   addOns[]{ _key, label, label_ar, label_es, label_fr, label_de, price },
   pairsWith[]->{ _id, title, title_ar, title_es, title_fr, title_de, slug, excerpt, excerpt_ar, excerpt_es, excerpt_fr, excerpt_de, image, price, priceFrom, duration, duration_ar, duration_es, duration_fr, duration_de, durationDays, tourType, groupSize, destination->{ _id, title, title_ar, title_es, title_fr, title_de, slug }, category->{ _id, title, title_ar, title_es, title_fr, title_de, slug } },
   "reviews": *[_type == "testimonial" && package._ref == ^._id] | order(order asc)[0...3]{ _id, name, name_ar, content, content_ar, country, date, source, sourceUrl },

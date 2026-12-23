@@ -28,6 +28,9 @@ export default async function TourOperatorsPage({ params }: { params: Promise<{ 
       <main className="mx-auto w-full max-w-2xl flex-1 px-4 pt-28 pb-16">
         <h1 className="font-display text-3xl md:text-4xl mb-4">{t("title")}</h1>
         <p className="mb-4 text-muted-foreground">{t("intro")}</p>
+        <ul className="mb-6 list-disc space-y-1 ps-5">
+          {t("points").split("|").map((point) => <li key={point}>{point}</li>)}
+        </ul>
         {settings?.partnerPdfUrl && (
           <p className="mb-6">
             <a href={settings.partnerPdfUrl} className="inline-flex min-h-11 items-center underline">{t("pdf")}</a>

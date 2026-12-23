@@ -8,6 +8,7 @@ const FIELDS = [
   { key: "company", type: "text", required: true, auto: "organization" },
   { key: "name", type: "text", required: true, auto: "name" },
   { key: "email", type: "email", required: true, auto: "email" },
+  { key: "whatsapp", type: "tel", required: false, auto: "tel" },
   { key: "country", type: "text", required: false, auto: "country-name" },
   { key: "services", type: "text", required: false, auto: "off" },
 ] as const

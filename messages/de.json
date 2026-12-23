@@ -304,7 +304,10 @@
     "chatOnWhatsApp": "Per WhatsApp schreiben",
     "whatsappMessage": "Hallo FreeGo, ich möchte buchen: {tour}.\nDatum: \nAnzahl Personen: \nRef: {ref}",
     "addOnsLine": "Außerdem dazu: {items}",
-    "addOns": "Optionale Extras"
+    "addOns": "Optionale Extras",
+    "stops": "Stationen und Zeiten",
+    "options": "Option wählen",
+    "optionLine": "Option: {item}"
   },
   "explore": {
     "filters": "Filter",
@@ -409,11 +412,11 @@
     "nameLabel": "Vollständiger Name",
     "emailLabel": "E-Mail",
     "nationalityLabel": "Nationalität",
-    "phoneLabel": "Mobil / WhatsApp",
+    "phoneLabel": "WhatsApp-Nummer",
     "requirementsLabel": "Gibt es etwas, das wir wissen sollten?",
     "pickDate": "Datum wählen",
     "formHeading": "Erzählen Sie uns von Ihrer Reise",
-    "contactHint": "Geben Sie eine E-Mail oder WhatsApp-Nummer mit Ländervorwahl an, damit wir antworten können.",
+    "contactHint": "Bitte mit Ländervorwahl, damit wir per WhatsApp antworten können.",
     "optionalDetails": "Weitere Angaben (optional)"
   },
   "cookies": {
@@ -452,7 +455,17 @@
     "title": "Totale Sonnenfinsternis, 2. August 2027",
     "intro": "Die Totalität zieht über Luxor; in Assuan ist die Finsternis nur partiell. Nennen Sie uns Termin und Personenzahl, wir bestätigen die Verfügbarkeit.",
     "ask": "Per WhatsApp fragen",
-    "whatsappMessage": "Hallo FreeGo, ich interessiere mich für die Sonnenfinsternis 2027.\nAnzahl Personen: \nRef: {ref}"
+    "whatsappMessage": "Hallo FreeGo, ich interessiere mich für die Sonnenfinsternis 2027.\nAnzahl Personen: \nRef: {ref}",
+    "whatH": "Was passiert",
+    "what": "Am 2. August 2027 verdeckt der Mond die Sonne vollständig. In Luxor dauert die Totalität gut sechs Minuten, kurz nach 13 Uhr Ortszeit; die partielle Phase beginnt gegen 11:40 Uhr.",
+    "whereH": "Wo man sie sieht",
+    "where": "Die Stadt Luxor, das Westufer und die Gegend um das Tal der Könige liegen in der Totalitätszone. Assuan liegt südlich davon und erlebt nur eine partielle Finsternis. Im August ist es in Luxor sehr heiß, und der Zugang zu einzelnen Stätten an diesem Tag ist noch nicht bestätigt.",
+    "q1": "Wie lange dauert die Totalität in Luxor?",
+    "a1": "Gut sechs Minuten, eine der längsten dieses Jahrhunderts.",
+    "q2": "Sieht man die totale Finsternis in Assuan?",
+    "a2": "Nein. Dort ist sie nur partiell; für die Totalität muss man nach Luxor.",
+    "q3": "Brauche ich eine Sonnenfinsternisbrille?",
+    "a3": "Ja. Während der gesamten partiellen Phase eine zertifizierte Brille tragen. Nur während der Totalität darf man ohne schauen."
   },
   "partnerPage": {
     "services": "Benötigte Leistungen",
@@ -463,9 +476,11 @@
     "email": "Geschäftliche E-Mail",
     "country": "Land",
     "message": "Nachricht",
-    "send": "Senden",
+    "send": "Preise anfragen",
     "sent": "Danke. Ihre Nachricht ist angekommen.",
     "error": "Senden fehlgeschlagen. Bitte erneut versuchen oder per E-Mail schreiben.",
-    "pdf": "Kurzprofil herunterladen (PDF)"
+    "pdf": "Kurzprofil herunterladen (PDF)",
+    "points": "Nettopreise auf Anfrage|White-Label-Service: Ihre Marke, unser Team in Assuan|WhatsApp-Support rund um die Uhr",
+    "whatsapp": "WhatsApp-Nummer (optional)"
   }
 }

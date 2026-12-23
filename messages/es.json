@@ -304,7 +304,10 @@
     "chatOnWhatsApp": "Escribir por WhatsApp",
     "whatsappMessage": "Hola FreeGo, quiero reservar: {tour}.\nFecha: \nNúmero de personas: \nRef: {ref}",
     "addOnsLine": "Añadir también: {items}",
-    "addOns": "Extras opcionales"
+    "addOns": "Extras opcionales",
+    "stops": "Paradas y horarios",
+    "options": "Elige tu opción",
+    "optionLine": "Opción: {item}"
   },
   "explore": {
     "filters": "Filtros",
@@ -409,11 +412,11 @@
     "nameLabel": "Nombre completo",
     "emailLabel": "Correo electrónico",
     "nationalityLabel": "Nacionalidad",
-    "phoneLabel": "Móvil / WhatsApp",
+    "phoneLabel": "Número de WhatsApp",
     "requirementsLabel": "¿Algo que debamos saber?",
     "pickDate": "Elija una fecha",
     "formHeading": "Cuéntenos sobre su viaje",
-    "contactHint": "Indique un email o un número de WhatsApp con prefijo del país para poder responderle.",
+    "contactHint": "Incluye el código de país para que podamos responderte por WhatsApp.",
     "optionalDetails": "Más detalles (opcional)"
   },
   "cookies": {
@@ -452,7 +455,17 @@
     "title": "Eclipse solar total, 2 de agosto de 2027",
     "intro": "La totalidad pasa por Lúxor; desde Asuán el eclipse es solo parcial. Díganos sus fechas y cuántos son y le confirmaremos la disponibilidad.",
     "ask": "Preguntar por WhatsApp",
-    "whatsappMessage": "Hola FreeGo, me interesa el eclipse de 2027.\nNúmero de personas: \nRef: {ref}"
+    "whatsappMessage": "Hola FreeGo, me interesa el eclipse de 2027.\nNúmero de personas: \nRef: {ref}",
+    "whatH": "Qué ocurre",
+    "what": "El 2 de agosto de 2027 la Luna cubrirá por completo el Sol. En Luxor la totalidad dura algo más de seis minutos, poco después de las 13:00 hora local; la fase parcial empieza hacia las 11:40.",
+    "whereH": "Dónde verlo",
+    "where": "La ciudad de Luxor, la orilla oeste y la zona del Valle de los Reyes están dentro de la franja de totalidad. Asuán queda al sur y solo verá un eclipse parcial. En agosto hace mucho calor en Luxor, y el acceso a cada monumento ese día aún no está confirmado.",
+    "q1": "¿Cuánto dura la totalidad en Luxor?",
+    "a1": "Algo más de seis minutos, una de las más largas de este siglo.",
+    "q2": "¿Se ve el eclipse total desde Asuán?",
+    "a2": "No. En Asuán es parcial; para la totalidad hay que ir a Luxor.",
+    "q3": "¿Necesito gafas de eclipse?",
+    "a3": "Sí. Usa gafas homologadas durante toda la fase parcial. Solo durante la totalidad es seguro mirar sin ellas."
   },
   "partnerPage": {
     "services": "Servicios que necesita",
@@ -463,9 +476,11 @@
     "email": "Correo de trabajo",
     "country": "País",
     "message": "Mensaje",
-    "send": "Enviar",
+    "send": "Solicitar tarifas",
     "sent": "Gracias. Hemos recibido su mensaje.",
     "error": "No se pudo enviar. Inténtelo de nuevo o escríbanos por correo.",
-    "pdf": "Descargar la presentación (PDF)"
+    "pdf": "Descargar la presentación (PDF)",
+    "points": "Tarifas netas a solicitud|Servicio de marca blanca: tu marca, nuestro equipo en Asuán|Atención por WhatsApp 24/7",
+    "whatsapp": "Número de WhatsApp (opcional)"
   }
 }
