@@ -40,7 +40,7 @@ import { getLocale, getTranslations, setRequestLocale } from "next-intl/server"
 import { pageMetadata } from "@/lib/i18n/metadata"
 import { clipText } from "@/lib/utils"
 
-export const revalidate = 300
+export const revalidate = 3600
 
 const MAX_INSIDER_PICKS = 5
 

@@ -20,7 +20,7 @@ import {
 import { ScatteredCirclePatterns } from "@/components/general/scattered-circle-patterns"
 import { pageMetadata } from "@/lib/i18n/metadata"
 
-export const revalidate = 60
+export const revalidate = 3600
 
 const QUERY = `{
   "page": *[_id == "contactPage"][0]{

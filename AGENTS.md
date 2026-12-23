@@ -30,7 +30,7 @@ Embedded at `/studio` route via `src/app/studio/[[...index]]/page.tsx`. Config i
 ### Routes
 
 - All page routes live under `/[locale]` (`en`/`ar`, next-intl via `src/proxy.ts`).
-- `/` — landing page (Server Component, `revalidate = 300`). Fetches all content in parallel via `Promise.all`.
+- `/` — landing page (Server Component, `revalidate = 3600`, as on all content pages). Fetches all content in parallel via `Promise.all`.
 - `/packages/[slug]` — individual package detail
 - `/destinations/[slug]` — packages filtered by destination
 - `/categories/[slug]` — packages filtered by category

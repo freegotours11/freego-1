@@ -8,7 +8,7 @@ import { getLocale, getTranslations, setRequestLocale } from "next-intl/server"
 import { Star } from "lucide-react"
 import { pageMetadata } from "@/lib/i18n/metadata"
 
-export const revalidate = 300
+export const revalidate = 3600
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   setRequestLocale((await params).locale)
