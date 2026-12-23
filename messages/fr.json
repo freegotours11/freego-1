@@ -449,13 +449,13 @@
   },
   "eclipsePage": {
     "title": "Éclipse totale de Soleil, 2 août 2027",
-    "intro": "Observez l'éclipse totale au-dessus de Louxor avec FreeGo Tours : circuit à terre ou croisière sur le Nil.",
+    "intro": "La totalité passe sur Louxor ; à Assouan, l'éclipse n'est que partielle. Indiquez-nous vos dates et le nombre de personnes, nous vous confirmerons les disponibilités.",
     "ask": "Demander sur WhatsApp",
     "whatsappMessage": "Bonjour FreeGo, l'éclipse de 2027 m'intéresse.\nNombre de personnes : \nRef: {ref}"
   },
   "partnerPage": {
     "title": "Pour les tour-opérateurs",
-    "intro": "FreeGo Tours est une agence de voyages basée à Assouan qui organise des visites privées, des croisières sur le Nil et des voyages sur mesure en Égypte. Présentez-nous votre entreprise et vos besoins.",
+    "intro": "FreeGo Tours est une agence de voyages basée à Assouan qui propose des visites privées, des croisières sur le Nil et des voyages sur mesure en Égypte. Présentez-nous votre entreprise et vos besoins.",
     "company": "Entreprise",
     "name": "Votre nom",
     "email": "E-mail professionnel",

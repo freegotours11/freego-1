@@ -449,13 +449,13 @@
   },
   "eclipsePage": {
     "title": "Total solar eclipse, 2 August 2027",
-    "intro": "Watch the total solar eclipse over Luxor with FreeGo Tours: choose a land tour or a Nile cruise.",
+    "intro": "Totality passes over Luxor; Aswan sees only a partial eclipse. Tell us your dates and group size, and we will confirm what is available.",
     "ask": "Ask on WhatsApp",
     "whatsappMessage": "Hello FreeGo, I'm interested in the 2027 eclipse.\nNumber of people: \nRef: {ref}"
   },
   "partnerPage": {
     "title": "For tour operators",
-    "intro": "FreeGo Tours is an Aswan-based travel agency running private tours, Nile cruises and tailor-made trips in Egypt. Tell us about your company and what you need.",
+    "intro": "FreeGo Tours is an Aswan-based travel agency offering private tours, Nile cruises and tailor-made trips in Egypt. Tell us about your company and what you need.",
     "company": "Company",
     "name": "Your name",
     "email": "Work email",

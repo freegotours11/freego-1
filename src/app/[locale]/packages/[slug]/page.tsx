@@ -143,7 +143,7 @@ export default async function PackagePage({
   const reviews = pkg.reviews ?? []
 
   // Trips picked in the Studio, else others in the same destination
-  let related: Package[] = (pkg.pairsWith ?? []).filter((p) => p?.slug?.current)
+  let related: Package[] = (pkg.pairsWith ?? []).filter((p) => p?.slug?.current && p._id !== pkg._id)
   if (related.length === 0 && pkg.destination?.slug?.current) {
     related = (await getPackagesByDestination(pkg.destination.slug.current).catch(() => []))
       .filter((p) => p._id !== pkg._id)
@@ -436,7 +436,7 @@ export default async function PackagePage({
                       <blockquote key={r._id} className="rounded-xl border border-border bg-card p-4 text-sm">
                         <p className="whitespace-pre-line">{localizedField(r, "content", locale)}</p>
                         <footer className="mt-2 text-muted-foreground">
-                          {[localizedField(r, "name", locale), r.country, r.date].filter(Boolean).join(" · ")}
+                          {[localizedField(r, "name", locale), r.country, r.date && new Date(r.date).toLocaleDateString(locale, { year: "numeric", month: "long", timeZone: "UTC" })].filter(Boolean).join(" · ")}
                           {r.sourceUrl && (
                             <> · <a href={r.sourceUrl} target="_blank" rel="noopener noreferrer" className="underline">{r.source || "Source"}</a></>
                           )}

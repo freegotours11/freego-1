@@ -43,7 +43,7 @@ export function CustomerReviews({ testimonials, locale = "en" }: CustomerReviews
     name: localizedField(testimonial, "name", locale),
     content: localizedField(testimonial, "content", locale),
     rating: testimonial.rating || 0,
-    details: [testimonial.country, testimonial.date].filter(Boolean).join(" · "),
+    details: [testimonial.country, testimonial.date && new Date(testimonial.date).toLocaleDateString(locale, { year: "numeric", month: "long", timeZone: "UTC" })].filter(Boolean).join(" · "),
     source: testimonial.source,
     sourceUrl: testimonial.sourceUrl,
   }))

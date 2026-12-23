@@ -5,8 +5,7 @@ import { PackageCard } from "@/components/packages/package-card"
 import { getTranslations, setRequestLocale } from "next-intl/server"
 import { pageMetadata } from "@/lib/i18n/metadata"
 import { enquiryRef, whatsappUrl } from "@/lib/contact"
-import { localizedField } from "@/lib/i18n/localized-field"
-import { clipText } from "@/lib/utils"
+import { forCards } from "@/lib/for-cards"
 
 export const revalidate = 3600
 
@@ -44,13 +43,8 @@ export default async function EclipsePage({ params }: { params: Promise<{ locale
           {t("ask")}
         </a>
         <div className="grid gap-6 md:grid-cols-2">
-          {trips.map((p) => (
-            <PackageCard
-              key={p._id}
-              pkg={{ ...p, description: undefined, excerpt: clipText(localizedField(p, "excerpt", "en")) }}
-              locale={locale}
-              layout="grid"
-            />
+          {forCards(trips).map((p) => (
+            <PackageCard key={p._id} pkg={p} locale={locale} layout="grid" />
           ))}
         </div>
       </main>

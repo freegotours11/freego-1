@@ -40,26 +40,11 @@ import {
 // Banner is dynamically imported above
 import { getLocale, getTranslations, setRequestLocale } from "next-intl/server"
 import { pageMetadata } from "@/lib/i18n/metadata"
-import { clipText } from "@/lib/utils"
+import { forCards } from "@/lib/for-cards"
 
 export const revalidate = 3600
 
 const MAX_INSIDER_PICKS = 5
-
-// Cards clamp the excerpt to two lines, so only a short version is sent to the browser.
-function forCards(packages: Package[]): Package[] {
-  return packages.map((p) => ({
-    ...p,
-    // Cards show the excerpt only; the rich-text description in five languages stays on the server.
-    description: undefined,
-    description_ar: undefined,
-    description_es: undefined,
-    description_fr: undefined,
-    description_de: undefined,
-    excerpt: clipText(p.excerpt),
-    excerpt_ar: clipText(p.excerpt_ar),
-  }))
-}
 
 // The homepage components never read the SEO fields, and the English page never reads
 // the Arabic description (localizedField only falls back from Arabic to English), so
@@ -131,7 +116,9 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   const addOns = allPackages.flatMap((p) =>
     (p.addOns ?? []).map((a) => ({ key: `${p._id}-${a._key}`, label: localizedField(a, "label", locale), slug: p.slug.current })),
   )
-  const faqs = siteSettings ? localizedArray<SiteSettings, FaqItem>(siteSettings, "homeFaqs", locale) : []
+  const faqs = siteSettings ? localizedArray<SiteSettings, FaqItem>(siteSettings, "homeFaqs", locale).filter(
+      (f) => f.question?.trim() && f.answer?.trim(),
+    ) : []
   const [tNav, tHome, tDetail, tCommon] = await Promise.all([
     getTranslations("navbar"),
     getTranslations("home"),
