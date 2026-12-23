@@ -301,6 +301,9 @@ export default defineType({
       rows: 3,
       group: "arabic",
     }),
+    defineField({ name: "pickupInfo_es", title: "Pickup place & time (ES)", type: "text", rows: 3, group: "general" }),
+    defineField({ name: "pickupInfo_fr", title: "Pickup place & time (FR)", type: "text", rows: 3, group: "general" }),
+    defineField({ name: "pickupInfo_de", title: "Pickup place & time (DE)", type: "text", rows: 3, group: "general" }),
     defineField({
       name: "languages",
       title: "Tour languages",
@@ -316,6 +319,9 @@ export default defineType({
       of: [defineArrayMember({ type: "string" })],
       group: "arabic",
     }),
+    defineField({ name: "languages_es", title: "Tour languages (ES)", type: "array" as const, of: [defineArrayMember({ type: "string" })], group: "general" }),
+    defineField({ name: "languages_fr", title: "Tour languages (FR)", type: "array" as const, of: [defineArrayMember({ type: "string" })], group: "general" }),
+    defineField({ name: "languages_de", title: "Tour languages (DE)", type: "array" as const, of: [defineArrayMember({ type: "string" })], group: "general" }),
     defineField({
       name: "cancellationPolicy",
       title: "Cancellation policy",
@@ -330,6 +336,9 @@ export default defineType({
       rows: 3,
       group: "arabic",
     }),
+    defineField({ name: "cancellationPolicy_es", title: "Cancellation policy (ES)", type: "text", rows: 3, group: "general" }),
+    defineField({ name: "cancellationPolicy_fr", title: "Cancellation policy (FR)", type: "text", rows: 3, group: "general" }),
+    defineField({ name: "cancellationPolicy_de", title: "Cancellation policy (DE)", type: "text", rows: 3, group: "general" }),
     defineField({
       name: "whatToBring",
       title: "What to bring",
@@ -344,6 +353,9 @@ export default defineType({
       of: [defineArrayMember({ type: "string" })],
       group: "arabic",
     }),
+    defineField({ name: "whatToBring_es", title: "What to bring (ES)", type: "array" as const, of: [defineArrayMember({ type: "string" })], group: "general" }),
+    defineField({ name: "whatToBring_fr", title: "What to bring (FR)", type: "array" as const, of: [defineArrayMember({ type: "string" })], group: "general" }),
+    defineField({ name: "whatToBring_de", title: "What to bring (DE)", type: "array" as const, of: [defineArrayMember({ type: "string" })], group: "general" }),
     defineField({
       name: "faqs",
       title: "FAQ",
