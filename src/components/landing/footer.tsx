@@ -12,7 +12,7 @@ import { whatsappUrl } from "@/lib/contact"
 import { localizedField } from "@/lib/i18n/localized-field"
 import { urlForSized } from "@/lib/sanity/image"
 import NewsletterForm from "@/components/general/newsletter-form"
-import { useFooterCategories } from "@/components/landing/footer-categories"
+import { useFooterCategories, useSocialLinks } from "@/components/landing/footer-categories"
 import { destinationHref } from "@/lib/superseded-listings"
 
 interface FooterProps {
@@ -27,6 +27,7 @@ export default function Footer({
   locale = "en",
 }: FooterProps) {
   const t = useTranslations("footer")
+  const socialLinks = useSocialLinks()
   const tCommon = useTranslations("common")
   const categories = useFooterCategories()
   const reviewsWidgetRef = useRef<HTMLDivElement>(null)
@@ -365,7 +366,7 @@ export default function Footer({
                     >
                       <IconBrandTiktok aria-hidden="true" className="size-6" />
                     </a>
-                    {siteSettings?.socialLinks?.map(
+                    {socialLinks.map(
                       (link) =>
                         link.url && (
                           <a

@@ -186,7 +186,9 @@ export default function PlanTripForm({
   const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
   const nameValid = name.trim().length > 0
   const fromValid = from.trim().length > 0
-  const phoneValid = mobile.replace(/\D/g, "").length >= 6
+  // Without an email, the number is the only way to reply, so it needs a country code.
+  const hasCountry = Boolean(code) || /^\s*(\+|00)/.test(mobile)
+  const phoneValid = mobile.replace(/\D/g, "").length >= 6 && (Boolean(email) || hasCountry)
   const contactValid = (email ? emailValid : phoneValid) && (!mobile || phoneValid)
   const isValid = nameValid && contactValid && fromValid
 

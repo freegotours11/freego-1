@@ -408,7 +408,7 @@
     "requirementsLabel": "¿Algo que debamos saber?",
     "pickDate": "Elija una fecha",
     "formHeading": "Cuéntenos sobre su viaje",
-    "contactHint": "Indique un email o un número de WhatsApp para poder responderle.",
+    "contactHint": "Indique un email o un número de WhatsApp con prefijo del país para poder responderle.",
     "optionalDetails": "Más detalles (opcional)"
   },
   "cookies": {

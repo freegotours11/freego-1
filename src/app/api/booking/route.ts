@@ -33,7 +33,12 @@ const bookingSchema = z
     recaptchaToken: z.string().min(20).max(4096),
   })
   .refine((d) => !d.to || d.to >= d.from, { path: ["to"] })
-  .refine((d) => Boolean(d.email) || (d.mobile?.replace(/\D/g, "").length ?? 0) >= 6, { path: ["email"] })
+  .refine(
+    (d) =>
+      Boolean(d.email) ||
+      ((d.mobile?.replace(/\D/g, "").length ?? 0) >= 6 && (Boolean(d.code) || /^(\+|00)/.test(d.mobile ?? ""))),
+    { path: ["mobile"] },
+  )
 
 let transporter: Transporter | null = null
 function getTransporter() {

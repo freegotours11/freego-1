@@ -32,7 +32,7 @@ const spec = {
                   email: { type: "string", format: "email" },
                   nationality: { type: "string" },
                   code: { type: "string", description: "Phone country code, e.g. +44." },
-                  mobile: { type: "string" },
+                  mobile: { type: "string", description: "Without an email, include the country code here (+ prefix) or in `code`." },
                   destinations: { type: "string", description: "Destinations or tour name, e.g. 'Aswan, Luxor'." },
                   from: { type: "string", format: "date", description: "Start date (YYYY-MM-DD)." },
                   to: { type: "string", format: "date", description: "End date (YYYY-MM-DD)." },

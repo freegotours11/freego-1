@@ -408,7 +408,7 @@
     "requirementsLabel": "Anything we should know?",
     "pickDate": "Pick a date",
     "formHeading": "Tell us about your trip",
-    "contactHint": "Add an email or a WhatsApp number so we can reply.",
+    "contactHint": "Add an email, or a WhatsApp number with its country code, so we can reply.",
     "optionalDetails": "More details (optional)"
   },
   "cookies": {

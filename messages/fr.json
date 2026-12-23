@@ -408,7 +408,7 @@
     "requirementsLabel": "Quelque chose à nous signaler ?",
     "pickDate": "Choisissez une date",
     "formHeading": "Parlez-nous de votre voyage",
-    "contactHint": "Indiquez un e-mail ou un numéro WhatsApp pour que nous puissions répondre.",
+    "contactHint": "Indiquez un e-mail ou un numéro WhatsApp avec l'indicatif du pays pour que nous puissions répondre.",
     "optionalDetails": "Plus de détails (facultatif)"
   },
   "cookies": {
