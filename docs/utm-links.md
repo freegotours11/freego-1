@@ -19,3 +19,8 @@ Use these exact links so GA4 shows which platform each visit came from. Names ar
 | Facebook page | https://freegotours.com/fb |
 | TikTok bio | https://freegotours.com/tt |
 | TripAdvisor listing | https://freegotours.com/ta |
+
+## One link for everything
+
+https://freegotours.com/go works in any bio. It tags Instagram, Facebook, TikTok and TripAdvisor visits
+when the app or referrer identifies itself; other visits are tagged `social`.

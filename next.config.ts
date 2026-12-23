@@ -38,7 +38,28 @@ const nextConfig: NextConfig = {
       ["ta", "tripadvisor", "referral", "listing"],
     ]
 
+    // One link for every bio: the in-app browser (or referrer) tells the platform apart.
+    // Order matters; the last rule catches visitors that can't be identified.
+    const goTarget = (source: string, medium: string) =>
+      `/en?utm_source=${source}&utm_medium=${medium}&utm_campaign=profile`
+    const goRules = [
+      ["user-agent", ".*Instagram.*", "instagram", "bio"],
+      ["user-agent", ".*(FBAN|FBAV|FB_IAB).*", "facebook", "social"],
+      ["user-agent", ".*(musical_ly|BytedanceWebview|TikTok).*", "tiktok", "bio"],
+      ["referer", ".*instagram\\.com.*", "instagram", "bio"],
+      ["referer", ".*facebook\\.com.*", "facebook", "social"],
+      ["referer", ".*tiktok\\.com.*", "tiktok", "bio"],
+      ["referer", ".*tripadvisor\\..*", "tripadvisor", "referral"],
+    ]
+
     return [
+      ...goRules.map(([key, value, source, medium]) => ({
+        source: "/go",
+        has: [{ type: "header" as const, key, value }],
+        destination: goTarget(source, medium),
+        permanent: false,
+      })),
+      { source: "/go", destination: goTarget("social", "bio"), permanent: false },
       ...bioLinks.map(([path, source, medium, campaign]) => ({
         source: `/${path}`,
         destination: `/en?utm_source=${source}&utm_medium=${medium}&utm_campaign=${campaign}`,
