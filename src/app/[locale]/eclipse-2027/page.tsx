@@ -1,6 +1,6 @@
 import Navbar from "@/components/general/navbar"
 import Footer from "@/components/landing/footer"
-import { getDestinations, getSiteSettings, getPackageBySlug } from "@/lib/sanity/fetch"
+import { getDestinations, getSiteSettings, getPackages } from "@/lib/sanity/fetch"
 import { PackageCard } from "@/components/packages/package-card"
 import { getTranslations, setRequestLocale } from "next-intl/server"
 import { pageMetadata } from "@/lib/i18n/metadata"
@@ -23,12 +23,12 @@ export default async function EclipsePage({ params }: { params: Promise<{ locale
   const { locale } = await params
   setRequestLocale(locale)
   const t = await getTranslations("eclipsePage")
-  const [destinations, settings, ...found] = await Promise.all([
+  const [destinations, settings, packages] = await Promise.all([
     getDestinations().catch(() => []),
     getSiteSettings().catch(() => null),
-    ...SLUGS.map((slug) => getPackageBySlug(slug)),
+    getPackages().catch(() => []),
   ])
-  const trips = found.flatMap((p) => (p ? [p] : []))
+  const trips = SLUGS.flatMap((slug) => packages.filter((p) => p.slug?.current === slug))
   return (
     <div className="min-h-screen flex flex-col">
       <Navbar variant="solid" />
