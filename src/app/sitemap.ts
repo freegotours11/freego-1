@@ -54,6 +54,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       { url: `${root}/blog`, changeFrequency: "weekly" as const, priority: 0.8 },
       { url: `${root}/plan-your-trip`, changeFrequency: "monthly" as const, priority: 0.7 },
       { url: `${root}/reviews`, changeFrequency: "monthly" as const, priority: 0.6 },
+      { url: `${root}/extras`, changeFrequency: "weekly" as const, priority: 0.7 },
       { url: `${root}/eclipse-2027`, changeFrequency: "weekly" as const, priority: 0.8 },
       { url: `${root}/tour-operators`, changeFrequency: "monthly" as const, priority: 0.4 },
       { url: `${root}/contact`, changeFrequency: "monthly" as const, priority: 0.5 },

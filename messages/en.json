@@ -47,7 +47,8 @@
     "aswan": "Aswan",
     "luxor": "Luxor",
     "nileCruises": "Nile Cruises",
-    "allTours": "All Tours"
+    "allTours": "All Tours",
+    "extras": "Extras"
   },
   "contact": {
     "title": "Call Us",
@@ -179,7 +180,9 @@
     "blog": "Blog",
     "contactUs": "Contact us",
     "eclipse": "Eclipse 2027",
-    "tourOperators": "For tour operators"
+    "tourOperators": "For tour operators",
+    "extras": "Extras",
+    "allTours": "All tours"
   },
   "booking": {
     "stepOf": "Step {current} of {total}",
@@ -482,5 +485,9 @@
     "pdf": "Download our one-page overview (PDF)",
     "points": "Net rates on request|White-label service: your brand, our team in Aswan|WhatsApp support, 24/7",
     "whatsapp": "WhatsApp number (optional)"
+  },
+  "extrasPage": {
+    "title": "Extras",
+    "intro": "Short experiences to add to your trip: balloon rides, felucca sails, kayaking and more."
   }
 }

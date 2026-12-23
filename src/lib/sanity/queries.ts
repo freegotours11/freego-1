@@ -218,6 +218,7 @@ export const packagesQuery = groq`*[_type == "package"] | order(order asc) {
   groupMax,
   rating,
   isBestSeller,
+  isExtra,
   addOns[]{ _key, label, label_ar, label_es, label_fr, label_de, price },
   destination->{ _id, title, title_ar, title_es, title_fr, title_de, slug },
   category->{ _id, title, title_ar, title_es, title_fr, title_de, slug }
