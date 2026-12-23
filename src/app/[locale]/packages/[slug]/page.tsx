@@ -38,7 +38,7 @@ import { serializeJsonLd } from "@/lib/utils"
 import { breadcrumbJsonLd, CANONICAL_PACKAGE_SLUG, pageMetadata } from "@/lib/i18n/metadata"
 import { destinationHref } from "@/lib/superseded-listings"
 
-export const revalidate = 300
+export const revalidate = 3600
 
 // Render on first visit, then serve from the cache and refresh in the background.
 export async function generateStaticParams() {

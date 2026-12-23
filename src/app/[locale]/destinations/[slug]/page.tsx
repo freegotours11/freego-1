@@ -21,7 +21,7 @@ import { serializeJsonLd } from "@/lib/utils"
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/i18n/metadata"
 import { isEmptyListing } from "@/lib/listings"
 
-export const revalidate = 300
+export const revalidate = 3600
 
 // Render on first visit, then serve from the cache and refresh in the background.
 export async function generateStaticParams() {
