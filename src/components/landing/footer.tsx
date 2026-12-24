@@ -253,6 +253,21 @@ export default function Footer({
                     ref={reviewsWidgetRef}
                     className="flex h-[75px] w-full justify-start overflow-hidden [&_iframe]:!h-[69px] [&_iframe]:!max-w-full"
                   />
+                  <a
+                    href="https://search.google.com/local/reviews?placeid=ChIJnaUjayVlNhQR6SI4GTYux_8"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mb-2 flex h-[69px] w-[202px] max-w-full flex-col items-center justify-center gap-1 rounded-lg bg-white text-neutral-800"
+                  >
+                    <span className="text-lg font-bold">Google</span>
+                    <span dir="ltr" className="flex items-center gap-1 text-sm font-semibold">
+                      5.0
+                      {Array.from({ length: 5 }, (_, i) => (
+                        <Star key={i} aria-hidden="true" className="size-3.5 fill-[#fbbc04] text-[#fbbc04]" />
+                      ))}
+                    </span>
+                    <span className="text-xs">{t("googleReviews")}</span>
+                  </a>
                   <div
                     ref={tripAdvisorWidgetRef}
                     className="flex w-full justify-start"

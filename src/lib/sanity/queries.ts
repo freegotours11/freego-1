@@ -109,7 +109,9 @@ export const approvedReviewsQuery = groq`*[
   name_ar,
   content,
   content_ar,
-  rating
+  rating,
+  source,
+  sourceUrl
 }`;
 
 // Insider Pick queries
