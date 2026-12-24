@@ -50,8 +50,8 @@ export default async function EclipsePage({ params }: { params: Promise<{ locale
           {t("ask")}
         </a>
         <div className="grid gap-6 md:grid-cols-2">
-          {forCards(trips).map((p) => (
-            <PackageCard key={p._id} pkg={p} locale={locale} layout="grid" />
+          {forCards(trips).map((p, i) => (
+            <PackageCard key={p._id} pkg={p} locale={locale} layout="grid" eager={i === 0} />
           ))}
         </div>
         <section className="mt-12 max-w-2xl space-y-6">

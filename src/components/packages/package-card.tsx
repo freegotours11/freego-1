@@ -26,12 +26,15 @@ export function PackageCard({
   locale = "en",
   layout = "list",
   showBestSellerBadge,
+  eager,
 }: {
   pkg: Package
   locale?: string
   layout?: "list" | "grid"
   /** Lists decide which cards get the badge; on its own a card follows the Studio flag. */
   showBestSellerBadge?: boolean
+  /** Set on the card at the top of a page, whose image is the largest paint. */
+  eager?: boolean
 }) {
   const t = useTranslations("explore")
   const tCommon = useTranslations("common")
@@ -70,6 +73,8 @@ export function PackageCard({
             src={imageUrl}
             alt={title}
             fill
+            loading={eager ? "eager" : undefined}
+            fetchPriority={eager ? "high" : undefined}
             sizes="(min-width: 640px) 352px, 100vw"
             className="object-cover transition-transform duration-500 group-hover:scale-105"
           />
