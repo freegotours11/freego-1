@@ -257,16 +257,27 @@ export default function Footer({
                     href="https://search.google.com/local/reviews?placeid=ChIJnaUjayVlNhQR6SI4GTYux_8"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mb-2 flex h-[69px] w-[202px] max-w-full flex-col items-center justify-center gap-1 rounded-lg bg-white text-neutral-800"
+                    className="mb-2 flex h-[69px] w-[202px] max-w-full items-center gap-3 rounded-lg border border-[#dadce0] bg-white px-3 shadow-sm transition-shadow hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4285f4]"
                   >
-                    <span className="text-lg font-bold">Google</span>
-                    <span dir="ltr" className="flex items-center gap-1 text-sm font-semibold">
-                      5.0
-                      {Array.from({ length: 5 }, (_, i) => (
-                        <Star key={i} aria-hidden="true" className="size-3.5 fill-[#fbbc04] text-[#fbbc04]" />
-                      ))}
+                    <Image
+                      src="https://www.gstatic.com/images/branding/product/2x/googleg_48dp.png"
+                      alt="Google"
+                      width={36}
+                      height={36}
+                      className="size-9 shrink-0"
+                      unoptimized
+                    />
+                    <span className="flex min-w-0 flex-col leading-tight">
+                      <span className="truncate text-xs font-medium text-[#3c4043]">{t("googleReviews")}</span>
+                      <span dir="ltr" className="mt-1 flex items-center gap-1.5">
+                        <span className="text-lg font-bold text-[#e7711b]">5.0</span>
+                        <span className="flex gap-0.5">
+                          {Array.from({ length: 5 }, (_, i) => (
+                            <Star key={i} aria-hidden="true" className="size-4 fill-[#fbbc04] text-[#fbbc04]" />
+                          ))}
+                        </span>
+                      </span>
                     </span>
-                    <span className="text-xs">{t("googleReviews")}</span>
                   </a>
                   <div
                     ref={tripAdvisorWidgetRef}
