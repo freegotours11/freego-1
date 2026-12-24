@@ -43,19 +43,24 @@ export default async function ReviewsPage({ params }: { params: Promise<{ locale
 
   // Built from the same reviews the page shows, and only once the average is visible.
   const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://freegotours.com").replace(/\/+$/, "")
-  const reviewsJsonLd = averageRating === null ? null : {
+  // Google does not allow marking up reviews collected on other sites, so only our own go in.
+  const ownReviews = reviews.filter((review) => !review.sourceUrl)
+  const ownAverage = ownReviews.length >= 3
+    ? ownReviews.reduce((total, review) => total + review.rating, 0) / ownReviews.length
+    : null
+  const reviewsJsonLd = ownAverage === null ? null : {
     "@context": "https://schema.org",
     "@type": "TravelAgency",
     "@id": `${siteUrl}/#organization`,
     name: "FreeGo Tours",
     aggregateRating: {
       "@type": "AggregateRating",
-      ratingValue: averageRating.toFixed(1),
-      reviewCount: reviews.length,
+      ratingValue: ownAverage.toFixed(1),
+      reviewCount: ownReviews.length,
       bestRating: 5,
       worstRating: 1,
     },
-    review: reviews.map((review) => ({
+    review: ownReviews.map((review) => ({
       "@type": "Review",
       author: { "@type": "Person", name: localizedField(review, "name", locale) },
       reviewBody: localizedField(review, "content", locale),
@@ -134,6 +139,11 @@ export default async function ReviewsPage({ params }: { params: Promise<{ locale
                       <p className="mt-3 whitespace-pre-line text-sm leading-7 text-muted-foreground">
                         {localizedField(review, "content", locale)}
                       </p>
+                      {review.sourceUrl && (
+                        <a href={review.sourceUrl} target="_blank" rel="noopener noreferrer" className="mt-2 inline-block text-xs font-semibold text-brand-green hover:underline">
+                          {review.source}
+                        </a>
+                      )}
                     </article>
                   ))}
                 </div>
