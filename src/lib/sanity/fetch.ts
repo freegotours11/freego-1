@@ -224,6 +224,9 @@ export interface Package {
   itinerary_es?: ItineraryDay[];
   itinerary_fr?: ItineraryDay[];
   itinerary_de?: ItineraryDay[];
+  itineraryTitle?: string;
+  itineraryReturnTitle?: string;
+  itineraryReturn?: ItineraryDay[];
   pickupInfo?: string;
   pickupInfo_ar?: string;
   languages?: string[];

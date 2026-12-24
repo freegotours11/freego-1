@@ -113,6 +113,7 @@ export default async function PackagePage({
   const included = localizedArray<Package, string>(pkg, "included", locale)
   const excluded = localizedArray<Package, string>(pkg, "excluded", locale)
   const itinerary = localizedArray<Package, ItineraryDay>(pkg, "itinerary", locale)
+  const itineraryReturn = localizedArray<Package, ItineraryDay>(pkg, "itineraryReturn", locale)
   const faqs = localizedArray<Package, FaqItem>(pkg, "faqs", locale).filter(
     (f) => f.question?.trim() && f.answer?.trim(),
   )
@@ -360,7 +361,16 @@ export default async function PackagePage({
               {hasItinerary && (
                 <section id="itinerary" className="scroll-mt-28 mb-12">
                   <h2 className="font-display text-2xl mb-4">{tDetail("tabItinerary")}</h2>
+                  {itineraryReturn.length > 0 && (
+                    <h3 className="font-semibold mb-3">{localizedField(pkg, "itineraryTitle", locale)}</h3>
+                  )}
                   <ItineraryAccordion days={itinerary} />
+                  {itineraryReturn.length > 0 && (
+                    <>
+                      <h3 className="font-semibold mt-6 mb-3">{localizedField(pkg, "itineraryReturnTitle", locale)}</h3>
+                      <ItineraryAccordion days={itineraryReturn} />
+                    </>
+                  )}
                 </section>
               )}
 
