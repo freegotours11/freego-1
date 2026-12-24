@@ -286,6 +286,34 @@ export default defineType({
       ],
       group: "arabic",
     }),
+    ...["", "_ar", "_es", "_fr", "_de"].flatMap((suffix) => {
+      const label = suffix ? ` (${suffix.slice(1).toUpperCase()})` : ""
+      const group = ({ "": "english", _ar: "arabic", _es: "spanish", _fr: "french", _de: "german" } as Record<string, string>)[suffix]
+      return [
+        defineField({ name: `itineraryTitle${suffix}`, title: `Itinerary heading${label}`, type: "string", description: 'Only needed with a second itinerary, e.g. "3 nights from Aswan".', group }),
+        defineField({ name: `itineraryReturnTitle${suffix}`, title: `Second itinerary heading${label}`, type: "string", description: 'e.g. "4 nights from Luxor".', group }),
+        defineField({
+          name: `itineraryReturn${suffix}`,
+          title: `Second itinerary${label}`,
+          type: "array" as const,
+          of: [
+            defineArrayMember({
+              type: "object",
+              name: `itineraryReturnDay${suffix}`,
+              fields: [
+                { name: "day", title: "Day", type: "number" },
+                { name: "title", title: "Title", type: "string" },
+                { name: "description", title: "Description", type: "text" },
+                { name: "overnight", title: "Overnight", type: "string" },
+                { name: "meals", title: "Meals", type: "string" },
+              ],
+              preview: { select: { title: "title" } },
+            }),
+          ],
+          group,
+        }),
+      ]
+    }),
     defineField({
       name: "pickupInfo",
       title: "Pickup place & time",
