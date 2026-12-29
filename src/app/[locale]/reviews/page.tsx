@@ -7,7 +7,6 @@ import { localizedField } from "@/lib/i18n/localized-field"
 import { getLocale, getTranslations, setRequestLocale } from "next-intl/server"
 import { Star } from "lucide-react"
 import { pageMetadata } from "@/lib/i18n/metadata"
-import { serializeJsonLd } from "@/lib/utils"
 
 export const revalidate = 3600
 
@@ -40,33 +39,6 @@ export default async function ReviewsPage({ params }: { params: Promise<{ locale
   const averageRating = reviews.length >= 3
     ? reviews.reduce((total, review) => total + review.rating, 0) / reviews.length
     : null
-
-  // Built from the same reviews the page shows, and only once the average is visible.
-  const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://freegotours.com").replace(/\/+$/, "")
-  // Google does not allow marking up reviews collected on other sites, so only our own go in.
-  const ownReviews = reviews.filter((review) => !review.sourceUrl)
-  const ownAverage = ownReviews.length >= 3
-    ? ownReviews.reduce((total, review) => total + review.rating, 0) / ownReviews.length
-    : null
-  const reviewsJsonLd = ownAverage === null ? null : {
-    "@context": "https://schema.org",
-    "@type": "TravelAgency",
-    "@id": `${siteUrl}/#organization`,
-    name: "FreeGo Tours",
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: ownAverage.toFixed(1),
-      reviewCount: ownReviews.length,
-      bestRating: 5,
-      worstRating: 1,
-    },
-    review: ownReviews.map((review) => ({
-      "@type": "Review",
-      author: { "@type": "Person", name: localizedField(review, "name", locale) },
-      reviewBody: localizedField(review, "content", locale),
-      reviewRating: { "@type": "Rating", ratingValue: review.rating, bestRating: 5, worstRating: 1 },
-    })),
-  }
 
   return (
     <div className="flex min-h-screen flex-col">
@@ -159,9 +131,6 @@ export default async function ReviewsPage({ params }: { params: Promise<{ locale
             </aside>
           </div>
         </div>
-        {reviewsJsonLd && (
-          <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(reviewsJsonLd) }} />
-        )}
       </main>
 
       <Footer destinations={destinations} siteSettings={siteSettings} locale={locale} />

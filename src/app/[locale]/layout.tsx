@@ -163,6 +163,8 @@ const orgJsonLd = {
     "https://www.facebook.com/free.go.tours/",
     "https://www.instagram.com/free_go_tours/",
     "https://www.tiktok.com/@freegotours",
+    // Verified Google Business Profile (same pin as hasMap).
+    "https://maps.google.com/?cid=18430750809923265257",
     "https://www.tripadvisor.com/Attraction_Review-g294204-d34734666-Reviews-Free_Go_Tours-Aswan_Aswan_Governorate_Nile_River_Valley.html",
   ],
   contactPoint: {
