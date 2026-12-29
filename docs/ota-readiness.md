@@ -67,3 +67,25 @@ Currency rule: one base currency (USD on the website), with a dated EGP rate whe
 - Footer links to Viator or GetYourGuide (they send direct customers to commissioned channels).
 - A site-wide rating that mixes Google and Tripadvisor scores.
 - UTM tags on links inside OTA listings (most OTAs do not allow outbound links).
+
+## Tour data audit (Sanity, published, 29 Dec 2026, read-only)
+
+59 published tours. Counts of tours missing each field that OTAs ask for:
+
+| Field | Tours missing it |
+|---|---|
+| Price from | 25 |
+| Pickup / meeting point | 58 |
+| Cancellation policy | 58 |
+| Languages | 58 |
+| Excluded list | 5 |
+| Included list | 2 |
+| Fewer than 6 photos | 40 |
+
+Only `abu-simbel-shared-tour` is nearly ready: it has everything except two more photos (4 of 6). Fill the five chosen products first; do not try to complete all 59.
+
+Things to settle with Youssef:
+
+- `abu-simbel-shared-tour` shows "from $30" in the CMS while the guide notes $40 on the site and 2,300 EGP on Google. Pick one price and one currency.
+- `abu-simbel-tour` (from $85) and `abu-simbel-shared-tour` (from $30) are different products; keep their names distinct on every platform.
+- `the-conscious-nile` and `the-conscious-nile-2` look like duplicates (8 days $2,530 and 7 days $1,500). Confirm both are intended before listing either.
