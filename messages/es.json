@@ -67,6 +67,7 @@
     "heading": "Viva Egipto como nunca antes",
     "description": "Tours privados, cruceros por el Nilo y viajes a medida por todo Egipto, organizados por nuestro propio equipo local en Asuán desde 2010.",
     "tagline": "Explore Egipto con la libertad de llegar más lejos.",
+    "fixedPriceNote": "Tours guiados privados y compartidos a precios fijos. Son tours de pago, no free walking tours.",
     "cta1": "Descubra Egipto",
     "cta2": "Planifique su viaje",
     "previousSlide": "Diapositiva anterior",
@@ -269,6 +270,7 @@
     "childPlural": "niños"
   },
   "packageDetail": {
+    "fixedPriceNote": "Tours guiados privados y compartidos a precios fijos. Son tours de pago, no free walking tours.",
     "breadcrumbHome": "Inicio",
     "showAllPhotos": "Ver todas las fotos",
     "topRated": "Mejor valorado",

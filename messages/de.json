@@ -67,6 +67,7 @@
     "heading": "Erleben Sie Ägypten wie nie zuvor",
     "description": "Private Touren, Nilkreuzfahrten und maßgeschneiderte Reisen durch ganz Ägypten, geplant von unserem eigenen lokalen Team in Assuan seit 2010.",
     "tagline": "Entdecken Sie Ägypten mit der Freiheit, weiter zu gehen.",
+    "fixedPriceNote": "Geführte Privat- und Gruppentouren zu festen Preisen. Das sind bezahlte Touren, keine kostenlosen Walking Tours.",
     "cta1": "Ägypten entdecken",
     "cta2": "Reise planen",
     "previousSlide": "Vorherige Folie",
@@ -269,6 +270,7 @@
     "childPlural": "Kinder"
   },
   "packageDetail": {
+    "fixedPriceNote": "Geführte Privat- und Gruppentouren zu festen Preisen. Das sind bezahlte Touren, keine kostenlosen Walking Tours.",
     "breadcrumbHome": "Startseite",
     "showAllPhotos": "Alle Fotos ansehen",
     "topRated": "Top bewertet",

@@ -318,6 +318,8 @@ export default async function PackagePage({
             <div className="order-last min-w-0 flex-1 lg:order-first">
               {tabs.length > 1 && <PackageTabNav tabs={tabs} />}
 
+              <p className="mb-8 text-sm text-muted-foreground">{tDetail("fixedPriceNote")}</p>
+
               {/* Overview */}
               {hasOverview && (
                 <section id="overview" className="scroll-mt-28 mb-12">

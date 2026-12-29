@@ -216,6 +216,10 @@ export default function Hero({
             {tagline}
           </p>
 
+          <p className="max-w-2xl text-sm leading-relaxed text-white/85 drop-shadow-lg">
+            {t("fixedPriceNote")}
+          </p>
+
           <div className="flex flex-wrap gap-3 mt-6">
             {(["aswan", "luxor"] as const).map((city) => (
               <a

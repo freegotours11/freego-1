@@ -67,6 +67,7 @@
     "heading": "Vivez l'Égypte comme jamais auparavant",
     "description": "Excursions privées, croisières sur le Nil et voyages sur mesure à travers l'Égypte, organisés par notre propre équipe locale à Assouan depuis 2010.",
     "tagline": "Explorez l'Égypte avec la liberté d'aller plus loin.",
+    "fixedPriceNote": "Visites guidées privées et partagées à prix fixes. Ce sont des visites payantes, pas des free walking tours.",
     "cta1": "Découvrir l'Égypte",
     "cta2": "Planifiez votre voyage",
     "previousSlide": "Diapositive précédente",
@@ -269,6 +270,7 @@
     "childPlural": "enfants"
   },
   "packageDetail": {
+    "fixedPriceNote": "Visites guidées privées et partagées à prix fixes. Ce sont des visites payantes, pas des free walking tours.",
     "breadcrumbHome": "Accueil",
     "showAllPhotos": "Voir toutes les photos",
     "topRated": "Très bien noté",

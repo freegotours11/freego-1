@@ -67,6 +67,7 @@
     "heading": "Experience Egypt Like Never Before",
     "description": "Private tours, Nile cruises and tailor-made trips across Egypt, planned by our own local team in Aswan since 2010.",
     "tagline": "Explore Egypt with the freedom to go further.",
+    "fixedPriceNote": "Guided private and shared tours at fixed prices. These are paid tours, not free walking tours.",
     "cta1": "Discover Egypt",
     "cta2": "Plan Your Trip",
     "previousSlide": "Previous slide",
@@ -269,6 +270,7 @@
     "childPlural": "children"
   },
   "packageDetail": {
+    "fixedPriceNote": "Guided private and shared tours at fixed prices. These are paid tours, not free walking tours.",
     "breadcrumbHome": "Home",
     "showAllPhotos": "Show all photos",
     "topRated": "Top Rated",
